@@ -1,0 +1,31 @@
+# Rota da Aprovação
+
+Plano de estudos gratuito para concursos públicos. A pessoa escolhe o concurso, informa quanto tempo livre tem em cada dia e recebe a semana de estudos pronta, com revisões programadas e controle de questões e simulados.
+
+## Funcionalidades
+
+- **Concursos com matérias prontas:** INSS, Banco do Brasil, Receita Federal, PRF, IBGE, TRTs, Caixa, uma base comum para quem ainda não tem edital e um concurso personalizado.
+- **Página de cada concurso:** o que estudar primeiro, a ordem sugerida em fases, como a banca cobra e onde treinar.
+- **Plano semanal automático:** distribui os blocos de estudo conforme o peso de cada matéria e o seu nível de conhecimento.
+- **Revisões espaçadas:** cada bloco concluído agenda revisões em 1, 7 e 30 dias.
+- **Questões e simulados:** registro de acertos por matéria e evolução nas notas dos simulados.
+- **Busca de simulados grátis:** monta as buscas nos principais sites de simulados e provas anteriores.
+- **Backup:** gera um código para levar o plano para outro aparelho.
+
+## Como usar
+
+É um site estático de um arquivo só (`index.html`). Não precisa de servidor nem de instalação: basta abrir o arquivo no navegador ou publicá-lo no GitHub Pages, no Netlify ou no Cloudflare Pages.
+
+Os dados de cada pessoa ficam salvos no navegador dela (`localStorage`). Nada é enviado para servidores.
+
+## Aviso
+
+Projeto independente, sem vínculo com bancas ou órgãos públicos. As matérias e os pesos são uma referência baseada em editais anteriores; sempre confira o edital oficial do seu concurso.
+
+## Autor
+
+Criado por **Abner Campos** — [LinkedIn](https://www.linkedin.com/in/abner-campos-1310b02a5)
+
+## Licença
+
+[MIT](LICENSE)
