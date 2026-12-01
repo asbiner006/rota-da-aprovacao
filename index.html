@@ -1015,6 +1015,33 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
 .blkw .go{padding:4px 8px!important;min-height:30px}
 .vempty ol{display:none}.vempty p{margin:6px 0 0;font-size:14px;opacity:.85}.vempty{padding:18px!important}
 .road li:not(.cur):not(.soon) .ract a:nth-child(n+3){display:none}
+
+/* professor só chat */
+#professor.band{padding-top:12px;padding-bottom:12px}
+#professor .pfw{display:block;max-width:860px;margin:0 auto}
+.pfmain{min-height:0;height:calc(100dvh - 150px);border-radius:16px}
+@media (max-width:1099px){.pfmain{height:calc(100dvh - 64px - 70px - 24px)}}
+.pfchat{max-height:none!important;min-height:0!important;background:var(--card)!important}
+.pfhead{padding:10px 12px}.pfhead b{font-size:16px}.pfhead .chip{font-size:11.5px;margin-left:6px}
+.pfoff{display:none!important}.pfdisc{font-size:11.5px;padding:0 14px 8px!important;text-align:center}
+.pfin{padding:8px 10px!important}.pfin textarea{min-height:44px;resize:none}
+.pfctx{display:flex;align-items:center;gap:8px;padding:0 12px;font-size:13px;color:var(--mut)}.pfctx:empty{display:none}
+.pfctx span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-top:8px}.pfctx button{min-height:0;height:26px;padding:0 8px;font-size:12px;border-radius:99px;margin-top:8px}
+.pfchips{display:flex!important;gap:6px;overflow-x:auto;padding:8px 12px 2px;grid-template-columns:none!important;scrollbar-width:none}.pfchips::-webkit-scrollbar{display:none}
+.pfchips[style*="none"]{display:none!important}
+.pfchips button{flex:none;min-height:32px!important;height:32px;padding:0 12px!important;border-radius:99px!important;font-size:13px!important;white-space:nowrap}
+.pfchips .pfilu{background:#107c41;color:#fff;border-color:#107c41}
+.pfempty{padding:24px 10px!important}.pfex{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.pfex button{min-height:0;height:auto;padding:8px 12px;border-radius:99px;font-size:13.5px;font-weight:600}
+.pfhide{display:none!important}
+.pfset{position:fixed;z-index:60;left:0;right:0;bottom:0;max-height:80vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px;box-shadow:0 -10px 40px rgba(0,0,0,.3);transform:translateY(110%);transition:transform .25s;visibility:hidden}
+.pfset.open{transform:none;visibility:visible}
+@media (min-width:900px){.pfset{left:auto;right:24px;bottom:24px;width:380px;border-radius:18px}}
+.pfset h4{display:none}
+.pfhead{flex-wrap:nowrap;gap:8px}.pfhead>div:first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pfhead .row{flex-wrap:nowrap}
+.pfhead button{height:34px!important;min-height:34px!important;padding:0 10px!important}
+.pfin textarea{font-size:15px;padding:11px 12px!important}
+@media (max-width:420px){.pfhead .chip{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1308,17 +1335,28 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
  <h2 class="psec">Vídeos por matéria</h2><div id="vidTabs"></div><div id="vidL"></div>
  <p class="note" style="margin-top:14px">Os botões dos canais abrem a busca daquele tópico no YouTube, para você sempre achar vídeos atuais. Os canais são gratuitos e não têm ligação com o Rota da Aprovação.</p>
 </div></section>
-<div class="phead" data-page="professor" style="--p1:#5b3fd6;--p2:#22137a"><div class="wrap"><span class="phk">Tire suas dúvidas</span><h1>Professor virtual</h1><p>Escolha um assunto e pergunte o que quiser: ele explica, dá exemplos, faz perguntas para você treinar e corrige na hora. Dá para falar pelo microfone, ouvir a resposta e mandar foto de uma questão.</p></div></div>
 <section class="band" id="professor" data-page="professor"><div class="wrap pfw">
- <aside class="panel pfset">
-  <div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">Assunto</h3><span class="chip pfon" id="pfOnBadge"></span></div>
-  <label>Aula do site<select id="pfAula"></select></label>
-  <label>Ou digite qualquer assunto<input type="text" id="pfTop" placeholder="Ex.: regra de três, Revolução Francesa, PROCV"></label>
+ <aside class="panel pfset" id="pfSheet" aria-label="Ajustes do professor">
+  <div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">Ajustes do professor</h3><button id="pfSetX" aria-label="Fechar">✕</button></div>
+  <label class="pfhide">Aula do site<select id="pfAula"></select></label>
+  <label class="pfhide">Ou digite qualquer assunto<input type="text" id="pfTop" placeholder="Ex.: regra de três"></label>
   <label>Seu nível<select id="pfLv"><option value="iniciante: explique do zero, sem termos difíceis">Iniciante</option><option value="intermediário: já viu o assunto e quer firmar" selected>Intermediário</option><option value="avançado: quer aprofundar e treinar questões difíceis">Avançado</option></select></label>
   <div id="pfCur" class="pfcur"></div>
   <div id="pfImgW" style="display:none"><label class="pfup">📷 Mandar foto de questão ou página<input type="file" id="pfImg" accept="image/*" hidden></label><div id="pfImgN" class="note"></div></div>
-  <h4>Peça ao professor</h4>
-  <div class="pfq">
+  <a class="more" href="#grupo" style="width:100%">👥 Estudar em grupo, ao vivo</a>
+  <p class="note" id="pfModeN" style="margin:0"></p>
+  <details class="pfgem" id="pfGem"><summary>⚙️ Ligar IA grátis com sua chave do Gemini <small>(opcional)</small></summary>
+   <div id="pfGemOff"><ol><li>Entre em <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com</a> com sua conta Google.</li><li>Toque em <b>Create API key</b> (criar chave) e copie.</li><li>Cole aqui e toque em Ligar.</li></ol>
+    <div class="row" style="gap:6px"><input type="password" id="pfGemK" placeholder="Cole sua chave" autocomplete="off" style="flex:1;min-width:0"><button class="pri" id="pfGemSave">Ligar</button></div>
+    <p class="note" style="margin:8px 0 0">A chave fica só neste aparelho e não entra no código de backup do plano. É grátis, mas tem limite de perguntas por dia. No plano grátis, o Google pode usar as conversas para melhorar os produtos dele: não mande dados pessoais.</p></div>
+   <div id="pfGemOn" style="display:none"><p class="note" style="margin:0 0 8px">✅ IA do Gemini ligada neste aparelho, com a sua chave.</p><button id="pfGemDel">Apagar minha chave</button></div>
+  </details>
+ </aside>
+ <div class="panel pfmain"><div class="pfhead"><div><b>🎓 Professor</b> <span class="chip pfon" id="pfOnBadge"></span></div><div class="row" style="gap:6px"><button id="pfNew" aria-label="Nova conversa">＋ Nova</button><button id="pfSetB" aria-label="Ajustes">⚙️</button></div></div>
+  <div id="pfChat" class="pfchat" aria-live="polite"></div>
+  <div id="pfOff" class="pfoff" style="display:none"><b>Modo professor das aulas: grátis e sem IA.</b><p>Respondo com o conteúdo das 259 aulas, faço perguntas e mostro exemplos em “🧪 Mostre na prática”. Para dúvidas fora das aulas, cada resposta tem botões para perguntar no ChatGPT ou no Claude com a pergunta já pronta, usando a sua conta grátis. Você também pode ligar uma IA grátis com a sua chave do Gemini, no fim do painel ao lado.</p></div>
+  <div id="pfCtx" class="pfctx"></div>
+  <div class="pfq pfchips" id="pfChips">
    <button data-pfq="Me explique {t} do zero, passo a passo." data-pfk="zero">Explique do zero</button>
    <button data-pfq="Explique {t} com um exemplo do dia a dia." data-pfk="ex">Dê um exemplo</button>
    <button data-pfq="Faça 3 perguntas de múltipla escolha sobre {t}, uma de cada vez. Mande só a primeira, com alternativas A, B, C e D, e espere a minha resposta." data-pfk="quiz">Me faça perguntas</button>
@@ -1327,19 +1365,8 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
    <button data-pfq="Me dê um macete para memorizar {t}." data-pfk="mac">Macete</button>
    <button class="pfilu" data-pfq="Mostre {t} na prática com uma ilustração visual passo a passo (se for Excel, numa planilha)." data-pfk="ilu">🧪 Mostre na prática</button>
   </div>
-  <a class="more" href="#grupo" style="width:100%;margin:10px 0 4px">👥 Estudar em grupo, ao vivo, com o professor</a>
-  <details class="pfgem" id="pfGem"><summary>⚙️ Ligar IA grátis com sua chave do Gemini <small>(opcional)</small></summary>
-   <div id="pfGemOff"><ol><li>Entre em <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com</a> com sua conta Google.</li><li>Toque em <b>Create API key</b> (criar chave) e copie.</li><li>Cole aqui e toque em Ligar.</li></ol>
-    <div class="row" style="gap:6px"><input type="password" id="pfGemK" placeholder="Cole sua chave" autocomplete="off" style="flex:1;min-width:0"><button class="pri" id="pfGemSave">Ligar</button></div>
-    <p class="note" style="margin:8px 0 0">A chave fica só neste aparelho e não entra no código de backup do plano. É grátis, mas tem limite de perguntas por dia. No plano grátis, o Google pode usar as conversas para melhorar os produtos dele: não mande dados pessoais.</p></div>
-   <div id="pfGemOn" style="display:none"><p class="note" style="margin:0 0 8px">✅ IA do Gemini ligada neste aparelho, com a sua chave.</p><button id="pfGemDel">Apagar minha chave</button></div>
-  </details>
- </aside>
- <div class="panel pfmain"><div class="pfhead"><b>🎓 Conversa</b><button id="pfNew">Nova conversa</button></div>
-  <div id="pfChat" class="pfchat" aria-live="polite"></div>
-  <div id="pfOff" class="pfoff" style="display:none"><b>Modo professor das aulas: grátis e sem IA.</b><p>Respondo com o conteúdo das 259 aulas, faço perguntas e mostro exemplos em “🧪 Mostre na prática”. Para dúvidas fora das aulas, cada resposta tem botões para perguntar no ChatGPT ou no Claude com a pergunta já pronta, usando a sua conta grátis. Você também pode ligar uma IA grátis com a sua chave do Gemini, no fim do painel ao lado.</p></div>
-  <div class="pfin"><button id="pfMic" aria-label="Falar a pergunta" style="display:none">🎤</button><textarea id="pfIn" rows="1" placeholder="Pergunte qualquer coisa sobre o assunto…" aria-label="Sua pergunta"></textarea><button class="pri" id="pfSend">Enviar</button></div>
-  <p class="note pfdisc">As respostas são geradas por inteligência artificial (Claude) e podem ter erros. Confira leis, datas e números na fonte oficial.</p>
+  <div class="pfin"><button id="pfMic" aria-label="Falar a pergunta" style="display:none">🎤</button><textarea id="pfIn" rows="1" placeholder="Pergunte o que quiser" aria-label="Sua pergunta"></textarea><button class="pri" id="pfSend">Enviar</button></div>
+  <p class="note pfdisc">Pode ter erros: confira leis, datas e números na fonte oficial.</p>
  </div>
 </div></section>
 <section class="band" id="sala" data-page="sala"><div class="wrap" id="salaW">
@@ -4534,12 +4561,12 @@ async function gemAsk(hist,onText,signal,sys,img){if(img===undefined)img=PF.img;
     return acc}
   throw{code:429}}
 /* conversa */
-function pfRender(){const box=$('pfChat');if(!box)return;$('pfOff').style.display=PF.mode==='offline'&&!PF.msgs.length?'':'none';
+function pfRender(){const box=$('pfChat');if(!box)return;pfCtxUpd();$('pfOff').style.display=PF.mode==='offline'&&!PF.msgs.length?'':'none';
   box.innerHTML=PF.msgs.length?PF.msgs.map((m,i)=>`<div class="pfm ${m.role}">${m.role==='assistant'?'<span class="pfav">🎓</span>':''}<div class="pfb">${m.role==='assistant'?(()=>{if(!m.k)m.k=++ilSeq;const sp=ilSplit(m.content),il=m.ilu||sp.spec;return (sp.text?pfMd(sp.text):m.content&&!sp.partial?'':(il?'':'<span class="pfdots"><i></i><i></i><i></i></span>'))+(il?ilHTML(il,'pf'+m.k):sp.partial?'<div class="ilwait">✏️ Desenhando a ilustração…</div>':'')})():`<p>${esc(m.show||m.content)}</p>`}
    ${m.opts&&i===PF.msgs.length-1?`<div class="pfopts">${m.opts.map((o,j)=>`<button data-pfopt="${j}">${o}</button>`).join('')}</div>`:''}
    ${m.aula?`<a class="pfal" href="#aula-${m.aula}">📖 Abrir a aula</a>`:''}
    ${m.ext?extBtns(m.ext):''}
-   ${m.role==='assistant'&&m.content&&!m.live?`<div class="pfa"><button data-pfsay="${i}">🔊 Ouvir</button><button data-pfcopy="${i}">Copiar</button></div>`:''}</div></div>`).join(''):`<div class="pfempty"><span>🎓</span><b>Olá! Eu sou seu professor virtual.</b><p>Escolha um assunto ao lado (ou digite qualquer um) e toque num dos botões. Depois é só perguntar.</p></div>`;
+   ${m.role==='assistant'&&m.content&&!m.live?`<div class="pfa"><button data-pfsay="${i}">🔊 Ouvir</button><button data-pfcopy="${i}">Copiar</button></div>`:''}</div></div>`).join(''):`<div class="pfempty"><span>🎓</span><b>O que você quer aprender hoje?</b><p>Pergunte qualquer coisa. Exemplos:</p><div class="pfex">${['Como funciona o PROCV?','O que é crase?','Me explica juros compostos','Quais são os princípios da administração pública?','Faça perguntas sobre a Revolução Francesa'].map(t=>`<button data-pfex="${esc(t)}">${esc(t)}</button>`).join('')}</div></div>`;
   box.scrollTop=box.scrollHeight}
 async function pfAsk(text,show,kind){text=(text||'').trim();if(!text||PF.busy)return;const mode=await pfInit();
   PF.msgs.push({role:'user',content:text,show});
@@ -4553,17 +4580,22 @@ async function pfAsk(text,show,kind){text=(text||'').trim();if(!text||PF.busy)re
   delete ans.live;PF.busy=false;PF.ctl=null;pfRender();pfBusy()}
 function pfBusy(){$('pfSend').textContent=PF.busy?'■ Parar':'Enviar';document.querySelectorAll('[data-pfq]').forEach(b=>b.disabled=PF.busy)}
 function pfModeUI(){const m=PF.mode,bd=$('pfOnBadge');bd.textContent=m==='claude'?'● IA do Claude':m==='gemini'?'● IA do Gemini':'● Professor das aulas';bd.className='chip pfon pf-'+m;
-  $('pfOff').style.display=m==='offline'&&!PF.msgs.length?'':'none';$('pfGem').style.display=m==='claude'?'none':'';$('pfGemOn').style.display=m==='gemini'?'':'none';$('pfGemOff').style.display=m==='gemini'?'none':'';
+  $('pfModeN').textContent=m==='offline'?'Modo grátis: o professor responde com o conteúdo das aulas do site. Para dúvidas de fora, cada resposta tem botões para perguntar no ChatGPT ou no Claude. Ou ligue a IA do Gemini abaixo.':m==='gemini'?'IA do Gemini ligada com a sua chave.':'IA ligada.';$('pfOff').style.display=m==='offline'&&!PF.msgs.length?'':'none';$('pfGem').style.display=m==='claude'?'none':'';$('pfGemOn').style.display=m==='gemini'?'':'none';$('pfGemOff').style.display=m==='gemini'?'none':'';
   $('pfImgW').style.display=(m==='claude'&&PF.canImg)||m==='gemini'?'':'none';$('pfMic').style.display=(m==='claude'&&pfD)||(m!=='claude'&&('webkitSpeechRecognition' in window||'SpeechRecognition' in window))?'':'none'}
+function pfCtxUpd(){if(!$('pfCtx'))return;const a=pfA(),tp=pfTopic();$('pfCtx').innerHTML=tp?`<span>📖 ${a?`<a href="#aula-${a.id}">${esc(a.t)}</a>`:esc(tp)}</span><button data-pfclr="1" aria-label="Trocar de assunto">✕</button>`:'';$('pfChips').style.display=tp?'':'none';}
+function pfTopic(){const a=pfA();if(a)return a.t;const t=$('pfTop')&&$('pfTop').value.trim();if(t)return t;for(let i=PF.msgs.length-1;i>=0;i--){const m=PF.msgs[i];if(m.aula){const x=AULAS.find(y=>y.id===m.aula);if(x)return x.t}}return''}
 function renderProfessor(id){if(!$('pfAula'))return;if(id!==undefined&&AULAS.some(a=>a.id===id)&&PF.aula!==id){PF.aula=id;PF.msgs=[];PF.quiz=null}
   $('pfAula').innerHTML='<option value="">— Escolher uma aula do site —</option>'+AGRP.map(([g,n])=>`<optgroup label="${n}">${aulaMs(g).map(m=>AULAS.filter(a=>a.g===g&&a.s===m).map(a=>`<option value="${a.id}" ${a.id===PF.aula?'selected':''}>${esc(m)} · ${esc(a.t)}</option>`).join('')).join('')}</optgroup>`).join('');
-  const a=pfA();$('pfCur').innerHTML=a?`<a href="#aula-${a.id}">📖 Abrir a aula “${esc(a.t)}”</a><br><a href="#sala-${a.id}">🎬 Assistir esta aula na sala</a>`:'';
+  pfCtxUpd();const a=pfA();$('pfCur').innerHTML=a?`<a href="#aula-${a.id}">📖 Abrir a aula “${esc(a.t)}”</a><br><a href="#sala-${a.id}">🎬 Assistir esta aula na sala</a>`:'';
   pfRender();pfInit().then(pfModeUI)}
 let pfRec=null;
 $('professor').addEventListener('change',e=>{if(e.target.id==='pfAula'){PF.aula=e.target.value;PF.msgs=[];PF.quiz=null;if(PF.aula)$('pfTop').value='';renderProfessor()}
   if(e.target.id==='pfImg'){const f=e.target.files[0];if(!f)return;if(f.size>8e6){toast('Foto muito grande (máximo 8 MB)');return}PF.img=f;$('pfImgN').innerHTML=`📷 ${esc(f.name)} <button data-pfimgx="1" aria-label="Tirar foto">✕</button>`}});
 $('professor').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.pfq){const a=pfA();if(!a&&!$('pfTop').value.trim()&&!PF.img){toast('Escolha uma aula ou digite um assunto');$('pfTop').focus();return}const t=a?a.t:($('pfTop').value.trim()||'o assunto da foto');pfAsk(d.pfq.replace('{t}',t),b.textContent.trim()+(a||$('pfTop').value.trim()?': '+t:''),d.pfk)}
+  if(d.pfex){$('pfIn').value=d.pfex;$('pfSend').click();return}
+  if(d.pfclr){PF.aula='';$('pfAula').value='';$('pfTop').value='';PF.msgs.forEach(m=>{delete m.aula});renderProfessor();return}
+  if(b.id==='pfSetB'||b.id==='pfSetX'){$('pfSheet').classList.toggle('open');return}
+  if(d.pfq){const a=pfA();if(!pfTopic()&&!PF.img){toast('Pergunte algo primeiro');$('pfIn').focus();return}const t=pfTopic()||'o assunto da foto';pfAsk(d.pfq.replace('{t}',t),b.textContent.trim()+(a||$('pfTop').value.trim()?': '+t:''),d.pfk)}
   else if(d.pfopt!==undefined){if(!PF.quiz||!PF.quiz.wait)return;PF.msgs.push({role:'user',content:'ABCD'[+d.pfopt]});const last=PF.msgs[PF.msgs.length-2];if(last)delete last.opts;PF.msgs.push({role:'assistant',...offQuizCheck(+d.pfopt)});pfRender()}
   else if(b.id==='pfSend'){if(PF.busy&&PF.ctl){PF.ctl.abort();return}const v=$('pfIn').value;$('pfIn').value='';pfAsk(v)}
   else if(d.pfimgx){PF.img=null;$('pfImg').value='';$('pfImgN').textContent=''}
