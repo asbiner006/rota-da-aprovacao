@@ -719,6 +719,14 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
 .pfgo{width:100%;justify-content:center;margin-bottom:8px}
 .ppf{display:flex;gap:12px;align-items:center;padding:16px;border-radius:16px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#5b3fd6,#2340c8)}.ppf>span{font-size:30px}.ppf b{display:block;font-size:17px}.ppf small{color:#dcd8ff}
 .drawer .nb{font-style:normal;margin-left:auto;font-size:10.5px;font-weight:800;background:#ffe14d;color:#1a1600;border-radius:99px;padding:1px 7px}
+
+.pfopts{display:flex;gap:8px;margin-top:10px}.pfopts button{min-width:52px;height:44px;font-weight:800;font-size:16px;border-radius:12px}
+.pfal{display:inline-block;margin-top:8px;font-size:14px;font-weight:700}
+.pfext{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.pfext span{font-size:13px;color:var(--mut);width:100%}
+.pfext a,.pfext button{font-size:13px;height:34px;min-height:34px;display:inline-flex;align-items:center;padding:0 10px;border-radius:9px;text-decoration:none;border:1px solid var(--line);background:var(--card);font-weight:700}
+.pfgem{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}.pfgem summary{cursor:pointer;font-weight:700}.pfgem ol{padding-left:20px;margin:10px 0;line-height:1.6}
+.pf-claude,.pf-gemini{background:#d3f9d8!important;color:#14391d!important}.pf-offline{background:#e7f5ff!important;color:#0b3d66!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1021,17 +1029,23 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
   <div id="pfImgW" style="display:none"><label class="pfup">📷 Mandar foto de questão ou página<input type="file" id="pfImg" accept="image/*" hidden></label><div id="pfImgN" class="note"></div></div>
   <h4>Peça ao professor</h4>
   <div class="pfq">
-   <button data-pfq="Me explique {t} do zero, passo a passo.">Explique do zero</button>
-   <button data-pfq="Explique {t} com um exemplo do dia a dia.">Dê um exemplo</button>
-   <button data-pfq="Faça 3 perguntas de múltipla escolha sobre {t}, uma de cada vez. Mande só a primeira, com alternativas A, B, C e D, e espere a minha resposta.">Me faça perguntas</button>
-   <button data-pfq="Resuma {t} em 5 tópicos curtos para eu revisar.">Resumo rápido</button>
-   <button data-pfq="Qual é a pegadinha de prova mais comum sobre {t}? Explique como evitar.">Pegadinhas</button>
-   <button data-pfq="Me dê um macete para memorizar {t}.">Macete</button>
+   <button data-pfq="Me explique {t} do zero, passo a passo." data-pfk="zero">Explique do zero</button>
+   <button data-pfq="Explique {t} com um exemplo do dia a dia." data-pfk="ex">Dê um exemplo</button>
+   <button data-pfq="Faça 3 perguntas de múltipla escolha sobre {t}, uma de cada vez. Mande só a primeira, com alternativas A, B, C e D, e espere a minha resposta." data-pfk="quiz">Me faça perguntas</button>
+   <button data-pfq="Resuma {t} em 5 tópicos curtos para eu revisar." data-pfk="res">Resumo rápido</button>
+   <button data-pfq="Qual é a pegadinha de prova mais comum sobre {t}? Explique como evitar." data-pfk="pg">Pegadinhas</button>
+   <button data-pfq="Me dê um macete para memorizar {t}." data-pfk="mac">Macete</button>
   </div>
+  <details class="pfgem" id="pfGem"><summary>⚙️ Ligar IA grátis com sua chave do Gemini <small>(opcional)</small></summary>
+   <div id="pfGemOff"><ol><li>Entre em <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com</a> com sua conta Google.</li><li>Toque em <b>Create API key</b> (criar chave) e copie.</li><li>Cole aqui e toque em Ligar.</li></ol>
+    <div class="row" style="gap:6px"><input type="password" id="pfGemK" placeholder="Cole sua chave" autocomplete="off" style="flex:1;min-width:0"><button class="pri" id="pfGemSave">Ligar</button></div>
+    <p class="note" style="margin:8px 0 0">A chave fica só neste aparelho e não entra no código de backup do plano. É grátis, mas tem limite de perguntas por dia. No plano grátis, o Google pode usar as conversas para melhorar os produtos dele: não mande dados pessoais.</p></div>
+   <div id="pfGemOn" style="display:none"><p class="note" style="margin:0 0 8px">✅ IA do Gemini ligada neste aparelho, com a sua chave.</p><button id="pfGemDel">Apagar minha chave</button></div>
+  </details>
  </aside>
  <div class="panel pfmain"><div class="pfhead"><b>🎓 Conversa</b><button id="pfNew">Nova conversa</button></div>
   <div id="pfChat" class="pfchat" aria-live="polite"></div>
-  <div id="pfOff" class="pfoff" style="display:none"><b>O professor virtual funciona na versão do site aberta no Claude.</b><p>Ele usa o Claude para responder em tempo real. Neste endereço (GitHub Pages) a conexão não existe, então as perguntas não são enviadas. Enquanto isso, use as aulas escritas, os vídeos e as questões de cada aula.</p></div>
+  <div id="pfOff" class="pfoff" style="display:none"><b>Modo professor das aulas: grátis e sem IA.</b><p>Respondo na hora com o conteúdo das 167 aulas do site e faço perguntas para você treinar. Para dúvidas fora das aulas, cada resposta tem botões para perguntar no ChatGPT ou no Claude com a pergunta já pronta, usando a sua conta grátis. Você também pode ligar uma IA grátis com a sua chave do Gemini, no fim do painel ao lado.</p></div>
   <div class="pfin"><button id="pfMic" aria-label="Falar a pergunta" style="display:none">🎤</button><textarea id="pfIn" rows="1" placeholder="Pergunte qualquer coisa sobre o assunto…" aria-label="Sua pergunta"></textarea><button class="pri" id="pfSend">Enviar</button></div>
   <p class="note pfdisc">As respostas são geradas por inteligência artificial (Claude) e podem ter erros. Confira leis, datas e números na fonte oficial.</p>
  </div>
@@ -3125,50 +3139,110 @@ $('vidU').addEventListener('keydown',e=>{if(e.key==='Enter')$('vidGo').click()})
 $('vidNote').addEventListener('input',()=>{if(vidCur){vidCur.n=$('vidNote').value;save()}});
 
 /* ===== professor virtual ===== */
-let PF={msgs:[],aula:'',img:null,busy:false,ctl:null},pfS=null,pfT=null,pfD=null,pfCaps=null;
+let PF={msgs:[],aula:'',img:null,busy:false,ctl:null,mode:null,quiz:null},pfS=null,pfT=null,pfD=null,pfCaps=null;
+const GKEY='rota-gem';const gemKey=()=>{try{return localStorage.getItem(GKEY)||''}catch(e){return''}};
 const pfMd=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split(/\n/).map(l=>/^\s*[-•]\s+/.test(l)?`<li>${l.replace(/^\s*[-•]\s+/,'')}</li>`:/^\s*\d+[.)]\s+/.test(l)?`<li class="n">${l}</li>`:l.trim()?`<p>${l}</p>`:'').join('').replace(/(<li>.*?<\/li>)+/g,m=>`<ul>${m}</ul>`);
-async function pfInit(){if(pfCaps)return pfCaps;pfCaps=new Promise(async r=>{if(!(window.claude&&window.claude.use)){r(false);return}try{pfS=await window.claude.use('sample');pfT=await window.claude.use('tts');pfD=await window.claude.use('dictation');let img=false;try{img=pfS&&(await pfS.limits()).images}catch(e){}PF.canImg=!!img;r(!!pfS)}catch(e){r(false)}});return pfCaps}
-function pfCtx(){const a=AULAS.find(x=>x.id===PF.aula),lv=$('pfLv').value,top=$('pfTop').value.trim();
+async function pfInit(){if(pfCaps)return pfCaps;pfCaps=(async()=>{if(window.claude&&window.claude.use){try{pfS=await window.claude.use('sample');if(pfS){pfT=await window.claude.use('tts');pfD=await window.claude.use('dictation');try{PF.canImg=!!(await pfS.limits()).images}catch(e){PF.canImg=false}}}catch(e){pfS=null}}
+  PF.mode=pfS?'claude':gemKey()?'gemini':'offline';if(PF.mode==='gemini')PF.canImg=true;return PF.mode})();return pfCaps}
+const pfA=()=>AULAS.find(x=>x.id===PF.aula);
+function pfCtx(){const a=pfA(),lv=$('pfLv').value,top=$('pfTop').value.trim();
   let c=`Você é o Professor da Rota da Aprovação, um professor particular brasileiro, paciente e muito didático. O aluno estuda sozinho, pelo celular ou computador, para ${a?(a.g==='enem'?'o ENEM':a.g==='office'?'aprender Pacote Office':'concursos públicos'):'concursos, ENEM ou Pacote Office'}.
-Regras: responda em português do Brasil, com linguagem simples e frases curtas. Explique passo a passo, use exemplos do dia a dia brasileiro e, quando for útil, um macete para memorizar. Seja breve: no máximo cerca de 220 palavras, a não ser que o aluno peça mais. Quando fizer sentido, termine com UMA pergunta curta para checar se ele entendeu. Se o aluno responder uma pergunta sua, diga se acertou e explique o porquê com gentileza. Em leis, datas e números, só afirme o que tiver certeza; se não tiver, diga e recomende conferir a fonte oficial. Formato: texto simples; pode usar **negrito** e listas começando com "- ". Não use tabelas nem títulos com #. Não invente que você é humano.
+Regras: responda em português do Brasil, com linguagem simples e frases curtas. Explique passo a passo, use exemplos do dia a dia brasileiro e, quando for útil, um macete para memorizar. Seja breve: no máximo cerca de 220 palavras, a não ser que o aluno peça mais. Quando fizer sentido, termine com UMA pergunta curta para checar se ele entendeu. Se o aluno responder uma pergunta sua, diga se acertou e explique o porquê com gentileza. Em leis, datas e números, só afirme o que tiver certeza; se não tiver, diga e recomende conferir a fonte oficial. Formato: texto simples; pode usar **negrito** e listas começando com "- ". Não use tabelas nem títulos com #. Não diga que é humano.
 Nível do aluno: ${lv}.`;
   if(a)c+=`\nAssunto escolhido: "${a.t}" (${a.s}). Material da aula do site para você se basear:\nResumo: ${a.r.join(' ').replace(/\*\*/g,'')}\nPontos-chave: ${a.k.join(' | ').replace(/\*\*/g,'')}\nExemplo: ${a.ex}\nPegadinha comum: ${a.pg}`;
   else if(top)c+=`\nAssunto escolhido pelo aluno: "${top}".`;
   if(PF.img)c+='\nO aluno enviou uma foto (página de livro, caderno ou questão). Leia a imagem com atenção e use o que está nela.';
   return c}
-function pfRender(){const box=$('pfChat');if(!box)return;
-  box.innerHTML=PF.msgs.length?PF.msgs.map((m,i)=>`<div class="pfm ${m.role}">${m.role==='assistant'?'<span class="pfav">🎓</span>':''}<div class="pfb">${m.role==='assistant'?(m.content?pfMd(m.content):'<span class="pfdots"><i></i><i></i><i></i></span>'):`<p>${esc(m.show||m.content)}</p>`}${m.role==='assistant'&&m.content&&!m.live?`<div class="pfa"><button data-pfsay="${i}">🔊 Ouvir</button><button data-pfcopy="${i}">Copiar</button></div>`:''}</div></div>`).join(''):`<div class="pfempty"><span>🎓</span><b>Olá! Eu sou seu professor virtual.</b><p>Escolha um assunto ao lado (ou digite qualquer um) e toque num dos botões. Também dá para mandar a foto de uma questão ou de uma página do livro.</p></div>`;
+/* perguntar em outra IA, com a pergunta pronta */
+function extPrompt(q){const a=pfA(),top=$('pfTop').value.trim();return (`Seja meu professor particular, em português do Brasil, com linguagem simples, passo a passo e exemplos do dia a dia. Meu nível: ${$('pfLv').selectedOptions[0].textContent}.`+(a?` Assunto: ${a.t} (${a.s}${a.g==='enem'?', ENEM':a.g==='concurso'?', concursos públicos':''}).`:top?` Assunto: ${top}.`:'')+`\n\n${q}`).slice(0,1800)}
+const extBtns=q=>`<div class="pfext"><span>Quer uma IA de verdade? Grátis com sua conta:</span><a href="https://chatgpt.com/?q=${encodeURIComponent(extPrompt(q))}" target="_blank" rel="noopener">Perguntar no ChatGPT ↗</a><a href="https://claude.ai/new?q=${encodeURIComponent(extPrompt(q))}" target="_blank" rel="noopener">Perguntar no Claude ↗</a><button data-pfcp="${esc(q)}">Copiar pergunta</button></div>`;
+/* professor das aulas (sem IA) */
+const STOP=new Set('a o e de da do das dos em no na nos nas um uma uns umas para pra por com sem que qual quais como quando onde porque por-que se ou ao aos as os eh e-a me mim eu voce voces isso isto esse essa este esta ser sao foi era tem ter mais menos muito pouco sobre entre ate ja nao sim pode posso explique explica explicar fale falar diga dizer o-que oque qual e-o significa'.split(' '));
+const toks=s=>slugA(s).split('-').filter(w=>w.length>2&&!STOP.has(w));
+const tmatch=(w,set)=>set.some(x=>x===w||(w.length>4&&x.length>4&&x.slice(0,5)===w.slice(0,5)));
+function findAulas(q,lim=3){const qt=toks(q);if(!qt.length)return[];return AULAS.map(a=>{const tt=toks(a.t+' '+a.s),bt=toks([...a.r,...a.k,a.ex,a.pg].join(' '));let s=0;for(const w of qt){if(tmatch(w,tt))s+=3;else if(tmatch(w,bt))s+=1}return{a,s}}).filter(x=>x.s>0).sort((x,y)=>y.s-x.s).slice(0,lim)}
+function bestUnits(a,q,n=3){const qt=toks(q),units=[...a.r.flatMap(p=>p.split(/(?<=[.!?])\s+/)),...a.k,a.ex,'Atenção: '+a.pg],ut=units.map(u=>toks(u)),df=qt.map(w=>ut.filter(t=>tmatch(w,t)).length||1);return units.map((u,i)=>({u,s:qt.reduce((s,w,j)=>s+(tmatch(w,ut[i])?1/df[j]:0),0)})).filter(x=>x.s>0).sort((x,y)=>y.s-x.s).slice(0,n).map(x=>x.u)}
+function offTopic(){let a=pfA();if(!a){const t=$('pfTop').value.trim();if(t){const f=findAulas(t,1)[0];if(f){a=f.a;PF.aula=a.id;renderProfessor()}}}return a}
+function offReply(kind,text){const a=offTopic();const L=a?`\n\n📖 Aula completa: **${a.t}**`:'';
+  if(!a&&kind!=='free')return{content:'Ainda não tenho aula sobre esse assunto. Escolha uma aula da lista ao lado ou use uma IA grátis com os botões abaixo.',ext:text};
+  if(kind==='zero')return{content:`**${a.t}**, do zero:\n${a.r.join('\n')}\n\nPasso a passo:\n${a.k.map(k=>'- '+k).join('\n')}\n\nQuer um exemplo ou prefere que eu te faça perguntas?`,aula:a.id,ext:text};
+  if(kind==='ex')return{content:`Exemplo de **${a.t}**:\n${a.ex}\n\nAgora tente pensar num exemplo parecido da sua vida. Quer que eu te faça uma pergunta para treinar?`,aula:a.id,ext:text};
+  if(kind==='res')return{content:`Resumo de **${a.t}**:\n${a.k.slice(0,5).map(k=>'- '+k).join('\n')}`,aula:a.id,ext:text};
+  if(kind==='pg')return{content:`A pegadinha mais comum em **${a.t}**:\n${a.pg}`,aula:a.id,ext:text};
+  if(kind==='mac')return{content:`Para memorizar **${a.t}**, guarde estas ideias:\n${a.k.slice(0,3).map(k=>'- '+k).join('\n')}\n\nE não caia nesta: ${a.pg}\n\nDica: explique isso em voz alta, com suas palavras, como se ensinasse alguém.`,aula:a.id,ext:text};
+  if(kind==='quiz'){const ls=AULAS.filter(x=>x.s===a.s),st=ls.indexOf(a),pool=[];for(let i=0;i<ls.length;i++){const l=ls[(st+i)%ls.length];l.q.forEach(q=>pool.push({l,q}))}PF.quiz={pool:pool.slice(0,6),i:0,ok:0};return offQuizQ()}
+  // pergunta livre
+  if(PF.quiz&&PF.quiz.wait){const m=text.trim().toUpperCase().match(/^[A-D]\b/);if(m)return offQuizCheck('ABCD'.indexOf(m[0]))}
+  const pool=a?[{a,s:99},...findAulas(text,3).filter(x=>x.a!==a)]:findAulas(text,3);
+  for(const {a:x} of pool){const u=bestUnits(x,text,3);if(u.length)return{content:`Sobre isso, na aula **${x.t}** (${x.s}):\n${u.map(v=>'- '+v).join('\n')}${pool.length>1?`\n\nVeja também: ${pool.filter(p=>p.a!==x).slice(0,2).map(p=>p.a.t).join(' · ')}`:''}`,aula:x.id,ext:text}}
+  return{content:'Não encontrei essa resposta nas aulas do site. Para uma explicação completa, pergunte a uma IA grátis com os botões abaixo: a pergunta já vai pronta.',ext:text}}
+function offQuizQ(){const z=PF.quiz,it=z.pool[z.i];if(!it){const r={content:`Fim do treino: você acertou **${z.ok} de ${z.pool.length}**. ${z.ok===z.pool.length?'Excelente!':z.ok>=z.pool.length/2?'Bom! Revise os pontos em que errou.':'Sem problema: releia a aula e tente de novo.'}`};PF.quiz=null;return r}
+  z.ord=it.q[1].map((_,k)=>k).sort(()=>Math.random()-.5);z.wait=1;
+  return{content:`Pergunta ${z.i+1} de ${z.pool.length}${it.l.id!==PF.aula?` (aula ${it.l.t})`:''}:\n**${it.q[0]}**\n${z.ord.map((k,j)=>'ABCD'[j]+') '+it.q[1][k]).join('\n')}`,opts:z.ord.map((_,j)=>'ABCD'[j])}}
+function offQuizCheck(j){const z=PF.quiz,it=z.pool[z.i],ord=z.ord,ok=ord[j]===0,cl='ABCD'[ord.indexOf(0)];if(ok)z.ok++;z.wait=0;z.i++;const nx=offQuizQ();
+  return{content:`${ok?'✅ **Acertou!**':`❌ **Não foi dessa vez.** A certa é a **${cl}) ${it.q[1][0]}**.`} ${it.q[2]}\n\n${nx.content}`,opts:nx.opts}}
+/* Gemini com a chave do aluno */
+let gemModels=null;
+async function gemPick(key){if(gemModels)return gemModels;const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',{headers:{'x-goog-api-key':key}});if(!r.ok)throw{code:r.status};const j=await r.json();
+  const ok=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')&&/gemini/.test(m.name)&&/flash/.test(m.name)&&!/image|tts|audio|live|thinking|embed|preview-tts/.test(m.name)).map(m=>m.name);
+  const pick=re=>ok.find(n=>re.test(n));gemModels=[pick(/gemini-flash-latest$/)||pick(/flash(?!-lite)/),pick(/flash-lite-latest$/)||pick(/flash-lite/)].filter(Boolean);if(!gemModels.length)throw{code:'nomodel'};return gemModels}
+const b64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(f)});
+async function gemAsk(hist,onText,signal){const key=gemKey(),ms=await gemPick(key);
+  const contents=hist.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]}));
+  if(PF.img){const last=contents[contents.length-1];last.parts.push({inline_data:{mime_type:PF.img.type||'image/jpeg',data:await b64(PF.img)}})}
+  const body=JSON.stringify({systemInstruction:{parts:[{text:pfCtx()}]},contents,generationConfig:{temperature:.6,maxOutputTokens:900}});
+  for(let mi=0;mi<ms.length;mi++){const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/${ms[mi]}:streamGenerateContent?alt=sse`,{method:'POST',signal,headers:{'Content-Type':'application/json','x-goog-api-key':key},body});
+    if(r.status===429&&mi<ms.length-1)continue;if(!r.ok)throw{code:r.status};
+    const rd=r.body.getReader(),dec=new TextDecoder();let buf='',acc='';
+    for(;;){const {value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;while((i=buf.indexOf('\n'))>=0){const line=buf.slice(0,i).trim();buf=buf.slice(i+1);if(!line.startsWith('data:'))continue;try{const j=JSON.parse(line.slice(5));const t=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');if(t){acc+=t;onText(acc)}}catch(e){}}}
+    return acc}
+  throw{code:429}}
+/* conversa */
+function pfRender(){const box=$('pfChat');if(!box)return;$('pfOff').style.display=PF.mode==='offline'&&!PF.msgs.length?'':'none';
+  box.innerHTML=PF.msgs.length?PF.msgs.map((m,i)=>`<div class="pfm ${m.role}">${m.role==='assistant'?'<span class="pfav">🎓</span>':''}<div class="pfb">${m.role==='assistant'?(m.content?pfMd(m.content):'<span class="pfdots"><i></i><i></i><i></i></span>'):`<p>${esc(m.show||m.content)}</p>`}
+   ${m.opts&&i===PF.msgs.length-1?`<div class="pfopts">${m.opts.map((o,j)=>`<button data-pfopt="${j}">${o}</button>`).join('')}</div>`:''}
+   ${m.aula?`<a class="pfal" href="#aula-${m.aula}">📖 Abrir a aula</a>`:''}
+   ${m.ext?extBtns(m.ext):''}
+   ${m.role==='assistant'&&m.content&&!m.live?`<div class="pfa"><button data-pfsay="${i}">🔊 Ouvir</button><button data-pfcopy="${i}">Copiar</button></div>`:''}</div></div>`).join(''):`<div class="pfempty"><span>🎓</span><b>Olá! Eu sou seu professor virtual.</b><p>Escolha um assunto ao lado (ou digite qualquer um) e toque num dos botões. Depois é só perguntar.</p></div>`;
   box.scrollTop=box.scrollHeight}
-async function pfAsk(text,show){text=(text||'').trim();if(!text||PF.busy)return;
-  if(!await pfInit()){$('pfOff').style.display='';return}
-  const a=AULAS.find(x=>x.id===PF.aula);if(!a&&!$('pfTop').value.trim()&&!PF.msgs.length&&!PF.img&&text.length<4){toast('Escolha ou digite um assunto');return}
-  PF.msgs.push({role:'user',content:text,show});const ans={role:'assistant',content:'',live:1};PF.msgs.push(ans);PF.busy=true;pfRender();pfBusy();
-  const hist=PF.msgs.slice(0,-1).slice(-12).map(m=>({role:m.role,content:m.content}));
-  if(hist[0].role!=='user')hist.shift();
-  hist[0]={role:'user',content:pfCtx()+'\n\n---\nMensagem do aluno: '+hist[0].content};
+async function pfAsk(text,show,kind){text=(text||'').trim();if(!text||PF.busy)return;const mode=await pfInit();
+  PF.msgs.push({role:'user',content:text,show});
+  if(mode==='offline'){const r=offReply(kind||'free',text);PF.msgs.push({role:'assistant',...r});pfRender();return}
+  const ans={role:'assistant',content:'',live:1};PF.msgs.push(ans);PF.busy=true;pfRender();pfBusy();
+  const hist=PF.msgs.slice(0,-1).filter(m=>m.content).slice(-12).map(m=>({role:m.role,content:m.content}));if(hist[0].role!=='user')hist.shift();
   PF.ctl=new AbortController();
-  try{const opts={signal:PF.ctl.signal,cache:false,modelTier:'default',onText:({text})=>{ans.content=text==='Thinking...'?'':text;pfRender()}};if(PF.img&&PF.canImg)opts.images=[PF.img];
-    const r=await pfS(hist,opts);ans.content=r.text||ans.content;
-  }catch(e){ans.content=e&&e.code==='rate_limited'?'Muitas perguntas seguidas. Espere um minutinho e tente de novo.':e&&e.code==='not_granted'?'O professor precisa da sua permissão para usar o Claude. Toque em enviar de novo e aceite o pedido.':e&&e.name==='AbortError'?(ans.content||'Resposta interrompida.'):(e&&e.text)||'Não consegui responder agora. Tente de novo em instantes.'}
+  try{if(mode==='claude'){hist[0]={role:'user',content:pfCtx()+'\n\n---\nMensagem do aluno: '+hist[0].content};const opts={signal:PF.ctl.signal,cache:false,modelTier:'default',onText:({text})=>{ans.content=text==='Thinking...'?'':text;pfRender()}};if(PF.img&&PF.canImg)opts.images=[PF.img];const r=await pfS(hist,opts);ans.content=r.text||ans.content}
+    else{ans.content=await gemAsk(hist,t=>{ans.content=t;pfRender()},PF.ctl.signal)||'Não recebi resposta. Tente de novo.'}
+  }catch(e){const c=e&&e.code;ans.content=c===429||c==='rate_limited'?(mode==='gemini'?'O limite grátis da sua chave do Gemini acabou por agora. Ele renova sozinho; enquanto isso, use os botões abaixo.':'Muitas perguntas seguidas. Espere um minutinho e tente de novo.'):c===400||c===401||c===403?'A chave do Gemini não foi aceita. Confira se copiou a chave inteira em “Ligar IA grátis”.':c==='not_granted'?'O professor precisa da sua permissão para usar o Claude. Envie de novo e aceite o pedido.':e&&e.name==='AbortError'?(ans.content||'Resposta interrompida.'):(e&&e.text)||'Não consegui responder agora. Confira sua internet e tente de novo.';if(mode==='gemini')ans.ext=text}
   delete ans.live;PF.busy=false;PF.ctl=null;pfRender();pfBusy()}
 function pfBusy(){$('pfSend').textContent=PF.busy?'■ Parar':'Enviar';document.querySelectorAll('[data-pfq]').forEach(b=>b.disabled=PF.busy)}
-function renderProfessor(id){if(!$('pfAula'))return;if(id!==undefined&&AULAS.some(a=>a.id===id)&&PF.aula!==id){PF.aula=id;PF.msgs=[]}
+function pfModeUI(){const m=PF.mode,bd=$('pfOnBadge');bd.textContent=m==='claude'?'● IA do Claude':m==='gemini'?'● IA do Gemini':'● Professor das aulas';bd.className='chip pfon pf-'+m;
+  $('pfOff').style.display=m==='offline'&&!PF.msgs.length?'':'none';$('pfGem').style.display=m==='claude'?'none':'';$('pfGemOn').style.display=m==='gemini'?'':'none';$('pfGemOff').style.display=m==='gemini'?'none':'';
+  $('pfImgW').style.display=(m==='claude'&&PF.canImg)||m==='gemini'?'':'none';$('pfMic').style.display=(m==='claude'&&pfD)||(m!=='claude'&&('webkitSpeechRecognition' in window||'SpeechRecognition' in window))?'':'none'}
+function renderProfessor(id){if(!$('pfAula'))return;if(id!==undefined&&AULAS.some(a=>a.id===id)&&PF.aula!==id){PF.aula=id;PF.msgs=[];PF.quiz=null}
   $('pfAula').innerHTML='<option value="">— Escolher uma aula do site —</option>'+AGRP.map(([g,n])=>`<optgroup label="${n}">${aulaMs(g).map(m=>AULAS.filter(a=>a.g===g&&a.s===m).map(a=>`<option value="${a.id}" ${a.id===PF.aula?'selected':''}>${esc(m)} · ${esc(a.t)}</option>`).join('')).join('')}</optgroup>`).join('');
-  const a=AULAS.find(x=>x.id===PF.aula);$('pfCur').innerHTML=a?`<a href="#aula-${a.id}">📖 Abrir a aula “${esc(a.t)}”</a>`:'';
-  pfRender();pfInit().then(ok=>{$('pfOff').style.display=ok?'none':'';$('pfImgW').style.display=ok&&PF.canImg?'':'none';$('pfMic').style.display=ok&&pfD?'':'none';if(!ok)$('pfOnBadge').textContent='Disponível na versão do site dentro do Claude';else $('pfOnBadge').textContent='● Online'})}
-$('professor').addEventListener('change',e=>{if(e.target.id==='pfAula'){PF.aula=e.target.value;PF.msgs=[];if(PF.aula)$('pfTop').value='';renderProfessor()}
+  const a=pfA();$('pfCur').innerHTML=a?`<a href="#aula-${a.id}">📖 Abrir a aula “${esc(a.t)}”</a>`:'';
+  pfRender();pfInit().then(pfModeUI)}
+let pfRec=null;
+$('professor').addEventListener('change',e=>{if(e.target.id==='pfAula'){PF.aula=e.target.value;PF.msgs=[];PF.quiz=null;if(PF.aula)$('pfTop').value='';renderProfessor()}
   if(e.target.id==='pfImg'){const f=e.target.files[0];if(!f)return;if(f.size>8e6){toast('Foto muito grande (máximo 8 MB)');return}PF.img=f;$('pfImgN').innerHTML=`📷 ${esc(f.name)} <button data-pfimgx="1" aria-label="Tirar foto">✕</button>`}});
-$('professor').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.pfq){const a=AULAS.find(x=>x.id===PF.aula);if(!a&&!$('pfTop').value.trim()&&!PF.img){toast('Escolha uma aula ou digite um assunto');$('pfTop').focus();return}const t=a?a.t:($('pfTop').value.trim()||'o assunto da foto');pfAsk(d.pfq.replace('{t}',t),b.textContent.trim()+(a||$('pfTop').value.trim()?': '+t:''))}
+$('professor').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.pfq){const a=pfA();if(!a&&!$('pfTop').value.trim()&&!PF.img){toast('Escolha uma aula ou digite um assunto');$('pfTop').focus();return}const t=a?a.t:($('pfTop').value.trim()||'o assunto da foto');pfAsk(d.pfq.replace('{t}',t),b.textContent.trim()+(a||$('pfTop').value.trim()?': '+t:''),d.pfk)}
+  else if(d.pfopt!==undefined){if(!PF.quiz||!PF.quiz.wait)return;PF.msgs.push({role:'user',content:'ABCD'[+d.pfopt]});const last=PF.msgs[PF.msgs.length-2];if(last)delete last.opts;PF.msgs.push({role:'assistant',...offQuizCheck(+d.pfopt)});pfRender()}
   else if(b.id==='pfSend'){if(PF.busy&&PF.ctl){PF.ctl.abort();return}const v=$('pfIn').value;$('pfIn').value='';pfAsk(v)}
   else if(d.pfimgx){PF.img=null;$('pfImg').value='';$('pfImgN').textContent=''}
-  else if(b.id==='pfNew'){if(PF.ctl)PF.ctl.abort();PF.msgs=[];pfRender()}
+  else if(b.id==='pfNew'){if(PF.ctl)PF.ctl.abort();PF.msgs=[];PF.quiz=null;pfRender()}
+  else if(d.pfcp!==undefined){navigator.clipboard&&navigator.clipboard.writeText(extPrompt(d.pfcp)).then(()=>toast('Pergunta copiada: cole na IA que preferir'))}
   else if(d.pfcopy){navigator.clipboard&&navigator.clipboard.writeText(PF.msgs[+d.pfcopy].content).then(()=>toast('Resposta copiada'))}
   else if(d.pfsay){const t=PF.msgs[+d.pfsay].content.replace(/\*\*/g,'').slice(0,2000);if(pfT){pfT.speak(t,{language:'pt-BR'}).catch(()=>{})}else if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';speechSynthesis.cancel();speechSynthesis.speak(u)}}
-  else if(b.id==='pfMic'){if(!pfD)return;if(b.classList.contains('on')){pfD.stop().catch(()=>{});return}
-    const base=$('pfIn').value;let fin='';pfD.onPartial(({text})=>{$('pfIn').value=(base+' '+fin+' '+text).trim()});pfD.onFinal(({text})=>{fin=(fin+' '+text).trim();$('pfIn').value=(base+' '+fin).trim()});pfD.onState(({state})=>{b.classList.toggle('on',state==='listening');b.textContent=state==='listening'?'■':'🎤'});
-    pfD.start().catch(err=>{if(err&&err.code==='not_granted')b.style.display='none'})}});
+  else if(b.id==='pfGemSave'){const k=$('pfGemK').value.trim();if(k.length<20){toast('Cole a chave inteira');return}b.disabled=true;b.textContent='Testando…';gemModels=null;
+    try{await gemPick(k);localStorage.setItem(GKEY,k);$('pfGemK').value='';pfCaps=null;await pfInit();pfModeUI();toast('IA do Gemini ligada!')}catch(err){toast(err&&err.code===400||err&&err.code===403?'Chave não aceita. Confira e tente de novo.':'Não consegui testar a chave agora. Verifique a internet.')}b.disabled=false;b.textContent='Ligar'}
+  else if(b.id==='pfGemDel'){localStorage.removeItem(GKEY);gemModels=null;pfCaps=null;await pfInit();pfModeUI();toast('Chave apagada deste aparelho')}
+  else if(b.id==='pfMic'){if(pfD){if(b.classList.contains('on')){pfD.stop().catch(()=>{});return}const base=$('pfIn').value;let fin='';pfD.onPartial(({text})=>{$('pfIn').value=(base+' '+fin+' '+text).trim()});pfD.onFinal(({text})=>{fin=(fin+' '+text).trim();$('pfIn').value=(base+' '+fin).trim()});pfD.onState(({state})=>{b.classList.toggle('on',state==='listening');b.textContent=state==='listening'?'■':'🎤'});pfD.start().catch(err=>{if(err&&err.code==='not_granted')b.style.display='none'});return}
+    const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return;if(pfRec){pfRec.stop();return}pfRec=new R();pfRec.lang='pt-BR';pfRec.interimResults=true;const base=$('pfIn').value;
+    pfRec.onresult=ev=>{$('pfIn').value=(base+' '+[...ev.results].map(r=>r[0].transcript).join(' ')).trim()};pfRec.onend=()=>{pfRec=null;b.classList.remove('on');b.textContent='🎤'};b.classList.add('on');b.textContent='■';pfRec.start()}});
 $('pfIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('pfSend').click()}});
+
 
 function route(){const v=location.hash.slice(1);
   if(v==='montar'){if(!document.body.classList.contains('wiz'))openWiz(0);return}
