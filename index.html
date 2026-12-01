@@ -3,7 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rota da Aprovação</title>
+<title>Rota da Aprovação – plano de estudos grátis para concurso</title>
+<meta name="description" content="Plano de estudos grátis para concurso público: escolha o concurso, diga seu tempo livre e receba a semana pronta, com revisões, mapa de estudo e simulados grátis.">
+<meta name="author" content="Abner Campos">
+<meta name="theme-color" content="#0d1847">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1847'/%3E%3Crect x='7' y='9' width='18' height='5' rx='2.5' fill='%23ffe14d'/%3E%3Cpath d='M9 21l4 4 10-10' stroke='%23fff' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://asbiner006.github.io/rota-da-aprovacao/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Rota da Aprovação">
+<meta property="og:title" content="Rota da Aprovação – plano de estudos grátis para concurso">
+<meta property="og:description" content="Plano de estudos grátis para concurso público: escolha o concurso, diga seu tempo livre e receba a semana pronta, com revisões, mapa de estudo e simulados grátis.">
+<meta property="og:url" content="https://asbiner006.github.io/rota-da-aprovacao/">
+<meta property="og:image" content="https://asbiner006.github.io/rota-da-aprovacao/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asbiner006.github.io/rota-da-aprovacao/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -122,10 +138,10 @@ a{color:inherit}
 .tabs button.on{color:var(--ink);border-color:var(--hi)}
 .pane{display:none;padding:clamp(16px,3vw,28px)}.pane.on{display:block}
 
-#detalhe{display:none}body.det #detalhe{display:block}body.det .hero,body.det #como-funciona,body.det #concursos,body.det #app,body.det #simulados{display:none}
+#detalhe{display:none}body.det #detalhe{display:block}body.det .hero,body.det .trust,body.det #como-funciona,body.det #concursos,body.det #app,body.det #simulados,body.det #mapa{display:none}
 .crumb{font-size:14px;color:var(--mut);margin-bottom:14px}.crumb a{color:var(--blue);font-weight:600}
 :root[data-theme=dark] .crumb a{color:var(--hi)}
-.dh{background:var(--blue);color:#fff}
+.dh{background:radial-gradient(1000px 400px at 85% 0%,#2440b8 0,transparent 60%),linear-gradient(170deg,#0d1847,#162a86);color:#fff}
 .dh h1{font-size:clamp(30px,4.6vw,48px)}
 .dh .crumb,.dh .crumb a{color:#d6ddff}
 .dh p{color:#d6ddff;max-width:60ch;margin:12px 0 18px}
@@ -155,6 +171,39 @@ a{color:inherit}
 .res a em{font-style:normal;font-size:13px;color:var(--blue);font-weight:600}
 :root[data-theme=dark] .res a em{color:var(--hi)}
 .sh{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+
+.fil{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.fil button{min-height:40px;border-radius:99px;padding:0 16px;font-size:14px}
+.fil button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.uf{font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:5px;background:var(--soft);color:var(--mut);margin-left:auto}
+.rot{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:20px 0 26px}
+.rot button{text-align:left;height:auto;min-height:72px;padding:14px;border-radius:14px;display:grid;gap:2px;background:var(--card);box-shadow:var(--sh)}
+.rot button b{font-size:15px}.rot button span{font-size:13px;color:var(--mut);font-weight:400}
+.rot button.on{border:2px solid var(--blue);padding:13px}
+.rmain{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:start}
+@media(max-width:860px){.rmain{grid-template-columns:minmax(0,1fr)}}
+.wk{display:grid;gap:0}
+.wk div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.wk div:last-child{border:0}
+.wk b{font-size:14px}.wk span{font-size:15px}
+.big{display:flex;gap:28px;flex-wrap:wrap;margin:6px 0 14px}
+.big b{display:block;font:700 30px/1.1 Sora,sans-serif}.big span{font-size:13px;color:var(--mut)}
+.trail{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:8px}
+.trail:before{content:"";position:absolute;left:22px;top:22px;bottom:30px;border-left:3px dashed var(--line)}
+.stop{position:relative;text-align:left;padding:2px 0 20px 66px;min-height:66px}
+.pin{position:absolute;top:0;left:0;width:46px;height:46px;border-radius:50% 50% 50% 4px;rotate:-45deg;background:var(--blue);display:grid;place-items:center;box-shadow:var(--sh)}
+.pin svg{rotate:45deg}
+.stop.end .pin{background:var(--hi)}
+.stop h4{font:600 15px/1.25 Sora,sans-serif;margin:0 0 4px}
+.stop small{display:block;font-size:12.5px;font-weight:600;color:var(--blue);margin-bottom:4px}
+:root[data-theme=dark] .stop small{color:var(--hi)}
+.stop p{margin:0;font-size:13.5px;color:var(--mut);line-height:1.45}
+
+.gold{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:22px}
+.gold div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14.5px}
+.gold b{display:block;font-size:15px;margin-bottom:2px}
+@media(max-width:1180px){.links a.hide-md{display:none}}
+@media(max-width:600px){.rot{grid-template-columns:repeat(2,minmax(0,1fr))}.rot button span{display:none}.rot button{min-height:56px}.big{gap:18px}.big b{font-size:24px}}
 footer{background:#0b1240;color:#c7cdf0}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
 footer a{color:#fff}
@@ -231,7 +280,7 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
 <body>
 <header class="site"><div class="wrap">
   <a class="logo" href="#inicio"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="4" width="22" height="24" rx="4" fill="#fff"/><rect x="7" y="10" width="14" height="4" rx="2" fill="#ffe14d"/><rect x="7" y="17" width="10" height="3" rx="1.5" fill="#2340c8" opacity=".5"/><path d="M19 22l3 3 6-8" stroke="#ffe14d" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Rota da Aprovação</a>
-  <div class="links"><a href="#como-funciona">Como funciona</a><a href="#concursos">Concursos</a><a href="#simulados">Simulados grátis</a><a href="#app">Meu plano</a><a class="cta" href="#app">Montar meu plano</a></div>
+  <div class="links"><a class="hide-md" href="#como-funciona">Como funciona</a><a href="#concursos">Concursos</a><a href="#mapa">Mapa de estudo</a><a href="#simulados">Simulados grátis</a><a class="hide-md" href="#app">Meu plano</a><a class="cta" href="#app">Montar meu plano</a></div>
 </div></header>
 
 <section class="hero" id="inicio"><div class="wrap">
@@ -273,12 +322,29 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
 <section id="detalhe"></section>
 <section class="band alt" id="concursos"><div class="wrap">
   <div class="top"><div><h2 class="sec-h">Concursos para mirar</h2><p class="sub">Matérias com base no último edital de cada um. Quando sair o edital novo, ajuste em “Meu tempo e matérias”.</p></div></div>
+  <div class="fil" id="fil"><button data-f="todos" class="on">Todos</button><button data-f="BR">Nacionais</button><button data-f="CE">Ceará</button></div>
   <div class="cards" id="cards"></div>
   <p class="note" style="margin-top:18px">Situação conferida em 30/11/2026 em notícias de concursos — previsão não é edital publicado, então acompanhe pelas fontes:
     <a href="https://blog.grancursosonline.com.br/concursos-2027/">Gran: concursos 2027</a> ·
     <a href="https://www.estrategiaconcursos.com.br/blog/concursos-2027/">Estratégia: concursos 2027</a> ·
     <a href="https://folha.qconcursos.com/n/concursos-2027">Folha Dirigida</a> ·
     <a href="https://www.gov.br/servidor/pt-br/assuntos/concursos">Portal de concursos do governo federal</a></p>
+</div></section>
+<section class="band" id="mapa"><div class="wrap">
+  <h2 class="sec-h">Mapa de estudo para qualquer rotina</h2>
+  <p class="sub">Escolha a rotina mais parecida com a sua. O mapa mostra como fica a semana e o caminho até a prova; se gostar, aplique no seu plano com um clique.</p>
+  <div class="rot" id="rot"></div>
+  <div class="rmain">
+    <div class="panel"><h3 id="rT"></h3><p class="sub" id="rP" style="margin:0 0 10px"></p><div class="big" id="rBig"></div><div class="wk" id="rWk"></div><p class="note" id="rD" style="margin-top:10px"></p><button class="pri" id="rGo" style="margin-top:8px;width:100%">Aplicar esta rotina ao meu plano</button></div>
+    <div class="panel"><h3>O caminho até a prova</h3><p class="note" style="margin:0 0 18px">Vale para qualquer rotina: o que muda é o tempo de cada etapa.</p><div class="trail" id="trail"></div></div>
+  </div>
+  <div class="gold">
+    <div><b>Constância vence volume</b>30 minutos todo dia rendem mais que 5 horas num dia só.</div>
+    <div><b>Questões desde a primeira semana</b>Elas mostram como a banca cobra e o que você ainda não sabe.</div>
+    <div><b>Revise em 1, 7 e 30 dias</b>É o que tira a matéria da memória curta. O site agenda isso para você.</div>
+    <div><b>Perdeu um dia? Não acumule</b>Siga para o próximo bloco. Recuperar tudo de uma vez faz desistir.</div>
+    <div><b>Ajuste a cada duas semanas</b>Lance seus acertos e baixe o nível das matérias que estão abaixo de 70%.</div>
+  </div>
 </div></section>
 <section class="band" id="simulados"><div class="wrap">
   <h2 class="sec-h">Simulados grátis</h2>
@@ -375,8 +441,8 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
 </div></section>
 </main>
 <footer class="band"><div class="wrap">
-  <div><a class="logo" href="#inicio" style="font-size:17px;margin-bottom:8px">Rota da Aprovação</a><p>Plano de estudos gratuito para quem estuda para concurso e precisa organizar o pouco tempo que tem.</p><p style="margin-top:14px">Criado por <b style="color:#fff">Abner Campos</b></p><a class="li" href="https://www.linkedin.com/in/abner-campos-1310b02a5" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 14.5c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Fale comigo no LinkedIn</a></div>
-  <div><h4>No site</h4><p><a href="#como-funciona">Como funciona</a></p><p><a href="#concursos">Concursos</a></p><p><a href="#simulados">Simulados grátis</a></p><p><a href="#app">Meu plano</a></p></div>
+  <div><a class="logo" href="#inicio" style="font-size:17px;margin-bottom:8px">Rota da Aprovação</a><p>Plano de estudos gratuito para quem estuda para concurso e precisa organizar o pouco tempo que tem.</p><p style="margin-top:14px">Criado por <b style="color:#fff">Abner Campos</b></p><a class="li" href="https://www.linkedin.com/in/abner-campos-1310b02a5" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 14.5c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Fale comigo no LinkedIn</a><p style="margin-top:12px"><a href="https://github.com/asbiner006/rota-da-aprovacao/issues/new" target="_blank" rel="noopener">Mandar uma sugestão ou avisar de um erro</a></p><p><a href="https://github.com/asbiner006/rota-da-aprovacao" target="_blank" rel="noopener">Código aberto no GitHub</a></p></div>
+  <div><h4>No site</h4><p><a href="#como-funciona">Como funciona</a></p><p><a href="#concursos">Concursos</a></p><p><a href="#mapa">Mapa de estudo</a></p><p><a href="#simulados">Simulados grátis</a></p><p><a href="#app">Meu plano</a></p></div>
   <div><h4>Acompanhe os concursos</h4><p><a href="https://blog.grancursosonline.com.br/concursos-2027/">Gran: concursos 2027</a></p><p><a href="https://www.estrategiaconcursos.com.br/blog/concursos-2027/">Estratégia: concursos 2027</a></p><p><a href="https://www.gov.br/servidor/pt-br/assuntos/concursos">Portal de concursos do governo</a></p></div>
 </div>
 <div class="legal">Projeto independente, sem vínculo com bancas ou órgãos públicos. Matérias e pesos são uma referência baseada em editais anteriores; sempre confira o edital oficial. © 2026 Abner Campos.</div>
@@ -386,16 +452,22 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
 <script>
 {
 const CAT=[
- {id:'inss',n:'INSS',c:'Técnico do Seguro Social',b:'Cebraspe (2022)',e:'Nível médio',s:'Previsto para 2027',y:1,m:[['Língua Portuguesa',4],['Seguridade Social e Direito Previdenciário',5],['Noções de Direito Constitucional',3],['Noções de Direito Administrativo',3],['Raciocínio Lógico-Matemático',3],['Noções de Informática',3],['Ética no Serviço Público',2],['Lei 8.112 (Regime Jurídico)',2]]},
- {id:'bb',n:'Banco do Brasil',c:'Escriturário',b:'Cesgranrio (2023)',e:'Nível médio',s:'Banca em definição',y:1,m:[['Língua Portuguesa',4],['Vendas e Negociação',5],['Conhecimentos de Informática',5],['Conhecimentos Bancários',4],['Matemática Financeira',3],['Matemática',2],['Atualidades do Mercado Financeiro',2],['Língua Inglesa',2]]},
- {id:'receita',n:'Receita Federal',c:'Analista Tributário',b:'FGV (2022)',e:'Nível superior',s:'Autorização prevista, concurso em 2027',y:1,m:[['Língua Portuguesa',4],['Legislação Tributária e Aduaneira',5],['Direito Tributário',5],['Contabilidade Geral',4],['Direito Constitucional',3],['Direito Administrativo',3],['Raciocínio Lógico',3],['Comércio Internacional',3],['Língua Inglesa',2]]},
- {id:'prf',n:'PRF',c:'Policial Rodoviário Federal',b:'Cebraspe (2021)',e:'Nível superior',s:'Na lista de previstos para 2027',y:1,m:[['Legislação de Trânsito',5],['Língua Portuguesa',4],['Direito Constitucional',3],['Direito Administrativo',3],['Direito Penal',3],['Legislação Especial',3],['Informática',3],['Processo Penal',2],['Direitos Humanos',2],['Raciocínio Lógico',2],['Física',2],['Ética, Geopolítica e História da PRF',1],['Língua Estrangeira',1]]},
- {id:'ibge',n:'IBGE',c:'Agente de Pesquisas e Mapeamento',b:'Cesgranrio (último)',e:'Nível médio',s:'Autorizado',y:1,m:[['Língua Portuguesa',4],['Conhecimentos Técnicos (IBGE)',5],['Matemática e Raciocínio Lógico',3],['Geografia',3],['Ética no Serviço Público',2]]},
- {id:'trt',n:'Tribunais do Trabalho (TRT)',c:'Técnico Judiciário – Administrativa',b:'varia por tribunal',e:'Nível médio/superior',s:'Vários com provas no início de 2027',y:1,m:[['Língua Portuguesa',4],['Direito do Trabalho',4],['Processo do Trabalho',3],['Direito Constitucional',3],['Direito Administrativo',3],['Raciocínio Lógico',2],['Informática',2],['Regimento e legislação do tribunal',2],['Ética, LGPD e Acessibilidade',1]]},
- {id:'caixa',n:'Caixa',c:'Técnico Bancário',b:'Cesgranrio (2024)',e:'Nível médio',s:'Sem previsão confirmada',y:0,m:[['Língua Portuguesa',4],['Conhecimentos Bancários',4],['Atendimento e Vendas',4],['Matemática',3],['Conhecimentos de Informática',3],['Ética e Diversidade',2],['Legislação específica',2]]},
- {id:'base',n:'Base comum',c:'Para começar antes do edital',b:'—',e:'Qualquer nível',s:'Serve para quase todo concurso',y:0,m:[['Língua Portuguesa',5],['Raciocínio Lógico',3],['Informática',3],['Direito Constitucional',3],['Direito Administrativo',3]]},
- {id:'meu',n:'Meu concurso',c:'Monte com o edital que você tem',b:'—',e:'—',s:'Personalizado',y:0,m:[['Língua Portuguesa',4]]}
+ {id:'inss',uf:'BR',n:'INSS',c:'Técnico do Seguro Social',b:'Cebraspe (2022)',e:'Nível médio',s:'Previsto para 2027',y:1,q:'120 itens de certo ou errado: 50 básicos e 70 específicos',ap:1,m:[['Seguridade Social e Direito Previdenciário',70],['Língua Portuguesa',14],['Noções de Direito Constitucional',8],['Noções de Direito Administrativo',8],['Raciocínio Lógico-Matemático',7],['Noções de Informática',7],['Ética no Serviço Público',6]]},
+ {id:'bb',uf:'BR',n:'Banco do Brasil',c:'Escriturário – Agente Comercial',b:'Cesgranrio (2023)',e:'Nível médio',s:'Banca em definição',y:1,q:'70 questões: 25 básicas e 45 específicas',m:[['Vendas e Negociação',15],['Conhecimentos de Informática',15],['Língua Portuguesa',10],['Conhecimentos Bancários',10],['Matemática Financeira',5],['Matemática',5],['Atualidades do Mercado Financeiro',5],['Língua Inglesa',5]]},
+ {id:'receita',uf:'BR',n:'Receita Federal',c:'Analista-Tributário',b:'FGV (2022)',e:'Nível superior',s:'Autorizado: edital até jan/2027, provas previstas para mar/2027',y:1,q:'140 questões: 70 básicas (manhã) e 70 específicas (tarde)',m:[['Direito Tributário',16],['Língua Portuguesa',15],['Fluência em Dados',15],['Direito Constitucional',14],['Legislação Tributária',14],['Legislação Aduaneira',14],['Direito Administrativo',12],['Língua Inglesa',10],['Raciocínio Lógico-Matemático',10],['Contabilidade Geral',10],['Administração Geral e Pública',10]]},
+ {id:'prf',uf:'BR',n:'PRF',c:'Policial Rodoviário Federal',b:'Cebraspe (2021)',e:'Nível superior',s:'Concurso solicitado',y:0,q:'120 itens de certo ou errado em 3 blocos (55 + 30 + 35)',ap:1,m:[['Legislação de Trânsito',30],['Língua Portuguesa',12],['Direito Constitucional',7],['Direito Administrativo',6],['Direito Penal',6],['Direito Processual Penal',6],['Legislação Especial',6],['Raciocínio Lógico-Matemático',8],['Informática',8],['Física',8],['Direitos Humanos',4],['Ética e Cidadania',6],['Geopolítica',6],['Língua Estrangeira (Inglês ou Espanhol)',7]]},
+ {id:'ibge',uf:'BR',n:'IBGE',c:'Agente de Pesquisas e Mapeamento',b:'FGV (2025)',e:'Nível médio',s:'Seleções temporárias em andamento',y:1,q:'60 questões de múltipla escolha',m:[['Língua Portuguesa',20],['Geografia',15],['Raciocínio Lógico-Matemático',15],['Noções de Informática',5],['Ética no Serviço Público',5]]},
+ {id:'caixa',uf:'BR',n:'Caixa',c:'Técnico Bancário Novo',b:'Cesgranrio (2024)',e:'Nível médio',s:'Novo concurso em estudo',y:0,q:'60 questões: 25 básicas e 35 específicas',m:[['Conhecimentos Bancários',15],['Atendimento Bancário',15],['Conhecimentos e Comportamentos Digitais',5],['Língua Portuguesa',5],['Matemática Financeira',5],['Probabilidade e Estatística',5],['Comportamentos Éticos e Compliance',5],['Língua Inglesa',5]]},
+ {id:'trt',uf:'BR',n:'Tribunais do Trabalho (TRT)',c:'Técnico Judiciário – Área Administrativa',b:'FCC (TRT 4, 2026)',e:'Nível superior (qualquer área)',s:'TRT 4 com edital publicado; outros TRTs em preparação',y:1,q:'60 questões: 30 gerais e 30 específicas (varia por tribunal)',ap:1,m:[['Língua Portuguesa',12],['Direito do Trabalho',7],['Direito Processual do Trabalho',6],['Direito Constitucional',6],['Direito Administrativo',6],['Noções de Administração e Gestão Pública',6],['Raciocínio Lógico-Matemático',8],['Legislação (LGPD, acessibilidade e regimento)',9]]},
+ {id:'pcce',uf:'CE',n:'Polícia Civil do Ceará',c:'Oficial Investigador de Polícia',b:'Funece (2025)',e:'Nível superior',s:'Lei criou 2 mil novos cargos em 2026',y:1,q:'100 questões de múltipla escolha',m:[['Língua Portuguesa',10],['Informática',10],['Raciocínio Lógico',10],['Legislação Estadual',10],['Noções de Direito Constitucional',8],['Noções de Direito Administrativo',8],['Noções de Direito Penal',8],['Noções de Processo Penal',8],['Legislação Especial Penal e Processual Penal',8],['Contabilidade',5],['Criminologia',5],['Medicina Legal',5],['Estatística',5]]},
+ {id:'pmce',uf:'CE',n:'Polícia Militar do Ceará',c:'Soldado',b:'Funece (2025)',e:'Nível médio',s:'Último edital em 2025; convocações em andamento',y:0,q:'100 questões: 40 básicas e 60 específicas',m:[['Língua Portuguesa e Interpretação de Texto',12],['Noções de Direito Constitucional',12],['Direito Penal Militar e Processo Penal Militar',12],['Direito Penal e Processo Penal',12],['Raciocínio Lógico',10],['Atualidades e História do Ceará',10],['Noções de Direitos Humanos',10],['Administração Pública e Ética no Serviço Público',8],['Noções de Criminologia',8],['Segurança Pública',6]]},
+ {id:'tjce',uf:'CE',n:'Tribunal de Justiça do Ceará',c:'Técnico Judiciário – Área Judiciária',b:'FCC (2026)',e:'Nível médio',s:'Edital 2026 em andamento',y:0,q:'60 questões: 20 gerais (peso 1) e 40 específicas (peso 3)',ap:1,m:[['Direito Processual Civil',24],['Direito Civil',18],['Direito Constitucional',18],['Direito Administrativo',18],['Direito Penal e Processo Penal',18],['Língua Portuguesa',8],['Raciocínio Lógico-Matemático',4],['Noções de Informática',4],['Direitos das Pessoas com Deficiência e Legislação',4]]},
+ {id:'gmf',uf:'CE',n:'Guarda Municipal de Fortaleza',c:'Guarda Municipal',b:'Idecan (2023)',e:'Nível médio',s:'Novo concurso projetado para 2027',y:1,q:'Base típica de guarda municipal; confira no novo edital',ap:1,m:[['Língua Portuguesa',5],['Estatuto Geral das Guardas Municipais (Lei 13.022/2014)',4],['Noções de Direito Constitucional',3],['Direitos Humanos',3],['Noções de Direito Penal',3],['Raciocínio Lógico',3],['Legislação Municipal de Fortaleza',3],['Informática',2]]},
+ {id:'prefce',uf:'CE',n:'Prefeituras do Ceará',c:'Cargos de nível médio (Fortaleza, Caucaia e interior)',b:'varia (Idecan, Consulpam, Funece…)',e:'Nível médio',s:'Vários editais pelo estado',y:0,q:'Base comum das prefeituras; o edital de cada cidade define o resto',ap:1,m:[['Língua Portuguesa',5],['Conhecimentos Específicos do Cargo',5],['Matemática e Raciocínio Lógico',3],['Legislação Municipal (Lei Orgânica e Estatuto)',3],['História e Geografia do Ceará',2],['Informática',2]]},
+ {id:'base',uf:'BR',n:'Base comum',c:'Para começar antes do edital',b:'—',e:'Qualquer nível',s:'Serve para quase todo concurso',y:0,q:'As matérias que mais se repetem nos editais',ap:1,m:[['Língua Portuguesa',5],['Raciocínio Lógico',3],['Informática',3],['Direito Constitucional',3],['Direito Administrativo',3]]},
+ {id:'meu',uf:'BR',n:'Meu concurso',c:'Monte com o edital que você tem',b:'—',e:'—',s:'Personalizado',y:0,q:'',ap:1,m:[['Língua Portuguesa',4]]}
 ];
+const pesoOf=(c,q)=>{const mx=Math.max(...c.m.map(x=>x[1]));return Math.max(1,Math.round(q/mx*5))};
 const COR=['#2340c8','#e2a400','#22a06b','#d9480f','#7048e8','#0c8599','#c2255c','#5c940d','#495057','#1971c2','#f08c00','#2b8a3e','#862e9c'];
 const DN=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],ORD=[1,2,3,4,5,6,0];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -409,7 +481,7 @@ S={...def(),...S};
 const save=()=>{try{localStorage.setItem('rota-v1',JSON.stringify(S))}catch(e){}};
 let wOff=0;
 const cat=()=>CAT.find(c=>c.id===S.cid)||CAT[0];
-const mats=()=>{if(!S.mats[S.cid])S.mats[S.cid]=cat().m.map(([n,p])=>({n,peso:p,nivel:1}));return S.mats[S.cid]};
+const mats=()=>{if(!S.mats[S.cid]){const c=cat();S.mats[S.cid]=c.m.map(([n,q])=>({n,peso:pesoOf(c,q),nivel:1}))}return S.mats[S.cid]};
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
 
 function gerar(){
@@ -460,7 +532,7 @@ function renderPlano(){
 }
 
 function renderCards(){
-  $('cards').innerHTML=CAT.map(c=>{const cls=/previst|autoriza|provas/i.test(c.s)?'g':/defini/i.test(c.s)?'a':'';
+  $('cards').innerHTML=CAT.filter(c=>fil==='todos'||c.uf===fil).map(c=>{const cls=/previst|autoriza|provas|publicado|cargos|andamento|projetado/i.test(c.s)?'g':/defini|solicitado|estudo/i.test(c.s)?'a':'';
     const top=c.m.slice().sort((a,b)=>b[1]-a[1]).slice(0,3);
     return `<div class="cc${c.id===S.cid?' sel':''}">
     <div class="row"><span class="st ${cls}"><i></i>${esc(c.s)}</span>${c.id===S.cid?'<span class="badge">Seu concurso</span>':''}</div>
@@ -552,7 +624,71 @@ $('smAdd').onclick=()=>{const n=$('smN').value.trim()||'Simulado',a=+$('smA').va
   S.sims=S.sims||[];S.sims.push({n,a,t,d:new Date().toLocaleDateString('pt-BR')});$('smN').value=$('smA').value=$('smT').value='';save();renderSims();toast('Simulado lançado')};
 $('sms').addEventListener('click',e=>{const i=e.target.dataset.sd;if(i==null)return;S.sims.splice(+i,1);save();renderSims()});
 
+const ROT=[
+ {id:'30',n:'Só 30 minutos por dia',p:'Trabalho puxado e pouco tempo livre',dias:[0,30,30,30,30,30,60],bloco:25,
+  wk:[['Seg a Sex','1 bloco de 25 min por dia, uma matéria diferente a cada dia'],['Sábado','2 blocos: questões das matérias da semana'],['Domingo','Folga'],['Nas brechas','Flashcards no ônibus e videoaulas em 1,5x']],
+  d:'Comece pelas duas matérias de maior peso e Português. Inclua as outras só depois do primeiro mês.'},
+ {id:'60',n:'1 hora por dia',p:'Trabalha 8 horas e estuda à noite',dias:[0,60,60,60,60,60,120],bloco:50,
+  wk:[['Seg a Sex','50 min de teoria ou questões + 10 min revisando o dia anterior'],['Sábado','2 blocos e a revisão da semana'],['Domingo','Folga para descansar a cabeça']],
+  d:'É a rotina mais comum de quem passa trabalhando. Em 3 a 4 meses dá para fechar o primeiro ciclo de um edital médio.'},
+ {id:'escala',n:'Escala ou plantão',p:'12x36, turnos ou folgas que mudam',dias:[75,25,75,25,75,25,75],bloco:25,
+  wk:[['Dia de folga','3 blocos de 25 min: teoria e questões'],['Dia de plantão','1 bloco curto só de revisão ou flashcards'],['Toda semana','Siga a fila de matérias, não o dia da semana']],
+  d:'Use o plano como ciclo: se a folga cair em outro dia, faça os blocos do próximo dia livre e continue a fila.'},
+ {id:'fds',n:'Só no fim de semana',p:'Semana sem tempo nenhum',dias:[180,0,0,0,0,0,240],bloco:60,
+  wk:[['Sábado','4 blocos de 60 min, com pausas de 10 min'],['Domingo','3 blocos, sendo o último de questões e revisão'],['Dias úteis','10 min de flashcards para não esquecer']],
+  d:'Funciona, mas cansa. Se conseguir 20 minutos em dois dias da semana, a revisão melhora muito.'},
+ {id:'imprev',n:'Rotina imprevisível',p:'Filhos, horários que mudam, imprevistos',dias:[50,25,25,25,25,25,50],bloco:25,
+  wk:[['Todo dia','Pelo menos 1 bloco de 25 min na primeira brecha do dia'],['Fim de semana','2 blocos: um de teoria e um de questões'],['Se perder um dia','Não compense: siga para o próximo bloco']],
+  d:'Blocos curtos cabem em qualquer intervalo. O importante é não zerar a semana.'},
+ {id:'integral',n:'Estudo em tempo integral',p:'Dedicação exclusiva aos estudos',dias:[0,300,300,300,300,300,240],bloco:60,
+  wk:[['Manhã','2 blocos de teoria das matérias de maior peso'],['Tarde','2 blocos de questões e correção'],['Noite','1 bloco de revisão e resumos'],['Sábado','Simulado no horário da prova'],['Domingo','Folga obrigatória']],
+  d:'Mais horas não compensam cansaço: mantenha a folga e durma bem. Em 2 meses dá para fechar o edital.'}
+];
+const STOPS=[
+ ['Ponto de partida','Semana 1','Escolha o concurso, baixe o último edital e faça 30 questões misturadas para ver seu nível.','<path d="M10 3v14M10 3l6 3-6 3" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round"/>'],
+ ['A base','1º mês','Português e as 2 matérias de maior peso. Teoria leve e questões fáceis da banca.','<path d="M4 15V8l6-4 6 4v7z" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round"/>'],
+ ['Edital completo','2º ao 4º mês','Todas as matérias no ciclo, revisões de 1, 7 e 30 dias e um simulado por mês.','<path d="M5 4h10v12H5zM8 8h4M8 11h4" stroke="#fff" stroke-width="2" fill="none"/>'],
+ ['Ritmo de questões','Sempre','70% do tempo em questões e 30% em teoria, com um caderno dos seus erros.','<path d="M5 10l3 3 7-7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>'],
+ ['Reta final','Últimas 6 semanas','Simulado toda semana no horário da prova, revisão dos resumos e nada de matéria nova na última semana.','<circle cx="10" cy="10" r="6" stroke="#fff" stroke-width="2" fill="none"/><circle cx="10" cy="10" r="2" fill="#fff"/>'],
+ ['Dia da prova','Chegou a hora','Durma bem, chegue cedo e comece pelas matérias que você domina.','<path d="M10 3l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5L2.8 8.2l5-.6z" fill="#1a1600"/>']
+];
+let rSel='60';
+function renderRot(){
+  $('rot').innerHTML=ROT.map(r=>`<button data-r="${r.id}" class="${r.id===rSel?'on':''}"><b>${esc(r.n)}</b><span>${esc(r.p)}</span></button>`).join('');
+  const r=ROT.find(x=>x.id===rSel),min=r.dias.reduce((a,b)=>a+b,0),bl=r.dias.reduce((a,b)=>a+Math.floor(b/r.bloco),0),dd=r.dias.filter(x=>x>0).length;
+  $('rT').textContent=r.n;$('rP').textContent=r.p;
+  $('rBig').innerHTML=`<div><b>${(min/60).toLocaleString('pt-BR',{maximumFractionDigits:1})}h</b><span>por semana</span></div><div><b>${bl}</b><span>blocos de ${r.bloco} min</span></div><div><b>${dd}</b><span>dias de estudo</span></div>`;
+  $('rWk').innerHTML=r.wk.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+  $('rD').textContent=r.d;
+}
+$('trail').innerHTML=STOPS.map(([t,w,p,ic],i)=>`<div class="stop${i===STOPS.length-1?' end':''}"><span class="pin"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">${ic}</svg></span><small>${w}</small><h4>${t}</h4><p>${p}</p></div>`).join('');
+$('rot').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rSel=b.dataset.r;renderRot()});
+$('rGo').onclick=()=>{const r=ROT.find(x=>x.id===rSel);S.dias=r.dias.slice();S.bloco=r.bloco;save();all();tab('plano');toast('Rotina aplicada ao seu plano');document.getElementById('app').scrollIntoView()};
+let fil='todos';
+$('fil').addEventListener('click',e=>{const f=e.target.dataset.f;if(!f)return;fil=f;document.querySelectorAll('#fil button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));renderCards()});
+renderRot();
+
 const TIPS=[
+ [/legisla[çc][ãa]o especial/i,'Lei de Drogas, Estatuto do Desarmamento, abuso de autoridade, crimes hediondos, Maria da Penha e interceptação telefônica são os mais cobrados.'],
+ [/^(no[çc][õo]es de )?(direito )?process(o|ual) penal$/i,'Inquérito policial, ação penal, provas, prisões (flagrante, preventiva e temporária) e medidas cautelares. Leia o CPP junto com as questões.'],
+ [/direitos humanos/i,'Declaração Universal dos Direitos Humanos, Pacto de San José da Costa Rica e o art. 5º da Constituição. Para policiais, uso da força e abordagem.'],
+ [/criminolog/i,'Conceito, objeto e métodos da criminologia, escolas criminológicas e teorias do crime, vitimologia e prevenção. Costuma cair de forma bem conceitual.'],
+ [/medicina legal/i,'Traumatologia (tipos de lesões e instrumentos), tanatologia (sinais de morte e cronotanatognose) e identificação. Memorize as classificações.'],
+ [/penal militar/i,'Código Penal Militar (crimes militares próprios e impróprios) e Código de Processo Penal Militar (inquérito policial militar e prisões).'],
+ [/seguran[çc]a p[úu]blica/i,'Art. 144 da Constituição, Lei 13.675/2018 (SUSP) e as leis estaduais da segurança pública do Ceará.'],
+ [/hist[óo]ria do cear/i,'Leia notícias do Ceará e do Brasil dos últimos 12 meses e revise os marcos da história cearense: abolição pioneira, seca, Padre Cícero e economia do estado.'],
+ [/legisla[çc][ãa]o estadual/i,'Estatuto da Polícia Civil do Ceará, Lei Orgânica e as leis estaduais citadas no edital. Leia a lei seca com atenção a prazos e penalidades.'],
+ [/flu[êe]ncia em dados|estat[íi]stica|probabilidade/i,'Estatística descritiva (média, mediana, desvio), probabilidade básica e, em fluência em dados, noções de bancos de dados, SQL e análise de dados.'],
+ [/administra[çc][ãa]o (geral|p[úu]blica)|gest[ãa]o p[úu]blica/i,'Funções da administração (planejar, organizar, dirigir, controlar), modelos de gestão pública, governança e qualidade no serviço público.'],
+ [/guardas municipais|13\.022/i,'Leia a Lei 13.022/2014 inteira: competências, princípios e uso progressivo da força. É curta e muito cobrada.'],
+ [/municipal|lei org[âa]nica/i,'Lei Orgânica do município e Estatuto dos Servidores da cidade. Baixe os textos no site da prefeitura ou da câmara.'],
+ [/espec[íi]ficos do cargo/i,'Varia conforme o cargo escolhido. Assim que sair o edital, troque esta matéria pelos tópicos específicos dele.'],
+ [/processual civil|direito civil/i,'No Civil: parte geral, obrigações e contratos. No Processo Civil: prazos, atos processuais, recursos e cumprimento de sentença, sempre pelo CPC/2015.'],
+ [/comportamentos digitais/i,'Segurança digital, golpes, canais digitais do banco e noções de transformação digital. Leia as notícias de tecnologia bancária.'],
+ [/compliance/i,'Código de ética e de conduta, prevenção à corrupção, lavagem de dinheiro e conflito de interesses.'],
+ [/aduaneir/i,'Regulamento Aduaneiro: controle aduaneiro, regimes aduaneiros especiais, tributos sobre comércio exterior e infrações.'],
+ [/cidadania|geopol/i,'Ética e cidadania com base no Código de Ética do servidor; em geopolítica, temas atuais do Brasil e do mundo, fronteiras e integração regional.'],
+ [/f[íi]sica/i,'Cinemática, leis de Newton, energia e quantidade de movimento, sempre aplicadas a situações de trânsito (frenagem, colisões).'],
  [/portugu/i,'Comece por interpretação de texto, que aparece em quase toda questão, e depois concordância, crase, pontuação e regência. Resolva questões da banca desde a primeira semana.'],
  [/previdenci|seguridade/i,'Foque na Lei 8.213/91 (benefícios: aposentadorias, auxílios, salário-maternidade, pensão) e na Lei 8.212/91 (custeio). Leia a lei seca junto com as questões.'],
  [/tr[âa]nsito/i,'O Código de Trânsito Brasileiro é o centro: infrações, penalidades, medidas administrativas e crimes de trânsito. Some as principais resoluções do Contran.'],
@@ -576,6 +712,9 @@ const TIPS=[
 ];
 const tipFor=n=>(TIPS.find(([r])=>r.test(n))||[0,'Comece pela parte do edital que mais aparece em provas anteriores e treine com questões da banca.'])[1];
 const BANCA=[
+ [/fcc/i,'FCC','Múltipla escolha com cinco alternativas, muita cobrança de lei seca e questões diretas. Leia as leis do edital com atenção às palavras exatas.'],
+ [/funece|uece/i,'Funece (UECE)','Banca cearense, com múltipla escolha de cinco alternativas. Cobra bastante legislação e conteúdo do Ceará; treine com provas anteriores da CEV/UECE.'],
+ [/idecan/i,'Idecan','Múltipla escolha, com questões de dificuldade média e foco em conteúdo literal. Resolver provas anteriores da banca ajuda muito.'],
  [/cebraspe/i,'Cebraspe','Questões de certo ou errado, em que uma resposta errada anula uma certa. Na dúvida, deixe em branco. Treine bastante a leitura atenta das afirmações.'],
  [/cesgranrio/i,'Cesgranrio','Múltipla escolha com cinco alternativas, e errar não desconta ponto. Cobra muita interpretação de texto e questões de cálculo bem diretas.'],
  [/fgv/i,'FGV','Textos longos, enunciados extensos e pegadinhas de interpretação. Treine o tempo de prova, que costuma ser apertado.'],
@@ -594,12 +733,13 @@ function renderDet(id){
   $('detalhe').innerHTML=`<div class="band dh"><div class="wrap">
    <div class="crumb"><a href="#concursos">Concursos</a> / ${esc(c.n)}</div>
    <h1>${esc(c.n)}: o que estudar para ${esc(c.c)}</h1>
-   <p>${c.m.length} matérias com base no último edital (${esc(c.b)}). Elas estão em ordem de prioridade: comece pelas de cima.</p>
+   <p>${c.m.length} matérias com base no último edital (${esc(c.b.replace(/[()]/g,''))}), em ordem de prioridade: comece pelas de cima.${c.q?' Prova: '+esc(c.q)+'.':''}</p>
    <div class="row"><span class="chip y">${esc(c.s)}</span><span class="chip">${esc(c.e)}</span></div>
   </div></div>
   <div class="band"><div class="wrap dgrid">
    <div class="panel"><h3>O que estudar primeiro</h3>
-    ${ord.map(([n,p])=>`<div class="mt"><div class="row"><b>${esc(n)}</b><span class="pw" aria-label="Peso ${p} de 5">${[1,2,3,4,5].map(k=>`<i class="${k<=p?'f':''}"></i>`).join('')}</span></div><p>${esc(tipFor(n))}</p></div>`).join('')}
+    ${ord.map(([n,q])=>{const p=pesoOf(c,q);return `<div class="mt"><div class="row"><b>${esc(n)}</b><span class="row" style="gap:10px">${c.ap?'':`<span class="note">${q} ${q===1?'questão':'questões'}</span>`}<span class="pw" aria-label="Peso ${p} de 5">${[1,2,3,4,5].map(k=>`<i class="${k<=p?'f':''}"></i>`).join('')}</span></span></div><p>${esc(tipFor(n))}</p></div>`}).join('')}
+    <p class="note" style="margin-top:10px">${c.ap?'Peso estimado a partir da última prova: a banca não divide as questões por matéria, ou o edital varia.':'Quantidade de questões do último edital.'} Sempre confira o edital oficial.</p>
    </div>
    <div style="display:grid;gap:24px">
     <div class="panel"><h3>Ordem sugerida</h3>

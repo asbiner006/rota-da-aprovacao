@@ -1,10 +1,13 @@
 # Rota da Aprovação
 
+**Acesse:** https://asbiner006.github.io/rota-da-aprovacao/
+
 Plano de estudos gratuito para concursos públicos. A pessoa escolhe o concurso, informa quanto tempo livre tem em cada dia e recebe a semana de estudos pronta, com revisões programadas e controle de questões e simulados.
 
 ## Funcionalidades
 
-- **Concursos com matérias prontas:** INSS, Banco do Brasil, Receita Federal, PRF, IBGE, TRTs, Caixa, uma base comum para quem ainda não tem edital e um concurso personalizado.
+- **Concursos com matérias prontas** (com base nos últimos editais): INSS, Banco do Brasil, Receita Federal, PRF, IBGE, Caixa e TRTs, além de concursos do Ceará: Polícia Civil, Polícia Militar, TJ-CE, Guarda Municipal de Fortaleza e prefeituras. Também tem uma base comum para quem ainda não tem edital e um concurso personalizado.
+- **Mapa de estudo para qualquer rotina:** modelos para 30 min por dia, 1 hora por dia, escala/plantão, só fim de semana, rotina imprevisível e tempo integral, com o caminho até a prova e aplicação ao plano em um clique.
 - **Página de cada concurso:** o que estudar primeiro, a ordem sugerida em fases, como a banca cobra e onde treinar.
 - **Plano semanal automático:** distribui os blocos de estudo conforme o peso de cada matéria e o seu nível de conhecimento.
 - **Revisões espaçadas:** cada bloco concluído agenda revisões em 1, 7 e 30 dias.
