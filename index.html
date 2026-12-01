@@ -829,6 +829,107 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
 .vsl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.vsx{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:var(--soft);text-decoration:none;font-weight:600;font-size:14px}.vsx i{font-style:normal;width:24px;height:24px;border-radius:7px;background:#e03131;color:#fff;display:grid;place-items:center;font-size:10px}
 .mfi{margin-right:6px}.mfc{display:flex;gap:12px;font-size:13px;color:var(--mut)}
 .mtabs{flex-wrap:wrap}.mtabs button{padding:10px 12px;font-size:14px}@media(max-width:600px){.mtabs{flex-wrap:nowrap}}
+
+/* ilustrações ao vivo */
+.pfm.assistant .pfb:has(.ilu){max-width:min(760px,96%);width:100%}
+.ilu{margin:10px 0 4px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;font-size:14px;line-height:1.4;color:var(--ink)}
+.ilhd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:light-dark(#eef2ff,#1b2558);border-bottom:1px solid var(--line)}
+.ilhd b{font-size:14.5px}.ilhd span{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--blue);white-space:nowrap}
+.il-planilha .ilhd{background:#107c41;color:#fff;border-color:#0b5e31}.il-planilha .ilhd span{color:#d7f5e3}
+.ilfb{display:flex;align-items:center;gap:0;border-bottom:1px solid var(--line);background:light-dark(#fff,#0f1638)}
+.ilnm{min-width:52px;padding:7px 8px;font:600 12.5px ui-monospace,Consolas,monospace;border-right:1px solid var(--line);text-align:center;color:var(--mut)}
+.ilfxl{padding:0 8px;font:italic 700 13px Georgia,serif;color:var(--mut);border-right:1px solid var(--line)}
+.ilbar{flex:1;min-width:0;border:0!important;border-radius:0!important;padding:7px 10px!important;font:13.5px ui-monospace,Consolas,monospace!important;background:transparent!important;color:var(--ink);box-shadow:none!important}
+.ilbar:focus{outline:2px solid #107c41;outline-offset:-2px}
+.ilgw{overflow-x:auto;-webkit-overflow-scrolling:touch;background:light-dark(#fff,#0f1638)}
+.ilg{border-collapse:collapse;min-width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+.ilg th{background:light-dark(#f1f3f6,#1a2150);color:var(--mut);font:600 11.5px system-ui,sans-serif;padding:3px 6px;border:1px solid light-dark(#d9dde5,#2b3566);text-align:center;min-width:26px;position:sticky;top:0}
+.ilg tr th:first-child{position:sticky;left:0;z-index:1}
+.ilg td{border:1px solid light-dark(#e1e4ea,#28315f);padding:5px 8px;min-width:74px;height:28px;white-space:nowrap;cursor:cell;color:var(--ink);transition:background .25s}
+.ilg td.n{text-align:right}.ilg td.b{font-weight:700}.ilg td.er{color:#c42b1c;font-weight:700;text-align:center}
+.ilg td.fxv{font:12.5px ui-monospace,Consolas,monospace;color:#107c41}
+.ilg td.typ{font:12.5px ui-monospace,Consolas,monospace;color:#107c41;background:light-dark(#f3fbf6,#11331f)}
+.ilcar{display:inline-block;width:2px;height:1em;background:#107c41;vertical-align:-2px;animation:ilblink .8s steps(1) infinite}@keyframes ilblink{50%{opacity:0}}
+.ilg td.sel{outline:2.5px solid #107c41;outline-offset:-2px;position:relative}
+.ilg td.h0{background:light-dark(#e3ecff,#1d2c6b);box-shadow:inset 0 0 0 1.5px #2f6bff}
+.ilg td.h1{background:light-dark(#ffe6e6,#4a1d26);box-shadow:inset 0 0 0 1.5px #e0483e}
+.ilg td.h2{background:light-dark(#efe4ff,#33205c);box-shadow:inset 0 0 0 1.5px #8a4dff}
+.ilg td.h3{background:light-dark(#e2f6e9,#163b26);box-shadow:inset 0 0 0 1.5px #1e9e58}
+.ilg td.fl{animation:ilfl 1s ease}@keyframes ilfl{0%{background:#ffe680}100%{}}
+.ilcap{padding:10px 12px;min-height:44px;background:light-dark(#f7f9fc,#121a44);border-top:1px solid var(--line);font-size:14.5px}
+.ilcap small{display:block;font-weight:700;color:#107c41;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.ilctl{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-top:1px solid var(--line)}
+.ilctl button{padding:6px 11px;font-size:13px;border-radius:9px}.ilctl button.pri{background:#107c41;border-color:#107c41;color:#fff}.ilctl button.on{background:light-dark(#e2f6e9,#163b26)}
+.ilctl button:disabled{opacity:.45}
+.ilhint{margin:0;padding:0 12px 10px;font-size:12.5px;color:var(--mut)}
+.ilchart{padding:10px 12px 6px;border-top:1px solid var(--line)}.ilchart>b{display:block;font-size:13px;margin-bottom:6px}
+.ilcols{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:16px}
+.ilcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.ilcol i{display:block;width:min(46px,80%);background:linear-gradient(#21a366,#107c41);border-radius:5px 5px 0 0;transition:height .5s cubic-bezier(.3,1.3,.5,1)}
+.ilcol em{font-style:normal;font-size:11px;font-weight:700;margin-bottom:3px;white-space:nowrap}.ilcol span{font-size:12px;color:var(--mut);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ilu [style*="--d"]{animation:ilin .45s ease both;animation-delay:calc(var(--d)*.35s)}
+@keyframes ilin{from{opacity:0;transform:translateY(8px)}}
+.iltw{overflow-x:auto}.iltab{border-collapse:collapse;width:100%;font-size:14px}
+.iltab th{background:light-dark(#f1f3f9,#1a2150);text-align:left;padding:7px 10px;border-bottom:2px solid var(--line);font-size:13px}
+.iltab td{padding:7px 10px;border-bottom:1px solid var(--line)}
+.ilnote{margin:0;padding:9px 12px;font-size:13.5px;background:light-dark(#fff8e6,#3a2f10);border-top:1px solid var(--line)}
+.ilbars{display:grid;gap:8px;padding:12px}.ilbr{display:grid;grid-template-columns:minmax(70px,30%) 1fr auto;align-items:center;gap:8px;font-size:13.5px}
+.ilbr i{display:block;height:18px;width:var(--w);background:linear-gradient(90deg,var(--blue),#6b8cff);border-radius:0 6px 6px 0;animation:ilgrow .7s ease both;animation-delay:calc(var(--d)*.12s)}@keyframes ilgrow{from{width:0}}
+.ilbr b{font-variant-numeric:tabular-nums}
+.iltl{list-style:none;margin:0;padding:12px 12px 12px 26px;position:relative}
+.iltl:before{content:"";position:absolute;left:16px;top:16px;bottom:16px;width:3px;border-radius:3px;background:linear-gradient(var(--blue),#8a4dff)}
+.iltl li{position:relative;padding:4px 0 10px 16px}.iltl li:before{content:"";position:absolute;left:-15px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--card);border:3px solid var(--blue)}
+.iltl b{display:block;color:var(--blue);font-size:13px}.iltl span{font-size:14.5px}
+.ilfx{list-style:none;margin:0;padding:12px;display:grid;gap:8px}
+.ilfx li{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:light-dark(#fafbff,#141c46);position:relative}
+.ilfx li:not(:last-child):after{content:"↓";position:absolute;left:21px;bottom:-15px;font-size:13px;color:var(--mut);z-index:1}
+.ilfx li span{flex:none;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:12.5px;display:grid;place-items:center}.ilfx li p{margin:1px 0 0}
+.ilct{padding:12px;display:grid;gap:6px;font:15px ui-monospace,Consolas,monospace}
+.ilct div{padding:6px 10px;border-left:3px solid var(--line);border-radius:4px;background:light-dark(#fafbff,#141c46)}
+.ilct div.fim{border-color:#107c41;background:light-dark(#e2f6e9,#163b26);font-weight:700}
+.ilwait{margin-top:8px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;color:var(--mut);font-size:14px}
+.ilsec .ilu{margin:0}
+.pfq .pfilu{grid-column:1/-1;background:#107c41;border-color:#107c41;color:#fff}
+@media (prefers-reduced-motion:reduce){.ilu [style*="--d"],.ilbr i{animation:none}}
+
+/* sala ao vivo */
+.lvp{margin-top:4px;border:2px solid light-dark(#f3c6d6,#5a2440)}
+.lvhd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.lvhd h3{margin:0}
+.lvlive{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#fff;background:#d6336c;border-radius:99px;padding:3px 9px}
+.lvlab{display:grid;gap:4px;max-width:340px;margin-bottom:14px}
+.lvgo{display:grid;grid-template-columns:1fr 1fr;gap:14px}.lvgo>div{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--soft)}.lvgo .note{margin:4px 0 10px}
+.lvjoin1{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:12px;background:light-dark(#fff0f5,#3b1a2b);margin-bottom:14px}
+.lvsm{margin:12px 0 0;font-size:13px}
+.lvwait{display:grid;justify-items:center;gap:12px;padding:34px 10px;text-align:center}
+.lvbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.lvcode{font-size:18px;letter-spacing:.06em;margin-left:4px}.lvwa{background:#25d366;color:#06301a;border-color:#25d366;font-weight:700}
+.lvgrid{display:grid;grid-template-columns:260px 1fr;gap:16px}
+.lvside h4{margin:12px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}.lvside h4:first-child{margin-top:0}
+.lvmems{display:flex;flex-wrap:wrap;gap:6px}.lvmem{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:var(--soft);border:1px solid var(--line);font-size:13.5px}
+.lvmem i{width:8px;height:8px;border-radius:50%;background:#1e9e58}.lvmem.me{border-color:var(--blue)}.lvmem small{color:var(--mut);font-size:11px}
+.lvks{display:grid;gap:6px}.lvks button{text-align:left;font-size:13.5px}.lvqs{width:100%;margin-top:12px}
+#lvTopic select,#lvTopic input{width:100%}
+.lvmain{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft)}
+.lvfeed{flex:1;min-height:340px;max-height:62vh;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.lvm{display:flex;gap:8px;align-items:flex-start}.lvm.me{justify-content:flex-end}.lvm .pfb{max-width:min(620px,88%)}
+.lvm.me .pfb{background:var(--blue);color:#fff;border-color:var(--blue)}.lvm.prof .pfb:has(.ilu){max-width:min(760px,96%);width:100%}
+.lvm .pfb p{margin:2px 0}.lvn{display:block;font-weight:800;font-size:12px;color:var(--blue)}.lvm.prof .lvn{color:#5b3fd6}
+.lvask{display:block;font-size:11.5px;font-weight:700;opacity:.85}
+.lvm.sys{justify-content:center;font-size:12.5px;color:var(--mut);text-align:center}
+.lvbusy{padding:6px 14px;font-size:13px;color:#5b3fd6;font-weight:600}
+.lvin{border-top:1px solid var(--line);padding:10px;background:var(--card);display:grid;gap:8px}
+.lvin textarea{width:100%;resize:vertical;min-height:44px}.lvbtns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.lvq{margin:12px;padding:14px;border-radius:14px;background:var(--card);border:2px solid #5b3fd6}
+.lvqh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.lvqh span{font-size:12.5px;color:var(--mut)}
+.lvqp{font-weight:700;margin:10px 0}.lvqo{display:grid;gap:6px}.lvqo button{text-align:left}.lvqo button small{display:block;font-size:11.5px;opacity:.8}
+.lvqo button.pick{border-color:var(--blue);background:light-dark(#eef2ff,#1b2558)}.lvqo button.right{border-color:#1e9e58;background:light-dark(#e2f6e9,#163b26)}.lvqo button.wrong{border-color:#e0483e;background:light-dark(#ffe6e6,#4a1d26)}
+.lvrk{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}.lvrk li{display:flex;gap:8px;align-items:center;padding:5px 10px;border-radius:9px;background:var(--soft)}.lvrk li span{margin-left:auto;font-weight:700}.lvrk li.me{outline:1.5px solid var(--blue)}
+.lvrk.sm li{padding:3px 8px;font-size:13px}
+@media (max-width:820px){.lvgrid{grid-template-columns:1fr}.lvgo{grid-template-columns:1fr}.lvfeed{min-height:300px;max-height:56vh}}
+
+.lvwa{display:inline-flex;align-items:center;padding:8px 14px;border-radius:10px;text-decoration:none!important;font-size:14px}
+.lvkm{display:none;gap:6px;overflow-x:auto;padding-bottom:2px}.lvkm button{flex:none;font-size:13px;padding:6px 10px;border-radius:99px}
+@media (max-width:820px){.lvside{order:0}.lvks,.lvksh{display:none}.lvkm{display:flex}.lvside h4{margin:8px 0 4px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1012,8 +1113,9 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
     <div class="panel" id="rpRev"></div>
   </div>
 </div></section>
-<div class="phead" data-page="grupo" style="--p1:#c2255c;--p2:#7d1239"><div class="wrap"><span class="phk">Juntos</span><h1>Grupo de estudo</h1><p>Estudar com alguém cobrando ajuda a não desistir. Mande o seu link para os amigos e peça o deles: o site monta o ranking da semana. Ninguém precisa criar conta.</p></div></div>
+<div class="phead" data-page="grupo" style="--p1:#c2255c;--p2:#7d1239"><div class="wrap"><span class="phk">Juntos</span><h1>Grupo de estudo</h1><p>Estude junto agora numa sala ao vivo com o professor, ou mande o seu link para os amigos e acompanhe o ranking da semana. Ninguém precisa criar conta.</p></div></div>
 <section class="band" id="grupo" data-page="grupo"><div class="wrap">
+  <div class="panel lvp" id="gLive"></div>
   
   
   <div class="grid2" style="margin-top:18px">
@@ -1138,7 +1240,9 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
    <button data-pfq="Resuma {t} em 5 tópicos curtos para eu revisar." data-pfk="res">Resumo rápido</button>
    <button data-pfq="Qual é a pegadinha de prova mais comum sobre {t}? Explique como evitar." data-pfk="pg">Pegadinhas</button>
    <button data-pfq="Me dê um macete para memorizar {t}." data-pfk="mac">Macete</button>
+   <button class="pfilu" data-pfq="Mostre {t} na prática com uma ilustração visual passo a passo (se for Excel, numa planilha)." data-pfk="ilu">🧪 Mostre na prática</button>
   </div>
+  <a class="more" href="#grupo" style="width:100%;margin:10px 0 4px">👥 Estudar em grupo, ao vivo, com o professor</a>
   <details class="pfgem" id="pfGem"><summary>⚙️ Ligar IA grátis com sua chave do Gemini <small>(opcional)</small></summary>
    <div id="pfGemOff"><ol><li>Entre em <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com</a> com sua conta Google.</li><li>Toque em <b>Create API key</b> (criar chave) e copie.</li><li>Cole aqui e toque em Ligar.</li></ol>
     <div class="row" style="gap:6px"><input type="password" id="pfGemK" placeholder="Cole sua chave" autocomplete="off" style="flex:1;min-width:0"><button class="pri" id="pfGemSave">Ligar</button></div>
@@ -1148,7 +1252,7 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
  </aside>
  <div class="panel pfmain"><div class="pfhead"><b>🎓 Conversa</b><button id="pfNew">Nova conversa</button></div>
   <div id="pfChat" class="pfchat" aria-live="polite"></div>
-  <div id="pfOff" class="pfoff" style="display:none"><b>Modo professor das aulas: grátis e sem IA.</b><p>Respondo na hora com o conteúdo das 259 aulas do site e faço perguntas para você treinar. Para dúvidas fora das aulas, cada resposta tem botões para perguntar no ChatGPT ou no Claude com a pergunta já pronta, usando a sua conta grátis. Você também pode ligar uma IA grátis com a sua chave do Gemini, no fim do painel ao lado.</p></div>
+  <div id="pfOff" class="pfoff" style="display:none"><b>Modo professor das aulas: grátis e sem IA.</b><p>Respondo na hora com o conteúdo das 259 aulas do site e faço perguntas para você treinar. Em “🧪 Mostre na prática” eu mostro o assunto numa planilha de verdade, numa conta passo a passo ou numa linha do tempo. Para dúvidas fora das aulas, cada resposta tem botões para perguntar no ChatGPT ou no Claude com a pergunta já pronta, usando a sua conta grátis. Você também pode ligar uma IA grátis com a sua chave do Gemini, no fim do painel ao lado.</p></div>
   <div class="pfin"><button id="pfMic" aria-label="Falar a pergunta" style="display:none">🎤</button><textarea id="pfIn" rows="1" placeholder="Pergunte qualquer coisa sobre o assunto…" aria-label="Sua pergunta"></textarea><button class="pri" id="pfSend">Enviar</button></div>
   <p class="note pfdisc">As respostas são geradas por inteligência artificial (Claude) e podem ter erros. Confira leis, datas e números na fonte oficial.</p>
  </div>
@@ -3828,14 +3932,14 @@ function renderAula(id){const a=AULAS.find(x=>x.id===id);if(!a)return false;if(S
   <div class="band dh ahd ahd-${a.g}"><div class="wrap"><div class="crumb"><a href="${back[0]}">${back[1]}</a> / <a href="${matHref(a.s)}">${esc(a.s)}</a></div>
    <span class="phk">${esc(a.s)} · aula ${i+1} de ${ls.length}</span><h1>${esc(a.t)}</h1>
    <div class="row" style="gap:10px;margin-top:6px"><span class="chip y">⏱ ${aulaMin(a)} min de leitura</span><span class="chip">${a.q.length} questões com correção</span>${aulaDone(a.id)?'<span class="chip ok">✓ Estudada</span>':''}</div></div></div>
-  <div class="atb"><div class="wrap"><nav class="atoc" aria-label="Partes da aula"><a href="#ax-r">Resumo</a><a href="#ax-k">${L.k}</a><a href="#ax-ex">${of?'Prática':'Exemplo'}</a><a href="#ax-v">▶ Assistir</a><a href="#ax-q">Questões</a></nav>
+  <div class="atb"><div class="wrap"><nav class="atoc" aria-label="Partes da aula"><a href="#ax-r">Resumo</a><a href="#ax-k">${L.k}</a><a href="#ax-ex">${of?'Prática':'Exemplo'}</a>${iluFor(a)?'<a href="#ax-il">🧪 Ao vivo</a>':''}<a href="#ax-v">▶ Assistir</a><a href="#ax-q">Questões</a></nav>
    <div class="atools"><button data-afs="-1" aria-label="Diminuir letra">A−</button><button data-afs="1" aria-label="Aumentar letra">A+</button><button data-afoc="1" aria-pressed="${!!S.afoc}" class="${S.afoc?'on':''}">${S.afoc?'✓ Modo leitura':'Modo leitura'}</button><button data-aouvir="1">🔊 Ouvir</button></div></div></div>
   <div class="band"><div class="wrap dgrid aw${S.afoc?' foc':''}" style="--afs:${[0.94,1,1.1,1.22][S.afs??1]}">
    <article class="aula">
     <section class="panel" id="ax-r"><h3>Resumo</h3>${a.r.map(p=>`<p>${mdA(p)}</p>`).join('')}</section>
     <section class="panel" id="ax-k"><h3>${L.k}</h3>${of?`<ol class="kl">${a.k.map(x=>`<li>${mdA(x)}</li>`).join('')}</ol>`:`<ul class="kl">${a.k.map(x=>`<li>${mdA(x)}</li>`).join('')}</ul>`}</section>
     <section class="panel ex" id="ax-ex"><h3>${L.ex}</h3><p>${mdA(a.ex)}</p>${of&&c?`<div class="afl">${c.files.map(fileLink).join('')}</div>`:''}</section>
-    <section class="panel pg"><h3>${L.pg}</h3><p>${mdA(a.pg)}</p></section>
+    <section class="panel pg"><h3>${L.pg}</h3><p>${mdA(a.pg)}</p></section>${iluFor(a)?`<section class="panel ilsec" id="ax-il"><h3>🧪 Exemplo ao vivo</h3><p class="note" style="margin:-4px 0 12px">${iluFor(a).tipo==='planilha'?'Uma planilha de verdade: veja passo a passo e depois mude os valores.':'Veja o esquema e use para revisar.'}</p>${ilHTML(iluFor(a),'au-'+a.id)}</section>`:''}
     <section class="panel avid" id="ax-v"><h3>▶ Assistir e aprofundar</h3><p class="note" style="margin:-4px 0 12px">Vídeos grátis sobre <b>${esc(a.t)}</b> em canais conhecidos. ${matchMedia('(min-width:1000px)').matches?'Use “Abrir ao lado” para ver o vídeo e ler a aula ao mesmo tempo.':'Abre no YouTube; depois é só voltar para cá.'}</p>
      <div class="vgrid">${chFor(a).map(k=>`<div class="vcard"><span class="vplay" aria-hidden="true">▶</span><div><b>${esc(CH[k][0])}</b><span>${esc(CH[k][1])}</span></div><div class="vbtn"><a href="${YT(vidQ(a,k))}" target="_blank" rel="noopener">Assistir</a><button data-aside="${esc(YT(vidQ(a,k)))}">Abrir ao lado</button></div></div>`).join('')}</div>
      <p class="note" style="margin:10px 0 0">Achou um vídeo bom? <a href="#videos">Cole o link na aba Vídeos</a> para assistir com anotações.</p><h4 class="rdh">Para ler e praticar</h4>${readFor(a).map(([n,d,u])=>`<a class="lk" href="${u}" target="_blank" rel="noopener"><b>${esc(n)} ↗</b><span>${esc(d)}</span></a>`).join('')}</section>
@@ -3958,6 +4062,309 @@ $('videos').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 $('vidU').addEventListener('keydown',e=>{if(e.key==='Enter')$('vidGo').click()});
 $('vidNote').addEventListener('input',()=>{if(vidCur){vidCur.n=$('vidNote').value;save()}});
 
+/* ===== ilustrações ao vivo (planilha, conta, tabela, gráfico, linha do tempo, fluxo) ===== */
+class IErr{constructor(c){this.c=c}}
+const ilNorm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
+const ILC=s=>{const m=/^\$?([A-Z]{1,2})\$?(\d+)$/.exec(String(s).toUpperCase());if(!m)return null;let c=0;for(const ch of m[1])c=c*26+ch.charCodeAt(0)-64;return{c:c-1,r:+m[2]-1}};
+const ILL=c=>{let s='',n=c+1;while(n){const k=(n-1)%26;s=String.fromCharCode(65+k)+s;n=Math.floor((n-1)/26)}return s};
+const ILN=(c,r)=>ILL(c)+(r+1);
+function ilTok(f){const T=[];let i=0;const re=[['ws',/^\s+/],['str',/^"((?:[^"]|"")*)"/],['rng',/^\$?[A-Z]{1,2}\$?\d+:\$?[A-Z]{1,2}\$?\d+/],['fn',/^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9.]*(?=\s*\()/],['bool',/^(VERDADEIRO|FALSO)(?![A-Za-z0-9(])/i],['ref',/^\$?[A-Z]{1,2}\$?\d+/],['num',/^\d+(?:[.,]\d+)?/],['op',/^(<=|>=|<>|[-+*/^&=<>%();,])/]];
+  while(i<f.length){const s=f.slice(i);let ok=0;for(const [t,r] of re){const m=r.exec(s);if(m){if(t!=='ws')T.push({t,v:t==='str'?m[1].replace(/""/g,'"'):m[0]});i+=m[0].length;ok=1;break}}if(!ok)throw new IErr('#NOME?')}return T}
+function ilParse(T){let p=0;const pk=()=>T[p],nx=()=>T[p++],is=v=>T[p]&&T[p].t==='op'&&T[p].v===v;
+  const cmp=()=>{let a=cat();while(pk()&&pk().t==='op'&&['=','<>','<','>','<=','>='].includes(pk().v)){const o=nx().v;a={k:'b',o,a,b:cat()}}return a};
+  const cat=()=>{let a=add();while(is('&')){nx();a={k:'b',o:'&',a,b:add()}}return a};
+  const add=()=>{let a=mul();while(is('+')||is('-')){const o=nx().v;a={k:'b',o,a,b:mul()}}return a};
+  const mul=()=>{let a=pow();while(is('*')||is('/')){const o=nx().v;a={k:'b',o,a,b:pow()}}return a};
+  const pow=()=>{let a=una();while(is('^')){nx();a={k:'b',o:'^',a,b:una()}}return a};
+  const una=()=>{if(is('-')){nx();return{k:'neg',a:una()}}if(is('+')){nx();return una()}let a=pri();while(is('%')){nx();a={k:'pct',a}}return a};
+  const pri=()=>{const t=nx();if(!t)throw new IErr('#VALOR!');
+    if(t.t==='num')return{k:'n',v:+t.v.replace(',','.')};if(t.t==='str')return{k:'s',v:t.v};if(t.t==='bool')return{k:'n',v:/^v/i.test(t.v)};
+    if(t.t==='ref')return{k:'ref',v:t.v.replace(/\$/g,'')};if(t.t==='rng')return{k:'rng',v:t.v.replace(/\$/g,'')};
+    if(t.t==='fn'){nx();const args=[];if(!is(')')){for(;;){args.push(cmp());if(is(';')||is(',')){nx();continue}break}}if(!is(')'))throw new IErr('#VALOR!');nx();return{k:'f',n:ilNorm(t.v),args}}
+    if(t.v==='('){const a=cmp();if(!is(')'))throw new IErr('#VALOR!');nx();return a}throw new IErr('#VALOR!')};
+  const r=cmp();if(p<T.length)throw new IErr('#VALOR!');return r}
+const ilNumS=s=>{let t=String(s).trim().replace(/^R\$\s*/i,'');const pc=/%$/.test(t);if(pc)t=t.slice(0,-1).trim();
+  if(!/^-?(\d{1,3}(\.\d{3})+|\d+)(,\d+)?$|^-?\d+\.\d+$/.test(t)||/^-?0\d/.test(t))return null;
+  const n=/,/.test(t)||/^-?\d{1,3}(\.\d{3})+$/.test(t)?+t.replace(/\./g,'').replace(',','.'):+t;return isNaN(n)?null:pc?n/100:n};
+function ilSheet(cells){const S={raw:{},memo:{},ast:{},vis:new Set(),af:{}};for(const k in cells||{}){const K=k.replace(/\$/g,'').toUpperCase();if(ILC(K))S.raw[K]=cells[k]}return S}
+function ilVal(S,k){if(k in S.memo)return S.memo[k];const raw=S.raw[k];let v;
+  if(raw===undefined||raw===null||raw==='')v=null;else if(typeof raw==='number'||typeof raw==='boolean')v=raw;
+  else if(typeof raw==='string'&&raw[0]==='='&&raw.length>1){if(S.vis.has(k))return new IErr('#REF!');S.vis.add(k);
+    try{const a=S.ast[raw]||(S.ast[raw]=ilParse(ilTok(raw.slice(1))));v=ilEv(S,a);if(v&&v.rg)v=v.rows[0]?.[0]??null;if(typeof v==='number'&&!isFinite(v))v=new IErr('#NÚM!')}catch(e){v=e instanceof IErr?e:new IErr('#VALOR!')}S.vis.delete(k)}
+  else{const s=String(raw),n=ilNumS(s);if(n!==null){v=n;if(/%\s*$/.test(s))S.af[k]='pct';else if(/^\s*R\$/i.test(s))S.af[k]='moeda'}else v=s}
+  S.memo[k]=v;return v}
+function ilRng(S,v){const [a,b]=v.split(':').map(ILC);const r1=Math.min(a.r,b.r),r2=Math.max(a.r,b.r),c1=Math.min(a.c,b.c),c2=Math.max(a.c,b.c),rows=[];
+  for(let r=r1;r<=r2;r++){const row=[];for(let c=c1;c<=c2;c++)row.push(ilVal(S,ILN(c,r)));rows.push(row)}return{rg:1,rows}}
+const ilOne=v=>v&&v.rg?(v.rows[0]?.[0]??null):v;
+function ilNum(v){v=ilOne(v);if(v instanceof IErr)throw v;if(v===null||v===undefined)return 0;if(typeof v==='number')return v;if(typeof v==='boolean')return+v;const n=ilNumS(v);if(n===null)throw new IErr('#VALOR!');return n}
+const ilNfmt=(n,d=10)=>n.toLocaleString('pt-BR',{maximumFractionDigits:d,useGrouping:false});
+function ilStr(v){v=ilOne(v);if(v instanceof IErr)throw v;if(v===null)return'';if(typeof v==='boolean')return v?'VERDADEIRO':'FALSO';if(typeof v==='number')return ilNfmt(v);return String(v)}
+function ilBool(v){v=ilOne(v);if(v instanceof IErr)throw v;if(typeof v==='string'){if(/^verdadeiro$/i.test(v))return true;if(/^falso$/i.test(v))return false;throw new IErr('#VALOR!')}return!!ilNum(v)}
+function ilCmp(a,b,o){if(a instanceof IErr)throw a;if(b instanceof IErr)throw b;
+  const ty=x=>x===null?'e':typeof x==='string'?'s':typeof x==='boolean'?'b':'n';let x=a,y=b,ta=ty(a),tb=ty(b);
+  if(ta==='e')x=tb==='s'?'':tb==='b'?false:0;if(tb==='e')y=ta==='s'?'':ta==='b'?false:0;ta=ty(x);tb=ty(y);
+  let c;if(ta===tb){if(ta==='s'){x=x.toLowerCase();y=y.toLowerCase()}c=x<y?-1:x>y?1:0}else{const rk={n:0,s:1,b:2};c=rk[ta]-rk[tb]}
+  return{'=':c===0,'<>':c!==0,'<':c<0,'>':c>0,'<=':c<=0,'>=':c>=0}[o]}
+function ilEv(S,n){switch(n.k){
+  case 'n':case 's':return n.v;
+  case 'ref':{if(!ILC(n.v))throw new IErr('#REF!');const v=ilVal(S,n.v);if(v instanceof IErr)throw v;return v}
+  case 'rng':return ilRng(S,n.v);
+  case 'neg':return-ilNum(ilEv(S,n.a));
+  case 'pct':return ilNum(ilEv(S,n.a))/100;
+  case 'b':{const a=ilOne(ilEv(S,n.a)),b=ilOne(ilEv(S,n.b));switch(n.o){
+    case '+':return ilNum(a)+ilNum(b);case '-':return ilNum(a)-ilNum(b);case '*':return ilNum(a)*ilNum(b);
+    case '/':{const d=ilNum(b);if(!d)throw new IErr('#DIV/0!');return ilNum(a)/d}
+    case '^':return Math.pow(ilNum(a),ilNum(b));case '&':return ilStr(a)+ilStr(b);default:return ilCmp(a,b,n.o)}}
+  case 'f':{const F=ILF[n.n];if(!F)throw new IErr('#NOME?');return F(S,n.args)}}}
+const ilFlat=v=>v&&v.rg?v.rows.flat():[v];
+function ilNums(S,args){const o=[];for(const a of args){const v=ilEv(S,a);if(v&&v.rg){for(const x of v.rows.flat()){if(x instanceof IErr)throw x;if(typeof x==='number')o.push(x)}}else o.push(ilNum(v))}return o}
+function ilCrit(c){c=ilOne(c);if(c instanceof IErr)throw c;
+  if(typeof c==='number'||typeof c==='boolean'){const t=+c;return v=>{const n=typeof v==='number'?v:typeof v==='string'?ilNumS(v):null;return n!==null&&n===t}}
+  const m=/^(<=|>=|<>|<|>|=)?([\s\S]*)$/.exec(String(c??'')),o=m[1]||'=',s=m[2],n=ilNumS(s);
+  if(n!==null&&s!=='')return v=>{const x=typeof v==='number'?v:typeof v==='string'?ilNumS(v):null;if(x===null)return o==='<>';return ilCmp(x,n,o)};
+  if(s===''&&o!=='=')return v=>o==='<>'?v!==null&&v!=='':false;
+  if(s===''&&o==='=')return v=>v===null||v==='';
+  const re=new RegExp('^'+s.toLowerCase().replace(/[.+^${}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*').replace(/\?/g,'.')+'$');
+  return v=>{const t=v===null?'':typeof v==='number'?ilNfmt(v):String(v).toLowerCase();const ok=re.test(t);return o==='<>'?!ok:o==='='?ok:ilCmp(t,s.toLowerCase(),o)}}
+const ilR=(S,a)=>{const v=ilEv(S,a);if(!v||!v.rg)return{rg:1,rows:[[v]]};return v};
+function ilIfs(S,pairs){let mask=null;for(let i=0;i<pairs.length;i+=2){const r=ilR(S,pairs[i]).rows.flat(),f=ilCrit(ilEv(S,pairs[i+1]));const m=r.map(v=>!(v instanceof IErr)&&f(v));mask=mask?mask.map((x,j)=>x&&m[j]):m}return mask||[]}
+const ilSum=a=>a.reduce((s,x)=>s+x,0);
+const ilEqv=(a,b)=>{if(a===null||b===null)return a===b;if(typeof a==='string'&&typeof b==='string')return a.trim().toLowerCase()===b.trim().toLowerCase();if(typeof a==='string'&&typeof b==='number'){const n=ilNumS(a);return n!==null&&n===b}if(typeof b==='string'&&typeof a==='number'){const n=ilNumS(b);return n!==null&&n===a}return a===b};
+function ilMatch(val,list,type){val=ilOne(val);if(val instanceof IErr)throw val;if(type===0){const i=list.findIndex(x=>ilEqv(x,val));if(i<0)throw new IErr('#N/D');return i}
+  let best=-1;for(let i=0;i<list.length;i++){const x=list[i];if(x===null||x instanceof IErr)continue;if(type>0?ilCmp(x,val,'<='):ilCmp(x,val,'>='))best=i;else if(type>0)break}if(best<0)throw new IErr('#N/D');return best}
+const ilRound=(n,d)=>{const f=Math.pow(10,d);return Math.sign(n)*Math.round(Math.abs(n)*f+1e-9)/f};
+const ILF={
+  SOMA:(S,a)=>ilSum(ilNums(S,a)),
+  MEDIA:(S,a)=>{const n=ilNums(S,a);if(!n.length)throw new IErr('#DIV/0!');return ilSum(n)/n.length},
+  MAXIMO:(S,a)=>{const n=ilNums(S,a);return n.length?Math.max(...n):0},MINIMO:(S,a)=>{const n=ilNums(S,a);return n.length?Math.min(...n):0},
+  MED:(S,a)=>{const n=ilNums(S,a).sort((x,y)=>x-y);if(!n.length)throw new IErr('#NÚM!');const m=n.length>>1;return n.length%2?n[m]:(n[m-1]+n[m])/2},
+  MODO:(S,a)=>{const n=ilNums(S,a),c=new Map();let b=null,bc=1;for(const x of n){const k=(c.get(x)||0)+1;c.set(x,k);if(k>bc){bc=k;b=x}}if(b===null)throw new IErr('#N/D');return b},
+  'CONT.NUM':(S,a)=>a.reduce((s,x)=>{const v=ilEv(S,x);return s+(v&&v.rg?v.rows.flat().filter(y=>typeof y==='number').length:(typeof ilOne(v)==='number'?1:0))},0),
+  'CONT.VALORES':(S,a)=>a.reduce((s,x)=>s+ilFlat(ilEv(S,x)).filter(y=>y!==null&&y!=='').length,0),
+  'CONTAR.VAZIO':(S,a)=>ilFlat(ilEv(S,a[0])).filter(y=>y===null||y==='').length,
+  'CONT.SE':(S,a)=>ilIfs(S,[a[0],a[1]]).filter(Boolean).length,
+  'CONT.SES':(S,a)=>ilIfs(S,a).filter(Boolean).length,
+  'SOMA.SE':(S,a)=>{const m=ilIfs(S,[a[0],a[1]]),v=ilR(S,a[2]||a[0]).rows.flat();return ilSum(m.map((x,i)=>x&&typeof v[i]==='number'?v[i]:0))},
+  SOMASES:(S,a)=>{const v=ilR(S,a[0]).rows.flat(),m=ilIfs(S,a.slice(1));return ilSum(m.map((x,i)=>x&&typeof v[i]==='number'?v[i]:0))},
+  'MEDIA.SE':(S,a)=>{const m=ilIfs(S,[a[0],a[1]]),v=ilR(S,a[2]||a[0]).rows.flat(),n=v.filter((x,i)=>m[i]&&typeof x==='number');if(!n.length)throw new IErr('#DIV/0!');return ilSum(n)/n.length},
+  SE:(S,a)=>ilBool(ilEv(S,a[0]))?(a[1]?ilOne(ilEv(S,a[1])):true):(a[2]?ilOne(ilEv(S,a[2])):false),
+  E:(S,a)=>a.every(x=>ilFlat(ilEv(S,x)).filter(v=>v!==null).every(ilBool)),
+  OU:(S,a)=>a.some(x=>ilFlat(ilEv(S,x)).filter(v=>v!==null).some(ilBool)),
+  NAO:(S,a)=>!ilBool(ilEv(S,a[0])),
+  SEERRO:(S,a)=>{try{const v=ilOne(ilEv(S,a[0]));if(v instanceof IErr)throw v;return v}catch(e){if(e instanceof IErr)return ilOne(ilEv(S,a[1]));throw e}},
+  PROCV:(S,a)=>{const t=ilR(S,a[1]).rows,c=Math.trunc(ilNum(ilEv(S,a[2])));if(c<1||c>(t[0]||[]).length)throw new IErr('#REF!');const ex=a[3]?!ilBool(ilEv(S,a[3])):false;const i=ilMatch(ilEv(S,a[0]),t.map(r=>r[0]),ex?0:1);return t[i][c-1]},
+  PROCH:(S,a)=>{const t=ilR(S,a[1]).rows,c=Math.trunc(ilNum(ilEv(S,a[2])));if(c<1||c>t.length)throw new IErr('#REF!');const ex=a[3]?!ilBool(ilEv(S,a[3])):false;const i=ilMatch(ilEv(S,a[0]),t[0],ex?0:1);return t[c-1][i]},
+  PROCX:(S,a)=>{const p=ilR(S,a[1]).rows.flat(),r=ilR(S,a[2]).rows.flat();try{return r[ilMatch(ilEv(S,a[0]),p,0)]??null}catch(e){if(a[3]&&e instanceof IErr)return ilOne(ilEv(S,a[3]));throw e}},
+  INDICE:(S,a)=>{const t=ilR(S,a[0]).rows;let l=Math.trunc(ilNum(ilEv(S,a[1]))),c=a[2]?Math.trunc(ilNum(ilEv(S,a[2]))):1;if(t.length===1&&!a[2]){c=l;l=1}const v=(t[l-1]||[])[c-1];if(v===undefined)throw new IErr('#REF!');return v},
+  CORRESP:(S,a)=>ilMatch(ilEv(S,a[0]),ilR(S,a[1]).rows.flat(),a[2]?Math.sign(ilNum(ilEv(S,a[2]))):1)+1,
+  ARRED:(S,a)=>ilRound(ilNum(ilEv(S,a[0])),a[1]?Math.trunc(ilNum(ilEv(S,a[1]))):0),
+  'ARREDONDAR.PARA.CIMA':(S,a)=>{const f=Math.pow(10,a[1]?ilNum(ilEv(S,a[1])):0),n=ilNum(ilEv(S,a[0]));return Math.sign(n)*Math.ceil(Math.abs(n)*f-1e-9)/f},
+  'ARREDONDAR.PARA.BAIXO':(S,a)=>{const f=Math.pow(10,a[1]?ilNum(ilEv(S,a[1])):0),n=ilNum(ilEv(S,a[0]));return Math.sign(n)*Math.floor(Math.abs(n)*f+1e-9)/f},
+  INT:(S,a)=>Math.floor(ilNum(ilEv(S,a[0]))),ABS:(S,a)=>Math.abs(ilNum(ilEv(S,a[0]))),
+  RAIZ:(S,a)=>{const n=ilNum(ilEv(S,a[0]));if(n<0)throw new IErr('#NÚM!');return Math.sqrt(n)},
+  POTENCIA:(S,a)=>Math.pow(ilNum(ilEv(S,a[0])),ilNum(ilEv(S,a[1]))),
+  MOD:(S,a)=>{const n=ilNum(ilEv(S,a[0])),d=ilNum(ilEv(S,a[1]));if(!d)throw new IErr('#DIV/0!');return n-d*Math.floor(n/d)},
+  CONCATENAR:(S,a)=>a.map(x=>ilFlat(ilEv(S,x)).map(ilStr).join('')).join(''),CONCAT:(S,a)=>ILF.CONCATENAR(S,a),
+  MAIUSCULA:(S,a)=>ilStr(ilEv(S,a[0])).toUpperCase(),MINUSCULA:(S,a)=>ilStr(ilEv(S,a[0])).toLowerCase(),
+  'PRI.MAIUSCULA':(S,a)=>ilStr(ilEv(S,a[0])).toLowerCase().replace(/(^|[^a-zà-ÿ])([a-zà-ÿ])/g,(m,p,c)=>p+c.toUpperCase()),
+  ESQUERDA:(S,a)=>ilStr(ilEv(S,a[0])).slice(0,a[1]?ilNum(ilEv(S,a[1])):1),
+  DIREITA:(S,a)=>{const s=ilStr(ilEv(S,a[0])),n=a[1]?ilNum(ilEv(S,a[1])):1;return n?s.slice(-n):''},
+  'EXT.TEXTO':(S,a)=>{const s=ilStr(ilEv(S,a[0])),i=ilNum(ilEv(S,a[1])),n=ilNum(ilEv(S,a[2]));return s.substr(i-1,n)},
+  'NUM.CARACT':(S,a)=>ilStr(ilEv(S,a[0])).length,ARRUMAR:(S,a)=>ilStr(ilEv(S,a[0])).trim().replace(/\s+/g,' '),
+  PGTO:(S,a)=>{const r=ilNum(ilEv(S,a[0])),n=ilNum(ilEv(S,a[1])),pv=ilNum(ilEv(S,a[2])),fv=a[3]?ilNum(ilEv(S,a[3])):0,t=a[4]?ilNum(ilEv(S,a[4])):0;if(!r)return-(pv+fv)/n;const q=Math.pow(1+r,n);return-(pv*q+fv)*r/((q-1)*(1+r*t))},
+  VF:(S,a)=>{const r=ilNum(ilEv(S,a[0])),n=ilNum(ilEv(S,a[1])),pm=ilNum(ilEv(S,a[2])),pv=a[3]?ilNum(ilEv(S,a[3])):0,t=a[4]?ilNum(ilEv(S,a[4])):0;if(!r)return-(pv+pm*n);const q=Math.pow(1+r,n);return-(pv*q+pm*(1+r*t)*(q-1)/r)},
+  VP:(S,a)=>{const r=ilNum(ilEv(S,a[0])),n=ilNum(ilEv(S,a[1])),pm=ilNum(ilEv(S,a[2])),fv=a[3]?ilNum(ilEv(S,a[3])):0,t=a[4]?ilNum(ilEv(S,a[4])):0;if(!r)return-(fv+pm*n);const q=Math.pow(1+r,n);return-(fv+pm*(1+r*t)*(q-1)/r)/q}};
+/* formatação */
+function ilFmtOf(sp,S,k){const f=sp.fmt||{};if(f[k])return f[k];const p=ILC(k),col=ILL(p.c);if(f[col])return f[col];if(f[String(p.r+1)])return f[String(p.r+1)];
+  for(const x in f)if(x.includes(':')){const [a,b]=x.split(':').map(ILC);if(a&&b&&p.r>=Math.min(a.r,b.r)&&p.r<=Math.max(a.r,b.r)&&p.c>=Math.min(a.c,b.c)&&p.c<=Math.max(a.c,b.c))return f[x]}return S.af[k]||''}
+function ilShow(v,f){if(v instanceof IErr)return v.c;if(v===null||v===undefined)return'';if(typeof v==='boolean')return v?'VERDADEIRO':'FALSO';
+  if(typeof v==='number'){if(f==='moeda')return(v<0?'−':'')+'R$ '+Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+    if(f==='pct')return(v*100).toLocaleString('pt-BR',{maximumFractionDigits:2})+'%';if(f==='int')return Math.round(v).toLocaleString('pt-BR');
+    if(/^d\d$/.test(f))return v.toLocaleString('pt-BR',{minimumFractionDigits:+f[1],maximumFractionDigits:+f[1]});
+    return v.toLocaleString('pt-BR',{maximumFractionDigits:Math.abs(v)<1&&v?4:2})}return String(v)}
+const ilRawTxt=r=>r===undefined||r===null?'':typeof r==='number'?String(r).replace('.',','):typeof r==='boolean'?(r?'VERDADEIRO':'FALSO'):String(r);
+function ilRefs(f){if(typeof f!=='string'||f[0]!=='=')return[];try{return ilTok(f.slice(1)).filter(t=>t.t==='ref'||t.t==='rng').map(t=>t.v.replace(/\$/g,''))}catch(e){return[]}}
+const ilIn=(k,ref)=>{const p=ILC(k);if(!ref.includes(':')){const q=ILC(ref);return q&&q.c===p.c&&q.r===p.r}const [a,b]=ref.split(':').map(ILC);return a&&b&&p.r>=Math.min(a.r,b.r)&&p.r<=Math.max(a.r,b.r)&&p.c>=Math.min(a.c,b.c)&&p.c<=Math.max(a.c,b.c)};
+/* validar o que veio da IA */
+function ilClean(sp){if(!sp||typeof sp!=='object')return null;const t=ilNorm(sp.tipo||'').toLowerCase().replace(/[^a-z_]/g,'');
+  const tipo={planilha:'planilha',excel:'planilha',tabela:'tabela',barras:'barras',grafico:'barras',linha_tempo:'linha_tempo',linhadotempo:'linha_tempo',linha_do_tempo:'linha_tempo',fluxo:'fluxo',passos:'fluxo',conta:'conta',calculo:'conta'}[t];if(!tipo)return null;
+  const s=x=>String(x??'').slice(0,240),o={tipo,titulo:s(sp.titulo).slice(0,90),intro:s(sp.intro)};
+  if(tipo==='planilha'){const c={};let n=0;for(const k in sp.celulas||{}){const K=k.replace(/\$/g,'').toUpperCase(),p=ILC(K);if(!p||p.c>11||p.r>39||n>=120)continue;const v=sp.celulas[k];c[K]=typeof v==='number'||typeof v==='boolean'?v:s(v);n++}if(!n)return null;o.celulas=c;
+    if(sp.fmt&&typeof sp.fmt==='object'){o.fmt={};for(const k in sp.fmt){const v=String(sp.fmt[k]).toLowerCase();o.fmt[String(k).toUpperCase()]=/moeda|r\$|real/.test(v)?'moeda':/pct|porc|%/.test(v)?'pct':/int|inteiro/.test(v)?'int':/^d\d$/.test(v)?v:''}}
+    o.passos=(Array.isArray(sp.passos)?sp.passos:[]).slice(0,14).map(p=>({cel:p&&p.cel&&ILC(String(p.cel))?String(p.cel).replace(/\$/g,'').toUpperCase():'',faixa:p&&p.faixa?String(p.faixa).toUpperCase().replace(/\$/g,''):'',fala:s(p&&(p.fala||p.texto))})).filter(p=>p.fala||p.cel);
+    if(Array.isArray(sp.negrito))o.negrito=sp.negrito.map(x=>String(x).toUpperCase()).slice(0,40);
+    const g=sp.grafico;if(g&&g.rotulos&&g.valores)o.grafico={rotulos:String(g.rotulos).toUpperCase(),valores:String(g.valores).toUpperCase(),titulo:s(g.titulo)}}
+  else if(tipo==='tabela'){o.colunas=(sp.colunas||[]).slice(0,8).map(s);o.linhas=(sp.linhas||[]).slice(0,20).map(r=>(Array.isArray(r)?r:[r]).slice(0,8).map(s));if(!o.linhas.length)return null;o.nota=s(sp.nota)}
+  else if(tipo==='barras'){o.itens=(sp.itens||[]).slice(0,14).map(r=>Array.isArray(r)?[s(r[0]),+String(r[1]).replace(',','.')||0]:[s(r.rotulo||r.nome),+r.valor||0]);if(!o.itens.length)return null;o.unidade=s(sp.unidade).slice(0,10);o.nota=s(sp.nota)}
+  else if(tipo==='linha_tempo'){o.itens=(sp.itens||[]).slice(0,16).map(r=>Array.isArray(r)?[s(r[0]),s(r[1])]:[s(r.data||r.ano),s(r.texto||r.fato)]);if(!o.itens.length)return null}
+  else if(tipo==='fluxo'){o.itens=(sp.itens||[]).slice(0,10).map(x=>s(typeof x==='object'?x.texto:x));if(!o.itens.length)return null}
+  else if(tipo==='conta'){o.linhas=(sp.linhas||[]).slice(0,10).map(x=>s(typeof x==='object'?x.texto:x));if(!o.linhas.length)return null;o.nota=s(sp.nota)}
+  return o}
+function ilSplit(t){t=t||'';const m=/```\s*ilustra[a-zçãõ]*\s*\n?([\s\S]*?)(```|$)/i.exec(t);if(!m)return{text:t};const text=(t.slice(0,m.index)+t.slice(m.index+m[0].length)).trim();
+  if(!m[2])return{text,partial:1};let j=m[1].trim();let sp=null;try{sp=JSON.parse(j)}catch(e){try{sp=JSON.parse(j.replace(/,\s*([}\]])/g,'$1').replace(/[“”]/g,'"'))}catch(e2){}}return{text,spec:ilClean(sp)}}
+/* estado e desenho */
+const ILS={};let ilSeq=0;
+function ilHTML(sp,key){if(!sp)return'';let id=key||('i'+(++ilSeq));if(!ILS[id])ILS[id]={sp,S:sp.tipo==='planilha'?ilSheet(sp.celulas):null,i:0,typ:null,play:0,fx:0,sel:'',flash:{},tm:null,shown:sp.tipo==='planilha'&&sp.passos&&sp.passos.length?0:99};
+  else ILS[id].sp=ILS[id].sp||sp;
+  return `<div class="ilu il-${sp.tipo}" data-ilu="${id}">${ilInner(id)}</div>`}
+function ilInner(id){const st=ILS[id],sp=st.sp,h=sp.titulo?`<div class="ilhd"><b>${esc(sp.titulo)}</b><span>${sp.tipo==='planilha'?'Planilha ao vivo':{tabela:'Tabela',barras:'Gráfico',linha_tempo:'Linha do tempo',fluxo:'Passo a passo',conta:'Conta passo a passo'}[sp.tipo]}</span></div>`:'';
+  if(sp.tipo==='planilha')return h+ilSheetParts(id);
+  const play=`<div class="ilctl"><button data-ilact="replay">▶ Mostrar de novo</button></div>`;
+  if(sp.tipo==='tabela')return h+`<div class="iltw"><table class="iltab">${sp.colunas.length?`<tr>${sp.colunas.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>`:''}${sp.linhas.map((r,i)=>`<tr style="--d:${i}">${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>${sp.nota?`<p class="ilnote">${esc(sp.nota)}</p>`:''}`;
+  if(sp.tipo==='barras'){const mx=Math.max(...sp.itens.map(x=>Math.abs(x[1])),1);return h+`<div class="ilbars">${sp.itens.map(([l,v],i)=>`<div class="ilbr" style="--d:${i}"><span>${esc(l)}</span><i style="--w:${Math.max(2,Math.abs(v)/mx*100)}%"></i><b>${esc(v.toLocaleString('pt-BR',{maximumFractionDigits:2}))}${sp.unidade?' '+esc(sp.unidade):''}</b></div>`).join('')}</div>${sp.nota?`<p class="ilnote">${esc(sp.nota)}</p>`:''}${play}`}
+  if(sp.tipo==='linha_tempo')return h+`<ol class="iltl">${sp.itens.map(([d,t],i)=>`<li style="--d:${i}"><b>${esc(d)}</b><span>${esc(t)}</span></li>`).join('')}</ol>${play}`;
+  if(sp.tipo==='fluxo')return h+`<ol class="ilfx">${sp.itens.map((t,i)=>`<li style="--d:${i}"><span>${i+1}</span><p>${esc(t)}</p></li>`).join('')}</ol>${play}`;
+  if(sp.tipo==='conta')return h+`<div class="ilct">${sp.linhas.map((t,i)=>`<div style="--d:${i}" class="${i===sp.linhas.length-1?'fim':''}">${esc(t)}</div>`).join('')}</div>${sp.nota?`<p class="ilnote">${esc(sp.nota)}</p>`:''}${play}`;
+  return''}
+function ilSteps(st){return st.sp.passos||[]}
+function ilHidden(st,k){if(st.shown>=99)return false;const ps=ilSteps(st);const idx=ps.findIndex(p=>p.cel===k);if(idx<0)return false;if(idx<st.i-1)return false;if(idx===st.i-1)return st.typ?'typ':false;return true}
+function ilSheetParts(id){const st=ILS[id],sp=st.sp,S=st.S,ps=ilSteps(st),cur=st.i>0?ps[st.i-1]:null;
+  let C=1,R=2;for(const k in S.raw){const p=ILC(k);C=Math.max(C,p.c+1);R=Math.max(R,p.r+1)}
+  const selK=st.sel||(cur&&cur.cel)||'',selRaw=selK?S.raw[selK]:undefined;
+  const hlSrc=st.sel?ilRefs(S.raw[st.sel]):cur?[...ilRefs(cur.cel?S.raw[cur.cel]:''),...(cur.faixa?cur.faixa.split(/[ ,;]+/).filter(Boolean):[])]:[];
+  const bold=new Set(sp.negrito||[]);let row1=true;for(let c=0;c<C;c++){const v=S.raw[ILN(c,0)];if(v!==undefined&&(typeof v!=='string'||v[0]==='='||ilNumS(v)!==null))row1=false}
+  let g=`<table class="ilg"><tr><th class="ilk"></th>${Array.from({length:C},(_,c)=>`<th>${ILL(c)}</th>`).join('')}</tr>`;
+  for(let r=0;r<R;r++){g+=`<tr><th>${r+1}</th>`;for(let c=0;c<C;c++){const k=ILN(c,r),raw=S.raw[k],hid=ilHidden(st,k);let txt='',cl=[];
+      if(hid==='typ'){txt=esc(String(raw).slice(0,st.typ.n))+'<i class="ilcar"></i>';cl.push('typ')}else if(!hid&&raw!==undefined){if(st.fx&&typeof raw==='string'&&raw[0]==='='){txt=esc(raw);cl.push('fxv')}else{const v=ilVal(S,k);txt=esc(ilShow(v,ilFmtOf(sp,S,k)));if(typeof v==='number')cl.push('n');if(v instanceof IErr)cl.push('er')}}
+      const hi=hlSrc.findIndex(x=>ilIn(k,x));if(hi>=0)cl.push('h'+(hi%4));if(k===selK)cl.push('sel');if(st.flash[k])cl.push('fl');if((r===0&&row1)||bold.has(k)||bold.has(String(r+1)))cl.push('b');if(typeof raw==='string'&&raw[0]==='='&&!hid)cl.push('f');
+      g+=`<td data-ilcell="${k}" class="${cl.join(' ')}">${txt}</td>`}g+='</tr>'}g+='</table>';
+  const barV=st.typ&&cur&&cur.cel===selK?String(S.raw[selK]).slice(0,st.typ.n):ilRawTxt(selRaw);
+  const cap=st.i===0?(sp.intro||(ps.length?'Toque em ▶ Passo a passo para ver a planilha sendo montada.':'Toque numa célula para ver a fórmula. Mude um número e veja tudo recalcular.')):(cur.fala||'');
+  let gr='';if(sp.grafico){try{const L=ilRng(S,sp.grafico.rotulos).rows.flat(),V=ilRng(S,sp.grafico.valores).rows.flat().map(v=>typeof v==='number'?v:0),mx=Math.max(...V.map(Math.abs),1),vk=sp.grafico.valores.split(':')[0],f=ilFmtOf(sp,S,vk);
+    gr=`<div class="ilchart">${sp.grafico.titulo?`<b>${esc(sp.grafico.titulo)}</b>`:''}<div class="ilcols">${V.map((v,i)=>`<div class="ilcol"><em>${esc(ilShow(v,f))}</em><i style="height:${Math.max(3,Math.abs(v)/mx*100)}%"></i><span>${esc(ilShow(L[i],''))}</span></div>`).join('')}</div></div>`}catch(e){}}
+  const n=ps.length,last=st.i>=n;
+  return `<div class="ilfb"><span class="ilnm">${selK||'—'}</span><span class="ilfxl">fx</span><input class="ilbar" data-ilbar="1" value="${esc(barV)}" placeholder="${selK?'Digite um valor ou uma fórmula e aperte Enter':'Toque numa célula'}" ${selK?'':'disabled'} aria-label="Barra de fórmulas"></div>
+   <div class="ilgw">${g}</div>${gr}
+   <div class="ilcap" aria-live="polite">${n&&st.i?`<small>Passo ${st.i} de ${n}</small>`:''}${esc(cap)}</div>
+   <div class="ilctl">${n?`<button data-ilact="prev" ${st.i?'':'disabled'} aria-label="Passo anterior">◀</button><button class="pri" data-ilact="${st.play?'pause':last?'restart':'play'}">${st.play?'❚❚ Pausar':last?'↺ Ver de novo':st.i?'▶ Continuar':'▶ Passo a passo'}</button><button data-ilact="next" ${last?'disabled':''} aria-label="Próximo passo">▶|</button>`:''}<button data-ilact="fx" class="${st.fx?'on':''}">${st.fx?'Ver resultados':'Ver fórmulas'}</button><button data-ilact="reset" title="Voltar a planilha ao original">Desfazer mudanças</button></div>
+   <p class="ilhint">✍️ Toque numa célula e mude o número ou a fórmula na barra <b>fx</b>: a planilha recalcula na hora.</p>`}
+function ilDraw(id){const el=document.querySelector(`.ilu[data-ilu="${id}"]`);if(!el){const st=ILS[id];if(st){clearTimeout(st.tm);st.play=0}return}
+  const a=document.activeElement,keep=a&&a.dataset&&a.dataset.ilbar&&el.contains(a);
+  if(!keep){el.innerHTML=ilInner(id);return}
+  const tmp=document.createElement('div');tmp.innerHTML=ilInner(id);for(const s of['.ilgw','.ilcap','.ilctl','.ilchart'])if(el.querySelector(s)&&tmp.querySelector(s))el.querySelector(s).replaceWith(tmp.querySelector(s));el.querySelector('.ilnm').textContent=tmp.querySelector('.ilnm').textContent}
+function ilGo(id,k){const st=ILS[id],ps=ilSteps(st);clearTimeout(st.tm);st.typ=null;st.sel='';st.i=Math.max(0,Math.min(ps.length,k));
+  const cur=st.i?ps[st.i-1]:null,f=cur&&cur.cel&&st.S.raw[cur.cel];
+  if(cur&&typeof f==='string'&&f[0]==='='){st.typ={n:1};const tick=()=>{if(!st.typ)return;st.typ.n++;if(st.typ.n>f.length){st.typ=null;st.flash={[cur.cel]:1};ilDraw(id);setTimeout(()=>{st.flash={};ilDraw(id)},900);ilAuto(id,cur);return}ilDraw(id);st.tm=setTimeout(tick,Math.max(28,Math.min(70,1400/f.length)))};ilDraw(id);st.tm=setTimeout(tick,350)}
+  else{ilDraw(id);ilAuto(id,cur)}}
+function ilAuto(id,cur){const st=ILS[id];if(!st.play)return;const ps=ilSteps(st);if(st.i>=ps.length){st.play=0;ilDraw(id);return}st.tm=setTimeout(()=>{if(st.play)ilGo(id,st.i+1)},Math.max(2200,((cur&&cur.fala)||'').length*55))}
+function ilReplay(el){el.querySelectorAll('[style*="--d"]').forEach(x=>{x.style.animation='none';void x.offsetWidth;x.style.animation=''})}
+document.addEventListener('click',e=>{const box=e.target.closest('.ilu');if(!box)return;const id=box.dataset.ilu,st=ILS[id];if(!st)return;
+  const b=e.target.closest('[data-ilact]'),c=e.target.closest('[data-ilcell]');
+  if(b){const a=b.dataset.ilact,n=ilSteps(st).length;
+    if(a==='replay'){ilReplay(box);return}
+    if(a==='play'){st.play=1;st.shown=0;ilGo(id,st.i>=n?1:st.i+1)}else if(a==='pause'){st.play=0;clearTimeout(st.tm);st.typ=null;ilDraw(id)}
+    else if(a==='restart'){st.play=1;st.shown=0;ilGo(id,1)}else if(a==='next'){st.play=0;st.shown=0;ilGo(id,st.i+1)}else if(a==='prev'){st.play=0;st.shown=0;ilGo(id,st.i-1)}
+    else if(a==='fx'){st.fx=!st.fx;ilDraw(id)}else if(a==='reset'){st.S=ilSheet(st.sp.celulas);st.sel='';ilDraw(id);toast&&toast('Planilha voltou ao original')}
+    if(window.iluHook)iluHook(id,a);return}
+  if(c){st.play=0;clearTimeout(st.tm);st.typ=null;if(st.shown<99&&st.i<ilSteps(st).length){st.shown=99}st.sel=c.dataset.ilcell;ilDraw(id);const inp=box.querySelector('.ilbar');if(inp&&matchMedia('(pointer:fine)').matches){inp.focus();inp.select()}}});
+document.addEventListener('keydown',e=>{const inp=e.target.closest&&e.target.closest('.ilbar');if(!inp)return;const box=inp.closest('.ilu'),st=ILS[box.dataset.ilu];if(!st||!st.sel)return;
+  if(e.key==='Escape'){inp.value=ilRawTxt(st.S.raw[st.sel]);inp.blur();return}
+  if(e.key!=='Enter')return;e.preventDefault();ilSet(box.dataset.ilu,st.sel,inp.value);inp.blur()});
+function ilSet(id,k,v){const st=ILS[id];if(!st||!st.S)return;const before={},keys=()=>Object.keys(st.S.raw);for(const x of keys())before[x]=ilShow(ilVal(st.S,x),'');
+  v=String(v).trim();if(v==='')delete st.S.raw[k];else st.S.raw[k]=v[0]==='='?v.replace(/("[^"]*")|[^"]+/g,(m,q)=>q?q:m.toUpperCase()):v;
+  st.S.memo={};st.S.af={};st.shown=99;st.flash={};for(const x of keys()){if(ilShow(ilVal(st.S,x),'')!==before[x])st.flash[x]=1}ilDraw(id);setTimeout(()=>{st.flash={};ilDraw(id)},1000);if(window.iluHook)iluHook(id,'set',{k,v})}
+/* biblioteca de ilustrações prontas (sem IA) */
+const ilSAC=()=>{const c={A1:'Valor emprestado',B1:12000,A2:'Juros ao mês',B2:'1%',A3:'Nº de parcelas',B3:6,A5:'Mês',B5:'Saldo inicial',C5:'Juros',D5:'Amortização',E5:'Parcela',F5:'Saldo final'};
+  for(let i=0;i<6;i++){const r=6+i;c['A'+r]=i+1;c['B'+r]=i?`=F${r-1}`:'=B1';c['C'+r]=`=B${r}*$B$2`;c['D'+r]='=$B$1/$B$3';c['E'+r]=`=C${r}+D${r}`;c['F'+r]=`=B${r}-D${r}`}
+  c.A13='Total pago no SAC';c.E13='=SOMA(E6:E11)';c.A14='Parcela fixa no Price';c.E14='=-PGTO(B2;B3;B1)';c.A15='Total pago no Price';c.E15='=E14*B3';
+  return{tipo:'planilha',titulo:'SAC × Price: R$ 12.000 em 6 meses',celulas:c,fmt:{'B6:F15':'moeda',B1:'moeda'},negrito:['5','A1','A2','A3','A13','A14','A15'],
+   intro:'Veja como cada parcela do SAC é montada. Depois mude o valor, a taxa ou o número de parcelas.',
+   passos:[{cel:'B6',fala:'No 1º mês, o saldo inicial é o valor emprestado.'},{cel:'D6',fala:'No SAC, a amortização é sempre igual: valor ÷ número de parcelas. O $ trava B1 e B3.'},{cel:'C6',fala:'Os juros do mês são a taxa sobre o saldo devedor: 1% de 12.000 = R$ 120.'},{cel:'E6',fala:'Parcela = juros + amortização.'},{cel:'F6',fala:'O saldo cai só pela amortização. As linhas de baixo repetem a mesma lógica.'},{cel:'E13',fala:'Somando as parcelas, vemos o total pago no SAC.'},{cel:'E14',fala:'No Price, a parcela é fixa. A função PGTO calcula; o sinal de menos deixa o valor positivo.'},{cel:'E15',fala:'Compare: no SAC você paga menos juros no total, mas a primeira parcela é maior.'}]}};
+const IL_PCT={tipo:'planilha',titulo:'Aumento e desconto de 10%',celulas:{A1:'Preço inicial',B1:100,A2:'Depois de +10%',B2:'=B1*(1+10%)',A3:'Depois de −10%',B3:'=B2*(1-10%)',A4:'Diferença',B4:'=B3-B1'},fmt:{B:'moeda'},negrito:['A1','A2','A3','A4'],
+  intro:'Pegadinha clássica: subir 10% e depois descer 10% volta ao preço inicial?',
+  passos:[{cel:'B2',fala:'Aumentar 10% é multiplicar por 1,10: 100 vira 110.'},{cel:'B3',fala:'Descontar 10% é multiplicar por 0,90. Mas agora são 10% de 110, não de 100.'},{cel:'B4',fala:'Resultado: R$ 99. Os dois 10% não se anulam. Mude o preço em B1 e veja.'}]};
+const IL_JUR={tipo:'planilha',titulo:'Juros simples × compostos',celulas:{A1:'Capital',B1:1000,A2:'Taxa ao mês',B2:'10%',A4:'Mês',B4:'Juros simples',C4:'Juros compostos',A5:0,A6:1,A7:2,A8:3,A9:4,B5:'=$B$1*(1+$B$2*A5)',B6:'=$B$1*(1+$B$2*A6)',B7:'=$B$1*(1+$B$2*A7)',B8:'=$B$1*(1+$B$2*A8)',B9:'=$B$1*(1+$B$2*A9)',C5:'=$B$1*(1+$B$2)^A5',C6:'=$B$1*(1+$B$2)^A6',C7:'=$B$1*(1+$B$2)^A7',C8:'=$B$1*(1+$B$2)^A8',C9:'=$B$1*(1+$B$2)^A9'},fmt:{B1:'moeda','B5:C9':'moeda'},negrito:['4','A1','A2'],
+  grafico:{rotulos:'A5:A9',valores:'C5:C9',titulo:'Montante com juros compostos, mês a mês'},
+  passos:[{cel:'B7',fala:'Juros simples: M = C · (1 + i · t). Os juros são sempre sobre os R$ 1.000 iniciais.'},{cel:'C7',fala:'Juros compostos: M = C · (1 + i)ᵗ. Os juros entram no capital e rendem juros também.'},{faixa:'B6 C6',fala:'No 1º mês os dois dão o mesmo valor.'},{faixa:'B9 C9',fala:'A partir do 2º mês, os compostos ficam maiores, e a diferença cresce.'}]};
+const IL_SOMA={tipo:'planilha',titulo:'Lista de compras',celulas:{A1:'Item',B1:'Qtd',C1:'Preço',D1:'Total',A2:'Arroz 5 kg',B2:2,C2:25.9,A3:'Feijão 1 kg',B3:3,C3:8.5,A4:'Café 500 g',B4:1,C4:18,D2:'=B2*C2',D3:'=B3*C3',D4:'=B4*C4',C5:'Total',D5:'=SOMA(D2:D4)'},fmt:{C:'moeda',D:'moeda'},negrito:['C5'],
+  intro:'Cada quadradinho é uma célula, chamada pela coluna e pela linha: A1, B2, C3…',
+  passos:[{faixa:'A1',fala:'A célula A1 fica na coluna A, linha 1. Na linha 1 vão os títulos.'},{cel:'D2',fala:'Toda fórmula começa com =. Aqui, =B2*C2 multiplica a quantidade pelo preço.'},{cel:'D3',fala:'Na linha 3, a mesma conta. No Excel, basta arrastar a fórmula para baixo.'},{cel:'D4',fala:'E na linha 4.'},{cel:'D5',fala:'=SOMA(D2:D4) soma tudo de D2 até D4. Os dois pontos querem dizer “até”.'}]};
+const IL_INFO={tipo:'planilha',titulo:'Pegadinha: dois pontos × ponto e vírgula',celulas:{A1:10,A2:20,A3:30,A4:40,C1:'Fórmula',D1:'Resultado',C2:'SOMA(A1:A4)',D2:'=SOMA(A1:A4)',C3:'SOMA(A1;A4)',D3:'=SOMA(A1;A4)',C4:'MÉDIA(A1:A4)',D4:'=MÉDIA(A1:A4)',C5:'MÁXIMO(A1:A4)',D5:'=MÁXIMO(A1:A4)'},
+  intro:'Questão clássica de concurso: qual a diferença entre : e ; nas funções?',
+  passos:[{cel:'D2',fala:'A1:A4 é um intervalo: de A1 ATÉ A4. Soma 10 + 20 + 30 + 40 = 100.'},{cel:'D3',fala:'A1;A4 são só duas células: A1 E A4. Soma 10 + 40 = 50.'},{cel:'D4',fala:'MÉDIA soma o intervalo e divide pela quantidade: 100 ÷ 4 = 25.'},{cel:'D5',fala:'MÁXIMO devolve o maior valor. No Calc do LibreOffice funciona do mesmo jeito.'}]};
+const IL_SE={tipo:'planilha',titulo:'Boletim com a função SE',celulas:{A1:'Aluno',B1:'Nota 1',C1:'Nota 2',D1:'Média',E1:'Situação',F1:'Bolsa?',A2:'Ana',B2:8,C2:9,A3:'Bruno',B3:6,C3:7,A4:'Carla',B4:9,C4:7,A5:'Davi',B5:4,C5:6},
+  intro:'A função SE testa uma condição e devolve uma coisa se for verdade e outra se for falso.',passos:[]};
+for(let r=2;r<=5;r++){IL_SE.celulas['D'+r]=`=MÉDIA(B${r}:C${r})`;IL_SE.celulas['E'+r]=`=SE(D${r}>=7;"Aprovado";"Recuperação")`;IL_SE.celulas['F'+r]=`=SE(E(B${r}>=8;C${r}>=8);"Sim";"Não")`}
+IL_SE.passos=[{cel:'D2',fala:'Primeiro, a média das duas notas.'},{cel:'E2',fala:'SE(teste; se verdadeiro; se falso). Se a média for 7 ou mais, “Aprovado”; senão, “Recuperação”. Texto vai entre aspas.'},{cel:'E3',fala:'Bruno tem média 6,5: o teste dá falso.'},{cel:'F2',fala:'Com E dentro do SE, as duas condições precisam ser verdadeiras: as duas notas 8 ou mais.'},{cel:'F4',fala:'Carla tirou 7 na nota 2: E dá falso. Com OU, bastaria uma. Mude as notas e teste!'}];
+const IL_CONT={tipo:'planilha',titulo:'Vendas por região',celulas:{A1:'Vendedor',B1:'Região',C1:'Valor',A2:'Lia',B2:'Norte',C2:1200,A3:'Rui',B3:'Sul',C3:800,A4:'Gil',B4:'Norte',C4:950,A5:'Teo',B5:'Sul',C5:1500,A6:'Iza',B6:'Norte',C6:700,E1:'Região',F1:'Vendas',G1:'Total',E2:'Norte',E3:'Sul',F2:'=CONT.SE(B2:B6;E2)',F3:'=CONT.SE(B2:B6;E3)',G2:'=SOMA.SE(B2:B6;E2;C2:C6)',G3:'=SOMA.SE(B2:B6;E3;C2:C6)',E5:'Acima de 1000',F5:'=CONT.SE(C2:C6;">1000")',E6:'Total geral',G6:'=SOMA(C2:C6)'},fmt:{C:'moeda',G:'moeda'},negrito:['E5','E6'],
+  passos:[{cel:'F2',fala:'CONT.SE(onde procurar; o que contar). Conta quantas vezes “Norte” aparece em B2:B6.'},{cel:'G2',fala:'SOMA.SE(onde procurar; critério; o que somar). Soma só os valores das linhas do Norte.'},{cel:'G3',fala:'O mesmo para o Sul.'},{cel:'F5',fala:'O critério pode ser uma comparação entre aspas: ">1000".'},{cel:'G6',fala:'Confira: Norte + Sul dá o total geral.'}]};
+const IL_PROCV={tipo:'planilha',titulo:'Buscar o produto pelo código',celulas:{A1:'Código',B1:'Produto',C1:'Preço',A2:101,B2:'Arroz',C2:25.9,A3:102,B3:'Feijão',C3:8.5,A4:103,B4:'Café',C4:18,A5:104,B5:'Açúcar',C5:4.99,E1:'Código',F1:'Produto',G1:'Preço',E2:103,F2:'=PROCV(E2;A2:C5;2;0)',G2:'=PROCV(E2;A2:C5;3;0)',E4:'Com PROCX',F4:'=PROCX(E2;A2:A5;B2:B5;"Não achei")'},fmt:{C:'moeda',G:'moeda'},negrito:['E4'],
+  passos:[{faixa:'E2',fala:'Em E2 está o código que queremos procurar.'},{cel:'F2',fala:'PROCV(o que procurar; a tabela; número da coluna; 0). O 0 (ou FALSO) pede o valor exato. A coluna 2 é a do produto.'},{cel:'G2',fala:'Mesma busca, mas devolvendo a coluna 3: o preço.'},{cel:'F4',fala:'PROCX é a versão nova: procura numa coluna e devolve de outra, e ainda aceita uma mensagem se não achar.'},{faixa:'E2',fala:'Agora é com você: troque o código em E2 por 101 ou 999 e aperte Enter.'}]};
+const IL_TXT={tipo:'planilha',titulo:'Juntar e cortar textos',celulas:{A1:'Nome',B1:'Sobrenome',C1:'Completo',D1:'Iniciais',E1:'Maiúsculas',A2:'maria',B2:'souza',A3:'joão',B3:'lima',C2:'=PRI.MAIÚSCULA(A2&" "&B2)',C3:'=PRI.MAIÚSCULA(A3&" "&B3)',D2:'=MAIÚSCULA(ESQUERDA(A2;1)&ESQUERDA(B2;1))',D3:'=MAIÚSCULA(ESQUERDA(A3;1)&ESQUERDA(B3;1))',E2:'=MAIÚSCULA(C2)',E3:'=MAIÚSCULA(C3)',A5:'Letras',C5:'=NÚM.CARACT(C2)'},negrito:['A5'],
+  passos:[{cel:'C2',fala:'O & junta textos. " " coloca um espaço no meio. PRI.MAIÚSCULA deixa a primeira letra de cada palavra maiúscula.'},{cel:'D2',fala:'ESQUERDA(texto; 1) pega a primeira letra. Juntamos as duas e passamos para maiúscula.'},{cel:'E2',fala:'MAIÚSCULA deixa tudo em letras grandes.'},{cel:'C5',fala:'NÚM.CARACT conta os caracteres, incluindo o espaço. Para datas, =HOJE() mostra a data de hoje.'}]};
+const IL_DIN={tipo:'planilha',titulo:'Resumo por categoria (o que a tabela dinâmica faz)',celulas:{A1:'Data',B1:'Categoria',C1:'Gasto',A2:'01/03',B2:'Mercado',C2:320,A3:'03/03',B3:'Transporte',C3:90,A4:'05/03',B4:'Mercado',C4:180,A5:'08/03',B5:'Lazer',C5:150,A6:'10/03',B6:'Transporte',C6:60,E1:'Categoria',F1:'Total',E2:'Mercado',E3:'Transporte',E4:'Lazer',F2:'=SOMA.SE(B2:B6;E2;C2:C6)',F3:'=SOMA.SE(B2:B6;E3;C2:C6)',F4:'=SOMA.SE(B2:B6;E4;C2:C6)',E5:'Total',F5:'=SOMA(F2:F4)'},fmt:{C:'moeda',F:'moeda'},negrito:['E5'],
+  grafico:{rotulos:'E2:E4',valores:'F2:F4',titulo:'Gasto por categoria'},
+  passos:[{faixa:'A1:C6',fala:'Os dados ficam numa lista simples, um gasto por linha, com títulos na linha 1.'},{cel:'F2',fala:'A tabela dinâmica agrupa por categoria e soma sozinha. Aqui mostramos a mesma conta com SOMA.SE.'},{cel:'F3',fala:'Transporte: 90 + 60.'},{cel:'F4',fala:'Lazer.'},{cel:'F5',fala:'No Excel: Inserir > Tabela Dinâmica, arraste Categoria para Linhas e Gasto para Valores.'}]};
+const IL_GRAF={tipo:'planilha',titulo:'Gastos do mês em gráfico',celulas:{A1:'Mês',B1:'Gastos',A2:'Jan',B2:1200,A3:'Fev',B3:950,A4:'Mar',B4:1430,A5:'Abr',B5:1100,A6:'Média',B6:'=MÉDIA(B2:B5)'},fmt:{B:'moeda'},negrito:['A6'],grafico:{rotulos:'A2:A5',valores:'B2:B5',titulo:'Gastos por mês'},
+  passos:[{faixa:'A1:B5',fala:'Selecione os dados com os títulos. Depois: Inserir > Gráficos > Colunas.'},{cel:'B6',fala:'A média ajuda a ver quais meses passaram do normal.'},{faixa:'B4',fala:'Agora mude o valor de março e veja a coluna do gráfico mudar na hora.'}]};
+const IL_FMT={tipo:'planilha',titulo:'Moeda e porcentagem',celulas:{A1:'Produto',B1:'Preço',C1:'Desconto',D1:'Preço final',A2:'Tênis',B2:250,C2:'10%',A3:'Mochila',B3:120,C3:'25%',A4:'Boné',B4:45,C4:'0%',D2:'=B2*(1-C2)',D3:'=B3*(1-C3)',D4:'=B4*(1-C4)'},fmt:{B:'moeda',D:'moeda',C:'pct'},
+  passos:[{faixa:'B2:B4',fala:'Formato Moeda: em Página Inicial > Número, escolha Moeda. O número continua o mesmo, só muda a aparência.'},{faixa:'C2:C4',fala:'Formato Porcentagem: 0,1 aparece como 10%. Para o Excel, 10% vale 0,1.'},{cel:'D2',fala:'Preço final = preço × (1 − desconto). Com 10%, paga 90%.'},{cel:'D3',fala:'Mude um desconto e veja o preço final mudar.'}]};
+const IL_ABS={tipo:'planilha',titulo:'Participação de cada vendedor',celulas:{A1:'Vendedor',B1:'Vendas',C1:'% do total',A2:'Ana',B2:5000,A3:'Beto',B3:3000,A4:'Caio',B4:2000,A5:'Total',B5:'=SOMA(B2:B4)',C2:'=B2/$B$5',C3:'=B3/$B$5',C4:'=B4/$B$5'},fmt:{B:'moeda',C:'pct'},negrito:['A5'],
+  passos:[{cel:'B5',fala:'Primeiro, o total de vendas.'},{cel:'C2',fala:'% = vendas ÷ total. O $ em $B$5 trava a célula: é a referência absoluta.'},{cel:'C3',fala:'Ao arrastar para baixo, B2 vira B3 (relativa), mas $B$5 continua igual (absoluta).'},{cel:'C4',fala:'Sem o $, a fórmula viraria B4/B7, uma célula vazia, e daria erro #DIV/0!. Teste: tire os $ de C4.'}]};
+const IL_EST={tipo:'planilha',titulo:'Média, mediana e moda',celulas:{A1:'Notas',A2:7,A3:5,A4:8,A5:8,A6:10,C1:'Medida',D1:'Valor',C2:'Média',C3:'Mediana',C4:'Moda',D2:'=MÉDIA(A2:A6)',D3:'=MED(A2:A6)',D4:'=MODO(A2:A6)'},
+  passos:[{cel:'D2',fala:'Média: soma tudo e divide pela quantidade. (7 + 5 + 8 + 8 + 10) ÷ 5 = 7,6.'},{cel:'D3',fala:'Mediana: põe em ordem (5, 7, 8, 8, 10) e pega o do meio: 8.'},{cel:'D4',fala:'Moda: o valor que mais se repete: 8. Troque o 10 por 50 e veja: a média muda muito, a mediana não.'}]};
+const IL_PROG={tipo:'planilha',titulo:'PA e PG lado a lado',celulas:{A1:'n',B1:'PA',C1:'PG',E1:'Razão da PA',F1:4,E2:'Razão da PG',F2:2,A2:1,A3:2,A4:3,A5:4,A6:5,A7:6,B2:3,C2:3},negrito:['E1','E2'],passos:[]};
+for(let r=3;r<=7;r++){IL_PROG.celulas['B'+r]=`=B${r-1}+$F$1`;IL_PROG.celulas['C'+r]=`=C${r-1}*$F$2`}
+IL_PROG.passos=[{cel:'B3',fala:'Na PA, cada termo é o anterior MAIS a razão: 3, 7, 11…'},{cel:'C3',fala:'Na PG, cada termo é o anterior VEZES a razão: 3, 6, 12…'},{cel:'B7',fala:'A PA cresce de forma constante: aₙ = a₁ + (n − 1)·r.'},{cel:'C7',fala:'A PG cresce cada vez mais rápido: aₙ = a₁ · qⁿ⁻¹. Mude as razões em F1 e F2.'}];
+const IL_TAXA={tipo:'planilha',titulo:'Taxa nominal × efetiva',celulas:{A1:'Taxa nominal ao ano',B1:'12%',A2:'Capitalização (vezes por ano)',B2:12,A3:'Taxa efetiva ao mês',B3:'=B1/B2',A4:'Taxa efetiva ao ano',B4:'=(1+B3)^B2-1'},fmt:{B3:'pct',B4:'pct'},negrito:['A1','A2','A3','A4'],
+  passos:[{cel:'B3',fala:'12% ao ano com capitalização mensal: divida por 12. A taxa efetiva é 1% ao mês.'},{cel:'B4',fala:'Mas 1% ao mês, com juros compostos, dá cerca de 12,68% ao ano: mais que os 12% anunciados.'}]};
+const IL_DESC={tipo:'planilha',titulo:'Desconto comercial × racional',celulas:{A1:'Valor nominal (N)',B1:10000,A2:'Taxa ao mês',B2:'2%',A3:'Meses antes',B3:3,A5:'Desconto comercial (por fora)',B5:'=B1*B2*B3',A6:'Valor pago',B6:'=B1-B5',A8:'Valor atual racional (por dentro)',B8:'=B1/(1+B2*B3)',A9:'Desconto racional',B9:'=B1-B8'},fmt:{B1:'moeda','B5:B9':'moeda'},negrito:['A5','A8'],
+  passos:[{cel:'B5',fala:'Por fora: D = N · i · t. A taxa incide sobre o valor nominal.'},{cel:'B6',fala:'O valor pago é N − D.'},{cel:'B8',fala:'Por dentro: A = N ÷ (1 + i · t). A taxa incide sobre o valor atual.'},{cel:'B9',fala:'Compare: o desconto comercial (R$ 600) é maior que o racional.'}]};
+const IL_SER={tipo:'planilha',titulo:'Depósitos mensais iguais',celulas:{A1:'Depósito por mês',B1:100,A2:'Taxa ao mês',B2:'10%',A3:'Meses',B3:3,A5:'Valor acumulado',B5:'=VF(B2;B3;-B1)',A6:'Total depositado',B6:'=B1*B3',A7:'Juros ganhos',B7:'=B5-B6'},fmt:{B1:'moeda','B5:B7':'moeda'},negrito:['A5'],
+  passos:[{cel:'B5',fala:'FV = PMT · [(1 + i)ⁿ − 1] ÷ i. No Excel, a função VF faz a conta. O depósito entra negativo porque sai do seu bolso.'},{cel:'B6',fala:'Você depositou R$ 300.'},{cel:'B7',fala:'O resto são juros. Mude o número de meses para 12 e veja.'}]};
+const IL_FUN={tipo:'planilha',titulo:'Tabela de valores de funções',celulas:{A1:'x',B1:'f(x) = 2x + 1',C1:'g(x) = x² − 4',A2:-2,A3:-1,A4:0,A5:1,A6:2,A7:3},negrito:[],passos:[]};
+for(let r=2;r<=7;r++){IL_FUN.celulas['B'+r]=`=2*A${r}+1`;IL_FUN.celulas['C'+r]=`=A${r}^2-4`}
+IL_FUN.passos=[{cel:'B2',fala:'Função do 1º grau: troque x pelo número. 2 · (−2) + 1 = −3.'},{cel:'B4',fala:'Quando x = 0, f(x) = 1: é onde a reta corta o eixo y (o coeficiente b).'},{cel:'C2',fala:'Função do 2º grau: (−2)² − 4 = 0. Achamos uma raiz.'},{cel:'C6',fala:'x = 2 também dá zero: as raízes são −2 e 2. Mude os valores de x.'}];
+const ILUS=[
+ {t:'Primeiros passos no Excel',kw:/c[ée]lula|primeir[oa]s? passos|lista de compras/i,ilu:IL_SOMA},
+ {t:'Formatação de planilhas',kw:/format|moeda/i,ilu:IL_FMT},
+ {t:'Fórmulas e operações',kw:/refer[êe]ncia|absolut|cifr[ãa]o|\$b\$|arrastar/i,ilu:IL_ABS},
+ {t:'Organizar dados',kw:/classific|filtr|ordenar/i,ilu:{tipo:'fluxo',titulo:'Classificar e filtrar dados',itens:['Clique em qualquer célula da sua lista (com títulos na primeira linha).','Para ordenar: Dados > Classificar. Escolha a coluna e a ordem (A a Z, ou do maior para o menor).','Para filtrar: Dados > Filtro. Aparecem setinhas nos títulos.','Clique na setinha da coluna e desmarque o que não quer ver.','Para mostrar tudo de novo: Dados > Limpar.']}},
+ {t:'Gráficos',kw:/gr[áa]fico/i,ilu:IL_GRAF},
+ {t:'Impressão e arquivos',kw:/imprim|impress|pdf/i,ilu:{tipo:'fluxo',titulo:'Imprimir uma planilha sem cortar',itens:['Selecione o que quer imprimir e vá em Layout da Página > Área de Impressão > Definir Área de Impressão.','Arquivo > Imprimir para ver a prévia.','Em Configurações, escolha Retrato ou Paisagem.','Em Dimensionamento, escolha “Ajustar Planilha em Uma Página”.','Para mandar por e-mail, salve como PDF: Arquivo > Salvar como > tipo PDF.']}},
+ {t:'Funções lógicas',kw:/fun[çc][ãa]o se\b|\bse\(|\bse\b.*(aprovad|condi)|\be\(|\bou\(/i,ilu:IL_SE},
+ {t:'Funções de contagem e soma',kw:/cont\.?se|soma\.?se|cont\.valores|cont\.n[úu]m|contar|somases/i,ilu:IL_CONT},
+ {t:'Funções de procura',kw:/procv|procx|proch|corresp|[íi]ndice/i,ilu:IL_PROCV},
+ {t:'Texto e datas',kw:/concaten|esquerda|direita|mai[úu]scula|arrumar|juntar texto/i,ilu:IL_TXT},
+ {t:'Tabelas e tabela dinâmica',kw:/din[âa]mica|pivot/i,ilu:IL_DIN},
+ {t:'Validação e proteção',kw:/valida|proteg|lista suspensa/i,ilu:{tipo:'fluxo',titulo:'Lista suspensa e proteção',itens:['Selecione as células onde a pessoa vai escolher.','Dados > Validação de Dados.','Em Permitir, escolha Lista. Em Fonte, digite as opções separadas por ; (ex.: Sim;Não).','Clique em OK: aparece uma setinha com as opções.','Para proteger: Revisão > Proteger Planilha, e defina uma senha se quiser.']}},
+ {t:'Excel ou Calc: fórmulas e funções',kw:/calc|dois pontos|ponto e v[íi]rgula|m[áa]ximo|m[íi]nimo/i,ilu:IL_INFO},
+ {t:'Estilos e sumário',kw:/sum[áa]rio|estilo/i,ilu:{tipo:'fluxo',titulo:'Sumário automático no Word',itens:['Selecione um título do texto.','Página Inicial > Estilos > Título 1. Para subtítulos, use Título 2.','Repita em todos os títulos.','Clique onde quer o sumário (geralmente depois da capa).','Referências > Sumário > escolha um modelo.','Mudou o texto? Clique no sumário e em Atualizar Sumário.']}},
+ {t:'Revisão e entrega',kw:/controlar altera|revis[ãa]o|coment[áa]rio/i,ilu:{tipo:'fluxo',titulo:'Revisar um documento com outra pessoa',itens:['Revisão > Controlar Alterações: tudo o que você mudar fica marcado.','Para comentar, selecione o trecho e clique em Novo Comentário.','Quem recebe vê as marcas e decide: Aceitar ou Rejeitar cada mudança.','No fim, Revisão > Verificar Ortografia e Gramática.','Entregue em PDF para ninguém mexer: Arquivo > Salvar como > PDF.']}},
+ {t:'Animações e transições',kw:/anima[çc]|transi[çc]/i,ilu:{tipo:'fluxo',titulo:'Animação × transição',itens:['Transição é o efeito ENTRE um slide e outro: guia Transições.','Animação é o efeito de um ELEMENTO dentro do slide: selecione o texto ou a imagem e use a guia Animações.','Use Entrada para o elemento aparecer, Ênfase para destacar e Saída para sumir.','No Painel de Animação você muda a ordem e o momento de cada efeito.','Menos é mais: um ou dois tipos de efeito na apresentação inteira.']}},
+ {t:'Porcentagem',kw:/porcent|aumento|desconto de/i,ilu:IL_PCT},
+ {t:'Razão, proporção e porcentagem',kw:/porcent|aumento/i,ilu:IL_PCT},
+ {t:'Estatística: média, moda e mediana',kw:/m[ée]dia|mediana|moda/i,ilu:IL_EST},
+ {t:'Progressões',kw:/progress|\bpa\b|\bpg\b/i,ilu:IL_PROG},
+ {t:'Funções do 1º e 2º grau',kw:/fun[çc][ãa]o (do )?(1|2|primeiro|segundo)|raiz|ra[íi]zes/i,ilu:IL_FUN},
+ {t:'Matemática financeira básica',kw:/juros/i,ilu:IL_JUR},
+ {t:'Porcentagem e juros simples',kw:/juros simples/i,ilu:IL_JUR},
+ {t:'Juros compostos',kw:/juros compostos/i,ilu:IL_JUR},
+ {t:'Taxas: nominal, efetiva e equivalentes',kw:/taxa (nominal|efetiva|equivalente)/i,ilu:IL_TAXA},
+ {t:'Descontos simples e compostos',kw:/desconto (comercial|racional|por fora|por dentro)/i,ilu:IL_DESC},
+ {t:'Séries de pagamentos (rendas)',kw:/s[ée]rie|renda|dep[óo]sitos? mensa/i,ilu:IL_SER},
+ {t:'Sistemas de amortização: Price e SAC',kw:/\bsac\b|price|amortiza/i,ilu:ilSAC()},
+ {t:'Inflação e taxa real',kw:/infla[çc]|taxa real|fisher/i,ilu:{tipo:'conta',titulo:'Calculando a taxa real',linhas:['(1 + aparente) = (1 + real) · (1 + inflação)','Rendimento 10,25% e inflação 5%','1 + real = 1,1025 ÷ 1,05','1 + real = 1,05','Taxa real = 5% (e não 5,25%)'],nota:'Subtrair 10,25 − 5 é só uma aproximação. A conta certa divide.'}},
+ {t:'Equivalência de capitais',kw:/equival[êe]ncia|data focal/i,ilu:{tipo:'conta',titulo:'Trazer um valor para hoje',linhas:['Dívida: R$ 1.210 daqui a 2 meses, juros de 10% ao mês','Valor hoje = 1.210 ÷ (1 + 0,10)²','Valor hoje = 1.210 ÷ 1,21','Valor hoje = R$ 1.000'],nota:'Para levar ao futuro, multiplique por (1 + i)ⁿ. Para trazer a hoje, divida.'}},
+ {t:'Razão, proporção e regra de três',kw:/regra de tr[êe]s|propor[çc]/i,ilu:{tipo:'conta',titulo:'Regra de três simples',linhas:['3 kg custam R$ 12. Quanto custam 5 kg?','3 kg — R$ 12','5 kg — x','3 · x = 5 · 12  (multiplica cruzado)','3x = 60','x = 60 ÷ 3 = R$ 20'],nota:'Antes, confira se as grandezas são diretamente proporcionais (mais quilos, mais dinheiro).'}},
+ {t:'Probabilidade',kw:/probabilidade|chance/i,ilu:{tipo:'conta',titulo:'Probabilidade num dado',linhas:['P = casos favoráveis ÷ casos possíveis','Sair número par num dado: {2, 4, 6}','Favoráveis: 3 · Possíveis: 6','P = 3 ÷ 6 = 1/2 = 50%']}},
+ {t:'Probabilidade e análise combinatória',kw:/probabilidade|chance|combina/i,ilu:{tipo:'conta',titulo:'Probabilidade num dado',linhas:['P = casos favoráveis ÷ casos possíveis','Sair número par num dado: {2, 4, 6}','Favoráveis: 3 · Possíveis: 6','P = 3 ÷ 6 = 1/2 = 50%']}},
+ {t:'Tabela-verdade',kw:/tabela.verdade|conectivo|condicional|bicondicional/i,ilu:{tipo:'tabela',titulo:'Tabela-verdade dos conectivos',colunas:['p','q','p ∧ q (e)','p ∨ q (ou)','p → q (se…então)','p ↔ q (se e só se)'],linhas:[['V','V','V','V','V','V'],['V','F','F','V','F','F'],['F','V','F','V','V','F'],['F','F','F','F','V','V']],nota:'Macete: o “se… então” só é falso em V → F (“Vera Fischer”).'}},
+ {t:'Proposições e conectivos lógicos',kw:/conectivo|proposi/i,ilu:{tipo:'tabela',titulo:'Tabela-verdade dos conectivos',colunas:['p','q','p ∧ q','p ∨ q','p → q','p ↔ q'],linhas:[['V','V','V','V','V','V'],['V','F','F','V','F','F'],['F','V','F','V','V','F'],['F','F','F','F','V','V']],nota:'∧ só é V com tudo V; ∨ só é F com tudo F; → só é F em V → F.'}},
+ {t:'Brasil Colônia',kw:/col[ôo]nia|capitania|cabral/i,ilu:{tipo:'linha_tempo',titulo:'Brasil Colônia',itens:[['1500','Chegada da esquadra de Cabral'],['1534','Capitanias hereditárias'],['1549','Governo-geral: Tomé de Sousa funda Salvador, a capital'],['Séc. XVII','Quilombo dos Palmares, destruído em 1694'],['1630–1654','Holandeses em Pernambuco'],['1789','Inconfidência Mineira'],['1798','Conjuração Baiana'],['1808','A família real portuguesa chega ao Brasil']]}},
+ {t:'Brasil Império',kw:/imp[ée]rio|independ[êe]ncia|d\. pedro|reg[êe]ncia/i,ilu:{tipo:'linha_tempo',titulo:'Brasil Império',itens:[['1822','Independência'],['1824','Primeira Constituição, com o Poder Moderador'],['1831','D. Pedro I abdica'],['1831–1840','Período Regencial e revoltas'],['1840','Golpe da Maioridade: D. Pedro II'],['1850','Lei Eusébio de Queirós: fim do tráfico de escravizados'],['1871','Lei do Ventre Livre'],['1885','Lei dos Sexagenários'],['1888','Lei Áurea'],['1889','Proclamação da República']]}},
+ {t:'República Velha e Era Vargas',kw:/vargas|rep[úu]blica velha|caf[ée] com leite|estado novo/i,ilu:{tipo:'linha_tempo',titulo:'República Velha e Era Vargas',itens:[['1889','Proclamação da República'],['1891','Primeira Constituição republicana'],['1894–1930','Política do café com leite'],['1930','Revolução de 1930: Vargas no poder'],['1932','Revolução Constitucionalista'],['1934','Nova Constituição, com voto feminino'],['1937','Estado Novo'],['1943','CLT'],['1945','Vargas é deposto'],['1951','Vargas volta, eleito']]}},
+ {t:'Ditadura militar e redemocratização',kw:/ditadura|ai-5|diretas|redemocratiza/i,ilu:{tipo:'linha_tempo',titulo:'Ditadura e redemocratização',itens:[['1964','Golpe militar'],['1968','AI-5'],['1968–1973','“Milagre econômico”'],['1979','Lei da Anistia'],['1984','Diretas Já'],['1985','Fim do regime militar: Sarney assume'],['1988','Constituição Cidadã'],['1989','Primeira eleição direta para presidente desde 1960']]}},
+ {t:'Guerras mundiais e Guerra Fria',kw:/guerra|muro de berlim|urss/i,ilu:{tipo:'linha_tempo',titulo:'Guerras mundiais e Guerra Fria',itens:[['1914–1918','Primeira Guerra Mundial'],['1917','Revolução Russa'],['1929','Crise de 1929'],['1939–1945','Segunda Guerra Mundial'],['1947','Doutrina Truman: começo da Guerra Fria'],['1961','Construção do Muro de Berlim'],['1962','Crise dos mísseis em Cuba'],['1989','Queda do Muro de Berlim'],['1991','Fim da União Soviética']]}},
+ {t:'Idade Moderna e revoluções',kw:/revolu[çc][ãa]o (francesa|industrial|gloriosa)|reforma protestante|moderna/i,ilu:{tipo:'linha_tempo',titulo:'Idade Moderna e revoluções',itens:[['1453','Queda de Constantinopla'],['1492','Colombo chega à América'],['1517','Reforma Protestante'],['1688','Revolução Gloriosa, na Inglaterra'],['Séc. XVIII','Revolução Industrial, na Inglaterra'],['1776','Independência dos EUA'],['1789','Revolução Francesa'],['1799','Napoleão chega ao poder']]}},
+ {t:'Interceptação telefônica (Lei 9.296/1996)',kw:/intercepta/i,ilu:{tipo:'fluxo',titulo:'Como funciona a interceptação',itens:['Delegado (na investigação) ou Ministério Público pede ao juiz.','O juiz decide em até 24 horas, por decisão fundamentada.','Só para crimes punidos com reclusão, com indícios de autoria, e se não houver outro meio de prova.','Prazo de 15 dias, renovável se for indispensável.','Tudo corre em segredo de justiça.']}},
+ {t:'Sistema interamericano de direitos humanos',kw:/interamerican|comiss[ãa]o|corte idh/i,ilu:{tipo:'fluxo',titulo:'Caminho de uma denúncia no sistema interamericano',itens:['A vítima esgota os recursos da Justiça do país (com exceções).','Em até 6 meses, envia petição à Comissão Interamericana (Washington).','A Comissão analisa e faz recomendações ao Estado.','Se o Estado não cumprir, a Comissão pode levar o caso à Corte (San José).','A Corte julga o Estado; a sentença é obrigatória.']}},
+ {t:'Mercado de câmbio',kw:/c[âa]mbio|d[óo]lar/i,ilu:{tipo:'planilha',titulo:'Quanto custa comprar dólar?',celulas:{A1:'Dólares que quero',B1:500,A2:'Cotação (R$ por US$)',B2:5.6,A3:'Tarifas e IOF (%)',B3:'3,5%',A5:'Custo em reais',B5:'=B1*B2*(1+B3)',A6:'VET (R$ por US$)',B6:'=B5/B1'},fmt:{B2:'d4',B5:'moeda',B6:'d4'},negrito:['A5','A6'],
+   intro:'Valores de exemplo. A cotação e as tarifas reais mudam todo dia.',passos:[{cel:'B5',fala:'O custo total soma a cotação com as tarifas e o imposto.'},{cel:'B6',fala:'O VET é o custo total dividido pelos dólares: é o número que você usa para comparar casas de câmbio.'}]}}
+];
+const iluFor=a=>{if(!a)return null;const x=ILUS.find(y=>y.t===a.t);return x?x.ilu:null};
+const iluKw=q=>{const x=ILUS.find(y=>y.kw.test(q||''));return x?x.ilu:null};
+
 /* ===== professor virtual ===== */
 let PF={msgs:[],aula:'',img:null,busy:false,ctl:null,mode:null,quiz:null},pfS=null,pfT=null,pfD=null,pfCaps=null;
 const GKEY='rota-gem';const gemKey=()=>{try{return localStorage.getItem(GKEY)||''}catch(e){return''}};
@@ -3967,7 +4374,20 @@ async function pfInit(){if(pfCaps)return pfCaps;pfCaps=(async()=>{if(window.clau
 const pfA=()=>AULAS.find(x=>x.id===PF.aula);
 function pfCtx(){const a=pfA(),lv=$('pfLv').value,top=$('pfTop').value.trim();
   let c=`Você é o Professor da Rota da Aprovação, um professor particular brasileiro, paciente e muito didático. O aluno estuda sozinho, pelo celular ou computador, para ${a?(a.g==='enem'?'o ENEM':a.g==='office'?'aprender Pacote Office':'concursos públicos'):'concursos, ENEM ou Pacote Office'}.
-Regras: responda em português do Brasil, com linguagem simples e frases curtas. Explique passo a passo, use exemplos do dia a dia brasileiro e, quando for útil, um macete para memorizar. Seja breve: no máximo cerca de 220 palavras, a não ser que o aluno peça mais. Quando fizer sentido, termine com UMA pergunta curta para checar se ele entendeu. Se o aluno responder uma pergunta sua, diga se acertou e explique o porquê com gentileza. Em leis, datas e números, só afirme o que tiver certeza; se não tiver, diga e recomende conferir a fonte oficial. Formato: texto simples; pode usar **negrito** e listas começando com "- ". Não use tabelas nem títulos com #. Não diga que é humano.
+Regras: responda em português do Brasil, com linguagem simples e frases curtas. Explique passo a passo, use exemplos do dia a dia brasileiro e, quando for útil, um macete para memorizar. Seja breve: no máximo cerca de 220 palavras, a não ser que o aluno peça mais. Quando fizer sentido, termine com UMA pergunta curta para checar se ele entendeu. Se o aluno responder uma pergunta sua, diga se acertou e explique o porquê com gentileza. Em leis, datas e números, só afirme o que tiver certeza; se não tiver, diga e recomende conferir a fonte oficial. Formato: texto simples; pode usar **negrito** e listas começando com "- ". Não use tabelas em markdown nem títulos com #. Não diga que é humano.
+ILUSTRAÇÃO: quando um exemplo visual ajudar (planilha de Excel, conta passo a passo, tabela, gráfico, linha do tempo, sequência de passos) ou quando o aluno pedir para mostrar ou ilustrar, termine a resposta com UM bloco exatamente assim:
+\`\`\`ilustra
+{JSON}
+\`\`\`
+Formatos do JSON (use só um):
+- planilha: {"tipo":"planilha","titulo":"...","intro":"...","celulas":{"A1":"Produto","B1":"Preço","A2":"Arroz","B2":25.9,"A3":"Feijão","B3":8.5,"A4":"Total","B4":"=SOMA(B2:B3)"},"fmt":{"B":"moeda"},"passos":[{"cel":"B4","fala":"frase curta explicando a fórmula"}],"grafico":{"rotulos":"A2:A3","valores":"B2:B3","titulo":"..."}}
+  Fórmulas em português do Brasil, separadas por ponto e vírgula: SOMA, MÉDIA, MÁXIMO, MÍNIMO, MED, MODO, CONT.SE, CONT.SES, SOMA.SE, SOMASES, CONT.VALORES, SE, E, OU, SEERRO, PROCV, PROCX, ÍNDICE, CORRESP, ARRED, CONCATENAR, &, MAIÚSCULA, ESQUERDA, DIREITA, NÚM.CARACT, PGTO, VF, VP. Números em JSON com ponto (25.9); porcentagem como texto ("10%"). fmt aceita "moeda", "pct", "int" por coluna ("B"), célula ("B4") ou faixa ("B2:B5"). "grafico" é opcional. Em "passos", siga a ordem de montagem; use "faixa":"A1:B3" para destacar células sem fórmula. No máximo 12 linhas e 7 colunas.
+- conta: {"tipo":"conta","titulo":"...","linhas":["J = C · i · t","J = 1000 · 0,02 · 3","J = 60"],"nota":"..."}
+- tabela: {"tipo":"tabela","titulo":"...","colunas":["..."],"linhas":[["...","..."]],"nota":"..."}
+- barras: {"tipo":"barras","titulo":"...","itens":[["rótulo",120]],"unidade":"%"}
+- linha_tempo: {"tipo":"linha_tempo","titulo":"...","itens":[["1822","Independência"]]}
+- fluxo: {"tipo":"fluxo","titulo":"...","itens":["passo 1","passo 2"]}
+O JSON precisa ser válido. No texto, não repita o conteúdo da ilustração: diga só “veja a ilustração abaixo” e explique o essencial. Para Excel, prefira sempre a planilha.
 Nível do aluno: ${lv}.`;
   if(a)c+=`\nAssunto escolhido: "${a.t}" (${a.s}). Material da aula do site para você se basear:\nResumo: ${a.r.join(' ').replace(/\*\*/g,'')}\nPontos-chave: ${a.k.join(' | ').replace(/\*\*/g,'')}\nExemplo: ${a.ex}\nPegadinha comum: ${a.pg}`;
   else if(top)c+=`\nAssunto escolhido pelo aluno: "${top}".`;
@@ -3983,8 +4403,12 @@ const tmatch=(w,set)=>set.some(x=>x===w||(w.length>4&&x.length>4&&x.slice(0,5)==
 function findAulas(q,lim=3){const qt=toks(q);if(!qt.length)return[];return AULAS.map(a=>{const tt=toks(a.t+' '+a.s),bt=toks([...a.r,...a.k,a.ex,a.pg].join(' '));let s=0;for(const w of qt){if(tmatch(w,tt))s+=3;else if(tmatch(w,bt))s+=1}return{a,s}}).filter(x=>x.s>0).sort((x,y)=>y.s-x.s).slice(0,lim)}
 function bestUnits(a,q,n=3){const qt=toks(q),units=[...a.r.flatMap(p=>p.split(/(?<=[.!?])\s+/)),...a.k,a.ex,'Atenção: '+a.pg],ut=units.map(u=>toks(u)),df=qt.map(w=>ut.filter(t=>tmatch(w,t)).length||1);return units.map((u,i)=>({u,s:qt.reduce((s,w,j)=>s+(tmatch(w,ut[i])?1/df[j]:0),0)})).filter(x=>x.s>0).sort((x,y)=>y.s-x.s).slice(0,n).map(x=>x.u)}
 function offTopic(){let a=pfA();if(!a){const t=$('pfTop').value.trim();if(t){const f=findAulas(t,1)[0];if(f){a=f.a;PF.aula=a.id;renderProfessor()}}}return a}
-function offReply(kind,text){const a=offTopic();const L=a?`\n\n📖 Aula completa: **${a.t}**`:'';
+function offReply(kind,text){const r=offReply0(kind,text),a=pfA();if(!r.ilu&&r.opts===undefined){const il=(kind==='ilu'||kind==='ex'||kind==='zero')&&iluFor(AULAS.find(x=>x.id===r.aula)||a)||(kind==='free'||kind==='ilu')&&iluKw(text);if(il)r.ilu=il}
+  if(kind==='ilu'){if(r.ilu)r.content=`Veja **${esc(r.ilu.titulo||'o exemplo')}** na prática. ${r.ilu.tipo==='planilha'?'Toque em ▶ Passo a passo para ver a planilha sendo montada. Depois mude os números ou as fórmulas e veja tudo recalcular.':'Toque em ▶ Mostrar de novo para rever.'}`;else r.content='Ainda não tenho uma ilustração pronta para esse assunto. Uma IA grátis desenha uma para você: use os botões abaixo, ou ligue o Gemini no painel ao lado.'}
+  return r}
+function offReply0(kind,text){const a=offTopic();const L=a?`\n\n📖 Aula completa: **${a.t}**`:'';
   if(!a&&kind!=='free')return{content:'Ainda não tenho aula sobre esse assunto. Escolha uma aula da lista ao lado ou use uma IA grátis com os botões abaixo.',ext:text};
+  if(kind==='ilu')return{content:'',aula:a.id,ext:text};
   if(kind==='zero')return{content:`**${a.t}**, do zero:\n${a.r.join('\n')}\n\nPasso a passo:\n${a.k.map(k=>'- '+k).join('\n')}\n\nQuer um exemplo ou prefere que eu te faça perguntas?`,aula:a.id,ext:text};
   if(kind==='ex')return{content:`Exemplo de **${a.t}**:\n${a.ex}\n\nAgora tente pensar num exemplo parecido da sua vida. Quer que eu te faça uma pergunta para treinar?`,aula:a.id,ext:text};
   if(kind==='res')return{content:`Resumo de **${a.t}**:\n${a.k.slice(0,5).map(k=>'- '+k).join('\n')}`,aula:a.id,ext:text};
@@ -4007,10 +4431,10 @@ async function gemPick(key){if(gemModels)return gemModels;const r=await fetch('h
   const ok=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')&&/gemini/.test(m.name)&&/flash/.test(m.name)&&!/image|tts|audio|live|thinking|embed|preview-tts/.test(m.name)).map(m=>m.name);
   const pick=re=>ok.find(n=>re.test(n));gemModels=[pick(/gemini-flash-latest$/)||pick(/flash(?!-lite)/),pick(/flash-lite-latest$/)||pick(/flash-lite/)].filter(Boolean);if(!gemModels.length)throw{code:'nomodel'};return gemModels}
 const b64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(f)});
-async function gemAsk(hist,onText,signal){const key=gemKey(),ms=await gemPick(key);
+async function gemAsk(hist,onText,signal,sys,img){if(img===undefined)img=PF.img;const key=gemKey(),ms=await gemPick(key);
   const contents=hist.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]}));
-  if(PF.img){const last=contents[contents.length-1];last.parts.push({inline_data:{mime_type:PF.img.type||'image/jpeg',data:await b64(PF.img)}})}
-  const body=JSON.stringify({systemInstruction:{parts:[{text:pfCtx()}]},contents,generationConfig:{temperature:.6,maxOutputTokens:900}});
+  if(img){const last=contents[contents.length-1];last.parts.push({inline_data:{mime_type:img.type||'image/jpeg',data:await b64(img)}})}
+  const body=JSON.stringify({systemInstruction:{parts:[{text:sys||pfCtx()}]},contents,generationConfig:{temperature:.6,maxOutputTokens:2200}});
   for(let mi=0;mi<ms.length;mi++){const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/${ms[mi]}:streamGenerateContent?alt=sse`,{method:'POST',signal,headers:{'Content-Type':'application/json','x-goog-api-key':key},body});
     if(r.status===429&&mi<ms.length-1)continue;if(!r.ok)throw{code:r.status};
     const rd=r.body.getReader(),dec=new TextDecoder();let buf='',acc='';
@@ -4019,7 +4443,7 @@ async function gemAsk(hist,onText,signal){const key=gemKey(),ms=await gemPick(ke
   throw{code:429}}
 /* conversa */
 function pfRender(){const box=$('pfChat');if(!box)return;$('pfOff').style.display=PF.mode==='offline'&&!PF.msgs.length?'':'none';
-  box.innerHTML=PF.msgs.length?PF.msgs.map((m,i)=>`<div class="pfm ${m.role}">${m.role==='assistant'?'<span class="pfav">🎓</span>':''}<div class="pfb">${m.role==='assistant'?(m.content?pfMd(m.content):'<span class="pfdots"><i></i><i></i><i></i></span>'):`<p>${esc(m.show||m.content)}</p>`}
+  box.innerHTML=PF.msgs.length?PF.msgs.map((m,i)=>`<div class="pfm ${m.role}">${m.role==='assistant'?'<span class="pfav">🎓</span>':''}<div class="pfb">${m.role==='assistant'?(()=>{if(!m.k)m.k=++ilSeq;const sp=ilSplit(m.content),il=m.ilu||sp.spec;return (sp.text?pfMd(sp.text):m.content&&!sp.partial?'':(il?'':'<span class="pfdots"><i></i><i></i><i></i></span>'))+(il?ilHTML(il,'pf'+m.k):sp.partial?'<div class="ilwait">✏️ Desenhando a ilustração…</div>':'')})():`<p>${esc(m.show||m.content)}</p>`}
    ${m.opts&&i===PF.msgs.length-1?`<div class="pfopts">${m.opts.map((o,j)=>`<button data-pfopt="${j}">${o}</button>`).join('')}</div>`:''}
    ${m.aula?`<a class="pfal" href="#aula-${m.aula}">📖 Abrir a aula</a>`:''}
    ${m.ext?extBtns(m.ext):''}
@@ -4053,8 +4477,8 @@ $('professor').addEventListener('click',async e=>{const b=e.target.closest('butt
   else if(d.pfimgx){PF.img=null;$('pfImg').value='';$('pfImgN').textContent=''}
   else if(b.id==='pfNew'){if(PF.ctl)PF.ctl.abort();PF.msgs=[];PF.quiz=null;pfRender()}
   else if(d.pfcp!==undefined){navigator.clipboard&&navigator.clipboard.writeText(extPrompt(d.pfcp)).then(()=>toast('Pergunta copiada: cole na IA que preferir'))}
-  else if(d.pfcopy){navigator.clipboard&&navigator.clipboard.writeText(PF.msgs[+d.pfcopy].content).then(()=>toast('Resposta copiada'))}
-  else if(d.pfsay){const t=PF.msgs[+d.pfsay].content.replace(/\*\*/g,'').slice(0,2000);if(pfT){pfT.speak(t,{language:'pt-BR'}).catch(()=>{})}else if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';speechSynthesis.cancel();speechSynthesis.speak(u)}}
+  else if(d.pfcopy){navigator.clipboard&&navigator.clipboard.writeText(ilSplit(PF.msgs[+d.pfcopy].content).text).then(()=>toast('Resposta copiada'))}
+  else if(d.pfsay){const t=ilSplit(PF.msgs[+d.pfsay].content).text.replace(/\*\*/g,'').slice(0,2000);if(pfT){pfT.speak(t,{language:'pt-BR'}).catch(()=>{})}else if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';speechSynthesis.cancel();speechSynthesis.speak(u)}}
   else if(b.id==='pfGemSave'){const k=$('pfGemK').value.trim();if(k.length<20){toast('Cole a chave inteira');return}b.disabled=true;b.textContent='Testando…';gemModels=null;
     try{await gemPick(k);localStorage.setItem(GKEY,k);$('pfGemK').value='';pfCaps=null;await pfInit();pfModeUI();toast('IA do Gemini ligada!')}catch(err){toast(err&&err.code===400||err&&err.code===403?'Chave não aceita. Confira e tente de novo.':'Não consegui testar a chave agora. Verifique a internet.')}b.disabled=false;b.textContent='Ligar'}
   else if(b.id==='pfGemDel'){localStorage.removeItem(GKEY);gemModels=null;pfCaps=null;await pfInit();pfModeUI();toast('Chave apagada deste aparelho')}
@@ -4063,6 +4487,178 @@ $('professor').addEventListener('click',async e=>{const b=e.target.closest('butt
     pfRec.onresult=ev=>{$('pfIn').value=(base+' '+[...ev.results].map(r=>r[0].transcript).join(' ')).trim()};pfRec.onend=()=>{pfRec=null;b.classList.remove('on');b.textContent='🎤'};b.classList.add('on');b.textContent='■';pfRec.start()}});
 $('pfIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('pfSend').click()}});
 
+
+/* ===== sala ao vivo do grupo (conexão direta entre os aparelhos) ===== */
+const LV={st:'idle',code:'',host:false,ws:null,pid:'',peers:{},pc:null,dc:null,myId:'',members:[],msgs:[],seq:0,quiz:null,aula:'',topic:'',busy:false,q:[],err:'',pre:'',qc:[]};
+const LVSIG='wss://0.peerjs.com:443/peerjs?key=peerjs',LVSITE='https://asbiner006.github.io/rota-da-aprovacao/';
+const LVICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},{urls:'stun:stun.cloudflare.com:3478'}]};
+const lvCode=()=>Array.from({length:6},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.random()*32|0]).join('');
+const lvRand=()=>Math.random().toString(36).slice(2,10);
+const lvPid=c=>'rotaaprov-'+c.toLowerCase();
+const lvName=()=>((S.me&&S.me.n)||'').trim().slice(0,30)||'Estudante';
+const lvLink=c=>{let b=location.href.split('#')[0];if(!/^https?:/.test(b)||/claude\.ai|claudeusercontent/.test(b))b=LVSITE;return b+'#grupo-'+c};
+function lvSig(id){return new Promise((res,rej)=>{let ws;try{ws=new WebSocket(`${LVSIG}&id=${id}&token=${lvRand()}&version=1.5.4`)}catch(e){rej('blocked');return}
+  let ok=0;const to=setTimeout(()=>{if(!ok){rej('timeout');try{ws.close()}catch(e){}}},12000);
+  ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}
+    if(m.type==='OPEN'){ok=1;clearTimeout(to);ws.hb=setInterval(()=>{if(ws.readyState===1)ws.send('{"type":"HEARTBEAT"}')},5000);res(ws)}
+    else if(!ok&&(m.type==='ID-TAKEN'||m.type==='ERROR')){clearTimeout(to);rej(m.type==='ID-TAKEN'?'taken':'error')}else if(ok)lvSigMsg(m)};
+  ws.onerror=()=>{if(!ok){clearTimeout(to);rej('error')}};
+  ws.onclose=()=>{clearInterval(ws.hb);if(!ok){clearTimeout(to);rej('error')}else if(LV.ws===ws)lvSigLost()}})}
+const lvSend=(type,dst,payload)=>{if(LV.ws&&LV.ws.readyState===1)LV.ws.send(JSON.stringify({type,src:LV.pid,dst,payload}))};
+function lvSigLost(){LV.ws=null;if(!LV.host||LV.st!=='on')return;clearTimeout(LV.rt);LV.rt=setTimeout(async()=>{if(LV.st!=='on'||LV.ws)return;try{LV.ws=await lvSig(LV.pid)}catch(e){lvSigLost()}},5000)}
+const lvAddC=(pc,q,c)=>{if(!c)return;if(pc.remoteDescription)pc.addIceCandidate(c).catch(()=>{});else q.push(c)};
+const lvFlush=(pc,q)=>{while(q.length)pc.addIceCandidate(q.shift()).catch(()=>{})};
+function lvSigMsg(m){const p=m.payload||{};if(!p.lv&&m.type!=='EXPIRE')return;
+  if(LV.host){if(m.type==='OFFER')lvHostOffer(m.src,p).catch(()=>lvDrop(p.cid));else if(m.type==='CANDIDATE'){const x=LV.peers[p.cid];if(x)lvAddC(x.pc,x.qc,p.c)}return}
+  if(m.type==='ANSWER'&&LV.pc){if(p.full){lvFail('full');return}LV.pc.setRemoteDescription(p.sdp).then(()=>lvFlush(LV.pc,LV.qc)).catch(()=>lvFail('noconn'))}
+  else if(m.type==='CANDIDATE'&&LV.pc)lvAddC(LV.pc,LV.qc,p.c);
+  else if(m.type==='EXPIRE'&&LV.st==='joining')lvFail('nohost')}
+async function lvHostOffer(src,p){const cid=String(p.cid||'').slice(0,12);if(!cid||LV.peers[cid])return;
+  if(Object.keys(LV.peers).length>=11){lvSend('ANSWER',src,{lv:1,cid,full:1});return}
+  const pc=new RTCPeerConnection(LVICE),P={pc,src,dc:null,n:'',qc:[],last:0};LV.peers[cid]=P;
+  pc.onicecandidate=e=>{if(e.candidate)lvSend('CANDIDATE',src,{lv:1,cid,c:e.candidate.toJSON()})};
+  pc.ondatachannel=e=>{const dc=e.channel;P.dc=dc;dc.onmessage=ev=>lvHostRecv(cid,ev.data);dc.onclose=()=>lvDrop(cid)};
+  pc.onconnectionstatechange=()=>{if(['failed','closed'].includes(pc.connectionState))lvDrop(cid)};
+  setTimeout(()=>{if(LV.peers[cid]&&!LV.peers[cid].n)lvDrop(cid)},30000);
+  await pc.setRemoteDescription(p.sdp);lvFlush(pc,P.qc);const a=await pc.createAnswer();await pc.setLocalDescription(a);lvSend('ANSWER',src,{lv:1,cid,sdp:pc.localDescription.toJSON()})}
+function lvDrop(cid){const P=LV.peers[cid];if(!P)return;delete LV.peers[cid];try{P.pc.close()}catch(e){}
+  if(P.n){LV.members=LV.members.filter(x=>x.id!==cid);lvPost({who:'sys',txt:`${P.n} saiu da sala.`});if(LV.quiz)lvQuizCheck();lvBroadcast();lvRender()}}
+const lvPub=()=>{const z=LV.quiz;const a=AULAS.find(x=>x.id===LV.aula);return{code:LV.code,members:LV.members,msgs:LV.msgs,aula:LV.aula,aulaT:a?a.t:'',aulaS:a?a.s:'',topic:LV.topic,busy:LV.busy,
+  quiz:z?{i:z.i,n:z.items.length,p:z.end?'':z.items[z.i].p,o:z.end?[]:z.items[z.i].o,from:z.end?'':z.items[z.i].from,c:z.rev?z.items[z.i].c:null,ex:z.rev?z.items[z.i].ex:'',ans:z.ans,rev:z.rev,score:z.score,end:!!z.end}:null}};
+let lvBT=null;
+function lvBroadcast(){if(!LV.host)return;const s=JSON.stringify({t:'state',st:lvPub()});for(const k in LV.peers){const d=LV.peers[k].dc;if(d&&d.readyState==='open'&&LV.peers[k].n)try{d.send(s)}catch(e){}}}
+const lvSoon=()=>{if(lvBT)return;lvBT=setTimeout(()=>{lvBT=null;lvBroadcast();lvRender()},500)};
+function lvPost(m){m.id=++LV.seq;m.at=Date.now();LV.msgs.push(m);if(LV.msgs.length>60)LV.msgs.splice(0,LV.msgs.length-60);return m}
+function lvHostRecv(cid,raw){let m;try{m=JSON.parse(raw)}catch(e){return}const P=LV.peers[cid];if(!P||!m||typeof m!=='object')return;
+  const nm=s=>String(s||'').replace(/\s+/g,' ').trim().slice(0,30)||'Colega',now=Date.now();
+  if(m.t==='hello'){const first=!P.n;P.n=nm(m.n);LV.members=LV.members.filter(x=>x.id!==cid);LV.members.push({id:cid,n:P.n});if(first)lvPost({who:'sys',txt:`${P.n} entrou na sala.`});try{P.dc.send(JSON.stringify({t:'you',id:cid}))}catch(e){}}
+  else if(!P.n)return;
+  else if(m.t==='chat'||m.t==='ask'){if(now-P.last<700)return;P.last=now;const txt=String(m.txt||'').trim().slice(0,600);if(!txt)return;if(m.t==='chat')lvPost({who:cid,n:P.n,txt});else lvAsk(txt,cid,P.n,String(m.k||'free').slice(0,8))}
+  else if(m.t==='ans')lvQuizAns(cid,m.qi,m.o);
+  lvBroadcast();lvRender()}
+function lvGuestRecv(raw){let m;try{m=JSON.parse(raw)}catch(e){return}if(!m)return;
+  if(m.t==='you')LV.myId=String(m.id);
+  else if(m.t==='state'&&m.st){const s=m.st,S_=x=>String(x??''),num=x=>+x||0,obj=o=>{const r={};if(o&&typeof o==='object')for(const k in o)r[S_(k).slice(0,12)]=num(o[k]);return r};
+    LV.members=(Array.isArray(s.members)?s.members:[]).slice(0,12).map(x=>({id:S_(x&&x.id).slice(0,12),n:S_(x&&x.n).slice(0,30),host:!!(x&&x.host)}));
+    LV.msgs=(Array.isArray(s.msgs)?s.msgs:[]).slice(-60).map(x=>({id:num(x&&x.id),who:S_(x&&x.who).slice(0,12),n:S_(x&&x.n).slice(0,30),txt:S_(x&&x.txt).slice(0,5000),ask:!!(x&&x.ask),live:!!(x&&x.live),draw:!!(x&&x.draw),ilu:x&&x.ilu&&typeof x.ilu==='object'?x.ilu:null,aula:S_(x&&x.aula).slice(0,120)}));
+    LV.aula=AULAS.some(a=>a.id===s.aula)?s.aula:'';LV.topic=S_(s.topic).slice(0,80);LV.busy=!!s.busy;const q=s.quiz;
+    LV.quiz=q&&typeof q==='object'?{i:num(q.i),n:num(q.n),p:S_(q.p).slice(0,400),o:(Array.isArray(q.o)?q.o:[]).slice(0,5).map(x=>S_(x).slice(0,300)),from:S_(q.from).slice(0,120),c:q.c===null||q.c===undefined?null:num(q.c),ex:S_(q.ex).slice(0,500),ans:obj(q.ans),rev:!!q.rev,score:obj(q.score),end:!!q.end}:null}
+  else if(m.t==='end'){LV.st='ended';LV.err='Quem criou a sala encerrou o encontro.';lvCleanup()}
+  lvRender()}
+function lvFail(e){const t={blocked:'Este navegador bloqueou a conexão.',timeout:'Não consegui falar com o serviço de conexão. Confira a internet e tente de novo.',error:'Não consegui abrir a conexão daqui.',nohost:'Não achei essa sala. Confira o código e se quem criou está com a página aberta.',noconn:'Achei a sala, mas a rede não deixou os aparelhos se conectarem. Tente outra rede (Wi-Fi ou dados móveis).',full:'A sala está cheia (máximo de 12 pessoas).'}[e]||'Não consegui conectar.';
+  LV.err=t+(/claude\.ai|claudeusercontent/.test(location.href)&&(e==='error'||e==='blocked'||e==='timeout')?` Nesta versão de visualização a conexão pode ser bloqueada: abra o site em ${LVSITE}`:'');LV.st='ended';lvCleanup();lvRender()}
+function lvCleanup(keepMsgs){clearTimeout(LV.jto);clearTimeout(LV.rt);for(const k in LV.peers){try{LV.peers[k].pc.close()}catch(e){}}LV.peers={};try{LV.pc&&LV.pc.close()}catch(e){}LV.pc=null;LV.dc=null;const w=LV.ws;LV.ws=null;try{w&&w.close()}catch(e){}LV.q=[];LV.busy=false}
+async function lvCreate(){if(!window.RTCPeerConnection){LV.err='Este navegador não aceita conexão direta. Use o Chrome, o Edge ou o Safari atualizados.';LV.st='ended';lvRender();return}
+  LV.st='creating';lvRender();let ok=0;
+  for(let i=0;i<4&&!ok;i++){const c=lvCode();try{LV.pid=lvPid(c);LV.ws=await lvSig(LV.pid);LV.code=c;ok=1}catch(e){if(e!=='taken'){lvFail(e);return}}}
+  if(!ok){lvFail('error');return}
+  Object.assign(LV,{host:true,st:'on',myId:'h',members:[{id:'h',n:lvName(),host:1}],msgs:[],seq:0,quiz:null,aula:PF.aula||'',topic:'',busy:false,q:[],err:''});
+  lvPost({who:'sys',txt:`Sala ${LV.code} criada. Mande o link ou o código para o grupo.`});lvRender()}
+async function lvJoin(code){code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==6){toast('O código da sala tem 6 letras e números');return}
+  if(!window.RTCPeerConnection){LV.err='Este navegador não aceita conexão direta. Use o Chrome, o Edge ou o Safari atualizados.';LV.st='ended';lvRender();return}
+  Object.assign(LV,{st:'joining',code,host:false,cid:lvRand(),members:[],msgs:[],quiz:null,err:'',qc:[],myId:''});LV.pid=lvPid(code)+'-'+LV.cid;lvRender();
+  try{LV.ws=await lvSig(LV.pid)}catch(e){lvFail(e);return}
+  const pc=new RTCPeerConnection(LVICE);LV.pc=pc;const dc=pc.createDataChannel('rota',{ordered:true});LV.dc=dc;const hp=lvPid(code);
+  pc.onicecandidate=e=>{if(e.candidate)lvSend('CANDIDATE',hp,{lv:1,cid:LV.cid,c:e.candidate.toJSON()})};
+  pc.onconnectionstatechange=()=>{if(pc.connectionState==='failed'&&LV.st==='joining')lvFail('noconn')};
+  dc.onopen=()=>{clearTimeout(LV.jto);LV.st='on';dc.send(JSON.stringify({t:'hello',n:lvName()}));const w=LV.ws;LV.ws=null;setTimeout(()=>{try{w&&w.close()}catch(e){}},4000);lvRender()};
+  dc.onmessage=e=>lvGuestRecv(e.data);
+  dc.onclose=()=>{if(LV.st==='on'){LV.st='ended';LV.err='A conexão com quem criou a sala caiu. Ela pode ter fechado a página.';lvCleanup();lvRender()}};
+  const of=await pc.createOffer();await pc.setLocalDescription(of);lvSend('OFFER',hp,{lv:1,cid:LV.cid,sdp:pc.localDescription.toJSON()});
+  LV.jto=setTimeout(()=>{if(LV.st==='joining')lvFail(pc.remoteDescription?'noconn':'nohost')},20000)}
+function lvLeave(){if(LV.host){const s=JSON.stringify({t:'end'});for(const k in LV.peers){try{LV.peers[k].dc&&LV.peers[k].dc.send(s)}catch(e){}}}
+  LV.st='idle';LV.err='';setTimeout(()=>{lvCleanup();lvRender()},LV.host?250:0);lvRender()}
+addEventListener('pagehide',()=>{if(LV.host&&LV.st==='on'){const s=JSON.stringify({t:'end'});for(const k in LV.peers){try{LV.peers[k].dc.send(s)}catch(e){}}}});
+/* falar com o grupo e com o professor */
+function lvSay(txt,ask,k){txt=String(txt||'').trim().slice(0,600);if(!txt||LV.st!=='on')return;
+  if(LV.host){if(ask)lvAsk(txt,'h',lvName(),k||'free');else lvPost({who:'h',n:lvName(),txt});lvBroadcast();lvRender()}
+  else if(LV.dc&&LV.dc.readyState==='open')LV.dc.send(JSON.stringify({t:ask?'ask':'chat',txt,k}))}
+function lvAsk(txt,who,n,k){lvPost({who,n,txt,ask:1});if(LV.q.length>=5){lvPost({who:'sys',txt:'O professor está com muitas perguntas na fila. Espere ele responder.'});return}LV.q.push({txt,k});lvPump()}
+async function lvPump(){if(LV.busy||!LV.q.length)return;LV.busy=true;const it=LV.q.shift(),ans=lvPost({who:'prof',txt:'',live:1});lvBroadcast();lvRender();
+  let r;try{r=await lvProf(it.txt,it.k,t=>{const sp=ilSplit(t);ans.txt=sp.text;ans.draw=sp.partial?1:0;lvSoon()})}catch(e){r={content:'O professor não conseguiu responder agora. Tente de novo.'}}
+  ans.txt=r.content||'…';if(r.ilu)ans.ilu=r.ilu;if(r.aula)ans.aula=r.aula;delete ans.live;delete ans.draw;LV.busy=false;lvBroadcast();lvRender();lvPump()}
+async function lvProf(text,kind,onText){const mode=await pfInit();const top=$('pfTop'),sv=[PF.aula,top.value,PF.quiz,PF.img];
+  PF.aula=LV.aula||'';top.value=LV.aula?'':(LV.topic||'');PF.quiz=null;PF.img=null;let sys,r;
+  try{if(mode==='offline')r=offReply(kind==='quiz'?'free':(kind||'free'),text);else sys=pfCtx()+'\nVocê está numa sala de estudo em GRUPO, ao vivo: várias pessoas leem a sua resposta. Cada pergunta vem com o nome de quem perguntou; chame a pessoa pelo nome.'}
+  finally{PF.aula=sv[0];top.value=sv[1];PF.quiz=sv[2];PF.img=sv[3]}
+  if(r)return{content:r.content,ilu:r.ilu||null,aula:r.aula};
+  const hist=LV.msgs.filter(m=>(m.ask||m.who==='prof')&&m.txt&&!m.live).slice(-8).map(m=>({role:m.who==='prof'?'assistant':'user',content:m.who==='prof'?m.txt:`${m.n}: ${m.txt}`}));
+  while(hist.length&&hist[0].role!=='user')hist.shift();if(!hist.length)hist.push({role:'user',content:text});
+  let out='';
+  if(mode==='claude'){const h=hist.slice();h[0]={role:'user',content:sys+'\n\n---\nMensagem do aluno: '+h[0].content};const res=await pfS(h,{cache:false,modelTier:'default',onText:({text:t})=>{if(t&&t!=='Thinking...'){out=t;onText(t)}}});out=res.text||out}
+  else out=await gemAsk(hist,t=>{out=t;onText(t)},undefined,sys,null);
+  const sp=ilSplit(out);return{content:sp.text||(sp.spec?'Veja a ilustração:':'Não recebi resposta. Tente de novo.'),ilu:sp.spec}}
+/* quiz em grupo */
+function lvQuizStart(){const a=AULAS.find(x=>x.id===LV.aula);if(!a){toast('Escolha uma aula como tema da sala');return}
+  const ls=AULAS.filter(x=>x.s===a.s),st=ls.indexOf(a),pool=[];for(let i=0;i<ls.length&&pool.length<5;i++){const l=ls[(st+i)%ls.length];for(const q of l.q)if(pool.length<5){const ord=q[1].map((_,k)=>k).sort(()=>Math.random()-.5);pool.push({p:q[0],o:ord.map(k=>q[1][k]),c:ord.indexOf(0),ex:q[2],from:l.id!==a.id?l.t:''})}}
+  LV.quiz={i:0,items:pool,ans:{},rev:false,score:{}};lvPost({who:'sys',txt:`Quiz em grupo começou: ${pool.length} perguntas sobre ${a.s}. Todo mundo responde!`});lvBroadcast();lvRender()}
+function lvQuizAns(id,qi,o){const z=LV.quiz;if(!z||z.end||z.rev||qi!==z.i||z.ans[id]!==undefined)return;o=+o;if(!(o>=0&&o<z.items[z.i].o.length))return;z.ans[id]=o;lvQuizCheck()}
+function lvQuizCheck(){const z=LV.quiz;if(!z||z.end||z.rev)return;if(LV.members.every(m=>z.ans[m.id]!==undefined)){clearTimeout(LV.qt);LV.qt=setTimeout(lvQuizReveal,700)}}
+function lvQuizReveal(){const z=LV.quiz;if(!z||z.rev||z.end)return;z.rev=true;const c=z.items[z.i].c;for(const id in z.ans)if(z.ans[id]===c)z.score[id]=(z.score[id]||0)+1;lvBroadcast();lvRender()}
+function lvQuizNext(){const z=LV.quiz;if(!z)return;if(!z.rev){lvQuizReveal();return}z.i++;z.ans={};z.rev=false;
+  if(z.i>=z.items.length){z.end=true;z.i=z.items.length-1;const rk=LV.members.map(m=>[m.n,z.score[m.id]||0]).sort((a,b)=>b[1]-a[1]);lvPost({who:'sys',txt:`Fim do quiz! ${rk.length&&rk[0][1]?`Maior pontuação: ${rk.filter(x=>x[1]===rk[0][1]).map(x=>x[0]).join(', ')} (${rk[0][1]} de ${z.items.length}).`:'Ninguém pontuou dessa vez: bora revisar a aula juntos.'}`})}
+  lvBroadcast();lvRender()}
+/* desenho */
+const LVK=[['zero','Explique do zero','Me explique {t} do zero, passo a passo.'],['ex','Dê um exemplo','Explique {t} com um exemplo do dia a dia.'],['ilu','🧪 Mostre na prática','Mostre {t} na prática com uma ilustração visual passo a passo (se for Excel, numa planilha).'],['res','Resumo rápido','Resuma {t} em 5 tópicos curtos para o grupo revisar.']];
+function lvTopicT(){const a=AULAS.find(x=>x.id===LV.aula);return a?a.t:LV.topic}
+function lvMsgHTML(m){const mine=m.who===LV.myId||(LV.host&&m.who==='h');
+  if(m.who==='sys')return`<div class="lvm sys">${esc(m.txt)}</div>`;
+  if(m.who==='prof'){const tx=m.txt?pfMd(m.txt):'',il=m.ilu?ilClean(m.ilu):null;return`<div class="lvm prof"><span class="pfav">🎓</span><div class="pfb"><small class="lvn">Professor</small>${tx||(!il?'<span class="pfdots"><i></i><i></i><i></i></span>':'')}${il?ilHTML(il,'lv'+LV.code+'-'+m.id):m.draw?'<div class="ilwait">✏️ Desenhando a ilustração…</div>':''}${m.aula&&AULAS.some(a=>a.id===m.aula)?`<a class="pfal" href="#aula-${m.aula}">📖 Abrir a aula</a>`:''}</div></div>`}
+  return`<div class="lvm ${mine?'me':'oth'}"><div class="pfb">${mine?'':`<small class="lvn">${esc(m.n||'Colega')}</small>`}${m.ask?'<small class="lvask">🎓 Pergunta ao professor</small>':''}<p>${esc(m.txt)}</p></div></div>`}
+function lvFeed(){const box=$('lvFeed');if(!box)return;const near=box.scrollHeight-box.scrollTop-box.clientHeight<80,ids=new Set();
+  for(const m of LV.msgs){ids.add(String(m.id));const sig=[m.txt?m.txt.length:0,m.live?1:0,m.ilu?1:0,m.draw?1:0].join('.');let el=box.querySelector(`[data-mid="${m.id}"]`);
+    if(el&&el.dataset.sig===sig)continue;const w=document.createElement('div');w.dataset.mid=m.id;w.dataset.sig=sig;w.innerHTML=lvMsgHTML(m);if(el)el.replaceWith(w);else box.appendChild(w)}
+  box.querySelectorAll('[data-mid]').forEach(el=>{if(!ids.has(el.dataset.mid))el.remove()});
+  if(near||LV._first){box.scrollTop=box.scrollHeight;LV._first=0}}
+function lvQuizHTML(){const z=LV.host?lvPub().quiz:LV.quiz;if(!z)return'';const me=LV.myId||'h',mn=LV.members;
+  const rank=mn.map(m=>[m,z.score[m.id]||0]).sort((a,b)=>b[1]-a[1]).map(([m,s],i)=>`<li class="${m.id===me?'me':''}"><b>${i+1}º</b> ${esc(m.n)}<span>${s} ${s===1?'ponto':'pontos'}</span></li>`).join('');
+  if(z.end)return`<div class="lvq"><div class="lvqh"><b>🏆 Resultado do quiz</b>${LV.host?'<button data-lv="qclose">Fechar</button>':''}</div><ol class="lvrk">${rank}</ol></div>`;
+  const my=z.ans[me],na=Object.keys(z.ans).length;
+  return`<div class="lvq"><div class="lvqh"><b>🧠 Quiz em grupo · pergunta ${z.i+1} de ${z.n}</b><span>${na} de ${mn.length} responderam</span></div>${z.from?`<small class="note">Da aula ${esc(z.from)}</small>`:''}<p class="lvqp">${esc(z.p)}</p>
+   <div class="lvqo">${z.o.map((t,k)=>`<button data-lvo="${k}" class="${z.rev?(k===z.c?'right':my===k?'wrong':''):my===k?'pick':''}" ${my!==undefined||z.rev?'disabled':''}>${'ABCD'[k]}) ${esc(t)}${z.rev?` <small>${mn.filter(m=>z.ans[m.id]===k).map(m=>esc(m.n)).join(', ')}</small>`:''}</button>`).join('')}</div>
+   ${z.rev?`<p class="callout" style="margin:8px 0 0">${my===z.c?'<b>Você acertou!</b> ':my===undefined?'':'<b>Não foi dessa vez.</b> '}${esc(z.ex||'')}</p>`:my!==undefined?'<p class="note">Resposta enviada. Esperando o grupo…</p>':''}
+   ${LV.host?`<div class="row" style="gap:6px;margin-top:10px"><button class="pri" data-lv="qnext">${z.rev?(z.i+1>=z.n?'Ver resultado':'Próxima pergunta'):'Mostrar resposta'}</button><button data-lv="qclose">Encerrar quiz</button></div>`:''}
+   <ol class="lvrk sm">${rank}</ol></div>`}
+function lvParts(){const mem=$('lvMem');if(mem)mem.innerHTML=LV.members.map(m=>`<span class="lvmem${m.id===(LV.myId||'h')?' me':''}"><i></i>${esc(m.n)}${m.host?' <small>anfitrião</small>':''}${m.id===(LV.myId||'h')?' <small>você</small>':''}</span>`).join('');
+  const tp=$('lvTopic');if(tp){const t=lvTopicT();if(LV.host){if(document.activeElement!==$('lvAula'))$('lvAula').value=LV.aula}else tp.innerHTML=t?`<b>Tema:</b> ${esc(t)}`:'<span class="note">Quem criou a sala escolhe o tema.</span>'}
+  const qz=$('lvQuiz');if(qz)qz.innerHTML=lvQuizHTML();
+  const bz=$('lvBusy');if(bz)bz.style.display=LV.busy?'':'none';
+  document.querySelectorAll('[data-lvk]').forEach(b=>b.disabled=!lvTopicT());const qs=$('lvQS');if(qs)qs.disabled=!LV.aula||!!(LV.quiz&&!LV.quiz.end);
+  lvFeed()}
+function lvRender(){const el=$('gLive');if(!el)return;const st=LV.st;
+  if(el.dataset.st===st&&st==='on'){lvParts();return}el.dataset.st=st;
+  if(st==='idle'){const pre=LV.pre;el.innerHTML=`<div class="lvhd"><span class="lvlive">● AO VIVO</span><h3>Sala de estudo com o professor</h3></div>
+    <p class="note" style="margin:4px 0 14px">Estudem juntos agora, cada um no seu celular: um chat do grupo, o professor respondendo para todos, ilustrações e quiz com placar. Sem cadastro: quem cria a sala manda o link no WhatsApp.</p>
+    <label class="lvlab">Seu nome na sala<input type="text" id="lvNick" maxlength="30" value="${esc((S.me&&S.me.n)||'')}" placeholder="Ex.: Abner"></label>
+    ${pre?`<div class="lvjoin1"><b>Você foi chamado para a sala ${esc(pre)}</b><button class="pri" data-lv="joinpre">Entrar na sala</button></div>`:''}
+    <div class="lvgo"><div><b>Criar uma sala</b><p class="note">Você vira o anfitrião: deixe esta página aberta durante o estudo.</p><button class="pri" data-lv="create">＋ Criar sala</button></div>
+     <div><b>Entrar com um código</b><p class="note">Peça o código de 6 letras para quem criou.</p><div class="row" style="gap:6px"><input type="text" id="lvCode" maxlength="7" placeholder="Ex.: K7MP2Q" style="flex:1;min-width:0;text-transform:uppercase" value="${esc(pre)}" autocomplete="off"><button data-lv="join">Entrar</button></div></div></div>
+    <p class="note lvsm">Funciona direto entre os aparelhos, para grupos de até 12 pessoas. As mensagens não ficam salvas em lugar nenhum: somem quando a sala fecha. O professor usa o modo de quem criou a sala (aulas do site, ou a IA que essa pessoa ligou).</p>`;return}
+  if(st==='creating'||st==='joining'){el.innerHTML=`<div class="lvwait"><span class="pfdots"><i></i><i></i><i></i></span><b>${st==='creating'?'Criando a sala…':`Entrando na sala ${esc(LV.code)}…`}</b><button data-lv="leave">Cancelar</button></div>`;return}
+  if(st==='ended'){el.innerHTML=`<div class="lvwait"><b>${esc(LV.err||'A sala foi encerrada.')}</b><div class="row" style="gap:8px;justify-content:center"><button class="pri" data-lv="back">Voltar</button></div></div>`;return}
+  const link=lvLink(LV.code),wa='https://wa.me/?text='+encodeURIComponent(`Bora estudar junto agora? Entra na minha sala do Rota da Aprovação: ${link} (código ${LV.code})`);
+  el.innerHTML=`<div class="lvbar"><div><span class="lvlive">● AO VIVO</span> <b class="lvcode">Sala ${esc(LV.code)}</b></div><div class="row" style="gap:6px"><button data-lv="copy">🔗 Copiar link</button><a class="btn lvwa" href="${wa}" target="_blank" rel="noopener">WhatsApp</a><button data-lv="leave">${LV.host?'Encerrar sala':'Sair'}</button></div></div>
+   <div class="lvgrid"><aside class="lvside"><h4>Na sala</h4><div id="lvMem" class="lvmems"></div>
+    <h4>Tema do estudo</h4><div id="lvTopic">${LV.host?`<select id="lvAula" aria-label="Tema da sala"><option value="">— Escolher uma aula —</option>${AGRP.map(([g,n])=>`<optgroup label="${n}">${aulaMs(g).map(m=>AULAS.filter(a=>a.g===g&&a.s===m).map(a=>`<option value="${a.id}">${esc(m)} · ${esc(a.t)}</option>`).join('')).join('')}</optgroup>`).join('')}</select><input type="text" id="lvTop" placeholder="Ou digite um assunto" value="${esc(LV.topic)}" style="margin-top:6px">`:''}</div>
+    <h4 class="lvksh">Pedir ao professor</h4><div class="lvks">${LVK.map(([k,l])=>`<button data-lvk="${k}">${l}</button>`).join('')}</div>
+    ${LV.host?'<button class="pri lvqs" id="lvQS" data-lv="quiz">🧠 Começar quiz em grupo</button>':''}</aside>
+    <div class="lvmain"><div id="lvQuiz"></div><div id="lvFeed" class="lvfeed" aria-live="polite"></div><div id="lvBusy" class="lvbusy" style="display:none">🎓 O professor está escrevendo…</div>
+     <div class="lvin"><div class="lvkm">${LVK.map(([k,l])=>`<button data-lvk="${k}">${l}</button>`).join('')}</div><textarea id="lvIn" rows="1" maxlength="600" placeholder="Escreva para o grupo ou pergunte ao professor…" aria-label="Mensagem"></textarea><div class="lvbtns"><button data-lv="send">Enviar ao grupo</button><button class="pri" data-lv="ask">🎓 Perguntar ao professor</button></div></div></div></div>`;
+  LV._first=1;lvParts()}
+$('grupo').addEventListener('click',e=>{const b=e.target.closest('[data-lv],[data-lvk],[data-lvo]');if(!b||!b.closest('#gLive'))return;const d=b.dataset;
+  if(d.lvo!==undefined){const z=LV.quiz;if(!z)return;if(LV.host)lvQuizAns('h',z.i,+d.lvo),lvBroadcast(),lvRender();else{LV.dc&&LV.dc.readyState==='open'&&LV.dc.send(JSON.stringify({t:'ans',qi:z.i,o:+d.lvo}));z.ans={...z.ans,[LV.myId]:+d.lvo};lvParts()}return}
+  if(d.lvk){const t=lvTopicT();if(!t)return;const k=LVK.find(x=>x[0]===d.lvk);lvSay(k[2].replace('{t}',t),true,k[0]);return}
+  const a=d.lv;if(a==='create'){if(!((S.me&&S.me.n)||'').trim()){toast('Escreva seu nome primeiro');$('lvNick').focus();return}lvCreate()}
+  else if(a==='join'||a==='joinpre'){if(!((S.me&&S.me.n)||'').trim()){toast('Escreva seu nome primeiro');$('lvNick').focus();return}lvJoin(a==='join'?$('lvCode').value:LV.pre);LV.pre=''}
+  else if(a==='leave'){if(LV.host&&LV.members.length>1&&!confirm('Encerrar a sala para todo mundo?'))return;lvLeave()}
+  else if(a==='back'){LV.st='idle';LV.err='';lvRender()}
+  else if(a==='copy'){const l=lvLink(LV.code);navigator.clipboard&&navigator.clipboard.writeText(l).then(()=>toast('Link copiado: mande para o grupo'),()=>toast('Código da sala: '+LV.code))}
+  else if(a==='send'||a==='ask'){const i=$('lvIn');lvSay(i.value,a==='ask');i.value='';i.focus()}
+  else if(a==='quiz')lvQuizStart();else if(a==='qnext')lvQuizNext();else if(a==='qclose'){LV.quiz=null;lvBroadcast();lvRender()}});
+$('grupo').addEventListener('input',e=>{if(e.target.id==='lvNick'){if(!S.me)S.me={id:Math.random().toString(36).slice(2,10),n:''};S.me.n=e.target.value.trim().slice(0,30);save()}
+  if(e.target.id==='lvTop'&&LV.host){LV.topic=e.target.value.trim().slice(0,80);if(LV.topic){LV.aula='';$('lvAula').value=''}clearTimeout(LV.tt);LV.tt=setTimeout(()=>{lvBroadcast();lvParts()},600)}});
+$('grupo').addEventListener('change',e=>{if(e.target.id==='lvAula'&&LV.host){LV.aula=e.target.value;if(LV.aula){LV.topic='';$('lvTop').value='';lvPost({who:'sys',txt:`Tema da sala: ${AULAS.find(a=>a.id===LV.aula).t}.`})}lvBroadcast();lvParts()}});
+$('grupo').addEventListener('keydown',e=>{if(e.target.id==='lvIn'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();lvSay(e.target.value,false);e.target.value=''}if(e.target.id==='lvCode'&&e.key==='Enter'){e.preventDefault();$('gLive').querySelector('[data-lv="join"]').click()}});
 
 /* ===== sala de aula com professor animado ===== */
 let SL={a:null,segs:[],i:0,run:0,playing:false,rate:1,voice:true,quiz:null,ok:0,tot:0};
@@ -4228,6 +4824,7 @@ $('materia').addEventListener('click',e=>{const b=e.target.closest('[data-mtab],
 function route(){const v=location.hash.slice(1);
   if(v==='montar'){if(!document.body.classList.contains('wiz'))openWiz(0);return}
   if(v==='colar'){if(!document.body.classList.contains('wiz'))openWiz(0,null,true);else{wEd=true;wStep=0;renderWiz()}return}
+  if(/^grupo-[a-z0-9]{6}$/i.test(v)){LV.pre=v.slice(6).toUpperCase();if(LV.st==='on'||LV.st==='joining'||LV.st==='creating')LV.pre='';else{LV.st='idle'}setPage('grupo');lvRender();return}
   if(v.startsWith('amigo-')){addFriend(v.slice(6));try{history.replaceState(null,'',location.pathname+location.search+'#grupo')}catch(e){}setPage('grupo');return}
   if(v.startsWith('c-')&&renderDet(v.slice(2))){setPage('detalhe');return}
   if(v.startsWith('teste-')&&startQuiz(v.slice(6))){setPage('teste');return}
@@ -4603,7 +5200,7 @@ function addFriend(hex){try{if(!/^[0-9a-f]{10,4000}$/.test(hex))throw 0;const o=
   if(S.me&&o.id===S.me.id){toast('Esse é o seu próprio link');return}
   const f={id:o.id.slice(0,40),n:String(o.n||'Amigo').slice(0,30),s:Math.max(0,+o.s||0),b:Math.max(0,+o.b||0),h:Math.max(0,+o.h||0),w:String(o.w||'').slice(0,10),e:Math.min(100,Math.max(0,+o.e||0)),c:String(o.c||'').slice(0,80),d:String(o.d||'').slice(0,10)};
   S.amigos=(S.amigos||[]).filter(x=>x.id!==f.id);S.amigos.push(f);save();renderGrupo();toast(f.n+' está no seu grupo de estudo')}catch(e){toast('Link de amigo inválido')}}
-function renderGrupo(){if(!S.me)S.me={id:Math.random().toString(36).slice(2,10),n:''};const me=mySnap(),wk=iso(mon(new Date()));
+function renderGrupo(){if($('gLive')&&!$('gLive').dataset.st)lvRender();if(!S.me)S.me={id:Math.random().toString(36).slice(2,10),n:''};const me=mySnap(),wk=iso(mon(new Date()));
   const link=myLink(),wa='https://wa.me/?text='+encodeURIComponent('Bora estudar junto? Esse é o meu progresso no Rota da Aprovação. Abre o link e me manda o seu: '+link);
   $('gMe').innerHTML=`<h3>Seu cartão</h3><label style="display:grid;gap:4px">Seu apelido no grupo<input type="text" id="gNick" maxlength="30" value="${esc(S.me.n)}" placeholder="Ex.: Abner"></label>
    <div class="big" style="margin:14px 0 6px"><div><b>${me.s}</b><span>dias seguidos</span></div><div><b>${me.h?fmtH(me.h):'0 min'}</b><span>nesta semana</span></div><div><b>${me.e}%</b><span>do edital</span></div></div>

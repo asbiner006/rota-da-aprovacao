@@ -16,6 +16,8 @@ Plataforma de estudo gratuita para **concursos públicos, ENEM e cursos de Pacot
 - **Plano que perdoa:** botão Atrasei reorganiza a semana sem acumular; Semana difícil deixa só o essencial.
 - **Onde ganhar pontos:** cruza o peso de cada matéria com o seu acerto e mostra onde vale mais a pena melhorar, com nota de corte.
 - **Modo ônibus:** flashcards com revisão espaçada, leitura em voz alta dos tópicos e revisões rápidas.
+- **Professor virtual com ilustrações ao vivo:** responde dúvidas (modo grátis com as aulas do site, ou IA grátis com a chave do Gemini do aluno) e mostra o assunto na prática: planilha de Excel de verdade, com fórmulas digitadas passo a passo e recálculo na hora quando o aluno muda os valores, além de contas passo a passo, tabelas, gráficos, linhas do tempo e fluxos.
+- **Sala de estudo ao vivo:** quem cria a sala manda o link ou o código; o grupo conversa, pergunta ao professor (todos veem a resposta e as ilustrações) e faz quiz com placar. Conexão direta entre os aparelhos (WebRTC), sem cadastro e sem guardar mensagens.
 - **Grupo de estudo:** ranking da semana com amigos por link, sem cadastro.
 - **Concursos com matérias prontas** (com base nos últimos editais): INSS, Banco do Brasil, Receita Federal, PRF, IBGE, Caixa e TRTs, além de concursos do Ceará: Polícia Civil, Polícia Militar, TJ-CE, Guarda Municipal de Fortaleza e prefeituras. Também tem uma base comum para quem ainda não tem edital e um concurso personalizado.
 - **Mapa de estudo para qualquer rotina:** modelos para 30 min por dia, 1 hora por dia, escala/plantão, só fim de semana, rotina imprevisível e tempo integral, com o caminho até a prova e aplicação ao plano em um clique.
