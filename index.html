@@ -810,6 +810,25 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
 .mlink{text-decoration:none}.mlink small{font-size:12.5px;color:var(--blue);font-weight:600;margin-left:4px}.mlink:hover b{text-decoration:underline}
 .mcard>.row{flex-wrap:nowrap;gap:10px}.mcard>.row .note{flex:none}
 @media(max-width:600px){.mring{width:96px;height:96px}.mring b{font-size:22px}.mring:before{inset:9px}.mhg{align-items:flex-start}}
+
+.mpanel{padding:0;overflow:hidden}.mbody{padding:18px}
+.mtabs{display:flex;gap:4px;padding:8px 8px 0;border-bottom:1px solid var(--line);background:var(--soft);overflow-x:auto}
+.mtabs button{border:0;border-radius:12px 12px 0 0;background:transparent;height:auto;min-height:48px;padding:10px 14px;font-weight:700;font-size:14.5px;white-space:nowrap;color:var(--mut)}
+.mtabs button b{display:inline-grid;place-items:center;min-width:24px;height:22px;border-radius:99px;background:var(--line);color:var(--ink);font-size:12px;margin-left:4px;padding:0 6px}
+.mtabs button.on{background:var(--card);color:var(--ink);box-shadow:0 -2px 0 var(--blue) inset}.mtabs button.on b{background:var(--blue);color:#fff}
+.rtag{font-size:11.5px;font-weight:800;border-radius:99px;padding:2px 8px}.rtag.in{background:#e7f5ff;color:#0b4f8a}.rtag.ex{background:#fff4e6;color:#a84a00}
+:root[data-theme=dark] .rtag.in{background:#0b2a44;color:#a5d8ff}:root[data-theme=dark] .rtag.ex{background:#3a2410;color:#ffd8a8}
+.ract button{font-size:13px;min-height:34px;height:34px;padding:0 10px;border-radius:9px;font-weight:700;background:#ebfbee;border-color:#b2f2bb;color:#1b5e2b}
+.road li.soon .ract a:first-child{background:var(--card);color:var(--ink);border-color:var(--line)}
+.mempty{text-align:center;padding:30px 16px;font-size:18px}.mempty p{font-size:15px;color:var(--mut);margin:6px 0 0}
+.mlaw{display:flex;gap:12px;align-items:center;padding:14px;border-radius:14px;background:#fff9db;border:1px solid #ffe066;text-decoration:none;color:#3d2e00}.mlaw>span{font-size:28px}.mlaw b{display:block}.mlaw small{color:#6b5500}
+:root[data-theme=dark] .mlaw{background:#2d2608;border-color:#5c4b10;color:#ffe8a3}
+.mlinks{display:grid;gap:8px}.ml{padding:10px 12px;border:1px solid var(--line);border-radius:12px}.ml b{display:block;font-size:14.5px;margin-bottom:6px}.ml div{display:flex;flex-wrap:wrap;gap:6px}
+.ml a{font-size:13px;min-height:32px;display:inline-flex;align-items:center;padding:0 10px;border-radius:8px;text-decoration:none;border:1px solid var(--line);font-weight:600}
+.mstat{display:flex;gap:14px;font-size:13.5px;margin-top:10px}.mstat i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--line);margin-right:5px}.mstat i.d{background:#22a06b}
+.vsl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.vsx{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:var(--soft);text-decoration:none;font-weight:600;font-size:14px}.vsx i{font-style:normal;width:24px;height:24px;border-radius:7px;background:#e03131;color:#fff;display:grid;place-items:center;font-size:10px}
+.mfi{margin-right:6px}.mfc{display:flex;gap:12px;font-size:13px;color:var(--mut)}
+.mtabs{flex-wrap:wrap}.mtabs button{padding:10px 12px;font-size:14px}@media(max-width:600px){.mtabs{flex-wrap:nowrap}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1129,7 +1148,7 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
  </aside>
  <div class="panel pfmain"><div class="pfhead"><b>🎓 Conversa</b><button id="pfNew">Nova conversa</button></div>
   <div id="pfChat" class="pfchat" aria-live="polite"></div>
-  <div id="pfOff" class="pfoff" style="display:none"><b>Modo professor das aulas: grátis e sem IA.</b><p>Respondo na hora com o conteúdo das 167 aulas do site e faço perguntas para você treinar. Para dúvidas fora das aulas, cada resposta tem botões para perguntar no ChatGPT ou no Claude com a pergunta já pronta, usando a sua conta grátis. Você também pode ligar uma IA grátis com a sua chave do Gemini, no fim do painel ao lado.</p></div>
+  <div id="pfOff" class="pfoff" style="display:none"><b>Modo professor das aulas: grátis e sem IA.</b><p>Respondo na hora com o conteúdo das 228 aulas do site e faço perguntas para você treinar. Para dúvidas fora das aulas, cada resposta tem botões para perguntar no ChatGPT ou no Claude com a pergunta já pronta, usando a sua conta grátis. Você também pode ligar uma IA grátis com a sua chave do Gemini, no fim do painel ao lado.</p></div>
   <div class="pfin"><button id="pfMic" aria-label="Falar a pergunta" style="display:none">🎤</button><textarea id="pfIn" rows="1" placeholder="Pergunte qualquer coisa sobre o assunto…" aria-label="Sua pergunta"></textarea><button class="pri" id="pfSend">Enviar</button></div>
   <p class="note pfdisc">As respostas são geradas por inteligência artificial (Claude) e podem ter erros. Confira leis, datas e números na fonte oficial.</p>
  </div>
@@ -3085,17 +3104,461 @@ q:[['Uma boa prática de apresentação é:',['Uma ideia por slide','Ler todo o 
 ['O texto alternativo nas imagens serve para:',['Acessibilidade de pessoas com deficiência visual','Aumentar o tamanho da imagem','Criar animações','Trocar o tema'],'Leitores de tela leem a descrição.']]}
 ].map(a=>({g:'office',...a})));
 
+AULAS.push(...[
+{s:'Direito Previdenciário',t:'Seguridade social: conceito e princípios',
+r:['A **seguridade social** (art. 194 da Constituição) é o conjunto de ações dos Poderes Públicos e da sociedade para garantir três direitos: **saúde, previdência social e assistência social**.','A diferença entre os três é cobrada sempre: só a previdência exige contribuição.'],
+k:['Saúde: direito de todos, sem contribuição (SUS).','Assistência social: a quem dela necessitar, sem contribuição (ex.: BPC).','Previdência: caráter contributivo e filiação obrigatória (INSS, no regime geral).','Objetivos (art. 194, parágrafo único): universalidade da cobertura e do atendimento; uniformidade e equivalência dos benefícios entre populações urbanas e rurais; seletividade e distributividade; irredutibilidade do valor dos benefícios; equidade no custeio; diversidade da base de financiamento; gestão democrática e descentralizada, quadripartite (trabalhadores, empregadores, aposentados e Governo).'],
+ex:'Uma pessoa que nunca contribuiu pode ser atendida no SUS (saúde) e pode receber o BPC (assistência), mas não pode se aposentar pelo INSS (previdência).',
+pg:'"Gestão quadripartite" tem quatro partes: trabalhadores, empregadores, aposentados e Governo. A banca costuma trocar por "tripartite" ou tirar os aposentados.',
+q:[['Qual área da seguridade social exige contribuição?',['Previdência social','Saúde','Assistência social','Todas as três'],'Saúde e assistência independem de contribuição; a previdência é contributiva.'],
+['A gestão da seguridade social é:',['Quadripartite, com trabalhadores, empregadores, aposentados e Governo','Tripartite, só com Governo, empresas e trabalhadores','Exclusiva do Governo Federal','Feita apenas pelos municípios'],'Art. 194, parágrafo único, VII, da Constituição.']]},
+{s:'Direito Previdenciário',t:'Custeio da seguridade (Lei 8.212/1991)',
+r:['A seguridade é financiada por **toda a sociedade**, de forma direta e indireta: recursos da União, dos estados, do DF e dos municípios e **contribuições sociais** (art. 195 da Constituição e Lei 8.212/1991).'],
+k:['Contribuições do empregador e da empresa: sobre a folha de salários, a receita ou o faturamento e o lucro.','Contribuições do trabalhador e dos demais segurados.','Contribuições sobre a receita de concursos de prognósticos (loterias) e do importador.','Regra da contrapartida: nenhum benefício pode ser criado, aumentado ou estendido sem a fonte de custeio total (art. 195, § 5º).','Contribuições sociais só podem ser cobradas 90 dias depois da lei que as criou ou aumentou (anterioridade nonagesimal).','Após a EC 103/2019, o empregado contribui com alíquotas progressivas por faixa de salário: 7,5%, 9%, 12% e 14%.'],
+ex:'Uma lei que aumenta a contribuição publicada em 1º de março só pode ser cobrada a partir de 30 de maio (90 dias depois), mesmo que seja no mesmo ano.',
+pg:'Para as contribuições da seguridade vale só a regra dos 90 dias. A anterioridade do exercício seguinte (de impostos) não se aplica a elas.',
+q:[['A regra que exige fonte de custeio para criar ou ampliar benefício chama-se:',['Regra da contrapartida','Anterioridade anual','Irredutibilidade','Seletividade'],'Art. 195, § 5º, da Constituição.'],
+['As contribuições sociais da seguridade podem ser cobradas:',['90 dias após a publicação da lei que as instituiu ou aumentou','Somente no ano seguinte','Imediatamente','Após 1 ano'],'Anterioridade nonagesimal do art. 195, § 6º.']]},
+{s:'Direito Previdenciário',t:'Segurados obrigatórios e facultativo',
+r:['No Regime Geral (RGPS), há **segurados obrigatórios** (quem exerce atividade remunerada) e **segurados facultativos** (quem não exerce, mas escolhe contribuir).'],
+k:['Empregado: trabalha com vínculo, subordinação e salário (inclui o aprendiz a partir de 14 anos).','Empregado doméstico: presta serviço contínuo a pessoa ou família, no âmbito residencial, sem fins lucrativos.','Contribuinte individual: autônomo, empresário, MEI, motorista de aplicativo, diarista que trabalha até 2 dias por semana na mesma casa.','Trabalhador avulso: presta serviço a várias empresas sem vínculo, com intermediação do sindicato ou do órgão gestor de mão de obra (ex.: portuário).','Segurado especial: produtor rural, pescador artesanal e indígena que trabalham em regime de economia familiar.','Facultativo: maior de 16 anos sem atividade remunerada (estudante, dona de casa, desempregado).'],
+ex:'Uma estudante de 17 anos que não trabalha pode contribuir como facultativa. Se começar a dar aulas particulares, passa a ser contribuinte individual (obrigatória).',
+pg:'Quem participa de regime próprio (servidor público efetivo) não pode se filiar ao RGPS como facultativo.',
+q:[['O pescador artesanal que trabalha com a família é segurado:',['Especial','Facultativo','Avulso','Empregado doméstico'],'Trabalha em regime de economia familiar.'],
+['A idade mínima para se filiar como facultativo é:',['16 anos','14 anos','18 anos','12 anos'],'O facultativo deve ter mais de 16 anos.']]},
+{s:'Direito Previdenciário',t:'Dependentes',
+r:['Dependentes são as pessoas que podem receber benefícios (pensão por morte e auxílio-reclusão) por causa do segurado. A Lei 8.213/1991 (art. 16) divide-os em **três classes**.'],
+k:['Classe I: cônjuge, companheiro(a) e filho não emancipado menor de 21 anos ou inválido ou com deficiência intelectual, mental ou grave.','Classe II: pais.','Classe III: irmão não emancipado menor de 21 anos ou inválido ou com deficiência intelectual, mental ou grave.','A dependência econômica da classe I é presumida; as classes II e III precisam comprová-la.','A existência de dependente de uma classe exclui as classes seguintes.','Enteado e menor tutelado se equiparam a filho, com declaração do segurado e comprovação da dependência econômica.'],
+ex:'Um segurado falece deixando esposa e mãe. A pensão vai para a esposa (classe I); a mãe (classe II) fica excluída.',
+pg:'O neto e o sobrinho não estão na lista de dependentes. E o filho maior de 21 anos só é dependente se for inválido ou tiver deficiência.',
+q:[['Na existência de cônjuge, os pais do segurado:',['Ficam excluídos da pensão','Dividem a pensão igualmente','Recebem 50%','Têm preferência'],'Dependente de classe anterior exclui os das classes seguintes.'],
+['A dependência econômica é presumida para:',['Cônjuge e filhos (classe I)','Pais','Irmãos','Todos os dependentes'],'Classes II e III precisam comprovar.']]},
+{s:'Direito Previdenciário',t:'Filiação e inscrição',
+r:['**Filiação** é o vínculo jurídico entre a pessoa e a Previdência, que gera direitos e obrigações. **Inscrição** é o cadastro do segurado no RGPS.'],
+k:['Para o segurado obrigatório, a filiação é automática quando ele começa a exercer atividade remunerada.','Para o facultativo, a filiação acontece com a inscrição e o pagamento da primeira contribuição.','Período de graça: o segurado mantém essa qualidade por um tempo sem contribuir.','Regra geral: até 12 meses após parar de contribuir; prorrogável para 24 meses se tiver mais de 120 contribuições sem perder a qualidade; mais 12 meses se comprovar desemprego.','Facultativo: período de graça de 6 meses.','Enquanto recebe benefício, mantém a qualidade de segurado sem limite de prazo.'],
+ex:'Um empregado foi demitido e ficou desempregado (com registro). Ele continua segurado por 12 meses + 12 pela situação de desemprego = 24 meses, mesmo sem pagar.',
+pg:'Filiação e inscrição não são a mesma coisa: o empregado pode estar filiado (trabalhando) mesmo que a empresa ainda não tenha feito sua inscrição.',
+q:[['Para o segurado facultativo, a filiação ocorre:',['Com a inscrição e o pagamento da primeira contribuição','Ao completar 16 anos','Automaticamente ao trabalhar','Após 12 contribuições'],'O facultativo não exerce atividade, então a filiação depende de ato dele.'],
+['O período de graça do segurado facultativo é de:',['6 meses','12 meses','24 meses','36 meses'],'Art. 15, VI, da Lei 8.213/1991.']]},
+{s:'Direito Previdenciário',t:'Salário de contribuição',
+r:['**Salário de contribuição** é o valor sobre o qual se calcula a contribuição do segurado. Ele tem um piso (o salário mínimo) e um teto (o limite máximo do RGPS, reajustado todo ano).'],
+k:['Empregado: remuneração recebida no mês (salário, horas extras, adicionais, comissões).','Contribuinte individual: remuneração recebida pela atividade.','Facultativo: o valor que ele declarar, entre o mínimo e o teto.','O 13º salário integra o salário de contribuição, mas é calculado em separado.','Verbas indenizatórias não entram: férias indenizadas, vale-transporte, diárias de viagem (nos termos da lei), entre outras.','Ganhos acima do teto não geram contribuição do segurado.'],
+ex:'Um empregado com salário acima do teto do INSS contribui apenas até o teto. A contribuição dele fica limitada, e o benefício também.',
+pg:'Férias gozadas e o terço constitucional de férias gozadas integram o salário de contribuição; as férias indenizadas (pagas na rescisão) não.',
+q:[['O limite mínimo do salário de contribuição é:',['O salário mínimo','Metade do salário mínimo','O teto do RGPS','Não há limite'],'O piso é o salário mínimo.'],
+['Qual parcela NÃO integra o salário de contribuição?',['Vale-transporte','Horas extras','Comissões','Adicional noturno'],'Verbas indenizatórias ficam de fora.']]},
+{s:'Direito Previdenciário',t:'Carência',
+r:['**Carência** é o número mínimo de contribuições mensais que o segurado precisa ter para receber certos benefícios.'],
+k:['12 contribuições: auxílio por incapacidade temporária e aposentadoria por incapacidade permanente.','180 contribuições: aposentadorias programada (por idade), especial e por tempo (regras de transição).','10 contribuições: salário-maternidade da contribuinte individual, da segurada especial e da facultativa.','24 contribuições: auxílio-reclusão (Lei 13.846/2019).','Sem carência: pensão por morte, salário-família, auxílio-acidente, salário-maternidade da empregada, doméstica e avulsa, e incapacidade causada por acidente de qualquer natureza ou por doença grave da lista oficial.'],
+ex:'Uma empregada com 3 meses de trabalho engravida. Ela tem direito ao salário-maternidade, porque para a empregada esse benefício não exige carência.',
+pg:'Pensão por morte não exige carência, mas o número de contribuições (18) e o tempo de casamento ou união (2 anos) influenciam por quanto tempo o cônjuge recebe.',
+q:[['A carência do auxílio por incapacidade temporária, em regra, é de:',['12 contribuições','10 contribuições','180 contribuições','Não há carência'],'Salvo acidente ou doença grave da lista, que dispensam carência.'],
+['Qual benefício independe de carência?',['Pensão por morte','Aposentadoria programada','Auxílio-reclusão','Aposentadoria especial'],'Pensão, salário-família e auxílio-acidente dispensam carência.']]},
+{s:'Direito Previdenciário',t:'Salário de benefício e renda mensal',
+r:['O **salário de benefício** é a base para calcular a renda mensal da maioria dos benefícios. Após a **Reforma da Previdência (EC 103/2019)**, ele é a média de **100%** dos salários de contribuição desde julho de 1994.','A **renda mensal inicial** (RMI) é o valor efetivamente pago, aplicando um percentual sobre o salário de benefício.'],
+k:['Antes da reforma: média dos 80% maiores salários (descartavam-se os 20% menores).','Aposentadoria programada: 60% da média + 2% por ano de contribuição acima de 20 anos (homens) ou 15 anos (mulheres).','Benefício que substitui o salário não pode ser menor que um salário mínimo nem maior que o teto do RGPS.','Auxílio-acidente e salário-família podem ser menores que o salário mínimo, porque não substituem o salário.'],
+ex:'Uma mulher com 25 anos de contribuição recebe 60% + 2% × 10 anos (acima de 15) = 80% da média.',
+pg:'Desde a EC 103/2019 a média usa todos os salários desde julho de 1994. A banca ainda cobra a regra antiga dos 80% maiores como se valesse.',
+q:[['Após a EC 103/2019, o salário de benefício é calculado pela média de:',['100% dos salários de contribuição desde julho de 1994','80% dos maiores salários','Os 12 últimos salários','Os 36 últimos salários'],'Art. 26 da EC 103/2019.'],
+['Um homem com 30 anos de contribuição terá aposentadoria programada de:',['80% da média','60% da média','100% da média','70% da média'],'60% + 2% × 10 anos acima de 20 = 80%.']]},
+{s:'Direito Previdenciário',t:'Aposentadorias',
+r:['A Reforma da Previdência (EC 103/2019) mudou as regras de aposentadoria do RGPS. Para quem já contribuía antes de 13/11/2019 existem **regras de transição**; abaixo estão as regras gerais atuais.'],
+k:['Aposentadoria programada (urbana): 65 anos (homem) e 62 anos (mulher), com tempo mínimo de contribuição.','Tempo mínimo: 15 anos para mulheres; para homens, 20 anos para quem entrou depois da reforma e 15 anos para quem já era filiado.','Aposentadoria por idade do trabalhador rural: 60 anos (homem) e 55 anos (mulher), com 15 anos de atividade rural.','Professor da educação básica: 60 anos (homem) e 57 anos (mulher), com 25 anos de efetivo magistério.','Aposentadoria especial (atividades nocivas à saúde): 15, 20 ou 25 anos de exposição, com idade mínima de 55, 58 ou 60 anos, respectivamente.','Aposentadoria por incapacidade permanente: quando o segurado não pode ser reabilitado para nenhuma atividade.'],
+ex:'Uma mulher que começou a contribuir em 2022 poderá se aposentar pela regra programada aos 62 anos, com pelo menos 15 anos de contribuição.',
+pg:'A aposentadoria por tempo de contribuição sem idade mínima acabou com a reforma; ela só existe nas regras de transição para quem já contribuía antes.',
+q:[['Na regra geral após a EC 103/2019, a idade mínima da aposentadoria programada da mulher é de:',['62 anos','60 anos','65 anos','55 anos'],'65 para homens e 62 para mulheres.'],
+['A aposentadoria por idade rural exige idade mínima de:',['60 anos (homem) e 55 anos (mulher)','65 e 62 anos','60 e 57 anos','55 e 50 anos'],'Com 15 anos de atividade rural.']]},
+{s:'Direito Previdenciário',t:'Auxílios por incapacidade e auxílio-acidente',
+r:['O **auxílio por incapacidade temporária** (antigo auxílio-doença) é pago quando o segurado fica incapaz para o trabalho por mais de 15 dias seguidos. O **auxílio-acidente** é uma indenização paga quando sobra uma sequela que reduz a capacidade para o trabalho.'],
+k:['Empregado: os 15 primeiros dias de afastamento são pagos pela empresa; o INSS paga a partir do 16º dia.','Carência de 12 contribuições, dispensada em caso de acidente ou doença grave da lista.','Valor do auxílio temporário: 91% do salário de benefício, limitado à média dos 12 últimos salários de contribuição.','Auxílio-acidente: 50% do salário de benefício, pago após a consolidação das lesões, sem carência.','O auxílio-acidente pode ser recebido junto com o salário, mas não junto com aposentadoria.','Têm direito ao auxílio-acidente: empregado, empregado doméstico, trabalhador avulso e segurado especial (não o contribuinte individual nem o facultativo).'],
+ex:'Um operário perde parte de um dedo num acidente, volta ao trabalho, mas com menos capacidade. Ele recebe o salário e também o auxílio-acidente.',
+pg:'O auxílio-acidente vale para acidentes de qualquer natureza, não só do trabalho. E o contribuinte individual não tem direito a ele.',
+q:[['O auxílio-acidente corresponde a:',['50% do salário de benefício','91% do salário de benefício','100% do salário de benefício','Um salário mínimo fixo'],'Art. 86 da Lei 8.213/1991.'],
+['Quem paga os 15 primeiros dias de afastamento do empregado por incapacidade?',['A empresa','O INSS','O SUS','O sindicato'],'O INSS paga a partir do 16º dia.']]},
+{s:'Direito Previdenciário',t:'Salário-maternidade e salário-família',
+r:['O **salário-maternidade** é pago por 120 dias à segurada que tem filho, adota ou obtém guarda para adoção. O **salário-família** é um valor por filho pago ao segurado de baixa renda.'],
+k:['Salário-maternidade: 120 dias; para a empregada, o valor é a remuneração integral.','É devido também em caso de adoção ou guarda judicial para adoção, inclusive ao segurado homem.','Para a empregada, a empresa paga e depois compensa com as contribuições devidas.','Carência de 10 contribuições para contribuinte individual, segurada especial e facultativa; sem carência para empregada, doméstica e avulsa.','Salário-família: para empregado, empregado doméstico e trabalhador avulso de baixa renda, por filho ou equiparado de até 14 anos ou inválido.','O salário-família tem valor fixo por cota e não exige carência.'],
+ex:'Um casal adota uma criança de 3 anos. Um dos adotantes segurados recebe o salário-maternidade por 120 dias.',
+pg:'O salário-família não é pago ao contribuinte individual nem ao facultativo. E não é preciso ter filho pequeno: vale até 14 anos ou sem limite se for inválido.',
+q:[['O salário-maternidade é pago por:',['120 dias','90 dias','180 dias','60 dias'],'Art. 71 da Lei 8.213/1991.'],
+['O salário-família é devido por filho de até:',['14 anos','18 anos','21 anos','12 anos'],'Ou inválido de qualquer idade.']]},
+{s:'Direito Previdenciário',t:'Pensão por morte e auxílio-reclusão',
+r:['A **pensão por morte** é paga aos dependentes do segurado que falece. O **auxílio-reclusão** é pago aos dependentes do segurado de baixa renda preso em regime fechado.'],
+k:['Pensão por morte não exige carência.','Após a EC 103/2019: cota familiar de 50% do valor da aposentadoria (recebida ou a que teria direito) + 10% por dependente, até 100%.','Duração para cônjuge ou companheiro: se o segurado tinha menos de 18 contribuições ou a união tinha menos de 2 anos, a pensão dura só 4 meses; caso contrário, a duração depende da idade do beneficiário (é vitalícia a partir de certa idade).','Auxílio-reclusão: só para dependentes de segurado de baixa renda, preso em regime fechado.','Carência do auxílio-reclusão: 24 contribuições; valor de até um salário mínimo.'],
+ex:'Um segurado falece e deixa esposa e um filho. A pensão é 50% + 10% + 10% = 70% do valor da aposentadoria a que ele teria direito.',
+pg:'O auxílio-reclusão não é pago ao preso, e sim aos dependentes dele. E desde 2019 não vale para regime semiaberto.',
+q:[['Pela EC 103/2019, a pensão para viúva com um filho corresponde a:',['70% do valor da aposentadoria','100%','60%','50%'],'50% de cota familiar + 10% por dependente (são 2 dependentes).'],
+['O auxílio-reclusão é pago:',['Aos dependentes do segurado de baixa renda preso em regime fechado','Ao próprio preso','A qualquer preso, em qualquer regime','À família da vítima'],'Art. 80 da Lei 8.213/1991.']]},
+{s:'Direito Previdenciário',t:'Reabilitação profissional',
+r:['A **habilitação e reabilitação profissional** é um serviço do INSS para que o segurado incapacitado, parcial ou totalmente, volte ao mercado de trabalho. Pode incluir cursos, órteses e próteses.'],
+k:['É obrigatória para o segurado em gozo de auxílio por incapacidade quando a reabilitação é possível.','Pode alcançar os dependentes, conforme as possibilidades do INSS.','Ao final, o INSS emite certificado indicando as atividades que a pessoa pode exercer.','Cota de reabilitados e pessoas com deficiência (art. 93 da Lei 8.213/1991): empresas com 100 ou mais empregados.','Cota: de 100 a 200 empregados, 2%; de 201 a 500, 3%; de 501 a 1.000, 4%; acima de 1.000, 5%.'],
+ex:'Um motorista que perdeu parte da visão faz reabilitação e passa a trabalhar como auxiliar administrativo.',
+pg:'A cota começa em empresas com 100 empregados (não 50). E os percentuais são de 2% a 5%.',
+q:[['Uma empresa com 300 empregados deve reservar, para reabilitados ou pessoas com deficiência:',['3% dos cargos','2% dos cargos','4% dos cargos','5% dos cargos'],'De 201 a 500 empregados: 3%.'],
+['A reabilitação profissional é prestada:',['Pelo INSS','Pelo SUS exclusivamente','Pelas empresas privadas','Pelo Ministério da Educação'],'É um serviço da Previdência Social.']]},
+{s:'Direito Previdenciário',t:'Benefício assistencial (BPC/LOAS)',
+r:['O **Benefício de Prestação Continuada (BPC)**, da Lei 8.742/1993 (LOAS), garante **um salário mínimo por mês** à pessoa com deficiência e ao idoso com 65 anos ou mais que não têm meios de se manter nem de ser mantidos pela família.','É assistência social, não previdência: **não exige contribuição**. O INSS apenas opera o benefício.'],
+k:['Idoso: 65 anos ou mais.','Pessoa com deficiência: impedimento de longo prazo (mínimo de 2 anos) que obstrua a participação na sociedade.','Critério de renda (regra geral): renda familiar por pessoa de até 1/4 do salário mínimo.','Exige inscrição no Cadastro Único (CadÚnico).','Não paga 13º e não gera pensão por morte.','É revisto periodicamente para conferir se as condições continuam.'],
+ex:'Uma senhora de 67 anos, que nunca contribuiu e mora com o marido, sem renda suficiente, pode pedir o BPC no INSS.',
+pg:'O BPC não é aposentadoria: não exige contribuição, não tem 13º e não deixa pensão para os dependentes.',
+q:[['O BPC/LOAS é devido ao idoso a partir de:',['65 anos','60 anos','62 anos','70 anos'],'Art. 20 da Lei 8.742/1993.'],
+['O BPC pertence à área da:',['Assistência social','Previdência social','Saúde','Previdência privada'],'Por isso não exige contribuição.']]}
+]);
+
+AULAS.push(...[
+{s:'Direito Penal',t:'Princípios do direito penal',
+r:['Os princípios limitam o poder de punir do Estado. O mais importante é o da **legalidade**: "não há crime sem lei anterior que o defina, nem pena sem prévia cominação legal" (art. 1º do Código Penal e art. 5º, XXXIX, da Constituição).'],
+k:['Legalidade (reserva legal): só lei em sentido estrito cria crimes e penas; medida provisória não pode.','Anterioridade: a lei precisa existir antes do fato.','Irretroatividade da lei mais grave e retroatividade da lei mais benéfica.','Intervenção mínima: o direito penal é a última opção (ultima ratio).','Insignificância (bagatela): para o STF exige mínima ofensividade da conduta, nenhuma periculosidade social da ação, reduzido grau de reprovabilidade e inexpressividade da lesão jurídica.','Pessoalidade: a pena não passa da pessoa do condenado.','Individualização da pena e humanidade (proibição de penas cruéis, de morte, salvo guerra declarada, e de caráter perpétuo).'],
+ex:'O furto de um pacote de biscoito de baixo valor, sem violência, por réu sem antecedentes, pode ser considerado atípico pela insignificância.',
+pg:'A insignificância exclui a tipicidade material, não a ilicitude nem a culpabilidade. E não se aplica, em regra, a crimes com violência ou grave ameaça.',
+q:[['Medida provisória pode criar crime?',['Não, só lei em sentido estrito','Sim, em caso de urgência','Sim, se aprovada depois','Sim, para crimes leves'],'Princípio da reserva legal.'],
+['O princípio da insignificância afasta a:',['Tipicidade material','Culpabilidade','Imputabilidade','Punibilidade apenas'],'O fato fica atípico.']]},
+{s:'Direito Penal',t:'Aplicação da lei penal no tempo e no espaço',
+r:['Saber **quando** e **onde** o crime foi cometido define qual lei aplicar. O Código Penal usa uma teoria para cada pergunta (macete **LUTA**: Lugar = Ubiquidade, Tempo = Atividade).'],
+k:['Tempo do crime: teoria da atividade, considera-se praticado no momento da ação ou omissão, ainda que outro seja o resultado (art. 4º).','Lugar do crime: teoria da ubiquidade, onde ocorreu a ação ou omissão ou onde se produziu ou deveria produzir-se o resultado (art. 6º).','Abolitio criminis: lei nova deixa de considerar o fato crime; cessam a execução e os efeitos penais da sentença.','Lei nova mais benéfica retroage, mesmo depois de sentença definitiva.','Lei excepcional ou temporária continua valendo para os fatos ocorridos durante sua vigência (ultra-atividade).','Territorialidade: aplica-se a lei brasileira ao crime cometido no Brasil (art. 5º); extraterritorialidade em casos do art. 7º.'],
+ex:'Uma pessoa atira em outra em janeiro e a vítima morre em março, quando já vigora uma lei mais grave. Vale a lei de janeiro (momento da ação).',
+pg:'A abolitio criminis apaga os efeitos penais, mas não os efeitos civis, como o dever de indenizar.',
+q:[['Para o tempo do crime, o Código Penal adota a teoria da:',['Atividade','Ubiquidade','Resultado','Mista temporal'],'Art. 4º do CP.'],
+['A lei penal mais benéfica:',['Retroage, mesmo após sentença definitiva','Nunca retroage','Só vale para fatos futuros','Retroage apenas antes da denúncia'],'Art. 2º, parágrafo único, do CP.']]},
+{s:'Direito Penal',t:'Fato típico: conduta, resultado e nexo',
+r:['Pela teoria mais adotada, crime é **fato típico, ilícito e culpável**. O fato típico tem quatro elementos: **conduta, resultado, nexo causal e tipicidade**.'],
+k:['Conduta: ação ou omissão humana, voluntária, dolosa ou culposa.','Resultado: modificação no mundo exterior (naturalístico) ou lesão/perigo ao bem jurídico.','Nexo causal: o CP adota a equivalência dos antecedentes (conditio sine qua non): causa é tudo aquilo sem o qual o resultado não teria ocorrido.','Causa superveniente relativamente independente que, por si só, produz o resultado exclui a imputação; o agente responde pelos atos anteriores (art. 13, § 1º).','Omissão imprópria: responde pelo resultado quem tinha o dever de agir (por lei, por ter assumido a responsabilidade ou por ter criado o risco).','Tipicidade: adequação do fato à descrição da lei.'],
+ex:'A vítima é ferida e, a caminho do hospital, a ambulância sofre um acidente e ela morre por isso. O autor do ferimento responde por tentativa, não por homicídio consumado.',
+pg:'A mãe que deixa de alimentar o filho bebê responde pelo resultado (omissão imprópria), porque tem o dever legal de cuidado.',
+q:[['O Código Penal adota, como regra, a teoria da causalidade:',['Equivalência dos antecedentes','Causalidade adequada para todos os casos','Imputação objetiva exclusiva','Teoria do resultado jurídico'],'Art. 13, caput, do CP.'],
+['Responde por omissão imprópria quem:',['Tinha o dever jurídico de agir','Apenas viu o crime','Estava longe do local','Não conhecia a vítima'],'Art. 13, § 2º, do CP.']]},
+{s:'Direito Penal',t:'Crime doloso, culposo e preterdoloso',
+r:['O crime é **doloso** quando o agente quis o resultado ou assumiu o risco de produzi-lo, e **culposo** quando deu causa ao resultado por imprudência, negligência ou imperícia (art. 18 do CP).'],
+k:['Dolo direto: o agente quer o resultado.','Dolo eventual: o agente não quer diretamente, mas assume o risco ("tanto faz").','Culpa consciente: o agente prevê o resultado, mas acredita sinceramente que não vai acontecer.','Imprudência: agir sem cautela (correr). Negligência: deixar de agir com cuidado (não revisar o freio). Imperícia: falta de aptidão técnica na profissão.','Crime culposo só existe se a lei prever expressamente a forma culposa.','Preterdoloso: dolo no antecedente e culpa no consequente (ex.: lesão corporal seguida de morte).'],
+ex:'Num assalto, o agente empurra a vítima para pegar a bolsa, ela cai, bate a cabeça e morre. Ele quis a violência (dolo), mas não a morte (culpa).',
+pg:'A diferença entre culpa consciente e dolo eventual está na atitude: no dolo eventual o agente aceita o resultado; na culpa consciente ele acredita que vai evitá-lo.',
+q:[['O agente que prevê o resultado, mas confia sinceramente que não vai ocorrer, age com:',['Culpa consciente','Dolo eventual','Dolo direto','Preterdolo'],'Ele não aceita o resultado.'],
+['Lesão corporal seguida de morte é exemplo de crime:',['Preterdoloso','Culposo','Doloso de homicídio','Impossível'],'Dolo na lesão e culpa na morte.']]},
+{s:'Direito Penal',t:'Tentativa, desistência e arrependimento',
+r:['O caminho do crime (**iter criminis**) tem cogitação, preparação, execução e consumação. Em regra, só se pune a partir do início da execução.'],
+k:['Tentativa (art. 14, II): iniciada a execução, o crime não se consuma por circunstâncias alheias à vontade do agente; pena reduzida de 1/3 a 2/3.','Desistência voluntária: o agente para de executar por vontade própria; responde só pelos atos já praticados (art. 15).','Arrependimento eficaz: o agente termina a execução, mas age para impedir o resultado e consegue; responde só pelos atos praticados.','Arrependimento posterior (art. 16): em crime sem violência ou grave ameaça, o agente repara o dano ou restitui a coisa até o recebimento da denúncia, por ato voluntário; pena reduzida de 1/3 a 2/3.','Crime impossível (art. 17): por ineficácia absoluta do meio ou absoluta impropriedade do objeto; não há punição.'],
+ex:'Alguém envenena a bebida de outra pessoa e, arrependido, leva a vítima ao hospital, que é salva. É arrependimento eficaz: responde pela lesão causada, não por tentativa de homicídio.',
+pg:'"Posso prosseguir, mas não quero" é desistência voluntária. "Quero prosseguir, mas não posso" é tentativa (Fórmula de Frank).',
+q:[['O agente que interrompe a execução por vontade própria pratica:',['Desistência voluntária','Tentativa','Crime impossível','Arrependimento posterior'],'Responde só pelos atos já praticados.'],
+['O arrependimento posterior exige que o crime seja:',['Sem violência ou grave ameaça à pessoa','Hediondo','Culposo apenas','Contra a vida'],'E a reparação deve ocorrer até o recebimento da denúncia.']]},
+{s:'Direito Penal',t:'Excludentes de ilicitude',
+r:['Mesmo sendo típico, o fato não é crime se houver uma **causa de exclusão da ilicitude** (art. 23 do CP).'],
+k:['Estado de necessidade: salvar de perigo atual, que não provocou por sua vontade, direito próprio ou alheio, cujo sacrifício não era razoável exigir.','Legítima defesa: repelir injusta agressão, atual ou iminente, a direito seu ou de outrem, usando moderadamente os meios necessários.','Desde o Pacote Anticrime, também é legítima defesa o agente de segurança pública que repele agressão ou risco de agressão a vítima mantida refém.','Estrito cumprimento do dever legal (ex.: policial que cumpre mandado de prisão).','Exercício regular de direito (ex.: lutas esportivas dentro das regras).','O excesso, doloso ou culposo, é punível em qualquer excludente.'],
+ex:'Um assaltante aponta uma faca para uma pessoa, que o empurra para fugir. Há legítima defesa: agressão injusta e atual, meio necessário e moderado.',
+pg:'Legítima defesa responde a uma agressão humana injusta. Se o perigo vem de um animal sem dono ou de um incêndio, é estado de necessidade.',
+q:[['Não é excludente de ilicitude prevista no art. 23 do CP:',['Coação moral irresistível','Legítima defesa','Estado de necessidade','Exercício regular de direito'],'A coação moral irresistível exclui a culpabilidade.'],
+['Na legítima defesa, a agressão deve ser:',['Injusta, atual ou iminente','Justa e passada','Futura e incerta','Apenas contra o próprio agente'],'Pode ser em defesa de terceiro também.']]},
+{s:'Direito Penal',t:'Culpabilidade e imputabilidade',
+r:['**Culpabilidade** é o juízo de reprovação da conduta. Seus elementos são: **imputabilidade**, **potencial consciência da ilicitude** e **exigibilidade de conduta diversa**.'],
+k:['Inimputáveis por doença mental ou desenvolvimento mental incompleto, se no momento do fato eram incapazes de entender o caráter ilícito (critério biopsicológico).','Menores de 18 anos são penalmente inimputáveis (critério biológico); respondem pelo ECA.','Semi-imputável: pena reduzida de 1/3 a 2/3.','Emoção e paixão não excluem a imputabilidade.','Embriaguez voluntária ou culposa não exclui; embriaguez completa por caso fortuito ou força maior isenta de pena.','Erro de proibição inevitável isenta de pena; evitável reduz de 1/6 a 1/3.','Coação moral irresistível e obediência hierárquica a ordem não manifestamente ilegal excluem a culpabilidade.'],
+ex:'Uma pessoa que bebe por vontade própria e, embriagada, agride alguém responde normalmente pelo crime.',
+pg:'Menor de 18 anos é inimputável mesmo que entenda perfeitamente o que fez: o critério é só a idade.',
+q:[['Para os menores de 18 anos, o Código Penal adota o critério:',['Biológico','Psicológico','Biopsicológico','Social'],'Basta a idade.'],
+['A embriaguez completa proveniente de caso fortuito:',['Isenta de pena','Agrava a pena','Não altera nada','Torna o crime culposo'],'Art. 28, § 1º, do CP.']]},
+{s:'Direito Penal',t:'Concurso de pessoas',
+r:['Há concurso de pessoas quando duas ou mais pessoas concorrem para o crime. O CP adota a **teoria monista**: todos respondem pelo mesmo crime, na medida da sua culpabilidade (art. 29).'],
+k:['Requisitos: pluralidade de agentes, relevância causal das condutas, liame subjetivo (vontade de participar do mesmo crime) e identidade de infração.','Autor: realiza o núcleo do tipo (ou tem o domínio do fato). Partícipe: induz, instiga ou auxilia.','Participação de menor importância: pena reduzida de 1/6 a 1/3.','Cooperação dolosamente distinta: quem quis participar de crime menos grave responde por ele; a pena aumenta até metade se o resultado mais grave era previsível.','Circunstâncias e condições pessoais não se comunicam, salvo quando elementares do crime (art. 30).'],
+ex:'Um funcionário público e um amigo particular desviam juntos dinheiro da repartição. O particular também responde por peculato, porque a condição de funcionário é elementar do crime e ele sabia dela.',
+pg:'Sem liame subjetivo não há concurso: se duas pessoas, sem combinarem, atiram na mesma vítima, cada uma responde pelo seu ato (autoria colateral).',
+q:[['O Código Penal adota, no concurso de pessoas, a teoria:',['Monista','Dualista','Pluralista pura','Da acessoriedade mínima'],'Art. 29 do CP.'],
+['A participação de menor importância reduz a pena de:',['1/6 a 1/3','1/3 a 2/3','Metade','1/5 a 1/2'],'Art. 29, § 1º, do CP.']]},
+{s:'Direito Penal',t:'Penas e extinção da punibilidade',
+r:['As penas no Brasil são **privativas de liberdade** (reclusão e detenção), **restritivas de direitos** e **multa**. A **punibilidade** é a possibilidade de o Estado aplicar a pena, e pode ser extinta pelas causas do art. 107.'],
+k:['Regime inicial: pena acima de 8 anos, fechado; acima de 4 até 8 (não reincidente), semiaberto; até 4 (não reincidente), aberto.','Tempo máximo de cumprimento: 40 anos (Pacote Anticrime).','Substituição por restritiva de direitos: pena não superior a 4 anos e crime sem violência ou grave ameaça (ou qualquer pena em crime culposo), réu não reincidente em crime doloso e circunstâncias favoráveis.','Restritivas: prestação pecuniária, perda de bens, prestação de serviço à comunidade, interdição temporária de direitos e limitação de fim de semana.','Extinção da punibilidade (art. 107): morte do agente; anistia, graça ou indulto; abolitio criminis; prescrição, decadência ou perempção; renúncia ou perdão aceito (ação privada); retratação, quando a lei admite; perdão judicial.'],
+ex:'Um réu primário condenado a 3 anos por furto simples pode ter a pena substituída por prestação de serviços à comunidade.',
+pg:'O limite de 40 anos é de cumprimento, não de condenação: uma pessoa pode ser condenada a 100 anos e cumprir no máximo 40.',
+q:[['O tempo máximo de cumprimento das penas privativas de liberdade é de:',['40 anos','30 anos','50 anos','25 anos'],'Art. 75 do CP, com a redação do Pacote Anticrime.'],
+['Para pena acima de 8 anos, o regime inicial é o:',['Fechado','Semiaberto','Aberto','Domiciliar'],'Art. 33, § 2º, do CP.']]},
+{s:'Direito Penal',t:'Crimes contra a pessoa',
+r:['O Título I da Parte Especial do CP protege a vida, a integridade física, a honra e a liberdade. Os crimes mais cobrados são homicídio, lesão corporal e crimes contra a honra.'],
+k:['Homicídio simples (art. 121): matar alguém, reclusão de 6 a 20 anos.','Homicídio privilegiado: motivo de relevante valor social ou moral, ou sob domínio de violenta emoção logo após injusta provocação da vítima; reduz a pena.','Qualificado: motivo torpe ou fútil, meio cruel, recurso que dificulte a defesa, entre outros; é hediondo.','Feminicídio passou a ser crime autônomo (art. 121-A), com a Lei 14.994/2024, e é hediondo.','Lesão corporal: leve, grave (ex.: incapacidade para ocupações habituais por mais de 30 dias) e gravíssima (ex.: perda de membro, deformidade permanente).','Calúnia: imputar falsamente fato definido como crime. Difamação: imputar fato ofensivo à reputação. Injúria: ofender a dignidade ou o decoro, sem imputar fato.'],
+ex:'Dizer falsamente que um vizinho "roubou a moto da rua" é calúnia. Chamá-lo de "ladrão" sem citar fato específico é injúria.',
+pg:'Calúnia e difamação atingem a honra objetiva (o que os outros pensam) e se consumam quando terceiros tomam conhecimento; a injúria atinge a honra subjetiva e se consuma quando a vítima toma conhecimento.',
+q:[['Imputar falsamente a alguém fato definido como crime é:',['Calúnia','Difamação','Injúria','Ameaça'],'Art. 138 do CP.'],
+['O homicídio qualificado é considerado crime:',['Hediondo','De menor potencial ofensivo','Culposo','Afiançável pela autoridade policial'],'Lei 8.072/1990.']]},
+{s:'Direito Penal',t:'Crimes contra o patrimônio',
+r:['Os crimes contra o patrimônio diferem pela forma de obter o bem: subtração, violência, fraude ou posse anterior. Saber diferenciar é a chave das questões.'],
+k:['Furto (art. 155): subtrair coisa alheia móvel, sem violência ou grave ameaça.','Roubo (art. 157): subtrair mediante violência ou grave ameaça à pessoa.','Extorsão (art. 158): constranger alguém, com violência ou grave ameaça, a fazer ou deixar de fazer algo para obter vantagem econômica (depende de comportamento da vítima).','Apropriação indébita (art. 168): apropriar-se de coisa alheia de que já tinha a posse ou detenção.','Estelionato (art. 171): obter vantagem ilícita induzindo ou mantendo alguém em erro por meio de fraude.','Receptação (art. 180): adquirir, receber ou ocultar coisa que sabe ser produto de crime.','Desde o Pacote Anticrime, o estelionato depende, em regra, de representação da vítima.'],
+ex:'Um funcionário que recebe o dinheiro do caixa para depositar e fica com ele comete apropriação indébita, pois já tinha a posse do dinheiro.',
+pg:'Roubo e extorsão: no roubo o agente pega o bem; na extorsão a vítima é obrigada a fazer algo (entregar, transferir, digitar a senha).',
+q:[['Subtrair um celular mediante grave ameaça configura:',['Roubo','Furto','Estelionato','Apropriação indébita'],'A violência ou grave ameaça transforma o furto em roubo.'],
+['Obter vantagem induzindo a vítima em erro por fraude é:',['Estelionato','Extorsão','Receptação','Furto qualificado'],'Art. 171 do CP.']]},
+{s:'Direito Penal',t:'Crimes contra a administração pública',
+r:['São crimes que atingem o funcionamento da administração. Os praticados por funcionário público ficam nos arts. 312 a 327; os de particular contra a administração, a partir do art. 328.'],
+k:['Funcionário público, para fins penais (art. 327): quem exerce cargo, emprego ou função pública, mesmo transitoriamente ou sem remuneração.','Peculato (art. 312): apropriar-se ou desviar dinheiro ou bem de que tem a posse em razão do cargo.','Peculato culposo: a reparação do dano antes da sentença irrecorrível extingue a punibilidade; depois dela, reduz a pena pela metade.','Concussão (art. 316): exigir vantagem indevida em razão da função.','Corrupção passiva (art. 317): solicitar, receber ou aceitar promessa de vantagem indevida.','Corrupção ativa (art. 333): o particular oferece ou promete vantagem ao funcionário.','Prevaricação (art. 319): retardar ou deixar de praticar ato de ofício para satisfazer interesse ou sentimento pessoal.'],
+ex:'O fiscal que diz "se não me pagar, interdito o seu bar" comete concussão (exige). Se ele apenas pede, é corrupção passiva (solicita).',
+pg:'Concussão: o verbo é exigir. Corrupção passiva: solicitar, receber ou aceitar. A banca troca os verbos nas alternativas.',
+q:[['O funcionário que exige vantagem indevida em razão da função comete:',['Concussão','Corrupção passiva','Prevaricação','Peculato'],'Art. 316 do CP.'],
+['No peculato culposo, a reparação do dano antes da sentença irrecorrível:',['Extingue a punibilidade','Reduz a pena pela metade','Não tem efeito','Agrava a pena'],'Art. 312, § 3º, do CP.']]}
+]);
+
+AULAS.push(...[
+{s:'Direito Processual Penal',t:'Princípios do processo penal',
+r:['O processo penal brasileiro segue o **sistema acusatório**: quem acusa (Ministério Público), quem defende e quem julga são figuras separadas (art. 3º-A do CPP, incluído pelo Pacote Anticrime).'],
+k:['Presunção de inocência: ninguém será considerado culpado até o trânsito em julgado da sentença penal condenatória.','Contraditório e ampla defesa.','Devido processo legal e juiz natural (proibição de tribunal de exceção).','Inadmissibilidade das provas obtidas por meios ilícitos.','Direito de não produzir prova contra si mesmo (nemo tenetur se detegere) e direito ao silêncio.','Publicidade dos atos, com exceções para proteger a intimidade ou o interesse social.','Duração razoável do processo.'],
+ex:'O investigado pode se recusar a responder às perguntas no interrogatório, e o silêncio não pode ser usado contra ele.',
+pg:'O direito ao silêncio não alcança a identificação: a pessoa não pode mentir sobre quem é.',
+q:[['O sistema adotado pelo processo penal brasileiro é o:',['Acusatório','Inquisitivo','Misto puro','Inquisitorial-acusatório'],'Art. 3º-A do CPP.'],
+['O silêncio do réu no interrogatório:',['Não importa confissão e não pode prejudicar a defesa','Equivale a confissão','Gera presunção de culpa','É crime de desobediência'],'Art. 186, parágrafo único, do CPP.']]},
+{s:'Direito Processual Penal',t:'Inquérito policial',
+r:['O **inquérito policial** é um procedimento administrativo, presidido pelo delegado de polícia, para apurar a autoria e a materialidade de uma infração penal e reunir elementos para o Ministério Público.'],
+k:['Características: escrito, sigiloso, inquisitivo (sem contraditório pleno), oficioso, indisponível pela autoridade policial e dispensável.','Prazo para concluir (art. 10 do CPP): 10 dias se o indiciado estiver preso; 30 dias se estiver solto.','A autoridade policial não pode mandar arquivar autos de inquérito (art. 17).','O advogado tem direito de acessar os elementos já documentados (Súmula Vinculante 14).','Os elementos do inquérito, sozinhos, não podem fundamentar condenação, salvo provas cautelares, não repetíveis e antecipadas (art. 155).'],
+ex:'Uma pessoa é presa em flagrante numa segunda-feira. O delegado tem 10 dias para concluir o inquérito.',
+pg:'Inquérito é dispensável: se o Ministério Público já tiver elementos suficientes, pode oferecer a denúncia sem ele.',
+q:[['O prazo para concluir o inquérito com indiciado solto é, em regra, de:',['30 dias','10 dias','15 dias','60 dias'],'Art. 10 do CPP.'],
+['O delegado pode determinar o arquivamento do inquérito?',['Não','Sim, a qualquer tempo','Sim, se não houver provas','Sim, com autorização da vítima'],'Art. 17 do CPP.']]},
+{s:'Direito Processual Penal',t:'Ação penal',
+r:['A ação penal é o direito de pedir ao Judiciário a aplicação da lei penal. Pode ser **pública** (promovida pelo Ministério Público, por denúncia) ou **privada** (promovida pela vítima, por queixa-crime).'],
+k:['Pública incondicionada: é a regra; o MP age independentemente da vontade da vítima.','Pública condicionada: depende de representação da vítima ou de requisição do Ministro da Justiça.','Privada: a vítima ou seu representante oferece a queixa-crime.','Prazo de decadência para representação ou queixa: 6 meses, contados do dia em que a vítima soube quem é o autor.','Ação pública: princípios da obrigatoriedade e da indisponibilidade (o MP não pode desistir).','Ação privada: oportunidade e disponibilidade (cabe renúncia, perdão e perempção).','Ação privada subsidiária da pública: cabe se o MP não agir no prazo legal.'],
+ex:'Um vizinho difama outro (crime contra a honra, em regra de ação privada). A vítima tem 6 meses, a partir de quando soube quem foi, para oferecer a queixa.',
+pg:'A representação é retratável até o oferecimento da denúncia (art. 25 do CPP), não até a sentença.',
+q:[['Na ação penal privada, a peça inicial chama-se:',['Queixa-crime','Denúncia','Representação','Portaria'],'A denúncia é do Ministério Público.'],
+['O prazo decadencial para oferecer queixa ou representação é de:',['6 meses','30 dias','1 ano','2 anos'],'Art. 38 do CPP.']]},
+{s:'Direito Processual Penal',t:'Competência',
+r:['Competência é a medida da jurisdição: define qual juiz vai julgar o caso. O CPP usa critérios como lugar, natureza da infração e prerrogativa de função.'],
+k:['Regra: lugar em que se consumou a infração; na tentativa, onde foi praticado o último ato de execução (art. 70).','Se não se souber o lugar, vale o domicílio ou residência do réu.','Tribunal do Júri: crimes dolosos contra a vida, consumados ou tentados (art. 5º, XXXVIII, da Constituição).','Prerrogativa de função (foro): certas autoridades são julgadas diretamente por tribunais.','Justiça Federal: crimes do art. 109 da Constituição, como os praticados contra bens, serviços ou interesses da União.','Conexão e continência reúnem processos relacionados para julgamento conjunto.'],
+ex:'Um furto contra uma agência dos Correios (empresa pública federal) é julgado pela Justiça Federal.',
+pg:'Latrocínio (roubo seguido de morte) não vai ao Júri: é crime contra o patrimônio (Súmula 603 do STF).',
+q:[['O Tribunal do Júri julga:',['Crimes dolosos contra a vida','Todos os homicídios, inclusive culposos','Latrocínio','Crimes de trânsito'],'Art. 5º, XXXVIII, da Constituição.'],
+['Em regra, a competência é determinada pelo:',['Lugar da consumação da infração','Domicílio da vítima','Domicílio do juiz','Lugar da prisão'],'Art. 70 do CPP.']]},
+{s:'Direito Processual Penal',t:'Provas',
+r:['Prova é tudo o que serve para formar a convicção do juiz. O juiz aprecia as provas livremente, mas precisa fundamentar a decisão (**livre convencimento motivado**).'],
+k:['Provas ilícitas são inadmissíveis e devem ser desentranhadas, assim como as derivadas delas (teoria dos frutos da árvore envenenada), salvo fonte independente ou descoberta inevitável.','Exame de corpo de delito é obrigatório quando a infração deixa vestígios; a confissão não supre a falta dele (art. 158).','Cadeia de custódia (art. 158-A, Pacote Anticrime): registro de todo o caminho do vestígio, da coleta ao descarte.','Testemunhas têm o dever de dizer a verdade; parentes próximos do acusado podem se recusar a depor.','Interrogatório é meio de defesa; o réu pode ficar em silêncio.'],
+ex:'Uma conversa obtida por grampo telefônico sem ordem judicial é prova ilícita, e a apreensão feita a partir dela também é contaminada.',
+pg:'A confissão, sozinha, não substitui o exame de corpo de delito nos crimes que deixam vestígios.',
+q:[['As provas derivadas das ilícitas são, em regra:',['Também inadmissíveis','Sempre válidas','Válidas se confirmadas pelo réu','Válidas no Júri'],'Art. 157, § 1º, do CPP.'],
+['A confissão do acusado supre o exame de corpo de delito?',['Não','Sim, sempre','Sim, se feita na polícia','Sim, se houver testemunhas'],'Art. 158 do CPP.']]},
+{s:'Direito Processual Penal',t:'Prisão em flagrante, preventiva e temporária',
+r:['Antes da condenação, a prisão é exceção. Existem três espécies de prisão cautelar: **em flagrante**, **preventiva** e **temporária**.'],
+k:['Flagrante próprio: está cometendo ou acabou de cometer a infração. Impróprio: é perseguido logo após. Presumido: é encontrado logo depois com objetos que façam presumir a autoria (art. 302).','Após a prisão em flagrante, o preso deve ser apresentado ao juiz em até 24 horas (audiência de custódia).','Preventiva (art. 312): garantia da ordem pública ou econômica, conveniência da instrução ou aplicação da lei penal, com prova do crime, indício de autoria e perigo do estado de liberdade.','Desde o Pacote Anticrime, o juiz não pode decretar a preventiva de ofício.','Cabe preventiva, entre outros casos, em crime doloso com pena máxima superior a 4 anos.','Temporária (Lei 7.960/1989): só durante a investigação; 5 dias prorrogáveis por mais 5; nos hediondos, 30 + 30.'],
+ex:'A polícia persegue um suspeito que acabou de roubar uma loja e o prende duas ruas depois. É flagrante impróprio.',
+pg:'A prisão temporária só cabe na fase de investigação (inquérito); a preventiva cabe na investigação e no processo.',
+q:[['O prazo da prisão temporária em crime comum é de:',['5 dias, prorrogáveis por mais 5','30 dias','10 dias','Indeterminado'],'Lei 7.960/1989.'],
+['Após o Pacote Anticrime, a prisão preventiva:',['Não pode ser decretada de ofício pelo juiz','Pode ser decretada de ofício a qualquer tempo','É decretada pelo delegado','Só cabe após a condenação'],'Art. 311 do CPP.']]},
+{s:'Direito Processual Penal',t:'Medidas cautelares diversas da prisão',
+r:['A prisão preventiva só deve ser usada quando as outras medidas cautelares não forem suficientes (art. 282, § 6º). O art. 319 do CPP lista essas medidas alternativas.'],
+k:['Comparecimento periódico em juízo.','Proibição de acesso ou frequência a determinados lugares.','Proibição de manter contato com pessoa determinada.','Proibição de ausentar-se da comarca.','Recolhimento domiciliar no período noturno e nos dias de folga.','Suspensão do exercício de função pública ou de atividade econômica.','Internação provisória, fiança e monitoração eletrônica.'],
+ex:'Um investigado por ameaças contra a ex-companheira pode ser proibido de se aproximar dela e ter de usar tornozeleira, sem precisar ser preso.',
+pg:'A prisão é a última opção (ultima ratio). Se uma medida do art. 319 resolver, a preventiva é ilegal.',
+q:[['A monitoração eletrônica é:',['Medida cautelar diversa da prisão','Pena privativa de liberdade','Espécie de prisão temporária','Proibida no Brasil'],'Art. 319, IX, do CPP.'],
+['A preventiva só deve ser decretada quando:',['As outras medidas cautelares forem insuficientes','A vítima pedir','O delegado quiser','Houver qualquer suspeita'],'Art. 282, § 6º, do CPP.']]},
+{s:'Direito Processual Penal',t:'Liberdade provisória e fiança',
+r:['A **liberdade provisória** permite que o preso em flagrante responda ao processo em liberdade, com ou sem **fiança** (garantia em dinheiro ou bens).'],
+k:['O delegado pode conceder fiança nas infrações com pena máxima de até 4 anos (art. 322); acima disso, só o juiz.','Crimes inafiançáveis pela Constituição: racismo, tortura, tráfico de drogas, terrorismo, hediondos e ação de grupos armados contra a ordem constitucional.','Ser inafiançável não impede a liberdade provisória sem fiança.','A fiança pode ser quebrada se o afiançado descumprir as obrigações; pode perder metade do valor.','O valor da fiança considera a natureza da infração, as condições pessoais e a situação econômica.'],
+ex:'Uma pessoa presa em flagrante por furto simples (pena de 1 a 4 anos) pode ter fiança arbitrada pelo próprio delegado.',
+pg:'"Inafiançável" quer dizer que não cabe fiança, e não que o réu tem de ficar preso: o juiz pode conceder liberdade provisória sem fiança.',
+q:[['O delegado pode conceder fiança quando a pena máxima for de até:',['4 anos','2 anos','8 anos','10 anos'],'Art. 322 do CPP.'],
+['É crime inafiançável segundo a Constituição:',['Tortura','Furto simples','Lesão corporal leve','Ameaça'],'Art. 5º, XLIII, da Constituição.']]},
+{s:'Direito Processual Penal',t:'Procedimentos',
+r:['O procedimento é a sequência de atos do processo. O CPP divide o procedimento comum em **ordinário**, **sumário** e **sumaríssimo**, conforme a pena máxima, e prevê procedimentos especiais, como o do **Júri**.'],
+k:['Ordinário: crimes com pena máxima igual ou superior a 4 anos.','Sumário: pena máxima inferior a 4 anos.','Sumaríssimo: infrações de menor potencial ofensivo (pena máxima de até 2 anos), nos Juizados Especiais Criminais (Lei 9.099/1995).','Rito ordinário: denúncia, citação, resposta à acusação em 10 dias, possível absolvição sumária, audiência de instrução, alegações e sentença.','Júri é bifásico: na 1ª fase, o juiz decide entre pronúncia, impronúncia, absolvição sumária ou desclassificação; na 2ª fase, os jurados julgam em plenário.'],
+ex:'Uma ameaça (pena de 1 a 6 meses) segue o rito sumaríssimo do Juizado Especial Criminal, com possibilidade de transação penal.',
+pg:'Na pronúncia o juiz não condena: apenas reconhece prova da materialidade e indícios de autoria e manda o réu a Júri.',
+q:[['As infrações de menor potencial ofensivo têm pena máxima de até:',['2 anos','4 anos','1 ano','8 anos'],'Art. 61 da Lei 9.099/1995.'],
+['A decisão que manda o réu a julgamento pelo Júri chama-se:',['Pronúncia','Impronúncia','Absolvição sumária','Sentença condenatória'],'Art. 413 do CPP.']]},
+{s:'Direito Processual Penal',t:'Recursos e habeas corpus',
+r:['Recursos permitem rever uma decisão. O **habeas corpus**, porém, não é recurso: é uma ação autônoma para proteger a liberdade de locomoção.'],
+k:['Apelação: contra sentença de condenação ou absolvição; prazo de 5 dias.','Recurso em sentido estrito: hipóteses do art. 581 (ex.: decisão que rejeita a denúncia ou que pronuncia o réu); prazo de 5 dias.','Embargos de declaração: obscuridade, ambiguidade, contradição ou omissão; prazo de 2 dias.','Proibição da reformatio in pejus: no recurso só da defesa, a situação do réu não pode piorar.','Habeas corpus: qualquer pessoa pode impetrar, sem advogado, contra ilegalidade ou abuso de poder que ameace a liberdade.','Revisão criminal: só em favor do réu, a qualquer tempo, após o trânsito em julgado.'],
+ex:'O réu condenado a 5 anos apela sozinho. O tribunal não pode aumentar a pena para 6 anos, porque só a defesa recorreu.',
+pg:'Revisão criminal nunca é contra o réu: não existe revisão para condenar quem foi absolvido.',
+q:[['O prazo da apelação no processo penal é de:',['5 dias','15 dias','10 dias','2 dias'],'Art. 593 do CPP.'],
+['O habeas corpus pode ser impetrado:',['Por qualquer pessoa, mesmo sem advogado','Apenas por advogado','Apenas pelo Ministério Público','Apenas pelo juiz'],'Art. 654 do CPP.']]}
+]);
+
+AULAS.push(...[
+{s:'Legislação de Trânsito',t:'Código de Trânsito: disposições gerais',
+r:['O **Código de Trânsito Brasileiro (CTB)** é a Lei 9.503/1997. Ele rege o trânsito de qualquer natureza nas vias terrestres abertas à circulação em todo o território nacional.','A Lei 14.071/2020 fez muitas mudanças recentes que caem em prova.'],
+k:['Trânsito é a utilização das vias por pessoas, veículos e animais, isolados ou em grupos, conduzidos ou não, para circulação, parada, estacionamento e operação de carga ou descarga.','O trânsito em condições seguras é um direito de todos e dever dos órgãos do Sistema Nacional de Trânsito.','Os órgãos do sistema respondem objetivamente por danos causados ao cidadão por ação, omissão ou erro na execução de programas e serviços de trânsito seguro.','Vias terrestres incluem ruas, avenidas, rodovias, estradas, praias abertas à circulação pública e vias internas de condomínios formados por unidades autônomas.'],
+ex:'As regras do CTB valem na via interna de um condomínio residencial, por isso um motorista pode ser autuado dirigindo embriagado lá dentro.',
+pg:'A responsabilidade dos órgãos de trânsito é objetiva: o cidadão não precisa provar culpa do órgão para ser indenizado.',
+q:[['O Código de Trânsito Brasileiro é a Lei:',['9.503/1997','8.213/1991','14.133/2021','9.784/1999'],'Instituído em 1997.'],
+['As vias internas de condomínios constituídos por unidades autônomas:',['São consideradas vias terrestres pelo CTB','Não seguem o CTB','Só seguem as regras do síndico','São consideradas rodovias federais'],'Art. 2º, parágrafo único, do CTB.']]},
+{s:'Legislação de Trânsito',t:'Sistema Nacional de Trânsito',
+r:['O **Sistema Nacional de Trânsito (SNT)** é o conjunto de órgãos e entidades da União, dos estados, do DF e dos municípios que cuidam do trânsito: normas, fiscalização, habilitação, julgamento de recursos e educação.'],
+k:['Contran: coordenador do sistema e órgão máximo normativo e consultivo.','Cetran (nos estados) e Contrandife (no DF): órgãos normativos, consultivos e coordenadores, e julgam recursos em 2ª instância.','Órgão executivo de trânsito da União (Secretaria Nacional de Trânsito), dos estados (Detran) e dos municípios.','Órgãos executivos rodoviários: DNIT (União) e DER (estados).','Polícia Rodoviária Federal: fiscaliza e policia as rodovias federais.','Polícias Militares: fiscalização mediante convênio.','Jari: Juntas Administrativas de Recursos de Infrações, julgam os recursos em 1ª instância.'],
+ex:'Uma multa aplicada pela PRF numa BR é julgada, em primeira instância, pela Jari que funciona junto à PRF.',
+pg:'O Contran não fiscaliza nem multa: ele cria normas (resoluções) e coordena o sistema.',
+q:[['O órgão máximo normativo do Sistema Nacional de Trânsito é o:',['Contran','Detran','DNIT','Jari'],'Art. 7º, I, do CTB.'],
+['Os recursos contra multas são julgados em 1ª instância pela:',['Jari','Contran','Polícia Militar','Prefeitura'],'Art. 16 do CTB.']]},
+{s:'Legislação de Trânsito',t:'Normas gerais de circulação e conduta',
+r:['O Capítulo III do CTB traz as regras de comportamento no trânsito: por onde circular, quem tem preferência, como ultrapassar e as velocidades máximas.'],
+k:['Circula-se pela direita; ultrapassagem pela esquerda.','Cruzamento sem sinalização: tem preferência quem vem pela direita; na rotatória, quem já está circulando nela.','Veículos de socorro, polícia e fiscalização com sirene e luz ligadas têm prioridade de passagem.','Ao ultrapassar bicicleta, manter distância lateral mínima de 1,5 m e reduzir a velocidade.','Velocidade máxima sem sinalização em vias urbanas: 80 km/h (trânsito rápido), 60 km/h (arterial), 40 km/h (coletora) e 30 km/h (local).','Em rodovias de pista dupla: 110 km/h para automóveis, camionetas e motocicletas; em pista simples: 100 km/h.','Os pedestres têm prioridade na faixa de travessia não controlada por semáforo.'],
+ex:'Num cruzamento de bairro sem placa nem semáforo, o carro que vem pela sua direita passa primeiro.',
+pg:'Na rotatória, a preferência é de quem já está circulando nela, e não de quem vem pela direita.',
+q:[['Sem sinalização, a velocidade máxima numa via urbana local é de:',['30 km/h','40 km/h','60 km/h','50 km/h'],'Art. 61 do CTB.'],
+['Ao ultrapassar uma bicicleta, o motorista deve manter distância lateral mínima de:',['1,5 m','0,5 m','1 m','3 m'],'Art. 201 do CTB.']]},
+{s:'Legislação de Trânsito',t:'Sinalização de trânsito',
+r:['A sinalização orienta e regulamenta o trânsito. O CTB define uma **ordem de prevalência** entre as formas de sinalização (art. 89), muito cobrada em prova.'],
+k:['Ordem: 1º as ordens do agente de trânsito; 2º as indicações do semáforo; 3º os demais sinais (placas e marcas); 4º as normas gerais de circulação.','Placas de regulamentação: em geral circulares, com borda vermelha; indicam obrigações e proibições.','Placas de advertência: em geral amarelas em formato de losango; alertam sobre perigos.','Placas de indicação: orientam sobre destinos, serviços e pontos turísticos.','Linha amarela contínua no centro da pista: proibido ultrapassar; seccionada: permitido, com segurança.','Sinais sonoros do agente: um silvo breve significa siga; dois silvos breves, pare.'],
+ex:'O semáforo está verde, mas o agente de trânsito sinaliza para parar. O motorista deve obedecer ao agente.',
+pg:'As ordens do agente prevalecem até sobre o semáforo.',
+q:[['Na ordem de prevalência, as ordens do agente de trânsito:',['Prevalecem sobre o semáforo e as placas','Ficam abaixo do semáforo','Ficam abaixo das placas','Valem só à noite'],'Art. 89 do CTB.'],
+['As placas de advertência são, em regra:',['Amarelas em formato de losango','Circulares com borda vermelha','Verdes retangulares','Azuis circulares'],'Alertam para perigos na via.']]},
+{s:'Legislação de Trânsito',t:'Veículos: classificação e equipamentos',
+r:['O CTB classifica os veículos por **tração** (automotor, elétrico, de propulsão humana, de tração animal, reboque), **espécie** (passageiros, carga, misto, competição, tração, especial, coleção) e **categoria** (oficial, representação diplomática, particular, aluguel, aprendizagem).'],
+k:['Todo veículo automotor deve ser registrado e licenciado anualmente para circular.','O documento de porte obrigatório é o CRLV (hoje também em versão digital, CRLV-e).','Equipamentos obrigatórios incluem cinto de segurança, encosto de cabeça, espelhos retrovisores, para-choques e dispositivos de sinalização, conforme as normas do Contran.','Crianças com menos de 10 anos que não tenham atingido 1,45 m devem ser transportadas no banco traseiro, em dispositivo de retenção adequado (Lei 14.071/2020).','Motocicletas: capacete obrigatório para condutor e passageiro.'],
+ex:'Uma criança de 9 anos com 1,30 m deve ir no banco de trás, na cadeirinha ou no assento de elevação adequado.',
+pg:'A regra da criança tem dois critérios juntos: idade abaixo de 10 anos e altura abaixo de 1,45 m.',
+q:[['O transporte em dispositivo de retenção no banco traseiro é obrigatório para crianças com menos de:',['10 anos que não atingiram 1,45 m','7 anos e meio','12 anos','5 anos'],'Art. 64 do CTB, com a Lei 14.071/2020.'],
+['O licenciamento do veículo automotor deve ser feito:',['Anualmente','A cada 5 anos','Só na compra','A cada 2 anos'],'Art. 130 do CTB.']]},
+{s:'Legislação de Trânsito',t:'Habilitação',
+r:['Para dirigir veículo automotor é preciso ter **habilitação**. O candidato deve ser penalmente imputável (18 anos), saber ler e escrever e ter documento de identidade e CPF.'],
+k:['Categorias: ACC (ciclomotor); A (motocicletas); B (veículos de até 3.500 kg e até 8 lugares além do motorista); C (carga acima de 3.500 kg); D (mais de 8 passageiros); E (combinação de veículos com unidade acoplada acima de 6.000 kg).','Primeiro o candidato recebe a Permissão para Dirigir, válida por 1 ano.','Recebe a CNH definitiva se, nesse ano, não cometer infração grave ou gravíssima nem for reincidente em infração média.','Validade da CNH (Lei 14.071/2020): 10 anos para menores de 50 anos; 5 anos de 50 a 69 anos; 3 anos a partir de 70 anos.','Exames: aptidão física e mental, avaliação psicológica, legislação, direção veicular.'],
+ex:'Um motorista de 35 anos que renova a CNH hoje terá validade de 10 anos.',
+pg:'Na permissão para dirigir, uma única infração média não impede a CNH definitiva; o problema é ser reincidente em média ou cometer grave ou gravíssima.',
+q:[['A Permissão para Dirigir é válida por:',['1 ano','2 anos','6 meses','5 anos'],'Art. 148, § 2º, do CTB.'],
+['Para dirigir um ônibus com 30 passageiros é necessária a categoria:',['D','B','C','A'],'Mais de 8 passageiros além do motorista.']]},
+{s:'Legislação de Trânsito',t:'Infrações',
+r:['Infração é a desobediência a qualquer regra do CTB. Cada infração tem uma natureza, que define os pontos e o valor da multa (arts. 258 e 259).'],
+k:['Leve: 3 pontos. Média: 4 pontos. Grave: 5 pontos. Gravíssima: 7 pontos.','Valores-base (art. 258): leve R$ 88,38; média R$ 130,16; grave R$ 195,23; gravíssima R$ 293,47. Algumas gravíssimas têm multiplicador.','Suspensão por pontos em 12 meses (Lei 14.071/2020): 20 pontos se tiver 2 ou mais gravíssimas; 30 pontos se tiver 1 gravíssima; 40 pontos se não tiver gravíssima.','Para motoristas que exercem atividade remunerada (EAR), o limite é de 40 pontos.','Dirigir sob influência de álcool e recusar o teste do bafômetro são gravíssimas, com multa multiplicada por 10 e suspensão por 12 meses.'],
+ex:'Um motorista com uma infração gravíssima nos últimos 12 meses terá a CNH suspensa se chegar a 30 pontos.',
+pg:'O limite de pontos não é mais fixo em 20: depende de quantas gravíssimas o condutor tem.',
+q:[['Uma infração grave soma:',['5 pontos','4 pontos','7 pontos','3 pontos'],'Art. 259 do CTB.'],
+['Sem nenhuma infração gravíssima, a suspensão por pontos ocorre ao atingir:',['40 pontos em 12 meses','20 pontos','30 pontos','50 pontos'],'Art. 261 do CTB, com a Lei 14.071/2020.']]},
+{s:'Legislação de Trânsito',t:'Penalidades',
+r:['Penalidades são as punições aplicadas pela autoridade de trânsito depois do processo administrativo (art. 256 do CTB). Não se confundem com as medidas administrativas, aplicadas na hora.'],
+k:['Advertência por escrito.','Multa.','Suspensão do direito de dirigir.','Cassação da CNH.','Cassação da Permissão para Dirigir.','Frequência obrigatória em curso de reciclagem.','Suspensão por pontos: de 6 meses a 1 ano; em caso de reincidência em 12 meses, de 8 meses a 2 anos.','Cassação: por exemplo, ao dirigir com a CNH suspensa; depois de 2 anos, o condutor pode se habilitar de novo, refazendo os exames.'],
+ex:'Um condutor flagrado dirigindo durante o período de suspensão tem a CNH cassada.',
+pg:'A apreensão do veículo deixou de ser penalidade (Lei 13.281/2016). Remoção e retenção são medidas administrativas, não penalidades.',
+q:[['É penalidade prevista no art. 256 do CTB:',['Cassação da CNH','Remoção do veículo','Retenção do veículo','Teste de alcoolemia'],'As outras são medidas administrativas.'],
+['Dirigir com o direito de dirigir suspenso gera:',['Cassação da CNH','Advertência por escrito','Só multa leve','Nada, se não houver acidente'],'Art. 263, I, do CTB.']]},
+{s:'Legislação de Trânsito',t:'Medidas administrativas',
+r:['As **medidas administrativas** (art. 269 do CTB) são providências do agente de trânsito, aplicadas na hora, para proteger a segurança e corrigir a irregularidade. Elas não substituem as penalidades.'],
+k:['Retenção do veículo: até a irregularidade ser sanada no local.','Remoção do veículo: levado ao pátio.','Recolhimento da CNH e da Permissão para Dirigir.','Recolhimento do Certificado de Licenciamento.','Transbordo do excesso de carga.','Realização de teste de alcoolemia, perícia ou exame clínico.','Recolhimento de animais soltos na via.'],
+ex:'Um motorista é parado sem o farol funcionando. O agente retém o carro até o farol ser consertado no local, se possível, ou permite a saída com prazo para regularizar.',
+pg:'Medida administrativa é aplicada pelo agente na hora; penalidade é aplicada pela autoridade, depois do processo e com direito de defesa.',
+q:[['A remoção do veículo ao pátio é:',['Medida administrativa','Penalidade','Crime de trânsito','Recurso'],'Art. 269 do CTB.'],
+['Quem aplica a medida administrativa no momento da fiscalização é:',['O agente de trânsito','O Contran','A Jari','O juiz'],'Ela é aplicada no ato da fiscalização.']]},
+{s:'Legislação de Trânsito',t:'Processo administrativo',
+r:['Depois da infração, há um processo administrativo com direito de defesa antes da aplicação da penalidade (arts. 280 a 290 do CTB).'],
+k:['O agente lavra o auto de infração.','Notificação da autuação: deve ser expedida em até 30 dias; se não for, o auto é arquivado.','O proprietário pode indicar o condutor infrator no prazo fixado na notificação (30 dias, pela Lei 14.071/2020).','Defesa prévia contra a autuação; depois, notificação da penalidade.','Recurso em 1ª instância à Jari e em 2ª instância ao Cetran, Contrandife ou colegiado específico.','Pagamento da multa até o vencimento com 20% de desconto; ou 40% para quem aderir ao sistema de notificação eletrônica e não recorrer.'],
+ex:'Uma notificação de autuação expedida 45 dias após a infração é inválida, e o auto deve ser arquivado.',
+pg:'O prazo de 30 dias é para expedir a notificação da autuação, e não para o motorista receber a multa.',
+q:[['A notificação da autuação deve ser expedida em até:',['30 dias','15 dias','60 dias','90 dias'],'Art. 281, parágrafo único, II, do CTB.'],
+['O recurso em 1ª instância contra a penalidade é julgado pela:',['Jari','Cetran','Contran','Polícia Rodoviária'],'A 2ª instância é o Cetran ou o Contrandife.']]},
+{s:'Legislação de Trânsito',t:'Crimes de trânsito',
+r:['Os crimes de trânsito estão nos arts. 302 a 312 do CTB. Além da pena, pode haver suspensão ou proibição de obter a habilitação.'],
+k:['Homicídio culposo na direção de veículo (art. 302): detenção de 2 a 4 anos; se o condutor estiver sob influência de álcool ou droga, reclusão de 5 a 8 anos.','Lesão corporal culposa na direção (art. 303).','Omissão de socorro (art. 304) e fuga do local para fugir da responsabilidade (art. 305).','Embriaguez ao volante (art. 306): capacidade alterada por álcool, comprovada, por exemplo, por 6 decigramas ou mais por litro de sangue ou 0,3 mg ou mais por litro de ar alveolar, ou por sinais de alteração.','Racha (art. 308), dirigir sem habilitação gerando perigo de dano (art. 309) e entregar a direção a pessoa não habilitada (art. 310).','Nos crimes do art. 302, § 3º e do art. 303, § 2º, não cabe substituição da pena por restritiva de direitos (art. 312-B, Lei 14.071/2020).'],
+ex:'Um motorista embriagado provoca acidente e mata um pedestre. Responde pelo art. 302, § 3º, com reclusão de 5 a 8 anos.',
+pg:'Dirigir sem habilitação, por si só, é infração administrativa. Só vira crime (art. 309) se gerar perigo de dano.',
+q:[['O homicídio culposo na direção sob influência de álcool tem pena de:',['Reclusão de 5 a 8 anos','Detenção de 2 a 4 anos','Reclusão de 12 a 30 anos','Apenas multa'],'Art. 302, § 3º, do CTB.'],
+['Dirigir sem habilitação é crime quando:',['Gera perigo de dano','Sempre, em qualquer caso','Apenas à noite','Apenas em rodovias'],'Art. 309 do CTB.']]},
+{s:'Legislação de Trânsito',t:'Resoluções do Contran',
+r:['O CTB deixa muitos detalhes para o **Contran** regulamentar por meio de **resoluções**: equipamentos obrigatórios, especificações de sinalização, cursos, exames e procedimentos de fiscalização.'],
+k:['As resoluções complementam o CTB, mas não podem contrariá-lo nem criar infrações que a lei não prevê.','Tratam, por exemplo, de equipamentos obrigatórios, sinalização, transporte de crianças, cursos especializados e procedimentos para o teste de alcoolemia.','O Contran revisa e consolida resoluções com frequência, por isso o número da resolução cobrada muda com o tempo.','Os editais costumam indicar as resoluções que caem na prova; estude exatamente as que estiverem listadas.','O texto atualizado fica no site do Ministério dos Transportes (Secretaria Nacional de Trânsito).'],
+ex:'O CTB obriga o uso do dispositivo de retenção para crianças, e uma resolução do Contran define os tipos de cadeirinha e assento de elevação conforme a idade e o peso.',
+pg:'Estude pelo número que está no edital e confira se a resolução não foi revogada ou consolidada em outra mais recente.',
+q:[['As resoluções do Contran:',['Regulamentam o CTB, sem poder contrariá-lo','Revogam artigos do CTB','São leis aprovadas pelo Congresso','Valem só para um estado'],'São normas complementares.'],
+['Para estudar resoluções do Contran para a prova, o melhor é:',['Seguir as listadas no edital e conferir se estão atualizadas','Decorar todas as já publicadas','Ignorá-las','Estudar só as revogadas'],'O Contran atualiza e consolida resoluções com frequência.']]}
+]);
+
+AULAS.push(...[
+{s:'Lei 8.112/1990',t:'Provimento e investidura',
+r:['A Lei 8.112/1990 é o estatuto dos servidores públicos civis federais. **Provimento** é o ato que preenche um cargo público; a **investidura** acontece com a **posse**.'],
+k:['Formas de provimento (art. 8º): nomeação, promoção, readaptação, reversão, aproveitamento, reintegração e recondução.','Requisitos básicos (art. 5º): nacionalidade brasileira, gozo dos direitos políticos, quitação com as obrigações militares e eleitorais, escolaridade exigida, idade mínima de 18 anos e aptidão física e mental.','Posse: em até 30 dias da publicação do ato de provimento; se não houver posse no prazo, o ato fica sem efeito.','Exercício: em até 15 dias da posse; se não entrar em exercício, o servidor é exonerado.','Estágio probatório: a lei fala em 24 meses, mas, pela Constituição (EC 19/1998) e pelo entendimento dos tribunais, a estabilidade exige 3 anos.'],
+ex:'Uma candidata nomeada no dia 1º tem até 30 dias para tomar posse e, depois, até 15 dias para começar a trabalhar.',
+pg:'Se não tomar posse, o ato de nomeação é tornado sem efeito (não há exoneração, porque ainda não era servidor). Se tomar posse e não entrar em exercício, é exonerado.',
+q:[['O prazo para a posse, contado da publicação do ato de provimento, é de:',['30 dias','15 dias','45 dias','60 dias'],'Art. 13, § 1º, da Lei 8.112/1990.'],
+['É forma de provimento de cargo público na Lei 8.112/1990:',['Reversão','Transferência','Ascensão','Remoção'],'Transferência e ascensão foram retiradas; remoção é deslocamento.']]},
+{s:'Lei 8.112/1990',t:'Vacância',
+r:['**Vacância** é o cargo ficar vago. As causas estão no art. 33 da Lei 8.112/1990.'],
+k:['Exoneração, demissão, promoção, readaptação, aposentadoria, posse em outro cargo inacumulável e falecimento.','Exoneração não é punição: pode ser a pedido do servidor ou de ofício.','Exoneração de ofício: quando o servidor não satisfaz as condições do estágio probatório ou quando, tendo tomado posse, não entra em exercício no prazo.','Demissão é penalidade, aplicada após processo administrativo disciplinar.','Promoção e readaptação são, ao mesmo tempo, forma de provimento de um cargo e de vacância de outro.'],
+ex:'Um servidor aprovado em outro concurso, para cargo que não pode acumular, toma posse no novo cargo. O cargo antigo fica vago por "posse em outro cargo inacumulável".',
+pg:'Exoneração e demissão são diferentes: a demissão é punição; a exoneração não.',
+q:[['A demissão é:',['Uma penalidade','Uma forma de exoneração a pedido','Uma forma de provimento','Um afastamento temporário'],'Arts. 127 e 132 da Lei 8.112/1990.'],
+['Promoção e readaptação são, ao mesmo tempo:',['Formas de provimento e de vacância','Penalidades','Licenças','Afastamentos'],'O servidor deixa um cargo e assume outro.']]},
+{s:'Lei 8.112/1990',t:'Remoção, redistribuição e substituição',
+r:['Esses três institutos tratam de deslocamentos e de quem assume funções na ausência do titular. A diferença é quem se move: o **servidor** ou o **cargo**.'],
+k:['Remoção (art. 36): deslocamento do servidor, a pedido ou de ofício, no âmbito do mesmo quadro, com ou sem mudança de sede.','Modalidades de remoção: de ofício, no interesse da administração; a pedido, a critério da administração; a pedido, independentemente do interesse da administração.','Remoção a pedido independentemente do interesse: para acompanhar cônjuge ou companheiro servidor deslocado no interesse da administração, por motivo de saúde do servidor ou de dependente (com junta médica) ou por processo seletivo.','Redistribuição (art. 37): deslocamento do cargo, ocupado ou vago, para outro órgão ou entidade do mesmo Poder.','Substituição (art. 38): os ocupantes de cargo em comissão ou função de direção ou chefia têm substitutos indicados.'],
+ex:'Um servidor do INSS em Fortaleza vai trabalhar na agência do INSS em Recife para acompanhar o cônjuge servidor removido de ofício. É remoção a pedido, independentemente do interesse da administração.',
+pg:'Na redistribuição quem se desloca é o cargo; na remoção é o servidor, dentro do mesmo quadro.',
+q:[['O deslocamento do cargo para outro órgão do mesmo Poder chama-se:',['Redistribuição','Remoção','Readaptação','Recondução'],'Art. 37 da Lei 8.112/1990.'],
+['A remoção por motivo de saúde do servidor, comprovado por junta médica, é:',['A pedido, independentemente do interesse da administração','De ofício','A pedido, a critério da administração','Proibida'],'Art. 36, parágrafo único, III, b.']]},
+{s:'Lei 8.112/1990',t:'Direitos e vantagens',
+r:['O servidor recebe **vencimento** (retribuição pelo cargo) e **vantagens**. **Remuneração** é o vencimento mais as vantagens pecuniárias permanentes.'],
+k:['Vantagens: indenizações, gratificações e adicionais.','Indenizações (não se incorporam ao vencimento): ajuda de custo, diárias, transporte e auxílio-moradia.','Gratificação natalina e adicionais (ex.: insalubridade, serviço extraordinário, noturno, férias).','Férias: 30 dias por ano, que podem ser acumuladas até 2 períodos, em caso de necessidade do serviço.','Para o primeiro período de férias são exigidos 12 meses de exercício.','As férias podem ser parceladas em até 3 etapas, a pedido do servidor e no interesse da administração.','Adicional de férias: 1/3 da remuneração.'],
+ex:'Um servidor viaja a serviço por dois dias para outra cidade e recebe diárias. Esse valor é indenização e não se incorpora ao salário.',
+pg:'Indenizações nunca se incorporam ao vencimento ou provento. A banca diz que diárias se incorporam após 5 anos: está errado.',
+q:[['São indenizações na Lei 8.112/1990:',['Ajuda de custo, diárias, transporte e auxílio-moradia','Gratificação natalina e adicional noturno','Vencimento e proventos','Adicional de férias e insalubridade'],'Art. 51 da Lei 8.112/1990.'],
+['As férias podem ser parceladas em até:',['3 etapas','2 etapas','4 etapas','Não podem ser parceladas'],'Art. 77, § 3º.']]},
+{s:'Lei 8.112/1990',t:'Licenças e afastamentos',
+r:['As licenças estão no art. 81 da Lei 8.112/1990. Além delas, há afastamentos para servir a outro órgão, exercer mandato eletivo e estudar.'],
+k:['Licença por motivo de doença em pessoa da família.','Por motivo de afastamento do cônjuge ou companheiro.','Para o serviço militar e para atividade política.','Para capacitação: até 3 meses a cada quinquênio de efetivo exercício.','Para tratar de interesses particulares: até 3 anos consecutivos, sem remuneração, não concedida a servidor em estágio probatório.','Para desempenho de mandato classista.','Afastamentos: servir a outro órgão, mandato eletivo, estudo ou missão no exterior e pós-graduação stricto sensu no país.'],
+ex:'Uma servidora com 5 anos de exercício pode tirar 3 meses de licença para capacitação para fazer um curso de especialização.',
+pg:'A licença para tratar de interesses particulares é sem remuneração e pode ser interrompida a qualquer tempo, a pedido do servidor ou no interesse do serviço.',
+q:[['A licença para capacitação pode ser de até:',['3 meses a cada quinquênio','6 meses por ano','1 ano a cada 3 anos','30 dias por ano'],'Art. 87 da Lei 8.112/1990.'],
+['A licença para tratar de interesses particulares é:',['Sem remuneração, por até 3 anos','Remunerada, por até 2 anos','Remunerada, por até 6 meses','Concedida a quem está em estágio probatório'],'Art. 91 da Lei 8.112/1990.']]},
+{s:'Lei 8.112/1990',t:'Regime disciplinar: deveres e proibições',
+r:['O regime disciplinar traz os **deveres** (art. 116) e as **proibições** (art. 117) do servidor. Desobedecer pode levar a penalidades.'],
+k:['Deveres: exercer com zelo e dedicação, ser leal, observar as normas, cumprir ordens superiores (exceto quando manifestamente ilegais), atender com presteza, levar irregularidades ao conhecimento da autoridade, zelar pela economia do material, guardar sigilo, ser assíduo e pontual, tratar as pessoas com urbanidade.','Proibições: ausentar-se do serviço sem autorização, retirar documentos sem autorização, recusar fé a documentos públicos.','Proibido também: promover manifestação de apreço ou desapreço no recinto, valer-se do cargo para obter proveito pessoal, receber propina ou vantagem de qualquer espécie.','Proibido participar de gerência ou administração de empresa privada, salvo como acionista, cotista ou comanditário.','Proibido usar pessoal ou recursos da repartição em atividades particulares.'],
+ex:'Um servidor pode ter cotas de uma empresa da família, mas não pode ser administrador dela.',
+pg:'O dever de cumprir ordens não alcança ordens manifestamente ilegais.',
+q:[['O servidor pode participar de empresa privada como:',['Acionista ou cotista','Gerente','Administrador','Diretor-presidente'],'Art. 117, X, da Lei 8.112/1990.'],
+['Cumprir ordens superiores é dever do servidor, exceto quando:',['Forem manifestamente ilegais','Forem dadas por e-mail','Forem urgentes','Forem dadas por chefe substituto'],'Art. 116, IV.']]},
+{s:'Lei 8.112/1990',t:'Penalidades',
+r:['As penalidades disciplinares estão no art. 127. A escolha considera a natureza e a gravidade da infração, os danos, as circunstâncias e os antecedentes.'],
+k:['Advertência: violação de algumas proibições e de dever funcional, quando não justificar penalidade mais grave.','Suspensão: até 90 dias; reincidência de faltas punidas com advertência.','Demissão: crime contra a administração, abandono de cargo (mais de 30 dias consecutivos), inassiduidade habitual (60 dias interpolados em 12 meses), improbidade, insubordinação grave, ofensa física em serviço, corrupção, entre outros.','Cassação de aposentadoria ou disponibilidade.','Destituição de cargo em comissão e destituição de função comissionada.','Prescrição: 5 anos para demissão, cassação e destituição; 2 anos para suspensão; 180 dias para advertência.'],
+ex:'Um servidor falta 60 dias, sem justificativa e não seguidos, ao longo de 12 meses. É inassiduidade habitual, punida com demissão.',
+pg:'Abandono de cargo: mais de 30 dias seguidos. Inassiduidade: 60 dias intercalados em 12 meses. A banca troca os números.',
+q:[['A suspensão pode durar até:',['90 dias','30 dias','60 dias','180 dias'],'Art. 130 da Lei 8.112/1990.'],
+['O abandono de cargo se configura com ausência intencional por mais de:',['30 dias consecutivos','60 dias interpolados','15 dias consecutivos','90 dias'],'Art. 138 da Lei 8.112/1990.']]},
+{s:'Lei 8.112/1990',t:'Processo administrativo disciplinar',
+r:['A apuração de irregularidades pode ser feita por **sindicância** ou por **processo administrativo disciplinar (PAD)**, sempre com contraditório e ampla defesa.'],
+k:['Sindicância: prazo de até 30 dias, prorrogável por igual período; pode resultar em arquivamento, advertência, suspensão de até 30 dias ou instauração de PAD.','PAD é obrigatório para suspensão superior a 30 dias, demissão, cassação de aposentadoria ou disponibilidade e destituição.','Comissão de 3 servidores estáveis; o presidente deve ter cargo de nível igual ou superior ao do acusado, ou escolaridade igual ou superior.','Prazo do PAD: 60 dias, prorrogável por igual período.','Fases: instauração, inquérito administrativo (instrução, defesa e relatório) e julgamento (em até 20 dias).','Afastamento preventivo do servidor: até 60 dias, prorrogável por igual prazo, sem prejuízo da remuneração.','Súmula Vinculante 5: a falta de defesa técnica por advogado no PAD não ofende a Constituição.'],
+ex:'Um servidor é acusado de receber propina. Como a pena possível é a demissão, é obrigatório instaurar PAD.',
+pg:'O afastamento preventivo não é punição: o servidor continua recebendo a remuneração.',
+q:[['O prazo para conclusão do PAD é de:',['60 dias, prorrogável por igual período','30 dias, improrrogável','90 dias','120 dias'],'Art. 152 da Lei 8.112/1990.'],
+['A comissão do PAD é composta por:',['3 servidores estáveis','2 servidores quaisquer','5 servidores comissionados','1 juiz e 2 servidores'],'Art. 149 da Lei 8.112/1990.']]}
+]);
+AULAS.push(...[
+{s:'Ética no Serviço Público',t:'Código de Ética do servidor (Decreto 1.171/1994)',
+r:['O **Decreto 1.171/1994** aprova o Código de Ética Profissional do Servidor Público Civil do Poder Executivo Federal. Ele traz regras deontológicas, deveres, vedações e as comissões de ética.'],
+k:['Regras deontológicas: dignidade, decoro, zelo, eficácia e consciência dos princípios morais devem orientar o servidor, no cargo e fora dele.','O servidor deve decidir não só entre o legal e o ilegal, mas também entre o justo e o injusto, o conveniente e o inconveniente, o oportuno e o inoportuno, e principalmente entre o honesto e o desonesto.','A função pública integra a vida particular do servidor: fatos da vida privada podem afetar o conceito na vida funcional.','Deveres: desempenhar as atribuições com rapidez e perfeição, ser cortês, ter respeito à hierarquia sem temor de representar contra abusos.','Vedações: usar o cargo para obter favorecimento, prejudicar alguém de propósito, receber presentes ou vantagens para cumprir sua missão.','Cada órgão deve ter uma Comissão de Ética; a pena que ela aplica é a de censura, fundamentada.'],
+ex:'Um servidor que atende mal de propósito alguém de quem não gosta viola o Código de Ética, ainda que não cometa nenhum crime.',
+pg:'A única pena aplicável pela comissão de ética, segundo o decreto, é a censura. Demissão e suspensão são da Lei 8.112/1990.',
+q:[['A pena aplicável pela Comissão de Ética, segundo o Decreto 1.171/1994, é a:',['Censura','Demissão','Suspensão','Multa'],'Inciso XXII do Código.'],
+['Pelo Código, a vida privada do servidor:',['Pode influenciar seu conceito na vida funcional','Não tem relação nenhuma com o cargo','Só importa se for crime','Só importa no estágio probatório'],'A função pública integra a vida particular.']]},
+{s:'Ética no Serviço Público',t:'Ética e moral',
+r:['**Moral** é o conjunto de normas, costumes e valores de uma sociedade, que varia com o tempo e o lugar. **Ética** é a reflexão sobre a moral: estuda e questiona o comportamento humano e busca fundamentos para o que é certo.'],
+k:['Moral é prática e cultural; ética é teórica e tende à universalidade.','A moral responde "o que devo fazer aqui?"; a ética pergunta "por que isso é certo?".','Valores: o que uma pessoa ou sociedade considera importante (honestidade, justiça, solidariedade).','Virtude: disposição de agir bem de forma constante (Aristóteles).','Ética profissional: aplica princípios éticos ao exercício de uma profissão, muitas vezes em códigos.'],
+ex:'Em algumas culturas é educado tirar os sapatos ao entrar em casa: é uma regra moral local. Refletir se as regras devem respeitar a dignidade de todos é uma questão ética.',
+pg:'Ética e moral se relacionam, mas não são sinônimos perfeitos nas provas: a moral é o conjunto de regras; a ética é a reflexão sobre elas.',
+q:[['O conjunto de normas e costumes de uma sociedade, que varia com o tempo, é a:',['Moral','Ética','Lei','Deontologia'],'A ética é a reflexão sobre a moral.'],
+['A ética se caracteriza por ser:',['Uma reflexão teórica sobre o comportamento','Um conjunto de leis penais','Sempre igual à lei','Uma regra local e temporária'],'Ela busca fundamentos para o agir.']]},
+{s:'Ética no Serviço Público',t:'Ética no setor público',
+r:['No setor público, a ética está ligada ao **interesse público**, à **transparência** e à **integridade**. O agente público administra bens e recursos que pertencem a todos.'],
+k:['Princípios do art. 37 da Constituição (LIMPE) servem de base para a ética no serviço público.','Integridade: conjunto de medidas para prevenir, detectar e corrigir desvios (programas de integridade nos órgãos).','Transparência: a sociedade deve conhecer os atos e gastos públicos.','Comissão de Ética Pública (CEP), ligada à Presidência da República, cuida da conduta da alta administração federal.','Código de Conduta da Alta Administração Federal: regras para ministros, secretários e dirigentes de estatais.','Accountability: o dever de prestar contas e de responder pelos próprios atos.'],
+ex:'Um secretário que usa o carro oficial para levar os filhos à escola viola a ética pública, mesmo que pareça algo pequeno.',
+pg:'Ética no setor público vai além de cumprir a lei: um ato pode ser legal e, ainda assim, imoral.',
+q:[['A Comissão de Ética Pública é vinculada à:',['Presidência da República','Câmara dos Deputados','Polícia Federal','Receita Federal'],'Ela cuida da alta administração federal.'],
+['O dever de prestar contas e responder pelos próprios atos é chamado de:',['Accountability','Nepotismo','Discricionariedade','Hierarquia'],'Conceito central da gestão pública.']]},
+{s:'Ética no Serviço Público',t:'Conflito de interesses (Lei 12.813/2013)',
+r:['A **Lei 12.813/2013** trata do conflito de interesses no Poder Executivo federal: situação em que interesses públicos e privados se confrontam e podem comprometer o interesse coletivo ou influenciar o desempenho da função.'],
+k:['Informação privilegiada: informação relevante, de acesso restrito, obtida por causa do cargo; é proibido usá-la em proveito próprio ou de terceiros.','Durante o exercício: é proibido, por exemplo, prestar consultoria a quem tenha interesse em decisão do agente ou exercer atividade incompatível com o cargo.','Depois de deixar o cargo, alguns agentes ficam impedidos por 6 meses de certas atividades, como prestar serviço a quem tinham relação relevante no cargo (quarentena).','A Comissão de Ética Pública e a Controladoria-Geral da União (CGU) fiscalizam e respondem consultas sobre conflito de interesses.','A violação pode configurar improbidade administrativa.'],
+ex:'Um diretor de agência reguladora que, ao sair do cargo, vai imediatamente trabalhar para uma empresa que ele fiscalizava pode estar em conflito de interesses.',
+pg:'O prazo de impedimento após deixar o cargo é de 6 meses, e não de 1 ano ou 2 anos.',
+q:[['O período de impedimento após deixar o cargo, na Lei 12.813/2013, é de:',['6 meses','1 ano','2 anos','30 dias'],'Art. 6º, II.'],
+['Usar informação privilegiada obtida no cargo em benefício próprio é:',['Conflito de interesses','Exercício regular de direito','Transparência ativa','Permitido após o expediente'],'Art. 5º, I, da Lei 12.813/2013.']]},
+{s:'Ética no Serviço Público',t:'Acesso à informação (Lei 12.527/2011)',
+r:['A **Lei de Acesso à Informação (LAI)** regula o direito de acesso a informações públicas. A regra é a **publicidade**; o sigilo é exceção.'],
+k:['Transparência ativa: o órgão divulga informações por conta própria (sites, portais).','Transparência passiva: o cidadão faz um pedido, sem precisar explicar o motivo.','Prazo de resposta: imediato, se possível, ou até 20 dias, prorrogável por mais 10 dias, com justificativa.','Recurso contra a negativa: em 10 dias.','Graus de sigilo e prazos máximos: ultrassecreta, 25 anos; secreta, 15 anos; reservada, 5 anos.','Informações pessoais: acesso restrito por até 100 anos.','O serviço de busca é gratuito; pode ser cobrado só o custo de reprodução.'],
+ex:'Um cidadão pede à prefeitura os gastos com a merenda escolar. Não precisa dizer para que quer, e o órgão tem até 20 dias (mais 10) para responder.',
+pg:'O pedido de acesso não precisa de justificativa. Exigir o motivo é proibido pela LAI.',
+q:[['O prazo máximo de sigilo da informação ultrassecreta é de:',['25 anos','15 anos','5 anos','100 anos'],'Art. 24 da Lei 12.527/2011.'],
+['O prazo para o órgão responder ao pedido é de até:',['20 dias, prorrogável por mais 10','10 dias','30 dias, prorrogável por mais 30','5 dias'],'Art. 11 da Lei 12.527/2011.']]}
+]);
+
 /* ===== aulas no site ===== */
 const slugA=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-AULAS.forEach(a=>{a.g=a.g||'concurso';a.id=a.g==='concurso'?slugA(a.t):slugA(a.s+' '+a.t)});
-const AL={},AK={},ALM={};AULAS.forEach(a=>{AK[a.s+'|'+a.t]=a;if(a.g==='concurso')AL[a.t]=a;if(a.g==='office')ALM[a.t]=a});
+const TCNT={};AULAS.forEach(a=>{a.g=a.g||'concurso';if(a.g==='concurso')TCNT[a.t]=(TCNT[a.t]||0)+1});AULAS.forEach(a=>{a.id=a.g==='concurso'&&TCNT[a.t]===1?slugA(a.t):slugA(a.s+' '+a.t)});
+const AL={},AK={},ALM={},ALS={};AULAS.forEach(a=>{AK[a.s+'|'+a.t]=a;if(a.g==='concurso'){AL[a.t]=AL[a.t]||a;(ALS[a.t]=ALS[a.t]||[]).push(a)}if(a.g==='office')ALM[a.t]=a});
 const AGRP=[['concurso','Concursos'],['enem','ENEM'],['office','Pacote Office']];
 const aulaMs=g=>[...new Set(AULAS.filter(a=>a.g===g).map(a=>a.s))];
 const AULA_M=aulaMs('concurso');
-const aulaFor=(t,m)=>(m&&AK[m+'|'+t])||AL[t]||null;
+const aulaFor=(t,m)=>{if(m&&AK[m+'|'+t])return AK[m+'|'+t];const c=ALS[t];if(!c)return null;if(c.length===1||!m)return c[0];const f=TOP.find(([r])=>r.test(m));return (f&&c.find(a=>f[0].test(a.s)))||c[0]};
 const aulaDone=id=>!!(S.aulas&&S.aulas[id]);
 const mdA=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
-const aulasDaMateria=(n,c)=>{if(c&&c.tipo==='curso')return ALM[n]?[ALM[n]]:[];if(c&&c.tipo==='enem')return AULAS.filter(a=>a.g==='enem'&&a.s===n);return topicsFor(n,c).map(t=>aulaFor(t)).filter(Boolean)};
+const aulasDaMateria=(n,c)=>{if(c&&c.tipo==='curso')return ALM[n]?[ALM[n]]:[];if(c&&c.tipo==='enem')return AULAS.filter(a=>a.g==='enem'&&a.s===n);return topicsFor(n,c).map(t=>aulaFor(t,n)).filter(Boolean)};
 const aulaBtn=(t,m)=>{const a=aulaFor(t,m)||(m&&ALM[m]);return a?`<a class="al${aulaDone(a.id)?' ok':''}" href="#aula-${a.id}" aria-label="Aula sobre ${esc(t)}">📖 Aula</a>`:''};
 /* vídeos e leituras externas */
 const YT=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
@@ -3120,7 +3583,7 @@ function renderAulas(){const el=$('aulasL');if(!el)return;const ms=aulaMs(aulaG)
    <div class="row" style="gap:12px;margin-bottom:16px"><input type="search" id="aulaQ" placeholder="Buscar aula: crase, porcentagem, PROCV, redação…" style="flex:1;min-width:220px" aria-label="Buscar aula"><span class="note">${dn} de ${tot} aulas estudadas</span></div>`;
   drawAulas()}
 function drawAulas(){const q=($('aulaQ')&&$('aulaQ').value||'').trim(),nq=slugA(q);
-  if(!q){const ms=aulaF?[aulaF]:aulaMs(aulaG);$('aulasL').innerHTML=`<div class="mgrid">${ms.map(m=>{const M=matInfo(m,aulaG),pct=M.ls.length?M.dn/M.ls.length*100:0;return `<a class="mcard" href="${matHref(m)}" style="--c:${GCOL[aulaG]}"><div class="row" style="justify-content:space-between;align-items:start"><b>${esc(m)}</b><span class="note">${M.dn}/${M.ls.length}</span></div><span class="mc1">${M.items.length} ${aulaG==='office'?'módulos':'conteúdos'} · ${hrs(M.mins)}</span><div class="bar"><i style="width:${pct}%;background:var(--c)"></i></div><span class="mc2">Você vai ver: ${esc(M.items.slice(0,3).map(x=>x.t).join(' · '))}${M.items.length>3?'…':''}</span><em>${M.dn?'Continuar':'Ver conteúdo e começar'} →</em></a>`}).join('')}</div>`;return}
+  if(!q){const ms=aulaF?[aulaF]:aulaMs(aulaG);$('aulasL').innerHTML=`<div class="mgrid">${ms.map(m=>{const M=matInfo(m,aulaG),pct=M.items.length?M.dn/M.items.length*100:0;return `<a class="mcard" href="${matHref(m)}" style="--c:${GCOL[aulaG]}"><div class="row" style="justify-content:space-between;align-items:start"><b><span class="mfi">📁</span>${esc(m)}</b><span class="note">${M.dn}/${M.items.length}</span></div><span class="mfc"><span>📄 ${M.items.length-M.dn} para estudar</span><span>✅ ${M.dn} estudados</span></span><span class="mc1">${M.items.length} ${aulaG==='office'?'módulos':'conteúdos'} · ${hrs(M.mins)}</span><div class="bar"><i style="width:${pct}%;background:var(--c)"></i></div><span class="mc2">Você vai ver: ${esc(M.items.slice(0,3).map(x=>x.t).join(' · '))}${M.items.length>3?'…':''}</span><em>${M.dn?'Continuar':'Ver conteúdo e começar'} →</em></a>`}).join('')}</div>`;return}
   const pool=q?AULAS:AULAS.filter(a=>a.g===aulaG),ms=q?[...new Set(pool.map(a=>a.s))]:(aulaF?[aulaF]:aulaMs(aulaG));
   $('aulasL').innerHTML=ms.map(m=>{const all=AULAS.filter(a=>a.s===m),ls=all.filter(a=>!q||slugA(a.t+' '+a.s+' '+a.r.join(' ')+' '+a.k.join(' ')).includes(nq));if(!ls.length)return'';
    const dn=all.filter(a=>aulaDone(a.id)).length;
@@ -3209,7 +3672,7 @@ function renderPainel(){const el=$('painel');if(!el)return;
     <div class="panel"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">Hoje no seu plano</h3>${hasPlan()?'<a class="note" href="#app">Ver a semana →</a>':''}</div>
      ${!hasPlan()?`<p class="note" style="margin:8px 0 12px">Diga quanto tempo você tem e o site monta sua semana com as matérias certas.</p><a class="abtn" href="#montar">Montar meu plano</a>`:blocks.length?`<div class="ptoday">${blocks.map(({b,id})=>{const ok=!!S.feitos[id],al=b.m>=0?(aulasDaMateria(b.nome,c).find(a=>!aulaDone(a.id))):null;return `<div class="ptb${ok?' ok':''}" style="--c:${b.m<0?'#9aa3c4':COR[b.m%COR.length]}"><span class="pdot">${ok?'✓':''}</span><div><b>${esc(b.nome)}</b><span>${esc(b.tipo)} · ${S.bloco} min</span></div><div class="ptba">${al?`<a href="#aula-${al.id}">📖 Aula</a>`:''}${ok?'':`<button data-pgo="${esc(id)}">▶ Estudar</button>`}</div></div>`}).join('')}</div>`:'<p class="note" style="margin:8px 0 0">Hoje é dia livre no seu plano. Que tal uma revisão rápida ou uma aula curta?</p>'}
     </div>
-    <div class="panel"><h3>Próximas aulas sugeridas</h3>${nextAulas().map(a=>`<a class="alist" href="#aula-${a.id}"><span>📖</span><div><b style="font-weight:600">${esc(a.t)}</b><br><small class="note">${esc(a.s)} · ${aulaMin(a)} min</small></div></a>`).join('')}</div>
+    ${hasPlan()?'':`<div class="panel"><h3>Próximas aulas sugeridas</h3>${nextAulas().map(a=>`<a class="alist" href="#aula-${a.id}"><span>📖</span><div><b style="font-weight:600">${esc(a.t)}</b><br><small class="note">${esc(a.s)} · ${aulaMin(a)} min</small></div></a>`).join('')}</div>`}
    </div>
    <div class="pcol">
     <div class="panel"><h3>Meta da semana</h3>${hasPlan()&&plan?`<div class="pmeta"><b>${Math.round(wmin/plan*100)}%</b><span>${wmin} de ${plan} min planejados</span></div><div class="bar"><i style="width:${Math.min(100,wmin/plan*100)}%"></i></div>`:'<p class="note" style="margin:0">Monte seu plano para acompanhar sua meta de estudo.</p>'}</div>
@@ -3218,6 +3681,7 @@ function renderPainel(){const el=$('painel');if(!el)return;
     <div class="panel"><h3>Praticar</h3><a class="lk" href="#simulados"><b>Simulados grátis</b><span>Provas anteriores</span></a><a class="lk" href="#teste-xlb"><b>Teste de Excel</b><span>10 perguntas</span></a><a class="lk" href="#grupo"><b>Grupo de estudo</b><span>Ranking com amigos</span></a></div>
    </div>
   </div>
+  ${hasPlan()?(()=>{const g=c.tipo==='enem'?'enem':c.tipo==='curso'?'office':'concurso',ns=g==='office'?[c.n]:mats().map(m=>m.n);return `<div class="row" style="justify-content:space-between;align-items:end;margin:30px 0 12px"><h2 class="psec" style="margin:0">📁 Minhas matérias · ${esc(c.n)}</h2><a class="note" href="#app">Ver plano →</a></div><div class="mgrid">${ns.map(n=>{const M=matInfo(n,g,g==='concurso'?c.id:null),T=M.items.length,p=T?M.dn/T*100:0;return `<a class="mcard" href="${matHref(n,g==='concurso'?c.id:null)}" style="--c:${GCOL[g]}"><div class="row" style="justify-content:space-between;align-items:start"><b><span class="mfi">📁</span>${esc(n)}</b><span class="note">${M.dn}/${T}</span></div><span class="mfc"><span>📄 ${T-M.dn} para estudar</span><span>✅ ${M.dn} estudados</span></span><div class="bar"><i style="width:${p}%;background:var(--c)"></i></div><span class="mc2">${M.nxi?'Próximo: '+esc(M.nxi.t):'Tudo estudado! 🎉'}</span></a>`}).join('')}</div>`})():''}
   <h2 class="psec">Trilhas de aulas</h2>
   <div class="ptrk">${['concurso','enem','office'].map(g=>{const t=trk(g);return `<a href="${tg[g][2]}" style="--c:${tg[g][1]}"><div class="row" style="justify-content:space-between"><b>${tg[g][0]}</b><span class="note">${t.dn}/${t.ls.length}</span></div><div class="bar"><i style="width:${t.dn/t.ls.length*100}%;background:var(--c)"></i></div><span>${t.dn?'Próxima: ':'Comece por: '}${esc(t.nx.t)}</span></a>`}).join('')}</div>`;
 }
@@ -3449,6 +3913,26 @@ $('sala').addEventListener('change',e=>{if(e.target.id==='salaSel')location.hash
 $('salaAsk').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('salaSend').click()}});
 addEventListener('hashchange',()=>{if(!location.hash.startsWith('#sala'))salaStop()});
 
+/* ===== links externos e pastas ===== */
+const PL='https://www.planalto.gov.br/ccivil_03/';
+const LAWS=[[/8\.?112/,'Lei 8.112/1990 (texto oficial)','leis/l8112cons.htm'],[/8\.?212|custeio/i,'Lei 8.212/1991 (texto oficial)','leis/l8212cons.htm'],[/8\.?742|loas|bpc|assistencial/i,'LOAS, Lei 8.742/1993 (texto oficial)','leis/l8742.htm'],
+ [/previdenci|segurad|dependente|car[êe]ncia|aposentad|aux[íi]lio|pens[ãa]o|sal[áa]rio-|reabilita|benef[íi]cio/i,'Lei 8.213/1991 (texto oficial)','leis/l8213cons.htm'],
+ [/1\.?171|c[óo]digo de [ée]tica/i,'Decreto 1.171/1994 (texto oficial)','decreto/d1171.htm'],[/12\.?813|conflito de interesses/i,'Lei 12.813/2013 (texto oficial)','_ato2011-2014/2013/lei/l12813.htm'],[/12\.?527|acesso [àa] informa/i,'Lei de Acesso à Informação (texto oficial)','_ato2011-2014/2011/lei/l12527.htm'],
+ [/14\.?133|licita|contratos administrativos/i,'Lei 14.133/2021 (texto oficial)','_ato2019-2022/2021/lei/l14133.htm'],[/8\.?429|improbidade/i,'Lei 8.429/1992 (texto oficial)','leis/l8429.htm'],[/9\.?784|processo administrativo/i,'Lei 9.784/1999 (texto oficial)','leis/l9784.htm'],
+ [/11\.?343|drogas/i,'Lei de Drogas (texto oficial)','_ato2004-2006/2006/lei/l11343.htm'],[/11\.?340|maria da penha/i,'Lei Maria da Penha (texto oficial)','_ato2004-2006/2006/lei/l11340.htm'],[/10\.?826|desarmamento/i,'Estatuto do Desarmamento (texto oficial)','leis/2003/l10.826.htm'],
+ [/8\.?069|\beca\b|crian[çc]a e do adolescente|atos infracionais/i,'ECA, Lei 8.069/1990 (texto oficial)','leis/l8069.htm'],[/lgpd|13\.?709|prote[çc][ãa]o de dados/i,'LGPD, Lei 13.709/2018 (texto oficial)','_ato2015-2018/2018/lei/l13709.htm'],
+ [/penal militar/i,'Código Penal Militar (texto oficial)','decreto-lei/del1001.htm'],[/process(o|ual) penal|inqu[ée]rito|pris[ãa]o|a[çc][ãa]o penal|fian[çc]a|habeas corpus|cautelares/i,'Código de Processo Penal (texto oficial)','decreto-lei/del3689compilado.htm'],
+ [/tr[âa]nsito|contran|habilita[çc][ãa]o|sinaliza[çc][ãa]o/i,'Código de Trânsito Brasileiro (texto oficial)','leis/l9503compilado.htm'],[/processual civil|\bcpc\b/i,'Código de Processo Civil (texto oficial)','_ato2015-2018/2015/lei/l13105.htm'],
+ [/processual do trabalho|direito do trabalho|\bclt\b/i,'CLT (texto oficial)','decreto-lei/del5452.htm'],[/tribut/i,'Código Tributário Nacional (texto oficial)','leis/l5172compilado.htm'],[/ldb|9\.?394|legisla[çc][ãa]o educacional/i,'LDB, Lei 9.394/1996 (texto oficial)','leis/l9394.htm'],
+ [/penal|crime/i,'Código Penal (texto oficial)','decreto-lei/del2848compilado.htm'],[/direito civil/i,'Código Civil (texto oficial)','leis/2002/l10406compilada.htm'],[/constitu|art\. ?\d|arts\. ?\d/i,'Constituição Federal (texto oficial)','constituicao/constituicao.htm']];
+const lawFor=(t,n)=>{for(const s of [t,n])for(const [r,l,u] of LAWS)if(r.test(s||''))return [l,PL+u];return null};
+const tkey=(n,t)=>slugA(n)+'|'+slugA(t);
+const tDone=(n,x)=>x.a?aulaDone(x.a.id):!!(S.tdone&&S.tdone[tkey(n,x.t)]);
+const extFor=(t,n,g)=>{const L=[],lw=g==='concurso'?lawFor(t,n):null;if(lw)L.push(['📜',lw[0],'Leia o texto da lei, que é o que a banca cobra',lw[1]]);
+  L.push(['📝','Resumo grátis (Toda Matéria)','Explicação do tema com exemplos','https://www.todamateria.com.br/?s='+encodeURIComponent(t)]);
+  L.push(['▶','Videoaulas grátis no YouTube','Busca do tema em aulas gratuitas',YT(t+' '+n+(g==='concurso'?' concurso':g==='enem'?' enem':' aula'))]);return L};
+let matTab='estudar';
+
 /* ===== página da matéria ===== */
 const GCOL={concurso:'#2340c8',enem:'#0c8599',office:'#2b8a3e'},GNOME={concurso:'Concursos',enem:'ENEM',office:'Pacote Office'};
 let MIDX=null;
@@ -3459,43 +3943,58 @@ const matHref=(n,cid)=>'#m-'+slugA(n)+(cid?'~'+cid:'');
 function matInfo(n,g,cid){const c=cid?CAT.find(x=>x.id===cid):null;let items=[],course=null;
   if(g==='office'){course=CURSOS.find(x=>x.n===n);items=course.m.map(([mn])=>({t:mn,a:ALM[mn],sub:course.tp[mn]}))}
   else if(g==='enem')items=(ENEM_TOP[n]||[]).map(t=>({t,a:AK[n+'|'+t]||null}));
-  else{const own=AULAS.filter(a=>a.g==='concurso'&&a.s===n);items=own.length?own.map(a=>({t:a.t,a})):topicsFor(n,c).map(t=>({t,a:aulaFor(t)}))}
-  const ls=items.filter(x=>x.a).map(x=>x.a),dn=ls.filter(a=>aulaDone(a.id)).length,mins=items.reduce((s,x)=>s+(x.a?aulaMin(x.a)+x.a.q.length*2+15:25),0);
-  return{n,g,c,course,items,ls,dn,mins,nx:ls.find(a=>!aulaDone(a.id))}}
+  else{const own=AULAS.filter(a=>a.g==='concurso'&&a.s===n);items=own.length?own.map(a=>({t:a.t,a})):topicsFor(n,c).map(t=>({t,a:aulaFor(t,n)}))}
+  items.forEach(x=>x.done=tDone(n,x));const ls=items.filter(x=>x.a).map(x=>x.a),dn=items.filter(x=>x.done).length,mins=items.reduce((s,x)=>s+(x.a?aulaMin(x.a)+x.a.q.length*2+15:25),0);
+  return{n,g,c,course,items,ls,dn,mins,nx:ls.find(a=>!aulaDone(a.id)),nxi:items.find(x=>!x.done)}}
 const hrs=m=>m<60?m+' min':'cerca de '+String(Math.round(m/30)/2).replace('.',',')+' h';
-const sum1=a=>{const s=a.r[0].replace(/\*\*/g,'').split(/(?<=[.!?])\s/)[0];return s.length>150?s.slice(0,147)+'…':s};
-function renderMateria(key){const [sl,cid]=key.split('~'),e=matIdx()[sl];if(!e)return false;const M=matInfo(e.n,e.g,cid||e.c),col=GCOL[e.g];
-  const pct=M.ls.length?Math.round(M.dn/M.ls.length*100):0,ref={g:e.g,s:e.n,t:e.n},tip=e.g==='enem'?(ENEM_TIPS[e.n]||''):e.g==='office'?M.course.c+'. '+M.course.q+'. Faça os módulos na ordem, praticando no arquivo de cada um, e termine com o teste do curso.':tipFor(e.n);
+const sum1=a=>{const s=a.r[0].replace(/\*\*/g,'');if(s.length<=170)return s;const c=s.slice(0,167);return c.slice(0,c.lastIndexOf(' '))+'…'};
+let matKey='';
+function renderMateria(key){const [sl,cid]=key.split('~'),e=matIdx()[sl];if(!e)return false;if(matKey!==key){matKey=key;matTab='estudar'}const M=matInfo(e.n,e.g,cid||e.c),col=GCOL[e.g],T=M.items.length;
+  const pct=T?Math.round(M.dn/T*100):0,ref={g:e.g,s:e.n,t:e.n},tip=e.g==='enem'?(ENEM_TIPS[e.n]||''):e.g==='office'?M.course.c+'. '+M.course.q+'. Faça os módulos na ordem, praticando no arquivo de cada um, e termine com o teste do curso.':tipFor(e.n);
   const back=e.g==='office'?['#aulas-office','Pacote Office']:e.g==='enem'?['#aulas-enem','ENEM']:['#aulas-concurso','Concursos'];
-  const qn=M.ls.reduce((s,a)=>s+a.q.length,0);
+  const qn=M.ls.reduce((s,a)=>s+a.q.length,0),pend=M.items.filter(x=>!x.done),done=M.items.filter(x=>x.done),un=e.g==='office'?'módulos':'conteúdos';
   const prat=e.g==='office'?M.course.files.map(fileLink).join('')+`<a class="lk" href="#teste-${M.course.id}"><b>Teste do curso</b><span>${QUIZ[M.course.id].length} perguntas com correção</span></a>`
     :e.g==='enem'?[['Provas anteriores do Inep','Questões oficiais com gabarito','https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos'],...(/Matemática|Física|Química|Biologia/.test(e.n)?[['Khan Academy','Exercícios com correção','https://pt.khanacademy.org/search?page_search_query='+encodeURIComponent(e.n)]]:[]),['Toda Matéria','Resumos e exercícios','https://www.todamateria.com.br/?s='+encodeURIComponent(e.n)]].map(([a,b,u])=>`<a class="lk" href="${u}" target="_blank" rel="noopener"><b>${a} ↗</b><span>${b}</span></a>`).join('')
     :QB.slice(0,2).concat([QB[3]]).map(([a,u,b])=>`<a class="lk" href="${u}" target="_blank" rel="noopener"><b>${esc(a)} ↗</b><span>${esc(b)}</span></a>`).join('');
+  const lw=e.g==='concurso'?lawFor('',e.n):null;
+  const step=(x,i,mode)=>{const a=x.a,cur=!x.done&&M.nxi===x,ext=extFor(x.t,e.n,e.g);return `<li class="${x.done?'ok':''}${cur?' cur':''}${a?'':' soon'}"><span class="rn">${x.done?'✓':i+1}</span><div class="rb">
+     <div class="rt"><b>${esc(x.t)}</b>${cur?'<span class="rnow">Próximo</span>':''}${a?'<span class="rtag in">📖 Aula no site</span>':'<span class="rtag ex">🔗 Estudo externo</span>'}${x.done&&S.aulas&&a&&S.aulas[a.id]?`<span class="rmeta">estudada em ${S.aulas[a.id].split('-').reverse().join('/')}</span>`:''}</div>
+     ${a?`<p>${esc(sum1(a))}</p><span class="rmeta">📖 ${aulaMin(a)} min de leitura · ✍️ ${a.q.length} questões${a.g==='office'?' · 🧪 prática':''}</span>`:`<p class="note">Este conteúdo ainda não tem aula escrita no site. Estude pelos links abaixo e marque quando terminar.</p>`}
+     ${x.sub?`<div class="rsub">${x.sub.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:''}
+     <div class="ract">${a?(mode==='feito'?`<a href="#aula-${a.id}">↺ Revisar a aula</a><a href="#aula-${a.id}">✍️ Refazer questões</a><a href="#sala-${a.id}">🎬 Assistir de novo</a>`:`<a href="#aula-${a.id}">📖 Ler a aula</a><a href="#sala-${a.id}">🎬 Assistir</a><a href="${YT(vidQ(a,chFor(a)[0]))}" target="_blank" rel="noopener">▶ Vídeos</a><a href="#professor-${a.id}">🎓 Tirar dúvida</a>`)
+       :ext.map(([ic,n2,,u])=>`<a href="${u}" target="_blank" rel="noopener">${ic} ${esc(n2.replace(' (texto oficial)','').replace(' no YouTube','').replace(' (Toda Matéria)',''))}</a>`).join('')+`<button data-tdone="${esc(x.t)}">${x.done?'Desmarcar':'✓ Marcar como estudado'}</button>`}</div></div></li>`};
+  const tabs=[['estudar',`📁 Para estudar <b>${pend.length}</b>`],['feito',`✅ Estudados <b>${done.length}</b>`],['videos','▶ Vídeos'],['links','🔗 Links']];
+  let body='';
+  if(matTab==='estudar')body=pend.length?`<p class="note" style="margin:0 0 16px">Siga nesta ordem: cada conteúdo prepara o próximo. ${M.ls.length<T?'Os conteúdos com 🔗 são estudados por links gratuitos de fora.':''}</p><ol class="road">${M.items.map((x,i)=>x.done?'':step(x,i,'estudar')).join('')}</ol>`:`<div class="mempty">🎉 <b>Você estudou todos os ${un} desta ${e.g==='office'?'trilha':'matéria'}!</b><p>Agora revise na aba “Já estudei” e treine com questões e simulados.</p></div>`;
+  else if(matTab==='feito')body=done.length?`<ol class="road">${M.items.map((x,i)=>x.done?step(x,i,'feito'):'').join('')}</ol>`:`<div class="mempty">📂 <b>Esta pasta ainda está vazia.</b><p>Quando você marcar uma aula ou um conteúdo como estudado, ele aparece aqui para revisar.</p></div>`;
+  else if(matTab==='videos'){const sv=(S.vids||[]).filter(v=>v.s===e.n);body=`${sv.length?`<h4 class="mh4" style="margin-top:0">Vídeos que você salvou</h4><div class="vsl">${sv.map(v=>`<a href="#videos" class="vsx"><i>▶</i>${esc(v.t)}</a>`).join('')}</div>`:''}<p class="note" style="margin:0 0 12px">Cada botão abre a busca do conteúdo no canal. Achou um vídeo bom? Cole o link na aba <a href="#videos">Vídeos</a> para assistir com anotações e ele fica salvo aqui.</p>
+     <div class="vtl">${M.items.map((x,i)=>{const chs=chFor(x.a||ref);return `<div class="vt"><div class="vth"><span class="vn">${x.done?'✓':i+1}</span><div><b>${esc(x.t)}</b></div></div><div class="vch">${chs.map(k=>`<a class="vchb" href="${YT(x.a?vidQ(x.a,k):CH[k][0]+' '+x.t+' '+e.n)}" target="_blank" rel="noopener"><i>▶</i>${esc(CH[k][0])}</a>`).join('')}<a class="vchb" href="${YT(x.t+' '+e.n+' aula')}" target="_blank" rel="noopener"><i>▶</i>Todos os canais</a></div></div>`}).join('')}</div>`}
+  else body=`${lw?`<a class="mlaw" href="${lw[1]}" target="_blank" rel="noopener"><span>📜</span><div><b>${esc(lw[0])}</b><small>A lei seca é a base da prova. Abra no site oficial do Planalto.</small></div></a>`:''}
+     <h4 class="mh4">✍️ Para praticar</h4>${prat}${e.g==='office'?`<h4 class="mh4">🎓 Cursos com certificado grátis</h4>${M.course.free.slice(0,3).map(freeLink).join('')}`:''}
+     <h4 class="mh4">🔗 Links de estudo por conteúdo</h4><div class="mlinks">${M.items.map((x,i)=>`<div class="ml"><b>${i+1}. ${esc(x.t)}</b><div>${x.a?`<a href="#aula-${x.a.id}">📖 Aula no site</a>`:''}${extFor(x.t,e.n,e.g).map(([ic,n2,,u])=>`<a href="${u}" target="_blank" rel="noopener">${ic} ${esc(n2.replace(' (texto oficial)','').replace(' no YouTube','').replace(' (Toda Matéria)',''))}</a>`).join('')}</div></div>`).join('')}</div>`;
+  const nxA=M.nx||M.ls[0];
   $('materia').innerHTML=`<div class="mhd" style="--c:${col}"><div class="wrap">
    <div class="crumb"><a href="${back[0]}">Aulas · ${back[1]}</a>${M.c?` / <a href="#c-${M.c.id}">${esc(M.c.n)}</a>`:''}</div>
-   <div class="mhg"><div><span class="phk">${e.g==='office'?'Curso':'Matéria'} · ${GNOME[e.g]}</span><h1>${esc(e.n)}</h1>
-    <p>${M.items.length} ${e.g==='office'?'módulos':'conteúdos'} · ${hrs(M.mins)} de estudo · ${M.ls.length} aulas escritas${qn?` · ${qn} questões com correção`:''}</p>
-    <div class="row" style="gap:10px;margin-top:14px">${M.ls.length?`<a class="abtn" href="#aula-${(M.nx||M.ls[0]).id}">${M.dn?'▶ Continuar':'▶ Começar'}: ${esc((M.nx||M.ls[0]).t)}</a><a class="mbtn2" href="#sala-${(M.nx||M.ls[0]).id}">🎬 Assistir com o Prof. Ari</a>`:`<a class="abtn" href="${YT(e.n+' aula completa'+(e.g==='concurso'?' concurso':''))}" target="_blank" rel="noopener">▶ Ver videoaulas grátis</a>`}</div></div>
-    <div class="mring" style="--p:${pct}"><b>${pct}%</b><span>${M.dn} de ${M.ls.length||M.items.length}<br>concluídas</span></div></div>
+   <div class="mhg"><div><span class="phk">📁 ${e.g==='office'?'Curso':'Matéria'} · ${GNOME[e.g]}</span><h1>${esc(e.n)}</h1>
+    <p>${T} ${un} · ${hrs(M.mins)} de estudo · ${M.ls.length} com aula no site${M.ls.length<T?` · ${T-M.ls.length} com estudo externo`:''}${qn?` · ${qn} questões`:''}</p>
+    <div class="row" style="gap:10px;margin-top:14px">${nxA?`<a class="abtn" href="#aula-${nxA.id}">${M.dn?'▶ Continuar':'▶ Começar'}: ${esc(nxA.t)}</a><a class="mbtn2" href="#sala-${nxA.id}">🎬 Assistir com o Prof. Ari</a>`:`<a class="abtn" href="${YT(e.n+' aula completa'+(e.g==='concurso'?' concurso':''))}" target="_blank" rel="noopener">▶ Ver videoaulas grátis</a>`}</div></div>
+    <div class="mring" style="--p:${pct}"><b>${pct}%</b><span>${M.dn} de ${T}<br>estudados</span></div></div>
   </div></div>
   <div class="band"><div class="wrap dgrid">
-   <div class="panel"><h2 class="mh2">📋 O que você vai estudar</h2><p class="note" style="margin:-4px 0 16px">Siga nesta ordem: cada conteúdo prepara o próximo. Marque a aula como estudada para avançar.</p>
-    <ol class="road">${M.items.map((x,i)=>{const a=x.a,dn=a&&aulaDone(a.id),cur=a&&M.nx&&a.id===M.nx.id;return `<li class="${dn?'ok':''}${cur?' cur':''}${a?'':' soon'}"><span class="rn">${dn?'✓':i+1}</span><div class="rb">
-     <div class="rt"><b>${esc(x.t)}</b>${cur?'<span class="rnow">Próxima</span>':''}</div>
-     ${a?`<p>${esc(sum1(a))}</p><span class="rmeta">📖 ${aulaMin(a)} min de leitura · ✍️ ${a.q.length} questões${a.g==='office'?' · 🧪 prática':''}</span>`:`<p class="note">Aula escrita em breve. Enquanto isso, estude pelos vídeos grátis.</p>`}
-     ${x.sub?`<div class="rsub">${x.sub.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:''}
-     <div class="ract">${a?`<a href="#aula-${a.id}">📖 Ler a aula</a><a href="#sala-${a.id}">🎬 Assistir</a><a href="${YT(vidQ(a,chFor(a)[0]))}" target="_blank" rel="noopener">▶ Vídeos</a><a href="#professor-${a.id}">🎓 Tirar dúvida</a>`:`<a href="${YT(x.t+' '+e.n+(e.g==='concurso'?' concurso':' aula'))}" target="_blank" rel="noopener">▶ Vídeos grátis</a>`}</div></div></li>`}).join('')}</ol></div>
+   <div class="panel mpanel"><div class="mtabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${matTab===k}" class="${matTab===k?'on':''}" data-mtab="${k}">${l}</button>`).join('')}</div><div class="mbody">${body}</div></div>
    <aside style="display:grid;gap:20px;align-content:start">
-    <div class="panel"><h3>📚 Materiais desta ${e.g==='office'?'trilha':'matéria'}</h3>
-     <div class="mmat"><span><b>${M.ls.length}</b>aulas escritas</span><span><b>${M.ls.length}</b>aulas com o Prof. Ari</span><span><b>${qn}</b>questões</span></div>
-     <h4 class="mh4">▶ Vídeos grátis</h4>${chFor(ref).map(k=>`<a class="lk" href="${YT(CH[k][0]+' '+e.n+(e.g==='enem'?' enem':''))}" target="_blank" rel="noopener"><b>${esc(CH[k][0])} ↗</b><span>${esc(CH[k][1])}</span></a>`).join('')}
-     <h4 class="mh4">✍️ Para praticar</h4>${prat}
-     ${e.g==='office'?`<h4 class="mh4">🎓 Cursos com certificado grátis</h4>${M.course.free.slice(0,3).map(freeLink).join('')}`:''}
-     <a class="more" href="#professor${M.ls[0]?'-'+(M.nx||M.ls[0]).id:''}" style="width:100%;margin-top:12px">🎓 Perguntar ao professor virtual</a></div>
+    <div class="panel"><h3>📚 O que tem nesta pasta</h3>
+     <div class="mmat"><span><b>${T}</b>${un}</span><span><b>${M.ls.length}</b>aulas no site</span><span><b>${qn}</b>questões</span></div>
+     <div class="mstat"><span><i class="d"></i>${M.dn} estudados</span><span><i></i>${T-M.dn} para estudar</span></div><div class="bar" style="margin-top:8px"><i style="width:${pct}%;background:#22a06b"></i></div>
+     <a class="more" href="#professor${nxA?'-'+nxA.id:''}" style="width:100%;margin-top:14px">🎓 Perguntar ao professor virtual</a></div>
     ${tip?`<div class="panel mtip"><h3>💡 Como estudar</h3><p>${esc(tip)}</p></div>`:''}
     <div class="panel"><h3>📅 Encaixe na sua semana</h3><p class="note" style="margin:0 0 10px">Monte um plano e o site distribui estes conteúdos no seu tempo livre, com revisões automáticas.</p><a class="abtn" href="#montar" style="width:100%;justify-content:center">Montar meu plano</a></div>
    </aside></div></div>`;
   document.title=e.n+' · Rota da Aprovação';return true}
+$('materia').addEventListener('click',e=>{const b=e.target.closest('[data-mtab],[data-tdone]');if(!b)return;
+  if(b.dataset.mtab){matTab=b.dataset.mtab;renderMateria(matKey);return}
+  const [sl]=matKey.split('~'),n=matIdx()[sl].n,k=tkey(n,b.dataset.tdone);S.tdone=S.tdone||{};if(S.tdone[k])delete S.tdone[k];else S.tdone[k]=iso(new Date());save();const y=scrollY;renderMateria(matKey);scrollTo({top:y,behavior:'instant'});toast(S.tdone[k]?'Conteúdo marcado como estudado':'Marcação removida')});
+
 
 function route(){const v=location.hash.slice(1);
   if(v==='montar'){if(!document.body.classList.contains('wiz'))openWiz(0);return}

@@ -6,7 +6,7 @@ Plataforma de estudo gratuita para **concursos públicos, ENEM e cursos de Pacot
 
 ## Funcionalidades
 
-- **Aulas no próprio site:** 167 aulas escritas (58 de concurso, 85 do ENEM em todas as matérias e 24 dos cursos de Excel, Word e PowerPoint), com resumo, pontos-chave ou passo a passo, exemplo, pegadinha, questões com correção e vídeos grátis de canais conhecidos para assistir ao lado. Tem modo leitura, ajuste do tamanho da letra, leitura em voz alta e cartões de revisão.
+- **Aulas no próprio site:** 228 aulas escritas (119 de concurso, incluindo Direito Previdenciário, Penal, Processo Penal, Trânsito, Lei 8.112 e Ética; 85 do ENEM; 24 de Excel, Word e PowerPoint), com resumo, exemplo, pegadinha, questões e vídeos. Cada matéria é uma pasta com o que falta estudar, o que já foi estudado, videoaulas e links oficiais (lei seca no Planalto) para os conteúdos ainda sem aula.
 - **Cursos grátis de Pacote Office:** Excel do zero, Excel intermediário, Word e PowerPoint, com módulos, videoaulas grátis por tópico, teste com correção e plano de estudo.
 - **Arquivos para praticar** (pasta `exercicios/`): 4 planilhas de Excel com instruções, exercício e gabarito, além de exercícios de Word e PowerPoint. Para gerar de novo: `python3 ferramentas/gen_exercicios.py`.
 - **Página do ENEM:** as 4 áreas e a redação, com provas oficiais do Inep, matriz de referência e o app MEC Enem.
