@@ -950,6 +950,39 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
 .sbd .ilu .ilfb .ilbar{padding:5px 8px!important;font-size:12.5px!important}.sbd .ilu .ilnm{padding:5px 6px}
 .sbd .ilu .ilchart{padding:6px 10px 4px}.sbd .ilu .ilcols{height:110px}
 .squad td:first-child{white-space:normal;width:34%}
+
+/* ===== visual mais limpo ===== */
+.pgreet{display:block;margin:6px 0 18px}.pgreet h1{margin:0}.pline{margin:4px 0 0;color:var(--mut);font-size:14px}
+.pwel{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line);box-shadow:none!important;border-radius:16px;padding:18px;margin-bottom:18px}
+.pwel h2{margin:0;font-size:20px;color:var(--ink)!important}.pwel>p{margin:4px 0 14px;color:var(--mut)!important}
+.pwg{display:grid;gap:8px}.pwg a{display:flex;flex-direction:column;padding:12px 14px;border-radius:12px;border:1px solid var(--line)!important;background:var(--soft)!important;box-shadow:none!important;text-decoration:none;color:var(--ink)}
+.pwg a:before{display:none!important}.pwg a b{font-size:16px}.pwg a span{font-size:13.5px;color:var(--mut)}
+.pwn{margin:12px 0 0;font-size:14.5px}.pwn a{font-weight:700}
+.pcont{display:block;margin-bottom:6px}.psala{display:inline-block;border:0!important;background:none!important;padding:4px 2px 0!important;font-size:14px;margin-bottom:18px}
+.ptasks{display:grid;gap:8px;margin-bottom:14px}
+.ptask{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;color:var(--ink);margin-bottom:8px}
+.ptasks .ptask{margin:0}.ptask>span{font-size:20px}.ptask div{flex:1;min-width:0}.ptask b{display:block;font-size:15px}.ptask small{color:var(--mut);font-size:13px}.ptask em{font-style:normal;color:var(--mut)}
+.pshort{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 26px}
+.pshort a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border-radius:14px;background:var(--soft);text-decoration:none;color:var(--ink);font-size:12.5px;font-weight:600;text-align:center}
+.pshort a span{font-size:22px}
+.ptrk a{border-top:0!important;box-shadow:none!important}
+/* aula */
+.aula .panel{border:0;border-radius:0;background:transparent;padding:20px 0;border-bottom:1px solid var(--line);box-shadow:none}
+.aula .panel.ex,.aula .panel.pg{border:0;border-radius:14px;padding:16px 18px;margin:14px 0;border-left:4px solid}
+.aula .panel.ex{background:light-dark(#f1faf4,#11291c);border-left-color:#2b8a3e}.aula .panel.pg{background:light-dark(#fff8e6,#33290f);border-left-color:#e8a10c}
+.aula .ilsec .note{display:none}.aula .ilsec h3{margin-bottom:10px}
+.ilhint{display:none}
+.ilctl button[data-ilact="fx"],.ilctl button[data-ilact="reset"]{background:none;border-color:transparent;color:var(--mut);padding:6px 8px;font-weight:600}
+.atools button{padding:5px 10px;font-size:13px;min-height:0}
+.vgrid{gap:0!important}.vcard{display:flex!important;align-items:center;gap:12px;padding:10px 0!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.vcard>div:nth-child(2){flex:1;min-width:0}.vcard .vplay{width:34px!important;height:34px!important;font-size:13px!important;flex:none}
+.vcard .vbtn{display:flex!important;gap:4px;width:auto!important;margin:0!important}.vcard .vbtn a{background:none!important;color:#c92a2a!important;padding:6px 4px!important;font-weight:700;border:0!important;box-shadow:none!important;width:auto!important}
+.vcard .vbtn button{padding:6px 8px!important;font-size:12.5px}
+@media (max-width:760px){.atoc{display:none!important}.atb .wrap{padding-top:6px;padding-bottom:6px}.atools{justify-content:flex-start;gap:6px}
+ .ahd h1{font-size:28px}.ahd .chip{font-size:12px}}
+/* sala */
+.ssnote{display:none}
+.pcont{box-shadow:0 6px 18px rgba(20,30,80,.14)!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1320,7 +1353,7 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
  <div class="sctl"><button id="salaPrev" aria-label="Voltar">⏮</button><button class="pri" id="salaPlay">▶ Começar a aula</button><button id="salaNext" aria-label="Avançar">⏭</button><button id="salaRate">Velocidade 1x</button><button id="salaVoz">🔊 Voz ligada</button></div>
  <div class="sdots" id="salaDots"></div>
  <div class="panel sask"><h3>✋ Levante a mão: pergunte ao professor</h3><div class="row" style="gap:8px"><input type="text" id="salaAsk" placeholder="Pergunte qualquer coisa ao professor" style="flex:1;min-width:0" aria-label="Sua pergunta"><button class="pri" id="salaSend">Perguntar</button></div><div id="salaAns"></div></div>
- <p class="note">O Prof. Ari é um personagem do Rota da Aprovação. A voz usa o recurso de fala do seu aparelho; se estiver sem som, use “Só legenda”.</p>
+ <p class="note ssnote">O Prof. Ari é um personagem do Rota da Aprovação. A voz usa o recurso de fala do seu aparelho; se estiver sem som, use “Só legenda”.</p>
 </div></section>
 </main>
 <section class="band endcta" data-page="sobre"><div class="wrap">
@@ -3953,7 +3986,7 @@ function renderAula(id){const a=AULAS.find(x=>x.id===id);if(!a)return false;if(S
    <span class="phk">${esc(a.s)} · aula ${i+1} de ${ls.length}</span><h1>${esc(a.t)}</h1>
    <div class="row" style="gap:10px;margin-top:6px"><span class="chip y">⏱ ${aulaMin(a)} min de leitura</span><span class="chip">${a.q.length} questões com correção</span>${aulaDone(a.id)?'<span class="chip ok">✓ Estudada</span>':''}</div></div></div>
   <div class="atb"><div class="wrap"><nav class="atoc" aria-label="Partes da aula"><a href="#ax-r">Resumo</a><a href="#ax-k">${L.k}</a><a href="#ax-ex">${of?'Prática':'Exemplo'}</a>${iluFor(a)?'<a href="#ax-il">🧪 Ao vivo</a>':''}<a href="#ax-v">▶ Assistir</a><a href="#ax-q">Questões</a></nav>
-   <div class="atools"><button data-afs="-1" aria-label="Diminuir letra">A−</button><button data-afs="1" aria-label="Aumentar letra">A+</button><button data-afoc="1" aria-pressed="${!!S.afoc}" class="${S.afoc?'on':''}">${S.afoc?'✓ Modo leitura':'Modo leitura'}</button><button data-aouvir="1">🔊 Ouvir</button></div></div></div>
+   <div class="atools"><button data-afs="-1" aria-label="Diminuir letra">A−</button><button data-afs="1" aria-label="Aumentar letra">A+</button><button data-afoc="1" aria-pressed="${!!S.afoc}" class="${S.afoc?'on':''}">${S.afoc?'✓ Leitura':'📖 Leitura'}</button><button data-aouvir="1">🔊 Ouvir</button></div></div></div>
   <div class="band"><div class="wrap dgrid aw${S.afoc?' foc':''}" style="--afs:${[0.94,1,1.1,1.22][S.afs??1]}">
    <article class="aula">
     <section class="panel" id="ax-r"><h3>Resumo</h3>${a.r.map(p=>`<p>${mdA(p)}</p>`).join('')}</section>
@@ -4012,28 +4045,18 @@ function renderPainel(){const el=$('painel');if(!el)return;
   const c=cat();
   const blocks=hasPlan()&&wd[ti]?wd[ti].bl.map((b,j)=>({b,id:`${key}|${ti}|${j}`})).filter(x=>active(x.b)):[];
   const tg={concurso:['Concursos','#2340c8','#aulas-concurso'],enem:['ENEM','#0c8599','#aulas-enem'],office:['Pacote Office','#2b8a3e','#aulas-office']};
-  el.innerHTML=`<div class="pgreet"><div><h1>${oi}! ${isNew?'Vamos começar?':'Bora estudar?'}</h1><p>${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}${hasPlan()?` · plano: <b>${esc(c.n)}</b>`:''}</p></div>
-   <div class="pstat"><span>${flame}<b>${st}</b> ${st===1?'dia':'dias'} seguidos</span><span>⏱ <b>${wmin}</b> min nesta semana</span><span>📖 <b>${nA}</b> ${nA===1?'aula':'aulas'} estudadas</span></div></div>
-  ${isNew?`<div class="pwel"><div><h2>O que você quer estudar?</h2><p>Escolha um caminho. Tudo é grátis e fica salvo neste aparelho, sem cadastro.</p></div>
-    <div class="pwg"><a href="#concursos" style="--c:#2340c8">${'<b>Concurso público</b><span>Nacionais e do seu estado, com edital em tópicos</span>'}</a><a href="#aulas-enem" style="--c:#0c8599"><b>ENEM</b><span>85 aulas nas 4 áreas e redação</span></a><a href="#cursos" style="--c:#2b8a3e"><b>Pacote Office</b><span>Excel, Word e PowerPoint do zero</span></a></div>
-    <p class="note" style="margin:12px 0 0">Já sabe o que quer? <a href="#montar"><b>Monte seu plano em 2 minutos</b></a> · <a href="#sobre">Conheça o site</a></p></div>`:''}
-  <div class="pgrid">
-   <div class="pcol">
-    ${cont?`<a class="pcont" href="#aula-${cont.id}" style="--c:${tg[cont.g][1]}"><span class="pk">${last?'Continuar de onde parou':'Comece por aqui'}</span><h2>${esc(cont.t)}</h2><p>${esc(cont.s)} · aula ${sub.indexOf(cont)+1} de ${sub.length} · ${aulaMin(cont)} min</p><div class="bar"><i style="width:${sub.length?sdn/sub.length*100:0}%"></i></div><em>${last?'Continuar':'Começar'} a aula →</em></a><a class="psala" href="#sala-${cont.id}">🎬 Prefere assistir? O Prof. Ari explica esta aula em voz alta →</a>`:''}
-    <div class="panel"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">Hoje no seu plano</h3>${hasPlan()?'<a class="note" href="#app">Ver a semana →</a>':''}</div>
-     ${!hasPlan()?`<p class="note" style="margin:8px 0 12px">Diga quanto tempo você tem e o site monta sua semana com as matérias certas.</p><a class="abtn" href="#montar">Montar meu plano</a>`:blocks.length?`<div class="ptoday">${blocks.map(({b,id})=>{const ok=!!S.feitos[id],al=b.m>=0?(aulasDaMateria(b.nome,c).find(a=>!aulaDone(a.id))):null;return `<div class="ptb${ok?' ok':''}" style="--c:${b.m<0?'#9aa3c4':COR[b.m%COR.length]}"><span class="pdot">${ok?'✓':''}</span><div><b>${esc(b.nome)}</b><span>${esc(b.tipo)} · ${S.bloco} min</span></div><div class="ptba">${al?`<a href="#aula-${al.id}">📖 Aula</a>`:''}${ok?'':`<button data-pgo="${esc(id)}">▶ Estudar</button>`}</div></div>`}).join('')}</div>`:'<p class="note" style="margin:8px 0 0">Hoje é dia livre no seu plano. Que tal uma revisão rápida ou uma aula curta?</p>'}
-    </div>
-    ${hasPlan()?'':`<div class="panel"><h3>Próximas aulas sugeridas</h3>${nextAulas().map(a=>`<a class="alist" href="#aula-${a.id}"><span>📖</span><div><b style="font-weight:600">${esc(a.t)}</b><br><small class="note">${esc(a.s)} · ${aulaMin(a)} min</small></div></a>`).join('')}</div>`}
-   </div>
-   <div class="pcol">
-    <div class="panel"><h3>Meta da semana</h3>${hasPlan()&&plan?`<div class="pmeta"><b>${Math.round(wmin/plan*100)}%</b><span>${wmin} de ${plan} min planejados</span></div><div class="bar"><i style="width:${Math.min(100,wmin/plan*100)}%"></i></div>`:'<p class="note" style="margin:0">Monte seu plano para acompanhar sua meta de estudo.</p>'}</div>
-    <div class="panel"><h3>Revisar hoje</h3><p class="note" style="margin:0 0 10px">${revs||cards?`${revs} ${revs===1?'revisão':'revisões'} e ${cards} ${cards===1?'cartão':'cartões'} para hoje.`:'Nada pendente. As revisões aparecem 1, 7 e 30 dias depois de cada bloco estudado.'}</p><a class="more" href="#rapido" style="width:100%">⚡ Revisão rápida (5 min)</a></div>
-    <a class="ppf" href="#professor"><span>🎓</span><div><b>Professor virtual</b><small>Tire dúvidas de qualquer assunto e treine com perguntas</small></div></a>
-    <div class="panel"><h3>Praticar</h3><a class="lk" href="#simulados"><b>Simulados grátis</b><span>Provas anteriores</span></a><a class="lk" href="#teste-xlb"><b>Teste de Excel</b><span>10 perguntas</span></a><a class="lk" href="#grupo"><b>Grupo de estudo</b><span>Ranking com amigos</span></a></div>
-   </div>
-  </div>
+  const tsk=[];if(hasPlan()&&blocks.length){const pend=blocks.filter(({id})=>!S.feitos[id]).length;tsk.push(`<a class="ptask" href="#app"><span>📅</span><div><b>Hoje no plano</b><small>${pend?`${pend} ${pend===1?'bloco':'blocos'} para fazer · ${blocks.length-pend} feitos`:'Tudo feito hoje 🎉'}</small></div><em>→</em></a>`)}
+  if(revs||cards)tsk.push(`<a class="ptask" href="#rapido"><span>⚡</span><div><b>Revisar hoje</b><small>${revs} ${revs===1?'revisão':'revisões'} e ${cards} ${cards===1?'cartão':'cartões'} · 5 min</small></div><em>→</em></a>`);
+  el.innerHTML=`<div class="pgreet"><h1>${oi}! ${isNew?'Vamos começar?':'Bora estudar?'}</h1>${isNew?'':`<p class="pline">🔥 ${st} ${st===1?'dia':'dias'} seguidos · ${wmin} min na semana · ${nA} ${nA===1?'aula':'aulas'}${hasPlan()&&plan?` · meta ${Math.min(100,Math.round(wmin/plan*100))}%`:''}</p>`}</div>
+  ${isNew?`<div class="pwel"><h2>O que você quer estudar?</h2><p>Tudo grátis e salvo neste aparelho, sem cadastro.</p>
+    <div class="pwg"><a href="#concursos"><b>Concurso público</b><span>Nacionais e do seu estado</span></a><a href="#aulas-enem"><b>ENEM</b><span>85 aulas e redação</span></a><a href="#cursos"><b>Pacote Office</b><span>Excel, Word e PowerPoint</span></a></div>
+    <p class="pwn"><a href="#montar">Montar meu plano em 2 minutos →</a></p></div>`:''}
+  ${cont&&!isNew?`<a class="pcont" href="#aula-${cont.id}" style="--c:${tg[cont.g][1]}"><span class="pk">${last?'Continuar de onde parou':'Comece por aqui'}</span><h2>${esc(cont.t)}</h2><p>${esc(cont.s)} · aula ${sub.indexOf(cont)+1} de ${sub.length} · ${aulaMin(cont)} min</p><div class="bar"><i style="width:${sub.length?sdn/sub.length*100:0}%"></i></div><em>${last?'Continuar':'Começar'} a aula →</em></a><a class="psala" href="#sala-${cont.id}">🎬 Ou assista com o Prof. Ari</a>`:''}
+  ${tsk.length?`<div class="ptasks">${tsk.join('')}</div>`:''}
+  ${!isNew&&!hasPlan()?`<a class="ptask" href="#montar"><span>📅</span><div><b>Monte seu plano</b><small>O site organiza sua semana com as matérias certas</small></div><em>→</em></a>`:''}
+  <div class="pshort"><a href="#professor"><span>🎓</span>Professor</a><a href="#sala-${(cont||AULAS[0]).id}"><span>🎬</span>Sala de aula</a><a href="#simulados"><span>📝</span>Simulados</a><a href="#grupo"><span>👥</span>Grupo</a></div>
   ${hasPlan()?(()=>{const g=c.tipo==='enem'?'enem':c.tipo==='curso'?'office':'concurso',ns=g==='office'?[c.n]:mats().map(m=>m.n);return `<div class="row" style="justify-content:space-between;align-items:end;margin:30px 0 12px"><h2 class="psec" style="margin:0">📁 Minhas matérias · ${esc(c.n)}</h2><a class="note" href="#app">Ver plano →</a></div><div class="mgrid">${ns.map(n=>{const M=matInfo(n,g,g==='concurso'?c.id:null),T=M.items.length,p=T?M.dn/T*100:0;return `<a class="mcard" href="${matHref(n,g==='concurso'?c.id:null)}" style="--c:${GCOL[g]}"><div class="row" style="justify-content:space-between;align-items:start"><b><span class="mfi">📁</span>${esc(n)}</b><span class="note">${M.dn}/${T}</span></div><span class="mfc"><span>📄 ${T-M.dn} para estudar</span><span>✅ ${M.dn} estudados</span></span><div class="bar"><i style="width:${p}%;background:var(--c)"></i></div><span class="mc2">${M.nxi?'Próximo: '+esc(M.nxi.t):'Tudo estudado! 🎉'}</span></a>`}).join('')}</div>`})():''}
-  <h2 class="psec">Trilhas de aulas</h2>
+  <h2 class="psec">Trilhas</h2>
   <div class="ptrk">${['concurso','enem','office'].map(g=>{const t=trk(g);return `<a href="${tg[g][2]}" style="--c:${tg[g][1]}"><div class="row" style="justify-content:space-between"><b>${tg[g][0]}</b><span class="note">${t.dn}/${t.ls.length}</span></div><div class="bar"><i style="width:${t.dn/t.ls.length*100}%;background:var(--c)"></i></div><span>${t.dn?'Próxima: ':'Comece por: '}${esc(t.nx.t)}</span></a>`}).join('')}</div>`;
 }
 $('painel').addEventListener('click',e=>{const b=e.target.closest('[data-pgo]');if(!b)return;const id=b.dataset.pgo;location.hash='#app';setTimeout(()=>{const x=[...document.querySelectorAll('#week [data-go]')].find(z=>z.dataset.go===id);x&&x.click()},120)});
