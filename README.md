@@ -2,10 +2,17 @@
 
 **Acesse:** https://asbiner006.github.io/rota-da-aprovacao/
 
-Plano de estudos gratuito para concursos públicos. A pessoa escolhe o concurso, informa quanto tempo livre tem em cada dia e recebe a semana de estudos pronta, com revisões programadas e controle de questões e simulados.
+Plano de estudos gratuito para concursos públicos e ENEM, em todo o Brasil. A pessoa escolhe o concurso, informa quanto tempo livre tem em cada dia e recebe a semana de estudos pronta, com revisões programadas e controle de questões e simulados.
 
 ## Funcionalidades
 
+- **Cole seu edital:** cole o conteúdo programático de qualquer edital e o site separa as matérias e os tópicos e monta o plano.
+- **Todo o Brasil:** escolha o estado e veja concursos típicos (PM, Polícia Civil, TJ, prefeituras e professor da rede estadual) dos 27 estados.
+- **ENEM:** as 4 áreas e a redação, com tópicos, dicas de TRI e simulados.
+- **Plano que perdoa:** botão Atrasei reorganiza a semana sem acumular; Semana difícil deixa só o essencial.
+- **Onde ganhar pontos:** cruza o peso de cada matéria com o seu acerto e mostra onde vale mais a pena melhorar, com nota de corte.
+- **Modo ônibus:** flashcards com revisão espaçada, leitura em voz alta dos tópicos e revisões rápidas.
+- **Grupo de estudo:** ranking da semana com amigos por link, sem cadastro.
 - **Concursos com matérias prontas** (com base nos últimos editais): INSS, Banco do Brasil, Receita Federal, PRF, IBGE, Caixa e TRTs, além de concursos do Ceará: Polícia Civil, Polícia Militar, TJ-CE, Guarda Municipal de Fortaleza e prefeituras. Também tem uma base comum para quem ainda não tem edital e um concurso personalizado.
 - **Mapa de estudo para qualquer rotina:** modelos para 30 min por dia, 1 hora por dia, escala/plantão, só fim de semana, rotina imprevisível e tempo integral, com o caminho até a prova e aplicação ao plano em um clique.
 - **Página de cada concurso:** o que estudar primeiro, a ordem sugerida em fases, como a banca cobra e onde treinar.

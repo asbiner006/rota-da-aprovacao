@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rota da Aprovação – plano de estudos grátis para concurso</title>
-<meta name="description" content="Plano de estudos grátis para concurso público: escolha o concurso, diga seu tempo livre e receba a semana pronta, com revisões, mapa de estudo e simulados grátis.">
+<title>Rota da Aprovação – plano de estudos grátis para concurso e ENEM</title>
+<meta name="description" content="Plano de estudos grátis para concurso público e ENEM em todo o Brasil: escolha o concurso ou cole seu edital, diga seu tempo livre e receba a semana pronta, com revisões, cronômetro e simulados grátis.">
 <meta name="author" content="Abner Campos">
 <meta name="theme-color" content="#0d1847">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1847'/%3E%3Crect x='7' y='9' width='18' height='5' rx='2.5' fill='%23ffe14d'/%3E%3Cpath d='M9 21l4 4 10-10' stroke='%23fff' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Rota da Aprovação">
 <meta property="og:title" content="Rota da Aprovação – plano de estudos grátis para concurso">
-<meta property="og:description" content="Plano de estudos grátis para concurso público: escolha o concurso, diga seu tempo livre e receba a semana pronta, com revisões, mapa de estudo e simulados grátis.">
+<meta property="og:description" content="Plano de estudos grátis para concurso público e ENEM em todo o Brasil: escolha o concurso ou cole seu edital, diga seu tempo livre e receba a semana pronta, com revisões, cronômetro e simulados grátis.">
 <meta property="og:url" content="https://asbiner006.github.io/rota-da-aprovacao/">
 <meta property="og:image" content="https://asbiner006.github.io/rota-da-aprovacao/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -338,6 +338,30 @@ body.menu .scrim{opacity:1;pointer-events:auto}body.menu .drawer{transform:none}
 .sgrid a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
 .sgrid a:hover{border-color:var(--blue)}.sgrid b{display:block;font-size:15px}.sgrid span{font-size:13px;color:var(--mut)}
 .callout{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px}
+
+.ufsel{display:inline-flex;align-items:center;gap:8px;font-size:14px;margin-left:auto}
+.ufsel select{min-height:40px;border-radius:99px;padding:0 12px}
+@media(max-width:600px){.ufsel{margin-left:0;width:100%}.ufsel select{flex:1}}
+.pick-ed{display:grid;gap:3px;text-align:left;width:100%;height:auto;min-height:64px;padding:14px;border-radius:14px;border:2px dashed var(--blue);background:var(--soft);margin-bottom:12px}
+.pick-ed b{font-size:15px}.pick-ed span{font-size:13px;color:var(--mut);font-weight:400}
+
+.pesos{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+.pesos button{min-height:30px;min-width:30px;padding:0;font-size:12.5px;border-radius:7px}
+.pesos button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#wzEdT{font:14px/1.5 Inter,sans-serif}
+
+.blk.skip{opacity:.55;border-style:dashed;cursor:default;border-left-color:var(--line)}
+.blk.skip b{text-decoration:none}
+.adjbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:14px;font-size:14.5px}
+.adjbar button{min-height:38px;font-size:14px}
+
+.flash{min-height:150px;border-radius:16px;background:var(--navy);color:#fff;padding:18px;display:grid;align-content:start;gap:8px}
+.flash .note{color:#aab3e0}
+.flash .ff{font:600 19px/1.35 Sora,sans-serif;margin:0}
+.flash .fb{margin:0;padding-top:10px;border-top:1px solid rgba(255,255,255,.18);font-size:16.5px;color:var(--hi)}
+tr.me td{background:var(--soft)}
+#gRank table{margin-top:6px}
+button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 footer{background:#0b1240;color:#c7cdf0}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
 footer a{color:#fff}
@@ -425,14 +449,17 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
   <a href="#mapa" data-nav="mapa">Mapa de estudo</a>
   <a href="#simulados" data-nav="simulados">Simulados grátis</a>
   <a href="#app" data-nav="app">Meu plano</a>
+  <a href="#rapido" data-nav="rapido">Modo ônibus (5 min)</a>
+  <a href="#grupo" data-nav="grupo">Grupo de estudo</a>
+  <a href="#colar" data-nav="colar">Cole seu edital</a>
   <a href="#montar" class="cta dr-cta">Montar meu plano</a>
   <p class="note" style="padding:0 18px">Criado por Abner Campos · <a href="https://www.linkedin.com/in/abner-campos-1310b02a5" target="_blank" rel="noopener">LinkedIn</a></p>
 </nav>
 
 <section class="hero pg-on" id="inicio" data-page="inicio"><div class="wrap">
   <div>
-    <h1>Seu plano de estudos para concurso, montado no seu tempo livre</h1>
-    <p class="lead">Escolha o concurso, diga quantas horas você tem em cada dia e receba a semana pronta, com revisões programadas e controle das questões. Grátis e sem cadastro.</p>
+    <h1>Seu plano de estudos para concurso ou ENEM, montado no seu tempo livre</h1>
+    <p class="lead">Escolha o concurso do seu estado, o ENEM, ou cole o seu edital. Diga quantas horas você tem em cada dia e receba a semana pronta, que se ajusta quando a vida aperta. Grátis e sem cadastro.</p>
     <div class="row"><a class="cta" href="#montar">Montar meu plano</a><a class="ghost" href="#concursos">Ver concursos</a></div>
     <div class="stats" id="stats"></div>
   </div>
@@ -468,17 +495,21 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
   <h2 class="sec-h">Por onde começar</h2><p class="sub">Cada parte do site tem a sua página. Use os atalhos ou o menu ☰ no canto.</p>
   <div class="go-grid">
     <a href="#montar" class="gocard hl"><b>Montar meu plano</b><span>Passo a passo: concurso, matérias, tempo e sua semana.</span></a>
-    <a href="#concursos" class="gocard"><b>Concursos</b><span>Nacionais e do Ceará, com o que estudar em cada um.</span></a>
+    <a href="#colar" class="gocard"><b>Cole seu edital</b><span>Qualquer concurso do Brasil vira plano em segundos.</span></a>
+    <a href="#concursos" class="gocard"><b>Concursos</b><span>Nacionais, do seu estado e o ENEM, com o que estudar.</span></a>
     <a href="#mapa" class="gocard"><b>Mapa de estudo</b><span>Modelos de rotina e o caminho até a prova.</span></a>
     <a href="#simulados" class="gocard"><b>Simulados grátis</b><span>Busca de simulados e provas anteriores.</span></a>
     <a href="#app" class="gocard"><b>Meu plano</b><span>Sua semana, cronômetro, revisões e questões.</span></a>
+    <a href="#rapido" class="gocard"><b>Modo ônibus</b><span>Cartões, áudio e revisões em 5 minutos.</span></a>
+    <a href="#grupo" class="gocard"><b>Grupo de estudo</b><span>Ranking da semana com os amigos, sem cadastro.</span></a>
   </div>
 </div></section>
 <main>
 <section id="detalhe" data-page="detalhe"></section>
 <section class="band alt" id="concursos" data-page="concursos"><div class="wrap">
   <div class="top"><div><h2 class="sec-h">Concursos para mirar</h2><p class="sub">Matérias com base no último edital de cada um. Quando sair o edital novo, ajuste em “Meu tempo e matérias”.</p></div></div>
-  <div class="fil" id="fil"><button data-f="todos" class="on">Todos</button><button data-f="BR">Nacionais</button><button data-f="CE">Ceará</button></div>
+  <a class="pick-ed" href="#colar" style="text-decoration:none"><b>Seu concurso não está na lista? Cole o edital</b><span>Funciona com qualquer concurso: prefeitura, câmara, conselho, universidade. O site separa as matérias e os tópicos sozinho.</span></a>
+  <div class="fil" id="fil"></div>
   <div class="cards" id="cards"></div>
   <p class="note" style="margin-top:18px">Situação conferida em 30/11/2026 em notícias de concursos — previsão não é edital publicado, então acompanhe pelas fontes:
     <a href="https://blog.grancursosonline.com.br/concursos-2027/">Gran: concursos 2027</a> ·
@@ -516,6 +547,25 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
   <div class="res" id="sFix"></div>
   <p class="note" style="margin-top:14px">Dica: faça o simulado no mesmo horário e com o mesmo tempo da prova real, sem consulta. Depois lance a nota em “Meu plano → Revisões e questões” para acompanhar sua evolução.</p>
 </div></section>
+<section class="band" id="rapido" data-page="rapido"><div class="wrap">
+  <h2 class="sec-h">Modo ônibus: estude em 5 minutos</h2>
+  <p class="sub">Para o trajeto, a fila ou a pausa do trabalho. Revise cartões, ouça os tópicos do dia ou faça as revisões rápidas.</p>
+  <div class="go-grid" id="rpQ" style="margin:18px 0 22px"></div>
+  <div class="grid2">
+    <div class="panel" id="fcard"></div>
+    <div class="panel" id="tts"></div>
+    <div class="panel" id="newCard"></div>
+    <div class="panel" id="rpRev"></div>
+  </div>
+</div></section>
+<section class="band" id="grupo" data-page="grupo"><div class="wrap">
+  <h2 class="sec-h">Grupo de estudo</h2>
+  <p class="sub">Estudar com alguém cobrando ajuda a não desistir. Mande o seu link para os amigos e peça o deles: o site monta o ranking da semana. Ninguém precisa criar conta.</p>
+  <div class="grid2" style="margin-top:18px">
+    <div class="panel" id="gMe"></div>
+    <div class="panel" id="gRank" style="grid-column:1/-1"></div>
+  </div>
+</div></section>
 <section class="band" id="app" data-page="app"><div class="wrap">
 <h2 class="sec-h">Meu plano</h2><p class="sub" style="margin-bottom:20px">Tudo fica salvo neste navegador.</p>
 <div class="appbox">
@@ -523,9 +573,10 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
 <div class="pane on" data-v="plano"><div class="wrap">
   <div class="top">
     <div><h2 id="pTitle"></h2><p class="sub" id="pSub"></p></div>
-    <div class="row"><button id="freeT">Cronômetro livre</button><button id="editW">Editar minha semana</button><button id="prevW" aria-label="Semana anterior">←</button><span id="wLabel" class="note"></span><button id="nextW" aria-label="Próxima semana">→</button></div>
+    <div class="row"><button id="lateB" class="hl">Atrasei</button><button id="hardB">Semana difícil</button><button id="freeT">Cronômetro livre</button><button id="editW">Editar minha semana</button><button id="prevW" aria-label="Semana anterior">←</button><span id="wLabel" class="note"></span><button id="nextW" aria-label="Próxima semana">→</button></div>
   </div>
   <div class="prog" id="prog"></div>
+  <div id="adjBar"></div>
   <div class="bar" style="margin-bottom:18px"><i id="wBar"></i></div>
   <div class="week" id="week"></div>
   <p class="note" id="pHint" style="margin-top:14px"></p>
@@ -588,6 +639,7 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
     <div id="qs"></div>
     <p class="note" style="margin-top:10px">Abaixo de 70% de acertos? Coloque o nível dessa matéria mais baixo e ela ganha mais blocos.</p>
   </div>
+  <div class="panel" style="grid-column:1/-1" id="pts"></div>
   <div class="panel" style="grid-column:1/-1" id="simSug"></div>
   <div class="panel" style="grid-column:1/-1">
     <h3>Meus simulados</h3>
@@ -604,11 +656,11 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
 </div></section>
 </main>
 <footer class="band"><div class="wrap">
-  <div><a class="logo" href="#inicio" style="font-size:17px;margin-bottom:8px">Rota da Aprovação</a><p>Plano de estudos gratuito para quem estuda para concurso e precisa organizar o pouco tempo que tem.</p><p style="margin-top:14px">Criado por <b style="color:#fff">Abner Campos</b></p><a class="li" href="https://www.linkedin.com/in/abner-campos-1310b02a5" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 14.5c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Fale comigo no LinkedIn</a><p style="margin-top:12px"><a href="https://github.com/asbiner006/rota-da-aprovacao/issues/new" target="_blank" rel="noopener">Mandar uma sugestão ou avisar de um erro</a></p><p><a href="https://github.com/asbiner006/rota-da-aprovacao" target="_blank" rel="noopener">Código aberto no GitHub</a></p></div>
-  <div><h4>No site</h4><p><a href="#como-funciona">Como funciona</a></p><p><a href="#concursos">Concursos</a></p><p><a href="#mapa">Mapa de estudo</a></p><p><a href="#simulados">Simulados grátis</a></p><p><a href="#app">Meu plano</a></p></div>
+  <div><a class="logo" href="#inicio" style="font-size:17px;margin-bottom:8px">Rota da Aprovação</a><p>Plano de estudos gratuito para concurso e ENEM, para quem precisa organizar o pouco tempo que tem.</p><p style="margin-top:14px">Criado por <b style="color:#fff">Abner Campos</b></p><a class="li" href="https://www.linkedin.com/in/abner-campos-1310b02a5" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 14.5c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Fale comigo no LinkedIn</a><p style="margin-top:12px"><a href="https://github.com/asbiner006/rota-da-aprovacao/issues/new" target="_blank" rel="noopener">Mandar uma sugestão ou avisar de um erro</a></p><p><a href="https://github.com/asbiner006/rota-da-aprovacao" target="_blank" rel="noopener">Código aberto no GitHub</a></p></div>
+  <div><h4>No site</h4><p><a href="#como-funciona">Como funciona</a></p><p><a href="#concursos">Concursos</a></p><p><a href="#colar">Cole seu edital</a></p><p><a href="#mapa">Mapa de estudo</a></p><p><a href="#simulados">Simulados grátis</a></p><p><a href="#rapido">Modo ônibus</a></p><p><a href="#grupo">Grupo de estudo</a></p><p><a href="#app">Meu plano</a></p></div>
   <div><h4>Acompanhe os concursos</h4><p><a href="https://blog.grancursosonline.com.br/concursos-2027/">Gran: concursos 2027</a></p><p><a href="https://www.estrategiaconcursos.com.br/blog/concursos-2027/">Estratégia: concursos 2027</a></p><p><a href="https://www.gov.br/servidor/pt-br/assuntos/concursos">Portal de concursos do governo</a></p></div>
 </div>
-<div class="legal">Projeto independente, sem vínculo com bancas ou órgãos públicos. Matérias e pesos são uma referência baseada em editais anteriores; sempre confira o edital oficial. © 2026 Abner Campos.</div>
+<div class="legal">Projeto independente, sem vínculo com bancas, Inep ou órgãos públicos. Matérias e pesos são uma referência baseada em editais anteriores; sempre confira o edital oficial. © 2026 Abner Campos.</div>
 </footer>
 <div id="foco" role="dialog" aria-labelledby="fcN" aria-live="polite"><div class="fc">
   <div class="fc-top"><span class="fc-ph" id="fcPh"></span><button class="wz-x" id="fcMin" aria-label="Minimizar">–</button></div>
@@ -646,7 +698,24 @@ const CAT=[
  {id:'base',uf:'BR',n:'Base comum',c:'Para começar antes do edital',b:'—',e:'Qualquer nível',s:'Serve para quase todo concurso',y:0,q:'As matérias que mais se repetem nos editais',ap:1,m:[['Língua Portuguesa',5],['Raciocínio Lógico',3],['Informática',3],['Direito Constitucional',3],['Direito Administrativo',3]]},
  {id:'meu',uf:'BR',n:'Meu concurso',c:'Monte com o edital que você tem',b:'—',e:'—',s:'Personalizado',y:0,q:'',ap:1,m:[['Língua Portuguesa',4]]}
 ];
-const pesoOf=(c,q)=>{const mx=Math.max(...c.m.map(x=>x[1]));return Math.max(1,Math.round(q/mx*5))};
+const pesoOf=(c,q)=>{if(c.mine)return Math.min(5,Math.max(1,Math.round(q)));const mx=Math.max(...c.m.map(x=>x[1]));return Math.max(1,Math.round(q/mx*5))};
+CAT.splice(CAT.findIndex(c=>c.id==='base'),0,{id:'enem',uf:'BR',tipo:'enem',n:'ENEM',c:'Exame Nacional do Ensino Médio',b:'Inep',e:'Ensino médio',s:'Enem 2026 já aplicado; resultado previsto para janeiro de 2027; Enem 2027 ainda sem data',y:1,q:'180 questões (45 por área) e uma redação, em dois domingos',ap:1,m:[['Matemática',45],['Redação',45],['Português e Interpretação de Textos',24],['História',15],['Geografia',15],['Filosofia e Sociologia',15],['Biologia',15],['Química',15],['Física',15],['Literatura',8],['Artes e Educação Física',8],['Língua Estrangeira (Inglês ou Espanhol)',5]]});
+const UFS=[['AC','Acre'],['AL','Alagoas'],['AP','Amapá'],['AM','Amazonas'],['BA','Bahia'],['CE','Ceará'],['DF','Distrito Federal'],['ES','Espírito Santo'],['GO','Goiás'],['MA','Maranhão'],['MT','Mato Grosso'],['MS','Mato Grosso do Sul'],['MG','Minas Gerais'],['PA','Pará'],['PB','Paraíba'],['PR','Paraná'],['PE','Pernambuco'],['PI','Piauí'],['RJ','Rio de Janeiro'],['RN','Rio Grande do Norte'],['RS','Rio Grande do Sul'],['RO','Rondônia'],['RR','Roraima'],['SC','Santa Catarina'],['SP','São Paulo'],['SE','Sergipe'],['TO','Tocantins']];
+const ufName=u=>(UFS.find(x=>x[0]===u)||[0,''])[1];
+const prep=u=>({AL:'de',BA:'da',CE:'do',DF:'do',ES:'do',GO:'de',MA:'do',MT:'de',MS:'de',MG:'de',PA:'do',PB:'da',PR:'do',PE:'de',PI:'do',RJ:'do',RN:'do',RS:'do',RO:'de',RR:'de',SC:'de',SP:'de',SE:'de',TO:'do',AC:'do',AP:'do',AM:'do'}[u]||'de');
+function genState(u){const N=ufName(u),d=prep(u),dN=d+' '+N,base={uf:u,gen:1,y:0,ap:1,b:'varia por estado',s:'Base típica: cole o edital quando sair',q:'Base típica dos concursos desse tipo; o edital do estado define o resto'};
+ const L=[
+  {id:'pm-'+u,n:'Polícia Militar '+dN,c:'Soldado',e:'Nível médio ou superior',m:[['Língua Portuguesa',5],['Noções de Direito Constitucional',3],['Direitos Humanos',3],['Direito Penal e Processo Penal',3],['Raciocínio Lógico',3],['Noções de Direito Administrativo',2],['Informática',2],['História e Geografia '+dN,2],['Legislação da PM '+dN,2]]},
+  {id:'pc-'+u,n:'Polícia Civil '+dN,c:'Agente, Escrivão ou Investigador',e:'Nível superior',m:[['Língua Portuguesa',5],['Noções de Direito Penal',4],['Noções de Processo Penal',4],['Noções de Direito Constitucional',3],['Noções de Direito Administrativo',3],['Legislação Especial',3],['Raciocínio Lógico',3],['Informática',3],['Direitos Humanos',2],['Legislação Estadual',2]]},
+  {id:'tj-'+u,n:'Tribunal de Justiça '+dN,c:'Técnico Judiciário',e:'Nível médio',m:[['Língua Portuguesa',4],['Direito Processual Civil',4],['Direito Constitucional',3],['Direito Administrativo',3],['Direito Civil',3],['Direito Penal e Processo Penal',3],['Raciocínio Lógico',2],['Noções de Informática',2],['Regimento e legislação do TJ',2]]},
+  {id:'pref-'+u,n:'Prefeituras '+dN,c:'Cargos de nível médio',e:'Nível médio',s:'Vários editais pelo estado',m:[['Língua Portuguesa',5],['Conhecimentos Específicos do Cargo',5],['Matemática e Raciocínio Lógico',3],['Legislação Municipal (Lei Orgânica e Estatuto)',3],['História e Geografia '+dN,2],['Informática',2]]},
+  {id:'seduc-'+u,n:'Professor da rede estadual '+dN,c:'Professor da Educação Básica',e:'Licenciatura',m:[['Conhecimentos Específicos da Disciplina',5],['Conhecimentos Pedagógicos',5],['Legislação Educacional',4],['Língua Portuguesa',4],['Atualidades',2],['Informática',1]]}];
+ return L.filter(x=>!(u==='CE'&&/^(pm|pc|tj|pref)-/.test(x.id))).map(x=>({...base,...x}))}
+function ensureState(u){if(!u||!ufName(u)||CAT.some(c=>c.gen&&c.uf===u))return;CAT.splice(CAT.findIndex(c=>c.id==='base'),0,...genState(u))}
+const ufOpts=sel=>`<option value="">Escolha…</option>`+UFS.map(([s,n])=>`<option value="${s}" ${sel===s?'selected':''}>${n}</option>`).join('');
+function filtCat(f){return CAT.filter(c=>{if(c.uf!=='BR'&&c.uf!==S.uf&&!c.mine)return false;
+  if(f==='todos')return true;if(f==='enem')return c.tipo==='enem';if(f==='BR')return c.uf==='BR'&&c.tipo!=='enem'&&!c.mine;if(f==='UF')return c.uf===S.uf;if(f==='mine')return !!c.mine;return true})}
+
 const COR=['#2340c8','#e2a400','#22a06b','#d9480f','#7048e8','#0c8599','#c2255c','#5c940d','#495057','#1971c2','#f08c00','#2b8a3e','#862e9c'];
 const DN=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],ORD=[1,2,3,4,5,6,0];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -654,10 +723,12 @@ const $=id=>document.getElementById(id);
 const iso=d=>{const z=new Date(d);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
 const add=(d,n)=>{const z=new Date(d);z.setDate(z.getDate()+n);return z};
 const mon=d=>{const z=new Date(d);z.setHours(12,0,0,0);z.setDate(z.getDate()-((z.getDay()+6)%7));return z};
-const def=()=>({cid:'inss',mats:{},dias:[60,120,120,120,120,90,120],bloco:50,prova:'',feitos:{},revs:[],quest:{},sims:[],lay:{},free:[],top:{}});
+const def=()=>({cid:'inss',mats:{},dias:[60,120,120,120,120,90,120],bloco:50,prova:'',feitos:{},revs:[],quest:{},sims:[],lay:{},free:[],top:{},wkHard:{},uf:'',custom:[],wkLay:{},wkBak:{},cards:[],amigos:[],me:null,corte:''});
 let S;try{S=JSON.parse(localStorage.getItem('rota-v1'))||def()}catch(e){S=def()}
 S={...def(),...S};
-const clearOv=()=>{S.lay=S.lay||{};delete S.lay[S.cid]};
+ensureState(S.uf);{const mm=/^(pm|pc|tj|pref|seduc)-([A-Z]{2})$/.exec(S.cid||'');if(mm)ensureState(mm[2])}
+for(const cc of S.custom||[])if(!CAT.some(x=>x.id===cc.id))CAT.splice(CAT.findIndex(c=>c.id==='base'),0,cc);
+const clearOv=()=>{S.lay=S.lay||{};delete S.lay[S.cid];for(const k of Object.keys(S.wkLay||{}))if(k.startsWith(S.cid+'|')){delete S.wkLay[k];if(S.wkHard)delete S.wkHard[k]}};
 const save=()=>{try{localStorage.setItem('rota-v1',JSON.stringify(S))}catch(e){}};
 let wOff=0;
 const cat=()=>CAT.find(c=>c.id===S.cid)||CAT[0];
@@ -706,31 +777,65 @@ function renderCount(){
   else{const h=S.dias.reduce((a,b)=>a+(+b||0),0)/60;el.innerHTML=`<b>${h.toLocaleString('pt-BR',{maximumFractionDigits:1})}h</b><span>de estudo por semana</span>`}
 }
 
+const MARK={'-2':['Remanejado','foi para outro dia'],'-3':['Folga','semana difícil: só o essencial']};
+const wkK=key=>S.cid+'|'+key;
+function weekDays(key){const g=gerar(),ms=mats(),L=S.wkLay&&S.wkLay[wkK(key)];
+  if(!(Array.isArray(L)&&L.length===7&&L.every(a=>Array.isArray(a)&&a.every(v=>Number.isInteger(v)&&v>=-3&&v<ms.length))))return g.dias;
+  const seen=ms.map(()=>0);
+  return g.dias.map((d,i)=>({d:d.d,bl:L[i].map(v=>v>=0?(seen[v]++,{m:v,nome:ms[v].n,tipo:seen[v]%2?'Teoria + exercícios':'Questões e correção'}):v===-1?{m:-1,nome:'Revisão da semana',tipo:'Resumos + mini simulado'}:{m:v,nome:MARK[v][0],tipo:MARK[v][1]})}))}
+const active=b=>b.m>=-1;
 function renderPlano(){
-  const g=gerar(),c=cat(),wk=add(mon(new Date()),7*wOff),key=iso(wk);
+  const c=cat(),wk=add(mon(new Date()),7*wOff),key=iso(wk),dias=weekDays(key),adj=!!(S.wkLay&&S.wkLay[wkK(key)]);
+  const total=dias.reduce((a,d)=>a+d.bl.filter(active).length,0);
   $('pTitle').textContent=`${c.n} — ${c.c}`;
-  $('pSub').textContent=`${g.total} blocos de ${S.bloco} min nesta semana · ${mats().length} matérias`;
+  $('pSub').textContent=`${total} blocos de ${S.bloco} min nesta semana · ${mats().length} matérias`;
   $('wLabel').textContent=wOff===0?'Esta semana':`Semana de ${wk.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}`;
+  $('lateB').style.display=wOff===0?'':'none';$('hardB').style.display=wOff===0?'':'none';
+  $('hardB').textContent=S.wkHard&&S.wkHard[wkK(key)]?'Semana normal':'Semana difícil';
+  $('adjBar').innerHTML=adj?`<div class="adjbar">Esta semana foi ajustada para caber na sua vida. <button id="undoAdj">Voltar ao plano original</button></div>`:'';
   let feitos=0;const today=iso(new Date());
-  $('week').innerHTML=g.dias.map((dia,i)=>{
-    const dt=add(wk,i),hoje=iso(dt)===today;
-    const bl=dia.bl.map((b,j)=>{const id=`${key}|${i}|${j}`,ok=!!S.feitos[id];if(ok)feitos++;
+  $('week').innerHTML=dias.map((dia,i)=>{
+    const dt=add(wk,i),hoje=iso(dt)===today,act=dia.bl.filter(active).length;
+    const bl=dia.bl.map((b,j)=>{const id=`${key}|${i}|${j}`,ok=!!S.feitos[id];
+      if(!active(b))return `<div class="blkw"><div class="blk skip"><div><b>${esc(b.nome)}</b><span>${esc(b.tipo)}</span></div></div></div>`;
+      if(ok)feitos++;
       const fm=ok&&typeof S.feitos[id]==='object'?S.feitos[id].min:0;
       return `<div class="blkw"><label class="blk${ok?' done':''}${b.m<0?' rev':''}${hoje&&!ok?' today':''}" style="--c:${b.m<0?'#9aa3c4':COR[b.m%COR.length]}"><input type="checkbox" data-k="${esc(id)}" data-m="${b.m}" ${ok?'checked':''}><div><b>${esc(b.nome)}</b><span>${esc(b.tipo)}${fm?' · '+fm+' min':''}</span></div></label>${ok?'':`<button class="go${hoje?'':' gh'}" data-go="${esc(id)}" data-m="${b.m}" data-n="${esc(b.nome)}" aria-label="Estudar ${esc(b.nome)} agora">▶ Estudar</button>`}</div>`}).join('');
-    return `<div class="day"><h3>${hoje?'<mark>':''}${DN[dia.d]} ${dt.getDate()}${hoje?'</mark>':''}<small>${dia.bl.length?dia.bl.length*S.bloco+' min':''}</small></h3>${bl||'<p class="empty">Dia livre</p>'}</div>`}).join('');
-  $('wBar').style.width=(g.total?feitos/g.total*100:0)+'%';
+    return `<div class="day"><h3>${hoje?'<mark>':''}${DN[dia.d]} ${dt.getDate()}${hoje?'</mark>':''}<small>${act?act*S.bloco+' min':''}</small></h3>${bl||'<p class="empty">Dia livre</p>'}</div>`}).join('');
+  $('wBar').style.width=(total?feitos/total*100:0)+'%';
   renderProgStrip();
-  $('pHint').textContent=g.total?`${feitos} de ${g.total} blocos feitos. Toque em ▶ Estudar para usar o cronômetro, ou marque o bloco quando terminar. As revisões aparecem em “Revisões e questões”.`:'Você ainda não tem tempo livre cadastrado. Vá em “Meu tempo e matérias”.';
+  $('pHint').textContent=total?`${feitos} de ${total} blocos feitos. Toque em ▶ Estudar para usar o cronômetro, ou marque o bloco quando terminar. Ficou para trás? Use “Atrasei”: o site reorganiza sem acumular.`:'Você ainda não tem tempo livre cadastrado. Vá em “Meu tempo e matérias”.';
 }
-
+const prio=m=>{const x=mats()[m];return x?Math.max(1,x.peso*(6-x.nivel)):0};
+function curWeek(){const key=iso(mon(new Date()));return{key,k:wkK(key),L:weekDays(key).map(d=>d.bl.map(b=>b.m))}}
+function atrasei(){const {key,k,L}=curWeek(),ti=(new Date().getDay()+6)%7,done=(i,j)=>!!S.feitos[`${key}|${i}|${j}`];
+  const missed=[];for(let i=0;i<ti;i++)L[i].forEach((v,j)=>{if(v>=-1&&!done(i,j)){if(v>=0)missed.push(v);L[i][j]=-2}});
+  if(!missed.length&&!L.some((d,i)=>i<ti&&d.includes(-2))){toast('Você está em dia nesta semana. Bom trabalho!');return}
+  const slots=[];for(let i=ti;i<7;i++)L[i].forEach((v,j)=>{if(v>=0&&!done(i,j))slots.push([i,j])});
+  const cnt={};slots.forEach(([i,j])=>cnt[L[i][j]]=(cnt[L[i][j]]||0)+1);
+  let moved=0,left=0;
+  for(const mi of missed.sort((a,b)=>prio(b)-prio(a))){
+    let best=null,bs=1e9;for(const [i,j] of slots){const x=L[i][j];if(x===mi)continue;const ok=prio(x)<prio(mi)||(prio(x)===prio(mi)&&cnt[x]>1&&!(cnt[mi]>0));if(!ok)continue;const sc=(cnt[x]>1?0:1000)+prio(x);if(sc<bs){bs=sc;best=[i,j]}}
+    if(best){const x=L[best[0]][best[1]];cnt[x]--;cnt[mi]=(cnt[mi]||0)+1;L[best[0]][best[1]]=mi;moved++}else left++}
+  S.wkLay=S.wkLay||{};S.wkLay[k]=L;save();renderPlano();
+  toast(`${moved?`${moved} ${moved===1?'bloco importante foi':'blocos importantes foram'} para os próximos dias, no lugar das matérias que pesam menos. `:''}${left?`${left} ${left===1?'ficou':'ficaram'} para a próxima semana. `:''}Nada acumulou.`)}
+function semanaDificil(){const {key,k,L}=curWeek();S.wkHard=S.wkHard||{};
+  if(S.wkHard[k]){delete S.wkHard[k];delete S.wkLay[k];save();renderPlano();toast('Plano normal de volta');return}
+  const ti=(new Date().getDay()+6)%7,ms=mats(),top=ms.map((_,i)=>i).sort((a,b)=>prio(b)-prio(a))[0];
+  const ess=v=>v===-1||v===top||/portugu|reda[çc]/i.test(ms[v]?.n||'');let alt=0,cut=0;
+  for(let i=ti;i<7;i++)L[i].forEach((v,j)=>{if(v>=0&&!S.feitos[`${key}|${i}|${j}`]&&!ess(v)){if(alt++%2===0){L[i][j]=-3;cut++}}});
+  S.wkLay=S.wkLay||{};S.wkLay[k]=L;S.wkHard[k]=1;save();renderPlano();
+  toast(cut?`Semana mais leve: ${cut} ${cut===1?'bloco virou folga':'blocos viraram folga'}. Ficaram Português, a matéria que mais pesa e as revisões.`:'Sua semana já está só com o essencial.')}
 function renderCards(){
-  $('cards').innerHTML=CAT.filter(c=>fil==='todos'||c.uf===fil).map(c=>{const cls=/previst|autoriza|provas|publicado|cargos|andamento|projetado/i.test(c.s)?'g':/defini|solicitado|estudo/i.test(c.s)?'a':'';
+  renderFil('fil',fil,'f','ufS');
+  const lst=filtCat(fil);
+  $('cards').innerHTML=(fil==='UF'&&!S.uf?'<p class="empty">Escolha seu estado acima para ver os concursos dele.</p>':'')+lst.map(c=>{const cls=/previst|autoriza|provas|publicado|cargos|andamento|projetado/i.test(c.s)?'g':/defini|solicitado|estudo/i.test(c.s)?'a':'';
     const top=c.m.slice().sort((a,b)=>b[1]-a[1]).slice(0,3);
     return `<div class="cc${c.id===S.cid?' sel':''}">
     <div class="row"><span class="st ${cls}"><i></i>${esc(c.s)}</span>${c.id===S.cid?'<span class="badge">Seu concurso</span>':''}</div>
     <h3>${esc(c.n)}</h3><div class="meta"><b style="color:var(--ink)">${esc(c.c)}</b><br>${esc(c.e)} · ${c.m.length} ${c.m.length===1?'matéria':'matérias'}${c.b!=='—'?' · '+esc(c.b):''}</div>
     <div class="tags">${top.map(x=>`<span>${esc(x[0])}</span>`).join('')}</div>
-    <div class="row btns"><a class="more" href="#c-${c.id}">O que estudar</a><button class="pri" data-c="${c.id}">${c.id===S.cid?'Ver meu plano':'Estudar para este'}</button></div></div>`}).join('');
+    ${c.mine?`<button class="rm" data-delc="${c.id}" style="min-height:36px;font-size:13px">Apagar este edital</button>`:''}<div class="row btns"><a class="more" href="#c-${c.id}">O que estudar</a><button class="pri" data-c="${c.id}">${c.id===S.cid?'Ver meu plano':'Estudar para este'}</button></div></div>`}).join('');
 }
 
 function renderAjustes(){
@@ -756,8 +861,8 @@ function renderProg(){
   $('qs').innerHTML=ks.length?ks.map(k=>{const p=q[k].t?Math.round(q[k].a/q[k].t*100):0;return `<div class="q"><span>${esc(k)}</span><div class="bar"><i style="width:${p}%"></i></div><span class="n">${p}% <span class="note">(${q[k].a}/${q[k].t})</span></span></div>`}).join(''):'<p class="empty">Lance as questões que você resolveu para ver sua taxa de acerto por matéria.</p>';
 }
 
-function renderStats(){const g=gerar();$('stats').innerHTML=`<div><b>${CAT.length-2}</b><span>concursos com matérias prontas</span></div><div><b>${g.total}</b><span>blocos na sua semana</span></div><div><b>1 · 7 · 30</b><span>dias de revisão</span></div>`}
-function all(){renderSims();renderEdital();renderSimSug();preSim();renderStats();renderCount();renderPlano();renderCards();renderAjustes();renderProg()}
+function renderStats(){const g=gerar();$('stats').innerHTML=`<div><b>${CAT.filter(c=>!c.gen&&!c.mine&&c.id!=='base'&&c.id!=='meu').length}</b><span>concursos e ENEM com matérias prontas</span></div><div><b>${g.total}</b><span>blocos na sua semana</span></div><div><b>27</b><span>estados com concursos típicos</span></div>`}
+function all(){renderSims();renderEdital();renderSimSug();renderPts();fcQ=null;renderRapido();renderGrupo();preSim();renderStats();renderCount();renderPlano();renderCards();renderAjustes();renderProg()}
 function tab(v){document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.dataset.v===v));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===v))}
 document.querySelector('.tabs').addEventListener('click',e=>{const t=e.target.dataset.t;if(t)tab(t)});
 
@@ -768,7 +873,8 @@ $('week').addEventListener('change',e=>{const x=e.target;if(!x.dataset.k)return;
   if(x.checked){markDone(k,m,+S.bloco);toast('Bloco concluído! Revisões agendadas.')}else unmark(k)});
 $('week').addEventListener('click',e=>{const b=e.target.closest('.go');if(!b)return;e.preventDefault();startTimer(b.dataset.go,+b.dataset.m,b.dataset.n,+S.bloco)});
 $('prevW').onclick=()=>{wOff--;renderPlano()};$('nextW').onclick=()=>{wOff++;renderPlano()};
-$('cards').addEventListener('click',e=>{const id=e.target.dataset.c;if(!id)return;if(id===S.cid&&e.target.textContent.includes('Ver meu plano')){tab('plano');location.hash='#app';return}openWiz(1,id)});
+$('cards').addEventListener('click',e=>{const dc=e.target.dataset.delc;if(dc){if(e.target.dataset.arm!=='1'){e.target.dataset.arm='1';e.target.textContent='Toque de novo para apagar';return}S.custom=S.custom.filter(x=>x.id!==dc);const ix=CAT.findIndex(x=>x.id===dc);if(ix>=0)CAT.splice(ix,1);if(S.cid===dc)S.cid='base';save();all();toast('Edital apagado');return}
+  const id=e.target.dataset.c;if(!id)return;if(id===S.cid&&e.target.textContent.includes('Ver meu plano')){tab('plano');location.hash='#app';return}openWiz(1,id)});
 $('days').addEventListener('input',e=>{const d=e.target.dataset.d;if(d==null)return;clearOv();S.dias[d]=Math.max(0,+e.target.value||0);save();renderCount();renderStats();renderPlano();const g=gerar();$('tot').textContent=`${(S.dias.reduce((a,b)=>a+(+b||0),0)/60).toLocaleString('pt-BR',{maximumFractionDigits:1})} h por semana = ${g.total} blocos.`});
 $('days').addEventListener('change',()=>renderAjustes());
 $('bloco').onchange=e=>{clearOv();S.bloco=+e.target.value;save();all()};
@@ -782,7 +888,7 @@ $('newM').addEventListener('keydown',e=>{if(e.key==='Enter')$('addM').click()});
 $('resetM').onclick=()=>{clearOv();delete S.mats[S.cid];save();all();toast('Matérias do edital restauradas')};
 $('revs').addEventListener('click',e=>{const r=e.target.dataset.r;if(!r)return;S.revs=S.revs.filter(x=>x.k+'|'+x.n!==r);save();renderProg();toast('Revisão feita!')});
 $('qAdd').onclick=()=>{const m=$('qM').value,a=+$('qA').value,t=+$('qT').value;if(!m||!t||a<0||a>t){toast('Confira acertos e total');return}
-  const q=S.quest[S.cid]=S.quest[S.cid]||{};q[m]=q[m]||{a:0,t:0};q[m].a+=a;q[m].t+=t;$('qA').value='';$('qT').value='';save();renderProg();toast('Questões lançadas')};
+  const q=S.quest[S.cid]=S.quest[S.cid]||{};q[m]=q[m]||{a:0,t:0};q[m].a+=a;q[m].t+=t;$('qA').value='';$('qT').value='';save();renderProg();renderPts();toast('Questões lançadas')};
 $('copyB').onclick=async()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$('bk').value=code;try{await navigator.clipboard.writeText(code);toast('Código copiado')}catch(e){$('bk').select();toast('Selecione e copie o código abaixo')}};
 $('loadB').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('bk').value.trim()))));if(typeof o!=='object'||!o)throw 0;S={...def(),...o};save();all();toast('Plano restaurado')}catch(e){toast('Código inválido')}};
 let armed=0;$('clearB').onclick=e=>{if(!armed){armed=1;e.target.textContent='Clique de novo para apagar tudo';setTimeout(()=>{armed=0;e.target.textContent='Começar do zero'},3000);return}S=def();save();all();armed=0;e.target.textContent='Começar do zero';toast('Tudo zerado')};
@@ -859,10 +965,19 @@ $('trail').innerHTML=STOPS.map(([t,w,p,ic],i)=>`<div class="stop${i===STOPS.leng
 $('rot').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rSel=b.dataset.r;renderRot()});
 $('rGo').onclick=()=>{const r=ROT.find(x=>x.id===rSel);clearOv();S.dias=r.dias.slice();S.bloco=r.bloco;save();all();tab('plano');toast('Rotina aplicada ao seu plano');location.hash='#app'};
 let fil='todos';
-$('fil').addEventListener('click',e=>{const f=e.target.dataset.f;if(!f)return;fil=f;document.querySelectorAll('#fil button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));renderCards()});
+function renderFil(id,cur,attr,selId){$(id).innerHTML=[['todos','Todos'],['BR','Nacionais'],['enem','ENEM'],['UF',S.uf?ufName(S.uf):'Meu estado']].map(([k,t])=>`<button data-${attr}="${k}" class="${cur===k?'on':''}">${esc(t)}</button>`).join('')+(S.custom&&S.custom.length?`<button data-${attr}="mine" class="${cur==='mine'?'on':''}">Meus editais</button>`:'')+`<label class="ufsel">Estado <select id="${selId}" aria-label="Escolha seu estado">${ufOpts(S.uf)}</select></label>`}
+function setUF(u){S.uf=u;ensureState(u);save()}
+$('fil').addEventListener('click',e=>{const f=e.target.dataset.f;if(!f)return;fil=f;renderCards()});
+$('fil').addEventListener('change',e=>{if(e.target.id!=='ufS')return;setUF(e.target.value);fil=e.target.value?'UF':'todos';renderCards();renderWizIfOpen()});
+function renderWizIfOpen(){if(document.body.classList.contains('wiz'))renderWiz()}
 renderRot();
 
 const TIPS=[
+ [/conhecimentos pedag/i,'Tendências pedagógicas, didática, avaliação e os teóricos clássicos (Piaget, Vygotsky, Paulo Freire). As questões trazem situações de sala de aula.'],
+ [/legisla[çc][ãa]o educacional/i,'LDB, BNCC, ECA e os artigos da Constituição sobre educação. Muita questão é cópia da lei: leia a lei seca.'],
+ [/legisla[çc][ãa]o da pm|regimento e legisla/i,'Estatuto e leis da própria instituição no seu estado. Baixe os textos no site oficial e leia com atenção a prazos e penalidades.'],
+ [/hist[óo]ria e geografia d/i,'Revise os principais fatos históricos, regiões, clima e economia do seu estado, além das notícias locais dos últimos 12 meses.'],
+ [/espec[íi]ficos da disciplina/i,'Depende da disciplina que você vai lecionar. Assim que sair o edital, use “Cole seu edital” ou adicione os tópicos na aba Edital em tópicos.'],
  [/legisla[çc][ãa]o especial/i,'Lei de Drogas, Estatuto do Desarmamento, abuso de autoridade, crimes hediondos, Maria da Penha e interceptação telefônica são os mais cobrados.'],
  [/^(no[çc][õo]es de )?(direito )?process(o|ual) penal$/i,'Inquérito policial, ação penal, provas, prisões (flagrante, preventiva e temporária) e medidas cautelares. Leia o CPP junto com as questões.'],
  [/direitos humanos/i,'Declaração Universal dos Direitos Humanos, Pacto de San José da Costa Rica e o art. 5º da Constituição. Para policiais, uso da força e abordagem.'],
@@ -906,6 +1021,7 @@ const TIPS=[
 ];
 const tipFor=n=>(TIPS.find(([r])=>r.test(n))||[0,'Comece pela parte do edital que mais aparece em provas anteriores e treine com questões da banca.'])[1];
 const BANCA=[
+ [/inep/i,'Inep','A nota usa a TRI: acertar as questões fáceis pesa muito, e errar fácil e acertar difícil parece chute. Faça primeiro as que você sabe e não deixe nada em branco, porque errar não desconta. Cuide do tempo: são 5h30 no 1º dia e 5h no 2º.'],
  [/fcc/i,'FCC','Múltipla escolha com cinco alternativas, muita cobrança de lei seca e questões diretas. Leia as leis do edital com atenção às palavras exatas.'],
  [/funece|uece/i,'Funece (UECE)','Banca cearense, com múltipla escolha de cinco alternativas. Cobra bastante legislação e conteúdo do Ceará; treine com provas anteriores da CEV/UECE.'],
  [/idecan/i,'Idecan','Múltipla escolha, com questões de dificuldade média e foco em conteúdo literal. Resolver provas anteriores da banca ajuda muito.'],
@@ -932,7 +1048,7 @@ function renderDet(id){
   </div></div>
   <div class="band"><div class="wrap dgrid">
    <div class="panel"><h3>O que estudar primeiro</h3>
-    ${ord.map(([n,q])=>{const p=pesoOf(c,q);return `<div class="mt"><div class="row"><b>${esc(n)}</b><span class="row" style="gap:10px">${c.ap?'':`<span class="note">${q} ${q===1?'questão':'questões'}</span>`}<span class="pw" aria-label="Peso ${p} de 5">${[1,2,3,4,5].map(k=>`<i class="${k<=p?'f':''}"></i>`).join('')}</span></span></div><p>${esc(tipFor(n))}</p><a class="vid" href="${ytFor(n,'',c)}" target="_blank" rel="noopener">▶ Videoaulas grátis de ${esc(n)} ↗</a></div>`}).join('')}
+    ${ord.map(([n,q])=>{const p=pesoOf(c,q);return `<div class="mt"><div class="row"><b>${esc(n)}</b><span class="row" style="gap:10px">${c.ap?'':`<span class="note">${q} ${q===1?'questão':'questões'}</span>`}<span class="pw" aria-label="Peso ${p} de 5">${[1,2,3,4,5].map(k=>`<i class="${k<=p?'f':''}"></i>`).join('')}</span></span></div><p>${esc(c.tipo==='enem'&&ENEM_TIPS[n]?ENEM_TIPS[n]:tipFor(n))}</p><a class="vid" href="${ytFor(n,'',c)}" target="_blank" rel="noopener">▶ Videoaulas grátis de ${esc(n)} ↗</a></div>`}).join('')}
     <p class="note" style="margin-top:10px">${c.ap?'Peso estimado a partir da última prova: a banca não divide as questões por matéria, ou o edital varia.':'Quantidade de questões do último edital.'} Sempre confira o edital oficial.</p>
    </div>
    <div style="display:grid;gap:24px">
@@ -941,7 +1057,7 @@ function renderDet(id){
      ${f2.length?`<div class="fase"><b>Do segundo mês em diante: completar o edital</b><span>Inclua ${esc(f2.join(', '))} no ciclo, sem largar as primeiras.</span></div>`:''}
      <div class="fase"><b>Últimas 4 a 6 semanas: modo prova</b><span>Menos teoria, mais questões e simulados da banca, e revisão dos seus resumos.</span></div>
     </div>
-    ${bn?`<div class="panel"><h3>Como a ${esc(bn[1])} cobra</h3><p class="sub">${esc(bn[2])}</p></div>`:''}
+    ${bn?`<div class="panel"><h3>Como ${/^inep/i.test(bn[1])?'o':'a'} ${esc(bn[1])} cobra</h3><p class="sub">${esc(bn[2])}</p></div>`:''}
     <div class="panel"><h3>Simulados grátis para ${esc(c.n)}</h3>${simLinks(c.n,c.c.split(/[–(]/)[0].trim(),(c.b.match(/cebraspe|cesgranrio|fgv/i)||[''])[0]).slice(0,4).map(([n,u,d])=>`<a class="lk" href="${u}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>${esc(d)}</span></a>`).join('')}</div>
     <div class="panel"><h3>Treine com questões</h3>${QB.map(([n,u,d])=>`<a class="lk" href="${u}"><b>${esc(n)}</b><span>${esc(d)}</span></a>`).join('')}</div>
     <button class="pri" data-c="${c.id}" id="detGo">Montar meu plano para ${esc(c.n)}</button>
@@ -949,8 +1065,8 @@ function renderDet(id){
   </div></div>`;
   return true;
 }
-const PAGES=['inicio','concursos','mapa','simulados','app'],INNER={'como-funciona':'inicio','atalhos':'inicio'};
-const PT={inicio:'Rota da Aprovação – plano de estudos grátis para concurso',concursos:'Concursos · Rota da Aprovação',mapa:'Mapa de estudo · Rota da Aprovação',simulados:'Simulados grátis · Rota da Aprovação',app:'Meu plano · Rota da Aprovação'};
+const PAGES=['inicio','concursos','mapa','simulados','app','rapido','grupo'],INNER={'como-funciona':'inicio','atalhos':'inicio'};
+const PT={inicio:'Rota da Aprovação – plano de estudos grátis para concurso',concursos:'Concursos · Rota da Aprovação',mapa:'Mapa de estudo · Rota da Aprovação',simulados:'Simulados grátis · Rota da Aprovação',app:'Meu plano · Rota da Aprovação',rapido:'Modo ônibus · Rota da Aprovação',grupo:'Grupo de estudo · Rota da Aprovação'};
 let curPage='inicio';
 function setPage(p,anchor){curPage=p;document.querySelectorAll('[data-page]').forEach(s=>s.classList.toggle('pg-on',s.dataset.page===p));
   document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('cur',a.dataset.nav===p));
@@ -958,6 +1074,8 @@ function setPage(p,anchor){curPage=p;document.querySelectorAll('[data-page]').fo
   const el=anchor&&document.getElementById(anchor);if(el)el.scrollIntoView();else scrollTo(0,0)}
 function route(){const v=location.hash.slice(1);
   if(v==='montar'){if(!document.body.classList.contains('wiz'))openWiz(0);return}
+  if(v==='colar'){if(!document.body.classList.contains('wiz'))openWiz(0,null,true);else{wEd=true;wStep=0;renderWiz()}return}
+  if(v.startsWith('amigo-')){addFriend(v.slice(6));try{history.replaceState(null,'',location.pathname+location.search+'#grupo')}catch(e){}setPage('grupo');return}
   if(v.startsWith('c-')&&renderDet(v.slice(2))){setPage('detalhe');return}
   if(PAGES.includes(v)){setPage(v);return}
   if(INNER[v]){setPage(INNER[v],v);return}
@@ -972,6 +1090,10 @@ addEventListener('hashchange',route);
 $('detalhe').addEventListener('click',e=>{const id=e.target.dataset.c;if(!id)return;openWiz(1,id)});
 /* ===== edital em tópicos e vídeos ===== */
 const TOP=[
+ [/conhecimentos pedag/i,['Tendências pedagógicas','Didática e planejamento de ensino','Avaliação da aprendizagem','Teorias da aprendizagem: Piaget, Vygotsky e Wallon','Paulo Freire e educação libertadora','Currículo e projeto político-pedagógico','Educação inclusiva','Gestão democrática da escola']],
+ [/legisla[çc][ãa]o educacional/i,['Constituição: educação (arts. 205 a 214)','LDB (Lei 9.394/1996)','BNCC','ECA: direito à educação','Plano Nacional de Educação','Fundeb','Estatuto do magistério do estado']],
+ [/legisla[çc][ãa]o da pm|regimento e legisla[çc][ãa]o do tj/i,['Estatuto dos servidores ou militares do estado','Lei orgânica da instituição','Regimento interno','Leis estaduais citadas no edital']],
+ [/^atualidades$/i,['Política e economia do Brasil','Meio ambiente e clima','Ciência e tecnologia','Saúde pública','Notícias do estado nos últimos 12 meses']],
  [/processual civil/i,['Normas fundamentais e aplicação do CPC','Jurisdição e competência','Partes, procuradores e litisconsórcio','Intervenção de terceiros','Atos processuais e prazos','Petição inicial e citação','Contestação e reconvenção','Provas','Sentença e coisa julgada','Recursos','Cumprimento de sentença e execução','Juizados Especiais Cíveis']],
  [/direito civil/i,['Lei de Introdução às Normas do Direito Brasileiro','Pessoas naturais e jurídicas','Bens','Fatos e negócios jurídicos','Prescrição e decadência','Obrigações','Contratos em geral','Responsabilidade civil']],
  [/processo penal militar|penal militar/i,['Aplicação da lei penal militar','Crime militar próprio e impróprio','Crimes contra a autoridade ou disciplina militar','Crimes contra o serviço e o dever militar','Inquérito policial militar','Prisão em flagrante e preventiva no CPPM']],
@@ -1007,6 +1129,7 @@ const TOP=[
  [/direito do trabalho/i,['Princípios do direito do trabalho','Relação de emprego','Contrato de trabalho','Jornada de trabalho','Férias','Remuneração e salário','Rescisão do contrato','FGTS','Reforma trabalhista']],
  [/hist[óo]ria e geografia do cear/i,['Formação histórica do Ceará','Abolição da escravidão no Ceará','Seca e migrações','Regiões e municípios do Ceará','Clima, relevo e bacias do Ceará','Economia cearense']],
  [/hist[óo]ria do cear|atualidades e hist/i,['Formação histórica do Ceará','Abolição da escravidão no Ceará','Seca e migrações','Economia cearense','Atualidades do Ceará e do Brasil']],
+ [/hist[óo]ria e geografia d/i,['Formação histórica do estado','Principais fatos históricos e personagens','Regiões e municípios','Clima, relevo e hidrografia','Economia do estado','Atualidades do estado']],
  [/geografia/i,['Cartografia: escala, coordenadas e fusos','Relevo, clima e vegetação do Brasil','Regiões brasileiras','População e urbanização','Economia e agropecuária','Questões ambientais']],
  [/criminolog/i,['Conceito, objeto e métodos','Escolas criminológicas','Teorias do crime','Vitimologia','Prevenção do delito']],
  [/medicina legal/i,['Traumatologia','Tanatologia','Identificação','Sexologia forense','Toxicologia']],
@@ -1020,9 +1143,36 @@ const TOP=[
  [/deficiência|lgpd|legisla[çc][ãa]o \(/i,['LGPD (Lei 13.709/2018)','Estatuto da Pessoa com Deficiência (Lei 13.146/2015)','Acessibilidade','Regimento interno do tribunal']],
  [/ibge|t[ée]cnicos/i,['O que o IBGE faz','Censos e pesquisas','Conceitos de domicílio e família','Coleta de dados em campo','Noções de estatística']]
 ];
-const topicsFor=n=>{const f=TOP.find(([r])=>r.test(n));return f?f[1].slice():[]};
+
+const ENEM_TOP={
+ 'Matemática':['Razão, proporção e porcentagem','Grandezas e unidades de medida','Leitura de gráficos e tabelas','Estatística: média, moda e mediana','Probabilidade e análise combinatória','Funções do 1º e 2º grau','Funções exponencial e logarítmica','Geometria plana: áreas e perímetros','Geometria espacial: volumes','Trigonometria básica','Progressões','Matemática financeira básica'],
+ 'Redação':['As 5 competências da redação','Estrutura do texto dissertativo-argumentativo','Repertório sociocultural','Coesão e conectivos','Proposta de intervenção completa','Temas de redações anteriores'],
+ 'Português e Interpretação de Textos':['Interpretação de textos','Gêneros textuais','Variação linguística','Funções da linguagem','Figuras de linguagem','Gramática aplicada ao texto','Textos multimodais: charges, tirinhas e anúncios'],
+ 'Literatura':['Escolas literárias brasileiras','Modernismo','Literatura contemporânea','Análise de poemas','Literatura e contexto histórico'],
+ 'Língua Estrangeira (Inglês ou Espanhol)':['Interpretação de textos','Vocabulário em contexto','Gêneros textuais em língua estrangeira'],
+ 'Artes e Educação Física':['Movimentos artísticos','Arte brasileira e cultura popular','Música, dança e teatro','Corpo, saúde e práticas corporais','Esporte e sociedade'],
+ 'História':['Brasil Colônia','Brasil Império','República Velha e Era Vargas','Ditadura militar e redemocratização','Escravidão e resistência','Idade Moderna e revoluções','Guerras mundiais e Guerra Fria','Cidadania e direitos'],
+ 'Geografia':['Cartografia e escalas','Clima e vegetação','Relevo, solos e hidrografia','Questões ambientais','Urbanização','Agropecuária e espaço rural','Globalização e geopolítica','Demografia e migrações'],
+ 'Filosofia e Sociologia':['Filosofia antiga: Sócrates, Platão e Aristóteles','Filosofia moderna e Iluminismo','Ética e política','Clássicos da sociologia: Durkheim, Weber e Marx','Cultura, ideologia e indústria cultural','Movimentos sociais e cidadania','Trabalho e sociedade'],
+ 'Biologia':['Ecologia','Citologia','Genética','Evolução','Fisiologia humana','Saúde e doenças','Botânica e zoologia básicas','Biotecnologia'],
+ 'Química':['Propriedades da matéria e separação de misturas','Estequiometria','Soluções e concentração','Química orgânica: funções','Reações químicas','Eletroquímica','Química ambiental','Termoquímica e cinética'],
+ 'Física':['Cinemática','Dinâmica e leis de Newton','Energia e trabalho','Calorimetria e termodinâmica','Ondulatória e som','Óptica','Eletricidade e circuitos','Eletromagnetismo']};
+const ENEM_TIPS={
+ 'Matemática':'Cai muita matemática básica aplicada ao dia a dia: razão, porcentagem, leitura de gráficos, estatística e geometria. Treine enunciados longos.',
+ 'Redação':'Escreva uma redação por semana e peça correção. Domine as 5 competências e sempre feche com proposta de intervenção completa: agente, ação, meio, finalidade e detalhamento.',
+ 'Português e Interpretação de Textos':'O Enem cobra leitura, não decoreba: interpretação, gêneros textuais, variação linguística e funções da linguagem, sempre a partir de um texto.',
+ 'Literatura':'Estude as escolas literárias junto com o contexto histórico. As questões trazem trechos e pedem a característica da época.',
+ 'Língua Estrangeira (Inglês ou Espanhol)':'São só 5 questões, todas de interpretação. Escolha a língua em que você lê melhor.',
+ 'Artes e Educação Física':'Questões curtas sobre movimentos artísticos, cultura popular e práticas corporais. Leia o texto-base com atenção, que a resposta costuma estar nele.',
+ 'História':'Foque em Brasil (Colônia, Império, Vargas e Ditadura) e em temas de cidadania, trabalho e resistência. O Enem gosta de relacionar passado e presente.',
+ 'Geografia':'Questões ambientais, urbanização, clima e cartografia caem todo ano. Treine leitura de mapas, gráficos e charges.',
+ 'Filosofia e Sociologia':'Conheça as ideias centrais dos autores clássicos e saiba aplicá-las a situações atuais. A questão costuma trazer um trecho do autor.',
+ 'Biologia':'Ecologia, fisiologia humana, genética e saúde são os campeões. Ligue o conteúdo a problemas reais, como doenças e meio ambiente.',
+ 'Química':'Estequiometria, soluções, orgânica e química ambiental. Treine questões com tabelas e cálculos simples.',
+ 'Física':'Energia, eletricidade, ondas e mecânica aplicadas a situações do cotidiano, como contas de luz e veículos.'};
+const topicsFor=(n,c)=>{if(c&&c.tipo==='enem'&&ENEM_TOP[n])return ENEM_TOP[n].slice();if(c&&c.tp&&c.tp[n])return c.tp[n].slice();const f=TOP.find(([r])=>r.test(n));return f?f[1].slice():[]};
 const ytFor=(m,t,c)=>'https://www.youtube.com/results?search_query='+encodeURIComponent(['aula',t||'',m,'para concurso',(c&&c.b&&c.b!=='—')?c.b.replace(/\(.*\)|…/g,'').split(/[ ,]/)[0]:''].join(' ').replace(/\s+/g,' ').trim());
-function edOf(mn){S.top=S.top||{};const k=S.cid+'|'+mn;if(!S.top[k])S.top[k]={l:topicsFor(mn),d:{}};return S.top[k]}
+function edOf(mn){S.top=S.top||{};const k=S.cid+'|'+mn;if(!S.top[k])S.top[k]={l:topicsFor(mn,cat()),d:{}};return S.top[k]}
 function edPct(){let t=0,d=0;for(const m of mats()){const e=edOf(m.n);t+=e.l.length;d+=e.l.filter(x=>e.d[x]).length}return[d,t]}
 let edOpen=null;
 function renderEdital(){const c=cat(),ms=mats(),[d,t]=edPct();
@@ -1048,6 +1198,26 @@ function renderSimSug(){const c=cat(),g=c.c.split(/[–(]/)[0].trim(),bn=(c.b.ma
   <div class="sgrid">${L.map(([n,u,d])=>`<a href="${u}" target="_blank" rel="noopener"><b>${esc(n)} ↗</b><span>${esc(d)}</span></a>`).join('')}${FIX.slice(0,2).map(([n,u,d])=>`<a href="${u}" target="_blank" rel="noopener"><b>${esc(n)} ↗</b><span>${esc(d)}</span></a>`).join('')}</div>
   <p class="note" style="margin-top:10px">Depois de fazer, lance a nota logo abaixo em “Meus simulados”.</p>`}
 
+/* ===== onde ganhar pontos ===== */
+function renderPts(){const c=cat(),ms=mats(),q=(S.quest&&S.quest[S.cid])||{},cnt=n=>{const x=c.m.find(y=>y[0]===n);return x&&!c.ap?x[1]:null};
+  const exact=!c.ap&&ms.every(m=>cnt(m.n)!==null);
+  const rows=ms.map(m=>{const w=exact?cnt(m.n):m.peso,d=q[m.n],acc=d&&d.t?d.a/d.t:null;return{n:m.n,w,acc,t:d?d.t:0,gain:acc===null?null:w*Math.max(0,.8-acc)}});
+  const withD=rows.filter(r=>r.acc!==null).sort((a,b)=>b.gain-a.gain),noD=rows.filter(r=>r.acc===null);
+  const W=rows.reduce((a,r)=>a+r.w,0),wD=withD.reduce((a,r)=>a+r.w,0),accAll=wD?withD.reduce((a,r)=>a+r.w*r.acc,0)/wD:null;
+  const u=exact?['questão','questões']:['ponto de peso','pontos de peso'],fmt=v=>(Math.round(v*10)/10).toLocaleString('pt-BR');
+  let head='';
+  if(withD.length>=2){const [a,b]=[withD[0],withD[withD.length-1]];if(a.gain>b.gain+.05)head=exact?`<p class="callout" style="margin:0 0 12px">Subir <b>${esc(a.n)}</b> de ${Math.round(a.acc*100)}% para 80% vale cerca de <b>+${fmt(a.gain)} ${a.gain===1?u[0]:u[1]}</b> na prova. Já <b>${esc(b.n)}</b> rende ${b.gain>0?`só +${fmt(b.gain)}`:'quase nada'} até 80%. Priorize ${esc(a.n)}.</p>`:`<p class="callout" style="margin:0 0 12px">Melhorar <b>${esc(a.n)}</b> (hoje ${Math.round(a.acc*100)}%) dá mais retorno que <b>${esc(b.n)}</b> (${Math.round(b.acc*100)}%), pelo peso e pelo quanto você ainda erra. Priorize ${esc(a.n)}.</p>`}
+  else if(withD.length===1)head=`<p class="callout" style="margin:0 0 12px">Lance questões de mais matérias para o site comparar onde vale mais a pena melhorar.</p>`;
+  let corte='';const ct=+S.corte||0;
+  if(accAll!==null&&ct>0){const diff=ct/100-accAll;corte=diff>0?`<p class="callout" style="margin:12px 0 0">Hoje você acerta cerca de <b>${Math.round(accAll*100)}%</b> nas matérias com dados. Para a nota de corte de ${ct}%, faltam uns <b>${Math.round(diff*100)} pontos percentuais</b>${exact?` (cerca de ${Math.ceil(diff*W)} questões de ${W})`:''}. Comece pelas primeiras da lista.</p>`:`<p class="callout" style="margin:12px 0 0">Você já está acima da nota de corte de ${ct}% nas matérias com dados (${Math.round(accAll*100)}%). Agora é manter e cobrir as matérias sem dados.</p>`}
+  const mx=Math.max(.1,...withD.map(r=>r.gain));
+  $('pts').innerHTML=`<h3>Onde ganhar pontos</h3><p class="note" style="margin:-4px 0 10px">Cruza ${exact?'quantas questões cada matéria tem na prova':'o peso de cada matéria'} com a sua taxa de acerto nas questões que você lançou.</p>${head}
+  ${withD.map(r=>`<div class="q"><span class="n">${esc(r.n)}</span><div class="bar"><i style="width:${r.gain/mx*100}%;background:${r.gain>0?'var(--hi)':'var(--line)'}"></i></div><span class="n">${Math.round(r.acc*100)}% · <b>${exact?'+'+fmt(r.gain):(r.gain/mx>.66?'prioridade alta':r.gain/mx>.33?'prioridade média':'prioridade baixa')}</b></span></div>`).join('')||'<p class="empty">Lance as questões que você resolveu (acima) para ver onde vale mais a pena melhorar.</p>'}
+  ${noD.length?`<p class="note" style="margin-top:8px">Sem dados ainda: ${noD.map(r=>esc(r.n)).join(', ')}.</p>`:''}
+  <div class="row" style="margin-top:12px"><label class="row" style="gap:8px">Nota de corte do último concurso (% de acertos) <input type="number" id="corte" min="1" max="100" value="${ct||''}" style="width:90px" placeholder="Ex.: 70"></label></div>${corte}
+  <p class="note" style="margin-top:8px">${exact?'O número “+” é quantas questões a mais você acertaria na prova se chegasse a 80% naquela matéria.':'Este concurso não tem a quantidade exata de questões por matéria, então a prioridade usa o peso.'}</p>`}
+$('pts').addEventListener('change',e=>{if(e.target.id==='corte'){S.corte=e.target.value;save();renderPts()}});
+
 /* ===== cronômetro e sequência ===== */
 function minByDay(){const o={};for(const v of Object.values(S.feitos||{}))if(v&&typeof v==='object'&&v.d)o[v.d]=(o[v.d]||0)+(+v.min||0);
   for(const f of S.free||[])if(f.d)o[f.d]=(o[f.d]||0)+(+f.min||0);return o}
@@ -1056,8 +1226,8 @@ function streak(o){let n=0,d=new Date();if(!o[iso(d)])d=add(d,-1);while(o[iso(d)
 const flame='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z" fill="#ff7a1a"/><path d="M12 13c.6 1.6 2 2.3 2 4a2 2 0 0 1-4 0c0-1 .6-1.6 1-2 .2.8.6 1 1 1-.3-1.1-.2-2 0-3z" fill="#ffe14d"/></svg>';
 function renderProgStrip(){const o=minByDay(),[st,best]=streak(o),wk=mon(new Date()),today=iso(new Date());
   const days=ORD.map((d,i)=>{const k=iso(add(wk,i));return{l:DN[d],k,v:o[k]||0}});
-  const done=days.reduce((a,x)=>a+x.v,0),plan=gerar().total*S.bloco,mx=Math.max(30,...days.map(x=>x.v));
-  const pm={};for(const [k,v] of Object.entries(S.feitos||{}))if(v&&typeof v==='object'&&k.startsWith(iso(wk))){const p=k.split('|'),b=gerar().dias[+p[1]]?.bl[+p[2]];if(b&&b.m>=0)pm[b.nome]=(pm[b.nome]||0)+v.min}
+  const wdays=weekDays(iso(wk)),done=days.reduce((a,x)=>a+x.v,0),plan=wdays.reduce((a,d)=>a+d.bl.filter(active).length,0)*S.bloco,mx=Math.max(30,...days.map(x=>x.v));
+  const pm={};for(const [k,v] of Object.entries(S.feitos||{}))if(v&&typeof v==='object'&&k.startsWith(iso(wk))){const p=k.split('|'),b=wdays[+p[1]]?.bl[+p[2]];if(b&&b.m>=0)pm[b.nome]=(pm[b.nome]||0)+v.min}
   for(const f of S.free||[])if(f.d>=iso(wk)&&f.m)pm[f.m]=(pm[f.m]||0)+f.min;
   const top=Object.entries(pm).sort((a,b)=>b[1]-a[1])[0];
   $('prog').innerHTML=`<div class="pc"><b class="k">${flame}${st} ${st===1?'dia':'dias'}</b><span>${st?'seguidos estudando':'Estude hoje para começar sua sequência'}${best>st?` · recorde ${best}`:''} · edital ${(()=>{const [a,b]=edPct();return b?Math.round(a/b*100):0})()}% visto</span></div>
@@ -1103,7 +1273,189 @@ let stArm=0;$('fcStop').onclick=e=>{if(!T)return;if(!stArm){stArm=1;e.target.tex
   stArm=0;e.target.textContent='Sair';clearInterval(tInt);T=null;document.body.classList.remove('timing','fmin');document.title='Rota da Aprovação – plano de estudos grátis para concurso'};
 $('fcMin').onclick=()=>document.body.classList.add('fmin');$('fcMini').onclick=()=>document.body.classList.remove('fmin');
 $('fcSel').onchange=e=>{if(T)T.nome=e.target.value};
+$('lateB').onclick=atrasei;$('hardB').onclick=semanaDificil;
+$('adjBar').addEventListener('click',e=>{if(e.target.id!=='undoAdj')return;const k=wkK(iso(add(mon(new Date()),7*wOff)));delete S.wkLay[k];if(S.wkHard)delete S.wkHard[k];save();renderPlano();toast('Plano original de volta')});
 $('freeT').onclick=()=>startTimer(null,-1,'',25);
+
+/* ===== cole seu edital ===== */
+let wEd=false,wEdRes=null;
+function edBody(){return `<p class="sub" style="margin:0 0 12px">Abra o PDF do edital, copie a parte do <b>conteúdo programático</b> (as matérias e os assuntos) e cole aqui. O site separa as matérias e os tópicos para você revisar.</p>
+  <label style="display:grid;gap:4px;margin-bottom:10px">Nome do concurso<input type="text" id="wzEdN" placeholder="Ex.: Prefeitura de Sobral – Agente Administrativo" value="${esc(wEdN)}"></label>
+  <label style="display:grid;gap:4px">Conteúdo programático<textarea id="wzEdT" rows="9" placeholder="LÍNGUA PORTUGUESA: 1 Compreensão e interpretação de textos. 2 Ortografia oficial. 3 ...&#10;NOÇÕES DE INFORMÁTICA: 1 Windows. 2 Word e Excel. ...">${esc(wEdT)}</textarea></label>
+  <div class="row" style="margin-top:10px"><button class="pri" data-wedp="1">Separar matérias e tópicos</button><button data-wedx="1">Voltar para a lista</button></div>
+  <div id="wzEdP" style="margin-top:14px">${wEdRes?edPrev():''}</div>`}
+let wEdN='',wEdT='';
+function edPrev(){if(!wEdRes.length)return '<p class="empty">Não encontrei matérias nesse texto. Confira se colou o conteúdo programático, com o nome de cada matéria seguido de dois-pontos.</p>';
+  const T=wEdRes.reduce((a,x)=>a+x.t.length,0);
+  return `<p class="callout" style="margin:0 0 10px">Encontrei <b>${wEdRes.length} matérias</b> e <b>${T} tópicos</b>. Confira abaixo: no próximo passo você ainda pode tirar, renomear e ajustar o peso de cada uma.</p>
+  ${wEdRes.map(x=>`<div class="mrow"><div class="nm"><b>${esc(x.n)}</b><span>${x.t.length} ${x.t.length===1?'tópico':'tópicos'}${x.t.length?': '+esc(x.t.slice(0,3).join(' · '))+(x.t.length>3?'…':''):''}</span></div></div>`).join('')}
+  <button class="pri" data-wedok="1" style="width:100%;margin-top:12px">Usar este edital</button>`}
+function edCreate(){const nm=($('wzEdN')?.value||wEdN).trim()||'Meu edital';const id='ed-'+Date.now().toString(36);
+  const c={id,uf:S.uf||'BR',mine:1,n:nm.slice(0,80),c:'Edital colado por você',b:'—',e:'—',s:'Criado a partir do seu edital',y:0,ap:1,
+    q:`${wEdRes.length} matérias e ${wEdRes.reduce((a,x)=>a+x.t.length,0)} tópicos do seu edital`,m:wEdRes.map(x=>[x.n,3]),tp:Object.fromEntries(wEdRes.map(x=>[x.n,x.t]))};
+  S.custom=S.custom||[];S.custom.push(c);CAT.splice(CAT.findIndex(x=>x.id==='base'),0,c);S.cid=id;mats();save();wEd=false;wEdRes=null;wEdT='';wEdN='';wStep=1;renderWiz();renderCards();toast('Edital pronto! Agora diga o quanto você sabe de cada matéria.')}
+
+/* ===== parser do edital ===== */
+/* Parser do "Cole seu edital": separa matérias e tópicos do conteúdo programático. */
+const ACR = ['LGPD', 'ECA', 'LDB', 'BNCC', 'SUS', 'CTB', 'CF', 'ICMS', 'ISS', 'TI', 'PCD', 'CPC', 'CPP', 'CLT', 'II', 'III', 'IV', 'VI', 'SQL', 'ENEM', 'INSS', 'TCU', 'MS', 'PM', 'PC', 'TJ', 'TRT', 'TRF', 'STF', 'STJ', 'IBGE', 'SFN', 'CMN', 'CVM', 'PIX', 'FGTS', 'SUAS', 'LOAS'];
+const SMALL = ['de', 'da', 'do', 'das', 'dos', 'e', 'em', 'a', 'o', 'as', 'os', 'para', 'com', 'na', 'no', 'nas', 'nos', 'à', 'ao', 'aos', 'por'];
+function tcase(s) {
+  return s.toLowerCase().split(/(\s+|\/|-)/).map((w, i) => {
+    const up = w.toUpperCase();
+    if (ACR.includes(up)) return up;
+    if (i > 0 && SMALL.includes(w)) return w;
+    return w.charAt(0).toUpperCase() + w.slice(1);
+  }).join('');
+}
+const GROUP = /^(conhecimentos (b[áa]sicos|gerais|espec[íi]ficos|complementares)|parte (geral|espec[íi]fica)|bloco [ivx\d]+|m[óo]dulo [ivx\d]+|conte[úu]do program[áa]tico|anexo [ivx\d]+.*|n[íi]vel (m[ée]dio|superior|fundamental).*|para todos os cargos.*|cargos? .*)$/i;
+const upRatio = s => { const L = s.replace(/[^A-Za-zÀ-ÿ]/g, ''); if (!L) return 0; return L.replace(/[^A-ZÀ-Þ]/g, '').length / L.length; };
+function splitTopics(body) {
+  const b = ' ' + body.replace(/\s+/g, ' ').trim() + ' ';
+  // Itens numerados (1 , 1. , 1) , 1.1 ...): só usa se a numeração começar em 1 e seguir em ordem
+  const re = /\s(\d{1,2})((?:\.\d{1,2})*)[.)]?\s*[–-]?\s+(?=[A-ZÀ-Úa-zà-ú])/g;
+  const marks = []; let m;
+  while ((m = re.exec(b))) marks.push({ i: m.index, end: re.lastIndex, n: +m[1], sub: !!m[2] });
+  const top = marks.filter(x => !x.sub);
+  let items = null;
+  if (top.length >= 2 && top[0].n === 1 && top[1].n === 2) {
+    items = [];
+    // mantém só a sequência crescente 1,2,3... (números soltos no meio do texto não contam)
+    const seq = []; let want = 1;
+    for (const x of marks) { if (!x.sub && x.n === want) { seq.push(x); want++; } else if (x.sub && seq.length) seq.push(x); }
+    for (let k = 0; k < seq.length; k++) {
+      const x = seq[k], nx = seq[k + 1];
+      if (x.sub) continue; // subitens 1.1, 1.2 ficam fora (o item pai já cobre)
+      let txt = b.slice(x.end, nx ? nx.i : b.length);
+      items.push(txt);
+    }
+  } else {
+    items = b.split(/;|\.\s+(?=[A-ZÀ-Ú])/);
+  }
+  return items.map(x => x.replace(/^[\s.;:,–-]+|[\s.;:,–-]+$/g, '').replace(/\s+/g, ' ')).map(x => x.charAt(0).toUpperCase() + x.slice(1))
+    .filter(x => x.length >= 3)
+    .map(x => x.length > 140 ? x.slice(0, 137).replace(/\s\S*$/, '') + '…' : x)
+    .slice(0, 40);
+}
+function parseEdital(txt) {
+  const t = String(txt || '').replace(/\r/g, '').replace(/[ \t]+/g, ' ');
+  const heads = [];
+  const upHeads = /(^|\n|[.;]\s)\s*[A-ZÀ-Ú][A-ZÀ-Ú ]{3,}:/.test(t);
+  const t2 = upHeads ? t.split('\n').filter(ln => { const x = ln.trim(); return !(x && !x.includes(':') && x.length < 90 && upRatio(x) > 0.85); }).join('\n') : t;
+  // Cabeçalhos "MATÉRIA:" em maiúsculas (no início, após quebra de linha ou após ponto)
+  const re = /(^|\n|[.;]\s)\s*([A-ZÀ-Ú][A-ZÀ-Ú0-9 ,()\/ºª–-]{2,90}?)\s*:/g;
+  let m;
+  while ((m = re.exec(t2))) {
+    const name = m[2].trim();
+    if (upRatio(name) < 0.85 || name.split(' ').length > 12) continue;
+    heads.push({ name, start: m.index + m[0].length, at: m.index + m[1].length });
+  }
+  let blocks = [];
+  if (heads.length) {
+    heads.forEach((hd, i) => blocks.push({ name: hd.name, body: t2.slice(hd.start, i + 1 < heads.length ? heads[i + 1].at : t2.length) }));
+  } else {
+    // Sem maiúsculas: linhas que terminam com ":" ou linhas curtas seguidas de conteúdo
+    const lines = t.split('\n').map(x => x.trim()).filter(Boolean);
+    let cur = null;
+    for (const ln of lines) {
+      const hm = /^([^:]{3,80}):\s*(.*)$/.exec(ln);
+      const shortHead = !/[.;]$/.test(ln) && ln.split(' ').length <= 7 && !/^\d/.test(ln);
+      if (hm && hm[1].split(' ').length <= 10) { cur = { name: hm[1], body: hm[2] }; blocks.push(cur); }
+      else if (shortHead && (!cur || cur.body)) { cur = { name: ln, body: '' }; blocks.push(cur); }
+      else if (cur) cur.body += ' ' + ln;
+    }
+  }
+  const out = [];
+  for (const bl of blocks) {
+    const name = bl.name.replace(/\s+/g, ' ').trim();
+    const topics = splitTopics(bl.body || '');
+    if (GROUP.test(name) && topics.length < 2) continue;
+    if (GROUP.test(name)) { /* grupo com conteúdo direto: mantém */ }
+    const nm = upRatio(name) > 0.85 ? tcase(name) : name.charAt(0).toUpperCase() + name.slice(1);
+    const ex = out.find(x => x.n.toLowerCase() === nm.toLowerCase());
+    if (ex) { ex.t.push(...topics.filter(x => !ex.t.includes(x))); continue; }
+    if (!topics.length && !name) continue;
+    out.push({ n: nm.slice(0, 90), t: topics });
+  }
+  return out.filter(x => x.t.length || out.length <= 15).slice(0, 30);
+}
+
+
+/* ===== modo ônibus ===== */
+const IV=[1,3,7,15,30,60];
+const dueCards=()=>{const t=iso(new Date());return (S.cards||[]).filter(c=>c.cid===S.cid&&c.due<=t)};
+let fcQ=null,fcI=0,fcShow=false;
+function renderRapido(){const due=dueCards(),t=iso(new Date()),revs=(S.revs||[]).filter(r=>r.d<=t);
+  $('rpQ').innerHTML=`<a href="#rapido" class="gocard hl" data-rq="cards"><b>Revisar cartões</b><span>${due.length} ${due.length===1?'cartão':'cartões'} para hoje</span></a>
+   <a href="#rapido" class="gocard" data-rq="ouvir"><b>Ouvir os tópicos de hoje</b><span>O site lê em voz alta enquanto você vai</span></a>
+   <a href="#rapido" class="gocard" data-rq="rev"><b>Revisões de hoje</b><span>${revs.length} ${revs.length===1?'revisão':'revisões'} na fila</span></a>`;
+  renderFC();renderNewCard();renderTTS();
+  $('rpRev').innerHTML=`<h3>Revisões de hoje</h3>${revs.length?revs.slice(0,8).map(r=>`<div class="row" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><div><b>${esc(r.m)}</b><br><span class="note">Revisão de ${r.n} ${r.n===1?'dia':'dias'}</span></div><button data-rr="${esc(r.k+'|'+r.n)}">Revisei</button></div>`).join(''):'<p class="empty">Nada para revisar hoje.</p>'}`}
+function renderFC(){if(!fcQ){fcQ=dueCards().map(c=>c.id);fcI=0;fcShow=false}
+  const all=(S.cards||[]).filter(c=>c.cid===S.cid),cur=(S.cards||[]).find(c=>c.id===fcQ[fcI]);
+  if(!cur){$('fcard').innerHTML=`<h3>Cartões</h3><p class="empty">${all.length?'Nenhum cartão para hoje. Os próximos voltam nas datas de revisão.':'Você ainda não tem cartões. Crie o primeiro ao lado: pergunta na frente, resposta atrás.'}</p><p class="note">${all.length} ${all.length===1?'cartão':'cartões'} neste concurso.</p>`;return}
+  $('fcard').innerHTML=`<h3>Cartões <span class="note" style="font-weight:400">· ${fcI+1} de ${fcQ.length}</span></h3>
+   <div class="flash${fcShow?' back':''}"><span class="note">${esc(cur.m)}</span><p class="ff">${esc(cur.f)}</p>${fcShow?`<p class="fb">${esc(cur.b)}</p>`:''}</div>
+   ${fcShow?`<div class="row" style="margin-top:12px"><button data-fa="0" style="flex:1">Errei</button><button class="pri" data-fa="1" style="flex:1">Acertei</button></div>`:`<button class="pri" data-fv="1" style="width:100%;margin-top:12px">Ver resposta</button>`}`}
+function renderNewCard(){const ms=mats(),pend=[];for(const m of ms){const e=edOf(m.n);for(const x of e.l)if(!e.d[x]){pend.push([m.n,x]);break}if(pend.length>=4)break}
+  $('newCard').innerHTML=`<h3>Criar cartão</h3>
+   <label style="display:grid;gap:4px">Matéria<select id="ncM">${ms.map(m=>`<option>${esc(m.n)}</option>`).join('')}</select></label>
+   <label style="display:grid;gap:4px;margin-top:8px">Frente (pergunta)<textarea id="ncF" rows="2" placeholder="Ex.: Qual o prazo do recurso de apelação?"></textarea></label>
+   <label style="display:grid;gap:4px;margin-top:8px">Verso (resposta)<textarea id="ncB" rows="2" placeholder="Ex.: 15 dias úteis (art. 1.003, CPC)"></textarea></label>
+   <button class="pri" id="ncS" style="width:100%;margin-top:10px">Salvar cartão</button>
+   ${pend.length?`<p class="note" style="margin:12px 0 6px">Ideias do seu edital:</p><div class="fil">${pend.map(([m,x])=>`<button data-nci="${esc(m)}|${esc(x)}">${esc(x.length>40?x.slice(0,38)+'…':x)}</button>`).join('')}</div>`:''}`}
+let ttsOn=false,ttsRate=1;
+function renderTTS(){const ok='speechSynthesis' in window;
+  $('tts').innerHTML=`<h3>Ouvir</h3>${ok?`<p class="note" style="margin:-4px 0 10px">Usa a voz do seu celular ou computador. Funciona com fone, no trajeto.</p>
+   <label style="display:grid;gap:4px">O que ouvir<select id="ttsW"><option value="hoje">Tópicos das matérias de hoje</option><option value="cards">Meus cartões (pergunta e resposta)</option>${mats().map((m,i)=>`<option value="m${i}">Tópicos de ${esc(m.n)}</option>`).join('')}</select></label>
+   <div class="row" style="margin-top:10px"><button class="pri" id="ttsP" style="flex:1">${ttsOn?'Parar':'▶ Ouvir'}</button><select id="ttsR" aria-label="Velocidade">${[1,1.25,1.5].map(r=>`<option value="${r}" ${r===ttsRate?'selected':''}>${String(r).replace('.',',')}x</option>`).join('')}</select></div>
+   <p class="note" id="ttsNow" style="margin-top:10px"></p>`:'<p class="empty">Este navegador não tem leitura em voz alta. Tente no Chrome ou no Safari do celular.</p>'}`}
+function ttsText(w){const ms=mats();
+  if(w==='cards'){const cs=(S.cards||[]).filter(c=>c.cid===S.cid);return cs.length?cs.slice(0,30).flatMap(c=>[c.m+'. '+c.f,'Resposta: '+c.b]):['Você ainda não tem cartões.']}
+  let list=[];if(w==='hoje'){const ti=(new Date().getDay()+6)%7,d=weekDays(iso(mon(new Date())))[ti],seen=new Set();for(const b of d?d.bl:[])if(b.m>=0&&!seen.has(b.m)){seen.add(b.m);list.push(ms[b.m])}if(!list.length)list=ms.slice(0,2)}
+  else{const m=ms[+w.slice(1)];if(m)list=[m]}
+  return list.flatMap(m=>{const e=edOf(m.n),p=e.l.filter(x=>!e.d[x]).slice(0,10);return [m.n+'. '+(p.length?'Tópicos para estudar:':'Você já marcou todos os tópicos.'),...p.map(x=>x+'.'),...(ENEM_TIPS[m.n]&&cat().tipo==='enem'?[ENEM_TIPS[m.n]]:[tipFor(m.n)])]})}
+function ttsPlay(){const ss=window.speechSynthesis;if(ttsOn){ss.cancel();ttsOn=false;renderTTS();return}
+  const parts=ttsText($('ttsW').value),v=ss.getVoices().find(x=>/pt(-|_)BR/i.test(x.lang))||ss.getVoices().find(x=>/^pt/i.test(x.lang));
+  ss.cancel();ttsOn=true;const sel=$('ttsW').value;renderTTS();$('ttsW').value=sel;
+  parts.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';if(v)u.voice=v;u.rate=ttsRate;u.onstart=()=>{const n=$('ttsNow');if(n)n.textContent='Lendo: '+t.slice(0,90)};if(i===parts.length-1)u.onend=u.onerror=()=>{ttsOn=false;renderTTS()};ss.speak(u)})}
+$('rapido').addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+  if(d.rq){e.preventDefault();const el=d.rq==='cards'?$('fcard'):d.rq==='ouvir'?$('tts'):$('rpRev');el.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(d.fv){fcShow=true;renderFC()}
+  else if(d.fa!==undefined){const c=(S.cards||[]).find(x=>x.id===fcQ[fcI]);if(c){if(+d.fa){c.lv=Math.min(IV.length-1,(c.lv??-1)+1);c.due=iso(add(new Date(),IV[c.lv]))}else{c.lv=-1;c.due=iso(add(new Date(),1))}save()}fcI++;fcShow=false;renderFC();renderRapidoQ()}
+  else if(t.id==='ncS'){const f=$('ncF').value.trim(),b=$('ncB').value.trim();if(!f||!b){toast('Preencha a frente e o verso');return}
+    S.cards=S.cards||[];S.cards.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),cid:S.cid,m:$('ncM').value,f,b,lv:-1,due:iso(new Date())});save();fcQ=null;renderFC();renderNewCard();renderRapidoQ();toast('Cartão criado')}
+  else if(d.nci){const [m,x]=d.nci.split('|');$('ncM').value=m;$('ncF').value='Explique: '+x;$('ncB').focus()}
+  else if(t.id==='ttsP')ttsPlay()
+  else if(d.rr){S.revs=S.revs.filter(x=>x.k+'|'+x.n!==d.rr);save();renderRapido();renderProg();toast('Revisão feita!')}});
+$('rapido').addEventListener('change',e=>{if(e.target.id==='ttsR'){ttsRate=+e.target.value}});
+function renderRapidoQ(){const due=dueCards();const a=$('rpQ').querySelector('[data-rq=cards] span');if(a)a.textContent=`${due.length} ${due.length===1?'cartão':'cartões'} para hoje`}
+
+/* ===== grupo de estudo ===== */
+const toHex=s=>Array.from(new TextEncoder().encode(s)).map(b=>b.toString(16).padStart(2,'0')).join('');
+const fromHex=x=>new TextDecoder().decode(new Uint8Array((x.match(/../g)||[]).map(b=>parseInt(b,16))));
+function mySnap(){const o=minByDay(),[st,best]=streak(o),wk=mon(new Date()),[a,b]=edPct();let h=0;for(let i=0;i<7;i++)h+=o[iso(add(wk,i))]||0;
+  return{v:1,id:S.me.id,n:S.me.n||'Eu',s:st,b:best,h,w:iso(wk),e:b?Math.round(a/b*100):0,c:cat().n,d:iso(new Date())}}
+function myLink(){return location.href.split('#')[0]+'#amigo-'+toHex(JSON.stringify(mySnap()))}
+function addFriend(hex){try{if(!/^[0-9a-f]{10,4000}$/.test(hex))throw 0;const o=JSON.parse(fromHex(hex));if(!o||typeof o.id!=='string'||o.id.length>40)throw 0;
+  if(S.me&&o.id===S.me.id){toast('Esse é o seu próprio link');return}
+  const f={id:o.id.slice(0,40),n:String(o.n||'Amigo').slice(0,30),s:Math.max(0,+o.s||0),b:Math.max(0,+o.b||0),h:Math.max(0,+o.h||0),w:String(o.w||'').slice(0,10),e:Math.min(100,Math.max(0,+o.e||0)),c:String(o.c||'').slice(0,80),d:String(o.d||'').slice(0,10)};
+  S.amigos=(S.amigos||[]).filter(x=>x.id!==f.id);S.amigos.push(f);save();renderGrupo();toast(f.n+' está no seu grupo de estudo')}catch(e){toast('Link de amigo inválido')}}
+function renderGrupo(){if(!S.me)S.me={id:Math.random().toString(36).slice(2,10),n:''};const me=mySnap(),wk=iso(mon(new Date()));
+  const link=myLink(),wa='https://wa.me/?text='+encodeURIComponent('Bora estudar junto? Esse é o meu progresso no Rota da Aprovação. Abre o link e me manda o seu: '+link);
+  $('gMe').innerHTML=`<h3>Seu cartão</h3><label style="display:grid;gap:4px">Seu apelido no grupo<input type="text" id="gNick" maxlength="30" value="${esc(S.me.n)}" placeholder="Ex.: Abner"></label>
+   <div class="big" style="margin:14px 0 6px"><div><b>${me.s}</b><span>dias seguidos</span></div><div><b>${me.h?fmtH(me.h):'0 min'}</b><span>nesta semana</span></div><div><b>${me.e}%</b><span>do edital</span></div></div>
+   <div class="row" style="margin-top:10px"><button class="pri" id="gCopy" style="flex:1">Copiar meu link</button><a class="cta" href="${wa}" target="_blank" rel="noopener" style="flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;text-decoration:none;font-weight:700">Mandar no WhatsApp</a></div>
+   <p class="note" style="margin-top:10px">O link leva só o apelido e os números acima. Mande de novo quando quiser atualizar, por exemplo todo domingo.</p>`;
+  const all=[{...me,eu:1},...(S.amigos||[])].map(x=>({...x,hw:x.w===wk?x.h:0})).sort((a,b)=>b.hw-a.hw||b.s-a.s);
+  $('gRank').innerHTML=`<h3>Ranking da semana</h3>${all.length>1?'':'<p class="empty">Ainda é só você. Mande seu link para alguém e peça o dele: quando você abrir o link da pessoa, ela entra aqui.</p>'}
+   <table class="stack"><thead><tr><th>#</th><th>Nome</th><th>Nesta semana</th><th>Sequência</th><th>Edital</th><th>Estuda para</th><th>Atualizado</th><th></th></tr></thead><tbody>
+   ${all.map((x,i)=>`<tr${x.eu?' class="me"':''}><td>${i+1}º</td><td><b>${esc(x.n)}${x.eu?' (você)':''}</b></td><td class="n">${x.w===wk?(x.h?fmtH(x.h):'0 min'):'sem dados'}</td><td class="n">${x.s} ${x.s===1?'dia':'dias'}</td><td class="n">${x.e}%</td><td>${esc(x.c)}</td><td>${x.eu?'agora':esc(x.d.split('-').reverse().slice(0,2).join('/'))}</td><td>${x.eu?'':`<button data-gdel="${esc(x.id)}" aria-label="Tirar ${esc(x.n)} do grupo">✕</button>`}</td></tr>`).join('')}</tbody></table>`}
+$('grupo').addEventListener('input',e=>{if(e.target.id==='gNick'){S.me.n=e.target.value.trim();save()}});
+$('grupo').addEventListener('change',e=>{if(e.target.id==='gNick')renderGrupo()});
+$('grupo').addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.id==='gCopy'){const l=myLink();try{await navigator.clipboard.writeText(l);toast('Link copiado. Cole no grupo do WhatsApp')}catch(x){prompt2(l)}}
+  else if(t.dataset.gdel){S.amigos=S.amigos.filter(x=>x.id!==t.dataset.gdel);save();renderGrupo()}});
+function prompt2(l){const b=$('gMe');let ta=b.querySelector('textarea');if(!ta){ta=document.createElement('textarea');ta.rows=3;ta.style.marginTop='10px';b.appendChild(ta)}ta.value=l;ta.select();toast('Selecione e copie o link abaixo')}
 
 /* ===== passo a passo ===== */
 const WS=['Concurso','O que estudar','Seu tempo','Sua semana'];
@@ -1111,8 +1463,8 @@ const NIV=[['Nunca estudei',0],['Sei pouco',1],['Sei o básico',3],['Domino',5]]
 const MINS=[0,30,60,90,120,180,240];
 let wPrev='#inicio',wStep=0,wSnap=null,wFil='todos',wMove=null,wDrag=null;
 const fmtH=m=>m?(m>=60?(m/60).toLocaleString('pt-BR',{maximumFractionDigits:1})+'h':m+' min'):'Livre';
-function openWiz(step,cid){
-  wSnap=JSON.stringify(S);wPrev=location.hash==='#montar'?'#'+curPage:location.hash;if(!wPrev||wPrev==='#')wPrev='#inicio';
+function openWiz(step,cid,ed){wEd=!!ed;wEdRes=null;
+  wSnap=JSON.stringify(S);wPrev=(location.hash==='#montar'||location.hash==='#colar')?'#'+curPage:location.hash;if(!wPrev||wPrev==='#')wPrev='#inicio';
   if(cid){S.cid=cid;mats()}
   wStep=step||0;wMove=null;document.body.classList.add('wiz');renderWiz();
   setTimeout(()=>{const f=$('wzB').querySelector('button,input,select');f&&f.focus()},50);
@@ -1121,18 +1473,20 @@ function closeWiz(saveIt){
   if(!saveIt&&wSnap){S=JSON.parse(wSnap)}
   wSnap=null;document.body.classList.remove('wiz');save();all();
   if(saveIt){tab('plano');toast('Seu plano está pronto!');if(location.hash==='#app')setPage('app');else location.hash='#app'}
-  else if(location.hash==='#montar'){try{history.replaceState(null,'',location.pathname+location.search+(wPrev==='#inicio'?'':wPrev))}catch(e){}}
+  else if(location.hash==='#montar'||location.hash==='#colar'){try{history.replaceState(null,'',location.pathname+location.search+(wPrev==='#inicio'?'':wPrev))}catch(e){}}
 }
 function wizBody(){
   const c=cat(),ms=mats();
+  if(wStep===0&&wEd)return edBody();
   if(wStep===0){
     return `<p class="sub" style="margin:0 0 14px">Para qual concurso você vai estudar? Se o seu não está aqui, escolha <b>Base comum</b> ou <b>Meu concurso</b>.</p>
-    <div class="fil" id="wzF">${[['todos','Todos'],['BR','Nacionais'],['CE','Ceará']].map(([k,t])=>`<button data-wf="${k}" class="${wFil===k?'on':''}">${t}</button>`).join('')}</div>
-    <div class="pick">${CAT.filter(x=>wFil==='todos'||x.uf===wFil).map(x=>`<button data-wc="${x.id}" class="${x.id===S.cid?'on':''}" aria-pressed="${x.id===S.cid}"><b>${esc(x.n)}</b><span>${esc(x.c)}</span><span>${esc(x.s)}</span></button>`).join('')}</div>`;
+    <div class="fil" id="wzF"></div>
+    <button class="pick-ed" data-wed="1"><b>Meu concurso não está aqui: colar o edital</b><span>Cole o conteúdo programático e o site separa as matérias e os tópicos.</span></button>
+    <div class="pick">${filtCat(wFil).map(x=>`<button data-wc="${x.id}" class="${x.id===S.cid?'on':''}" aria-pressed="${x.id===S.cid}"><b>${esc(x.n)}</b><span>${esc(x.c)}</span><span>${esc(x.s)}</span></button>`).join('')}</div>`;
   }
   if(wStep===1){
     return `<p class="sub" style="margin:0 0 6px"><b>${esc(c.n)}</b>: estas são as matérias que caem, da que mais pesa para a que menos pesa. Diga o quanto você já sabe de cada uma: quem pesa mais e você sabe menos ganha mais tempo.</p>
-    ${ms.map((m,i)=>`<div class="mrow"><div class="nm"><b>${esc(m.n)}</b><span>Peso ${m.peso} de 5</span></div><div class="row" style="gap:6px"><div class="seg" role="group" aria-label="Quanto sei de ${esc(m.n)}">${NIV.map(([t,v])=>`<button data-mi="${i}" data-nv="${v}" class="${m.nivel===v?'on':''}" aria-pressed="${m.nivel===v}">${t}</button>`).join('')}</div><button class="rm" data-rm="${i}" aria-label="Tirar ${esc(m.n)} do plano">Tirar</button></div></div>`).join('')}
+    ${ms.map((m,i)=>`<div class="mrow"><div class="nm"><b>${esc(m.n)}</b><span class="pesos">Peso: ${[1,2,3,4,5].map(p=>`<button data-mi="${i}" data-wpeso="${p}" class="${m.peso===p?'on':''}" aria-label="Peso ${p}">${p}</button>`).join('')}</span></div><div class="row" style="gap:6px"><div class="seg" role="group" aria-label="Quanto sei de ${esc(m.n)}">${NIV.map(([t,v])=>`<button data-mi="${i}" data-nv="${v}" class="${m.nivel===v?'on':''}" aria-pressed="${m.nivel===v}">${t}</button>`).join('')}</div><button class="rm" data-rm="${i}" aria-label="Tirar ${esc(m.n)} do plano">Tirar</button></div></div>`).join('')}
     <div class="row" style="margin-top:14px"><input type="text" id="wzNewM" placeholder="Adicionar outra matéria do edital" style="flex:1" aria-label="Nova matéria"><button id="wzAddM">Adicionar</button></div>`;
   }
   if(wStep===2){
@@ -1170,15 +1524,20 @@ function moveBlk(i,j,k,at){const L=curLay();if(!L[i]||L[i][j]===undefined)return
 function nextMat(){const g=gerar(),ms=mats();let best=0,bv=-1;ms.forEach((m,i)=>{const p=Math.max(1,m.peso*(6-m.nivel)),v=p/(g.cota[i]+1);if(v>bv){bv=v;best=i}});return ms.length?best:-1}
 function renderWiz(){
   $('wzS').innerHTML=WS.map((t,i)=>`<div class="${i===wStep?'on':i<wStep?'ok':''}">${i<wStep?'✓ ':''}${t}</div>`).join('');
-  $('wzB').innerHTML=wizBody();$('wzB').scrollTop=0;
+  $('wzB').innerHTML=wizBody();$('wzB').scrollTop=0;if(wStep===0&&!wEd)renderFil('wzF',wFil,'wf','wzUf');
   $('wzBack').style.visibility=wStep?'visible':'hidden';
   $('wzNext').textContent=wStep===3?'Salvar meu plano':'Próximo';
   const bl=S.dias.reduce((a,b)=>a+Math.floor((+b||0)/S.bloco),0);
-  $('wzNext').disabled=(wStep===1&&!mats().length)||(wStep===2&&!bl);
+  $('wzNext').disabled=(wStep===0&&wEd)||(wStep===1&&!mats().length)||(wStep===2&&!bl);
   $('wzN').textContent=`Passo ${wStep+1} de 4`;
 }
 $('wzB').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
-  if(d.wf){wFil=d.wf;renderWiz()}
+  if(d.wed){wEd=true;wEdRes=null;renderWiz();setTimeout(()=>$('wzEdN')&&$('wzEdN').focus(),30)}
+  else if(d.wedx){wEd=false;renderWiz()}
+  else if(d.wedp){wEdN=$('wzEdN').value;wEdT=$('wzEdT').value;wEdRes=parseEdital(wEdT);$('wzEdP').innerHTML=edPrev()}
+  else if(d.wedok){wEdN=$('wzEdN').value;edCreate()}
+  else if(d.wpeso!==undefined){const m=mats()[+d.mi];m.peso=+d.wpeso;clearOv();renderWiz()}
+  else if(d.wf){wFil=d.wf;renderWiz()}
   else if(d.wc){if(S.cid!==d.wc){S.cid=d.wc;mats()}renderWiz()}
   else if(d.nv!==undefined){mats()[+d.mi].nivel=+d.nv;clearOv();renderWiz()}
   else if(d.rm!==undefined){mats().splice(+d.rm,1);clearOv();renderWiz()}
@@ -1193,6 +1552,7 @@ $('wzB').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   else if(d.add!==undefined){const L=curLay(),m=nextMat();if(m<0)return;L[+d.add].push(m);syncDias();renderWiz()}
 });
 $('wzB').addEventListener('change',e=>{const t=e.target;
+  if(t.id==='wzUf'){setUF(t.value);wFil=t.value?'UF':'todos';renderWiz();renderCards();return}
   if(t.id==='wzBl'){S.bloco=+t.value;clearOv();renderWiz()}
   else if(t.id==='wzPv'){S.prova=t.value}
   else if(t.dataset.wi!==undefined){const L=curLay();L[+t.dataset.wi][+t.dataset.wj]=+t.value;renderWiz()}
