@@ -255,6 +255,41 @@ body.wiz #wiz{display:flex}
 .dz.over{outline:3px dashed var(--blue);outline-offset:2px}
 .movebar{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--hi);color:var(--hiInk);padding:8px 8px 8px 14px;border-radius:12px;margin-bottom:12px;font-weight:600;font-size:14px;position:sticky;top:-20px;z-index:2}
 .movebar button{min-height:36px}
+
+.blkw{position:relative}
+.blk.today{box-shadow:0 0 0 2px var(--hi)}
+.blk b{overflow-wrap:anywhere;hyphens:auto}
+.go.gh{background:transparent;color:var(--blue);border-color:var(--line);font-weight:600}
+:root[data-theme=dark] .go.gh{color:var(--hi)}
+.go{width:100%;min-height:36px;margin-top:4px;font-size:13px;border-radius:8px;background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.prog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.4fr);gap:12px;margin-bottom:16px}
+.pc{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.pc b.k{display:flex;align-items:center;gap:8px;font:700 26px/1.1 Sora,sans-serif}
+.pc span{font-size:13px;color:var(--mut)}
+.mini{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:64px;margin-top:6px}
+.mini div{display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;justify-content:flex-end}
+.mini i{display:block;width:100%;max-width:22px;border-radius:5px 5px 2px 2px;background:var(--blue);min-height:3px}
+.mini i.z{background:var(--line)}.mini i.t{background:var(--hi)}
+.mini small{font-size:11px;color:var(--mut)}
+@media(max-width:760px){.prog{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.prog .pc:last-child{grid-column:1/-1}}
+#foco{display:none}body.timing #foco{display:block}
+.fc{position:fixed;z-index:45;right:20px;bottom:20px;width:min(380px,calc(100vw - 24px));background:var(--navy);color:#fff;border-radius:20px;padding:18px 20px;box-shadow:0 24px 60px rgba(0,0,30,.45)}
+.fc-top{display:flex;justify-content:space-between;align-items:center}
+.fc-ph{font-weight:700;font-size:13px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.12)}
+.fc-ph.p{background:var(--hi);color:var(--hiInk)}
+.fc .wz-x{color:#c7cdf0}
+.fc-n{font:600 18px/1.3 Sora,sans-serif;margin:8px 0 0}
+#fcSel{width:100%;margin-top:8px;background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.2)}
+#fcSel option{color:#111}
+.fc-t{font:700 clamp(52px,14vw,68px)/1 Sora,sans-serif;letter-spacing:-1px;margin:12px 0 10px;font-variant-numeric:tabular-nums}
+.fc-bar{background:rgba(255,255,255,.14)}.fc-bar i{background:var(--hi)!important}
+.fc-seq{display:flex;gap:5px;margin:10px 0 14px}.fc-seq i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.18)}.fc-seq i.d{background:var(--hi)}.fc-seq i.c{background:#fff}
+.fc-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fc-b button{min-height:46px}
+.fc .note{color:#aab3e0;margin:10px 0 0;font-size:12.5px}
+.fc-mini{display:none;position:fixed;z-index:45;right:16px;bottom:16px;min-height:52px;padding:0 18px;border-radius:99px;background:var(--navy);color:#fff;border:0;font:700 18px Sora,sans-serif;box-shadow:0 12px 30px rgba(0,0,30,.4);font-variant-numeric:tabular-nums}
+body.timing.fmin .fc{display:none}body.timing.fmin .fc-mini{display:block}
+@media(max-width:600px){.fc{right:12px;left:12px;bottom:12px;width:auto}}
 footer{background:#0b1240;color:#c7cdf0}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
 footer a{color:#fff}
@@ -418,8 +453,9 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
 <div class="pane on" data-v="plano"><div class="wrap">
   <div class="top">
     <div><h2 id="pTitle"></h2><p class="sub" id="pSub"></p></div>
-    <div class="row"><button id="editW">Editar minha semana</button><button id="prevW" aria-label="Semana anterior">←</button><span id="wLabel" class="note"></span><button id="nextW" aria-label="Próxima semana">→</button></div>
+    <div class="row"><button id="freeT">Cronômetro livre</button><button id="editW">Editar minha semana</button><button id="prevW" aria-label="Semana anterior">←</button><span id="wLabel" class="note"></span><button id="nextW" aria-label="Próxima semana">→</button></div>
   </div>
+  <div class="prog" id="prog"></div>
   <div class="bar" style="margin-bottom:18px"><i id="wBar"></i></div>
   <div class="week" id="week"></div>
   <p class="note" id="pHint" style="margin-top:14px"></p>
@@ -498,6 +534,15 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
 </div>
 <div class="legal">Projeto independente, sem vínculo com bancas ou órgãos públicos. Matérias e pesos são uma referência baseada em editais anteriores; sempre confira o edital oficial. © 2026 Abner Campos.</div>
 </footer>
+<div id="foco" role="dialog" aria-labelledby="fcN" aria-live="polite"><div class="fc">
+  <div class="fc-top"><span class="fc-ph" id="fcPh"></span><button class="wz-x" id="fcMin" aria-label="Minimizar">–</button></div>
+  <div class="fc-n" id="fcN"></div><select id="fcSel" aria-label="Matéria do cronômetro livre"></select>
+  <div class="fc-t" id="fcT">25:00</div>
+  <div class="bar fc-bar"><i id="fcBar"></i></div>
+  <div class="fc-seq" id="fcSeq"></div>
+  <div class="fc-b"><button class="pri" id="fcP">Pausar</button><button id="fcSkip">Pular pausa</button><button class="hl" id="fcDone">Concluir</button><button id="fcStop">Sair</button></div>
+  <p class="note" id="fcHint">Deixe esta página aberta. Um aviso sonoro toca no fim de cada etapa.</p>
+</div><button id="fcMini" class="fc-mini" aria-label="Abrir cronômetro"></button></div>
 <div id="wiz" role="dialog" aria-modal="true" aria-labelledby="wzT"><div class="wz">
   <div class="wz-h"><div class="row"><h2 id="wzT">Montar meu plano</h2><button class="wz-x" id="wzX" aria-label="Fechar">✕</button></div>
   <div class="steps-bar" id="wzS"></div></div>
@@ -532,7 +577,7 @@ const $=id=>document.getElementById(id);
 const iso=d=>{const z=new Date(d);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
 const add=(d,n)=>{const z=new Date(d);z.setDate(z.getDate()+n);return z};
 const mon=d=>{const z=new Date(d);z.setHours(12,0,0,0);z.setDate(z.getDate()-((z.getDay()+6)%7));return z};
-const def=()=>({cid:'inss',mats:{},dias:[60,120,120,120,120,90,120],bloco:50,prova:'',feitos:{},revs:[],quest:{},sims:[],lay:{}});
+const def=()=>({cid:'inss',mats:{},dias:[60,120,120,120,120,90,120],bloco:50,prova:'',feitos:{},revs:[],quest:{},sims:[],lay:{},free:[]});
 let S;try{S=JSON.parse(localStorage.getItem('rota-v1'))||def()}catch(e){S=def()}
 S={...def(),...S};
 const clearOv=()=>{S.lay=S.lay||{};delete S.lay[S.cid]};
@@ -593,10 +638,12 @@ function renderPlano(){
   $('week').innerHTML=g.dias.map((dia,i)=>{
     const dt=add(wk,i),hoje=iso(dt)===today;
     const bl=dia.bl.map((b,j)=>{const id=`${key}|${i}|${j}`,ok=!!S.feitos[id];if(ok)feitos++;
-      return `<label class="blk${ok?' done':''}${b.m<0?' rev':''}" style="--c:${b.m<0?'#9aa3c4':COR[b.m%COR.length]}"><input type="checkbox" data-k="${esc(id)}" data-m="${b.m}" ${ok?'checked':''}><div><b>${esc(b.nome)}</b><span>${esc(b.tipo)}</span></div></label>`}).join('');
+      const fm=ok&&typeof S.feitos[id]==='object'?S.feitos[id].min:0;
+      return `<div class="blkw"><label class="blk${ok?' done':''}${b.m<0?' rev':''}${hoje&&!ok?' today':''}" style="--c:${b.m<0?'#9aa3c4':COR[b.m%COR.length]}"><input type="checkbox" data-k="${esc(id)}" data-m="${b.m}" ${ok?'checked':''}><div><b>${esc(b.nome)}</b><span>${esc(b.tipo)}${fm?' · '+fm+' min':''}</span></div></label>${ok?'':`<button class="go${hoje?'':' gh'}" data-go="${esc(id)}" data-m="${b.m}" data-n="${esc(b.nome)}" aria-label="Estudar ${esc(b.nome)} agora">▶ Estudar</button>`}</div>`}).join('');
     return `<div class="day"><h3>${hoje?'<mark>':''}${DN[dia.d]} ${dt.getDate()}${hoje?'</mark>':''}<small>${dia.bl.length?dia.bl.length*S.bloco+' min':''}</small></h3>${bl||'<p class="empty">Dia livre</p>'}</div>`}).join('');
   $('wBar').style.width=(g.total?feitos/g.total*100:0)+'%';
-  $('pHint').textContent=g.total?`${feitos} de ${g.total} blocos feitos. Marque o bloco quando terminar — as revisões aparecem em “Revisões e questões”.`:'Você ainda não tem tempo livre cadastrado. Vá em “Meu tempo e matérias”.';
+  renderProgStrip();
+  $('pHint').textContent=g.total?`${feitos} de ${g.total} blocos feitos. Toque em ▶ Estudar para usar o cronômetro, ou marque o bloco quando terminar. As revisões aparecem em “Revisões e questões”.`:'Você ainda não tem tempo livre cadastrado. Vá em “Meu tempo e matérias”.';
 }
 
 function renderCards(){
@@ -637,10 +684,12 @@ function all(){renderSims();preSim();renderStats();renderCount();renderPlano();r
 function tab(v){document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.dataset.v===v));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===v))}
 document.querySelector('.tabs').addEventListener('click',e=>{const t=e.target.dataset.t;if(t)tab(t)});
 
+function markDone(k,m,min){S.feitos[k]={d:iso(new Date()),min:Math.max(1,Math.round(min))};S.revs=S.revs.filter(r=>r.k!==k);
+  if(m>=0){const nome=mats()[m]?.n||'';[1,7,30].forEach(n=>S.revs.push({k,m:nome,n,d:iso(add(new Date(),n))}))}save();renderPlano();renderProg()}
+function unmark(k){delete S.feitos[k];S.revs=S.revs.filter(r=>r.k!==k);save();renderPlano();renderProg()}
 $('week').addEventListener('change',e=>{const x=e.target;if(!x.dataset.k)return;const k=x.dataset.k,m=+x.dataset.m;
-  if(x.checked){S.feitos[k]=1;if(m>=0){const nome=mats()[m]?.n||'';[1,7,30].forEach(n=>S.revs.push({k,m:nome,n,d:iso(add(new Date(),n))}))}toast('Bloco concluído! Revisões agendadas.')}
-  else{delete S.feitos[k];S.revs=S.revs.filter(r=>r.k!==k)}
-  save();renderPlano();renderProg()});
+  if(x.checked){markDone(k,m,+S.bloco);toast('Bloco concluído! Revisões agendadas.')}else unmark(k)});
+$('week').addEventListener('click',e=>{const b=e.target.closest('.go');if(!b)return;e.preventDefault();startTimer(b.dataset.go,+b.dataset.m,b.dataset.n,+S.bloco)});
 $('prevW').onclick=()=>{wOff--;renderPlano()};$('nextW').onclick=()=>{wOff++;renderPlano()};
 $('cards').addEventListener('click',e=>{const id=e.target.dataset.c;if(!id)return;if(id===S.cid&&e.target.textContent.includes('Ver meu plano')){tab('plano');$('app').scrollIntoView();return}openWiz(1,id)});
 $('days').addEventListener('input',e=>{const d=e.target.dataset.d;if(d==null)return;clearOv();S.dias[d]=Math.max(0,+e.target.value||0);save();renderCount();renderStats();renderPlano();const g=gerar();$('tot').textContent=`${(S.dias.reduce((a,b)=>a+(+b||0),0)/60).toLocaleString('pt-BR',{maximumFractionDigits:1})} h por semana = ${g.total} blocos.`});
@@ -829,6 +878,63 @@ function route(){const v=location.hash.slice(1);
   else{const was=document.body.classList.contains('det');document.body.classList.remove('det');if(was&&v){const el=document.getElementById(v);el&&el.scrollIntoView()}}}
 addEventListener('hashchange',route);
 $('detalhe').addEventListener('click',e=>{const id=e.target.dataset.c;if(!id)return;openWiz(1,id)});
+/* ===== cronômetro e sequência ===== */
+function minByDay(){const o={};for(const v of Object.values(S.feitos||{}))if(v&&typeof v==='object'&&v.d)o[v.d]=(o[v.d]||0)+(+v.min||0);
+  for(const f of S.free||[])if(f.d)o[f.d]=(o[f.d]||0)+(+f.min||0);return o}
+function streak(o){let n=0,d=new Date();if(!o[iso(d)])d=add(d,-1);while(o[iso(d)]){n++;d=add(d,-1)}
+  const ks=Object.keys(o).filter(k=>o[k]>0).sort();let best=0,run=0,prev=null;for(const k of ks){run=prev&&iso(add(new Date(prev+'T12:00'),1))===k?run+1:1;best=Math.max(best,run);prev=k}return[n,Math.max(best,n)]}
+const flame='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z" fill="#ff7a1a"/><path d="M12 13c.6 1.6 2 2.3 2 4a2 2 0 0 1-4 0c0-1 .6-1.6 1-2 .2.8.6 1 1 1-.3-1.1-.2-2 0-3z" fill="#ffe14d"/></svg>';
+function renderProgStrip(){const o=minByDay(),[st,best]=streak(o),wk=mon(new Date()),today=iso(new Date());
+  const days=ORD.map((d,i)=>{const k=iso(add(wk,i));return{l:DN[d],k,v:o[k]||0}});
+  const done=days.reduce((a,x)=>a+x.v,0),plan=gerar().total*S.bloco,mx=Math.max(30,...days.map(x=>x.v));
+  const pm={};for(const [k,v] of Object.entries(S.feitos||{}))if(v&&typeof v==='object'&&k.startsWith(iso(wk))){const p=k.split('|'),b=gerar().dias[+p[1]]?.bl[+p[2]];if(b&&b.m>=0)pm[b.nome]=(pm[b.nome]||0)+v.min}
+  for(const f of S.free||[])if(f.d>=iso(wk)&&f.m)pm[f.m]=(pm[f.m]||0)+f.min;
+  const top=Object.entries(pm).sort((a,b)=>b[1]-a[1])[0];
+  $('prog').innerHTML=`<div class="pc"><b class="k">${flame}${st} ${st===1?'dia':'dias'}</b><span>${st?'seguidos estudando':'Estude hoje para começar sua sequência'}${best>st?` · recorde ${best}`:''}</span></div>
+  <div class="pc"><b class="k">${fmtH(done)}</b><span>estudadas nesta semana${plan?` de ${fmtH(plan)} planejadas`:''}${top?` · mais estudada: ${esc(top[0])}`:''}</span><div class="bar" style="margin-top:8px;height:6px"><i style="width:${plan?Math.min(100,done/plan*100):0}%"></i></div></div>
+  <div class="pc"><span>Minutos por dia</span><div class="mini">${days.map(x=>`<div title="${x.l}: ${x.v} min"><i class="${x.v?'':'z'}${x.k===today?' t':''}" style="height:${x.v?Math.max(8,x.v/mx*100):6}%"></i><small>${x.l}</small></div>`).join('')}</div></div>`}
+let T=null,AC=null,tInt=null;
+function beep(n){try{if(!AC)return;const t0=AC.currentTime;for(let i=0;i<(n||2);i++){const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=i%2?660:880;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.0001,t0+i*.32);g.gain.exponentialRampToValueAtTime(.25,t0+i*.32+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+i*.32+.28);o.start(t0+i*.32);o.stop(t0+i*.32+.3)}}catch(e){}}
+function segsFor(mins){const s=[];let r=Math.max(1,mins);while(r>0){const x=Math.min(25,r);s.push({t:'s',sec:x*60});r-=x;if(r>0)s.push({t:'p',sec:5*60})}return s}
+function startTimer(k,m,nome,mins){
+  if(T&&!confirmSwitch())return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume()}catch(e){}
+  T={k,m,nome,segs:segsFor(mins),i:0,end:Date.now()+segsFor(mins)[0].sec*1000,left:0,paused:false,studied:0};
+  document.body.classList.add('timing');document.body.classList.remove('fmin');
+  $('fcSel').style.display=k?'none':'block';
+  if(!k){$('fcSel').innerHTML=mats().map(x=>`<option>${esc(x.n)}</option>`).join('');T.nome=$('fcSel').value||'Estudo livre'}
+  clearInterval(tInt);tInt=setInterval(tick,250);tick();
+}
+let swArm=0;function confirmSwitch(){if(swArm){swArm=0;return true}swArm=1;toast('Já tem um cronômetro rodando. Toque de novo para trocar.');setTimeout(()=>swArm=0,3000);return false}
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function tick(){if(!T)return;const sg=T.segs[T.i];const left=T.paused?T.left:(T.end-Date.now())/1000;
+  if(!T.paused&&left<=0){if(sg.t==='s')T.studied+=sg.sec;T.i++;beep(sg.t==='s'?3:2);
+    if(T.i>=T.segs.length){finishTimer(true);return}
+    const n=T.segs[T.i];T.end=Date.now()+n.sec*1000;toast(n.t==='p'?'Hora da pausa: 5 minutos':'Pausa acabou, bora voltar!');return tick()}
+  $('fcT').textContent=mmss(left);$('fcMini').textContent=(sg.t==='p'?'Pausa ':'')+mmss(left);
+  $('fcPh').textContent=sg.t==='p'?'Pausa':'Foco';$('fcPh').className='fc-ph'+(sg.t==='p'?' p':'');
+  $('fcN').textContent=T.k?T.nome:'Cronômetro livre';
+  $('fcBar').style.width=(100-left/sg.sec*100)+'%';
+  $('fcSeq').innerHTML=T.segs.map((s,i)=>s.t==='s'?`<i class="${i<T.i?'d':i===T.i?'c':''}"></i>`:'').join('');
+  $('fcP').textContent=T.paused?'Continuar':'Pausar';$('fcSkip').style.display=sg.t==='p'?'':'none';
+  $('fcDone').textContent=T.k?'Concluir bloco':'Salvar tempo';
+  document.title=(sg.t==='p'?'Pausa ':'')+mmss(left)+' · Rota da Aprovação';
+}
+function studiedNow(){if(!T)return 0;const sg=T.segs[T.i];let s=T.studied;if(sg&&sg.t==='s'){const left=T.paused?T.left:(T.end-Date.now())/1000;s+=Math.max(0,sg.sec-left)}return s/60}
+function finishTimer(completed){if(!T)return;const min=Math.round(studiedNow()),t=T;clearInterval(tInt);T=null;
+  document.body.classList.remove('timing','fmin');document.title='Rota da Aprovação – plano de estudos grátis para concurso';
+  if(t.k){if(completed||min>=1){markDone(t.k,t.m,completed?Math.round(t.segs.filter(s=>s.t==='s').reduce((a,s)=>a+s.sec,0)/60):min);toast(`Bloco concluído! +${completed?'':min+' min · '}revisões agendadas`)}}
+  else if(min>=1){S.free=S.free||[];S.free.push({d:iso(new Date()),min,m:t.nome});save();toast(`+${min} min de ${t.nome}`)}
+  renderPlano()}
+$('fcP').onclick=()=>{if(!T)return;if(T.paused){T.end=Date.now()+T.left*1000;T.paused=false}else{T.left=(T.end-Date.now())/1000;T.paused=true}tick()};
+$('fcSkip').onclick=()=>{if(!T)return;T.i++;if(T.i>=T.segs.length){finishTimer(true);return}T.end=Date.now()+T.segs[T.i].sec*1000;T.paused=false;tick()};
+$('fcDone').onclick=()=>{if(!T)return;if(T.k){const min=Math.max(1,Math.round(studiedNow()));const t=T;clearInterval(tInt);T=null;document.body.classList.remove('timing','fmin');document.title='Rota da Aprovação – plano de estudos grátis para concurso';markDone(t.k,t.m,min);toast(`Bloco concluído com ${min} min. Revisões agendadas.`)}else finishTimer(false)};
+let stArm=0;$('fcStop').onclick=e=>{if(!T)return;if(!stArm){stArm=1;e.target.textContent='Sair sem salvar?';setTimeout(()=>{stArm=0;e.target.textContent='Sair'},3000);return}
+  stArm=0;e.target.textContent='Sair';clearInterval(tInt);T=null;document.body.classList.remove('timing','fmin');document.title='Rota da Aprovação – plano de estudos grátis para concurso'};
+$('fcMin').onclick=()=>document.body.classList.add('fmin');$('fcMini').onclick=()=>document.body.classList.remove('fmin');
+$('fcSel').onchange=e=>{if(T)T.nome=e.target.value};
+$('freeT').onclick=()=>startTimer(null,-1,'',25);
+
 /* ===== passo a passo ===== */
 const WS=['Concurso','O que estudar','Seu tempo','Sua semana'];
 const NIV=[['Nunca estudei',0],['Sei pouco',1],['Sei o básico',3],['Domino',5]];

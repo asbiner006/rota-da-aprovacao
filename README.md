@@ -11,6 +11,8 @@ Plano de estudos gratuito para concursos públicos. A pessoa escolhe o concurso,
 - **Página de cada concurso:** o que estudar primeiro, a ordem sugerida em fases, como a banca cobra e onde treinar.
 - **Montar meu plano, passo a passo:** escolher o concurso, dizer o quanto sabe de cada matéria, encaixar o tempo de cada dia e ajustar a semana bloco por bloco.
 - **Plano semanal automático:** distribui os blocos de estudo conforme o peso de cada matéria e o seu nível de conhecimento.
+- **Cronômetro de estudo (Pomodoro):** botão ▶ Estudar em cada bloco, com 25 min de foco e 5 de pausa, aviso sonoro e conclusão automática do bloco. Também tem um cronômetro livre.
+- **Sequência e resumo da semana:** dias seguidos estudando, recorde, horas estudadas contra as planejadas e minutos por dia.
 - **Revisões espaçadas:** cada bloco concluído agenda revisões em 1, 7 e 30 dias.
 - **Questões e simulados:** registro de acertos por matéria e evolução nas notas dos simulados.
 - **Busca de simulados grátis:** monta as buscas nos principais sites de simulados e provas anteriores.
