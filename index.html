@@ -1042,6 +1042,40 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
 .pfhead button{height:34px!important;min-height:34px!important;padding:0 10px!important}
 .pfin textarea{font-size:15px;padding:11px 12px!important}
 @media (max-width:420px){.pfhead .chip{display:none}}
+
+/* ===== aula em cartões ===== */
+.acw{max-width:720px;margin:0 auto;padding:10px 16px 0;min-height:calc(100dvh - 64px - 72px);display:flex;flex-direction:column;font-size:calc(17px*var(--afs,1))}
+.achd{display:flex;align-items:center;gap:10px;padding:6px 0 10px;position:sticky;top:64px;background:var(--bg);z-index:3}
+.acx{font-size:18px;text-decoration:none;color:var(--mut);width:32px;text-align:center}
+.acbar{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.acbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22a06b,#2bd17e);border-radius:99px;transition:width .35s}
+.acn{font-size:12.5px;color:var(--mut);min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
+.achd button{min-height:0;height:32px;padding:0 9px;font-size:13px;border-radius:9px;background:transparent}
+.accard{flex:1;padding:14px 2px 24px}
+.accard.in-r{animation:acr .28s ease}.accard.in-l{animation:acl .28s ease}@keyframes acr{from{opacity:0;transform:translateX(24px)}}@keyframes acl{from{opacity:0;transform:translateX(-24px)}}
+.ac-tag{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}.ac-warn{color:#c77700}
+.accard h1{font-size:calc(30px*var(--afs,1));line-height:1.15;margin:4px 0 8px}.accard h2{font-size:calc(22px*var(--afs,1));line-height:1.25;margin:0 0 12px}
+.ac-body p{font-size:1em;line-height:1.7;margin:0 0 14px}.ac-body b{color:var(--ink);background:light-dark(#fff3bf,#4a3d0a);padding:0 3px;border-radius:4px}
+.ac-meta{color:var(--mut);margin:0 0 18px;font-size:14.5px}.ac-lead{font-size:1.05em;line-height:1.6}
+.ac-learn{background:var(--soft);border-radius:14px;padding:14px 16px}.ac-learn b{font-size:14px}.ac-learn ul{margin:8px 0 0;padding-left:20px;line-height:1.8}
+.ac-done{color:#1e9e58;font-weight:700;margin-top:14px}
+.ac-caso{display:grid;gap:10px}.ac-caso div{border-radius:14px;padding:12px 14px;background:var(--soft)}.ac-caso small{font-weight:800;font-size:12.5px;color:var(--mut)}
+.ac-caso p{margin:4px 0 0;line-height:1.6}.ac-caso .c1{background:light-dark(#eef2ff,#1b2558)}.ac-caso .c2{background:light-dark(#e2f6e9,#163b26)}
+.ac-pg{background:light-dark(#fff8e6,#33290f);border-radius:14px;padding:14px 16px}.ac-pg p:last-child{margin:0}
+.ac-q{font-size:calc(20px*var(--afs,1))!important}
+.ac-opts{display:grid;gap:8px}.ac-opts button{display:flex;gap:10px;align-items:flex-start;text-align:left;height:auto;min-height:52px;padding:12px 14px;border-radius:14px;font-size:.95em;font-weight:600;line-height:1.4}
+.ac-opts button b{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:12.5px}
+.ac-opts button.right{border-color:#1e9e58;background:light-dark(#e2f6e9,#163b26)}.ac-opts button.wrong{border-color:#e0483e;background:light-dark(#ffe6e6,#4a1d26)}.ac-opts button:disabled{opacity:1}
+.ac-fb{margin-top:12px;padding:12px 14px;border-radius:14px}.ac-fb.ok{background:light-dark(#e2f6e9,#163b26)}.ac-fb.no{background:light-dark(#fff8e6,#33290f)}.ac-fb p{margin:4px 0 0;line-height:1.55}
+.ac-tab{width:100%;border-collapse:collapse;font-size:.92em}.ac-tab th{text-align:left;vertical-align:top;padding:9px 10px 9px 0;width:38%;color:var(--blue)}.ac-tab td{padding:9px 0;line-height:1.5}.ac-tab tr{border-bottom:1px solid var(--line)}
+.ac-end{text-align:center;padding-top:20px}.ac-end>span{font-size:54px}.ac-end h2{margin:6px 0}.ac-endb{display:grid;gap:8px;margin-top:20px}.ac-endb>*{width:100%;justify-content:center}
+.acnav{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));display:flex;gap:10px;padding:12px 0 14px;background:linear-gradient(transparent,var(--bg) 30%);z-index:3}
+@media (min-width:1100px){.acnav{bottom:0}.achd{top:64px}}
+.acnav button{min-height:52px;border-radius:14px;font-size:16px}.acnav [data-acgo="-1"]{width:56px;flex:none}.acnav .pri{flex:1}
+.acnav .ghostb{background:var(--card);color:var(--ink);border-color:var(--line)}
+.adh{margin:16px 0 6px;font-size:1.02em}
+.acont{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#2340c8,#1a2a80);color:#fff!important;text-decoration:none;margin-bottom:16px}
+.acont>span{width:40px;height:40px;border-radius:50%;background:#ffe14d;color:#1a1600;display:grid;place-items:center;font-size:16px;flex:none}.acont div{display:grid;min-width:0}.acont small{opacity:.8;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}.acont b{font-size:16px}.acont em{font-style:normal;opacity:.8;font-size:13px}
+.ash{font-size:15px;margin:18px 0 10px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -3991,6 +4025,53 @@ q:[['Rendimento aparente de 12,2% com inflação de 2%: a taxa real é:',['10%',
 ['Se a inflação supera o rendimento da aplicação, a taxa real é:',['Negativa','Positiva','Nula sempre','Igual à Selic'],'Houve perda de poder de compra.']]}
 ]);
 
+/* aprofundamento: Língua Portuguesa (lote 1) */
+(()=>{const P=(t,d,q)=>{const a=AULAS.find(x=>x.s==='Língua Portuguesa'&&x.t===t);if(!a)return;a.d=d;if(q)a.q.push(...q)};
+P('Compreensão e interpretação de textos',[
+ ['Um método em 4 passos','1) Leia o **enunciado** antes do texto: ele diz o que procurar (ideia central, sentido de uma palavra, intenção do autor). 2) Leia o texto inteiro uma vez, sem marcar nada, só para pegar o assunto. 3) Na segunda leitura, escreva ao lado de cada parágrafo uma frase de 3 a 5 palavras com a ideia dele. 4) Volte às alternativas e, para cada uma, ache o trecho do texto que a confirma. Sem trecho, a alternativa cai.'],
+ ['Pressuposto × subentendido, com mais exemplos','**Pressuposto** está preso às palavras: "O ônibus **voltou a** atrasar" pressupõe que já atrasou antes; "**Ainda** não paguei" pressupõe que vou pagar. Não dá para negar sem contradizer a frase.\n\n**Subentendido** depende da situação: alguém diz "Está calor aqui, né?" perto da janela fechada. Pode ser um pedido para abrir a janela, mas a pessoa pode negar: "Só comentei".'],
+ ['Os três erros das alternativas','**Extrapolação**: vai além do texto ("o autor defende que o governo deve…" quando o autor só descreveu o problema). **Redução**: pega só uma parte e apresenta como a ideia toda. **Contradição**: diz o oposto, muitas vezes trocando uma palavra ("aumentou" por "diminuiu", "alguns" por "todos"). Treine marcando, em cada alternativa errada, qual dos três erros ela comete.'],
+ ['Vocabulário em contexto','Quando a questão pergunta o sentido de uma palavra, troque-a no texto pela alternativa e releia a frase. Se o sentido do trecho continua o mesmo, é a resposta. Ex.: "uma decisão **temerária**" = arriscada, imprudente (e não "com medo").']
+],[
+ ['"O preço da passagem voltou a subir." O que essa frase pressupõe?',['Que o preço já tinha subido antes','Que o preço vai cair','Que a passagem é cara','Que o governo controla o preço'],'"Voltou a" marca que a ação já aconteceu antes: é um pressuposto.'],
+ ['Uma alternativa traz uma informação verdadeira, mas que não está no texto. Ela está:',['Errada, por extrapolação','Certa, porque é verdade','Certa, se for de conhecimento geral','Errada, por redução'],'Na prova vale o que o texto diz. Ir além dele é extrapolação.']]);
+P('Tipologia e gêneros textuais',[
+ ['Como reconhecer o tipo pelas marcas','**Narrativo**: verbos de ação no passado, marcas de tempo ("no dia seguinte", "depois"). **Descritivo**: verbos de estado (ser, estar, parecer) e muitos adjetivos. **Expositivo**: explica com dados, definições e exemplos, sem "eu acho". **Argumentativo**: tese + argumentos + conclusão, com conectivos como "portanto", "entretanto", "pois". **Injuntivo**: verbos no imperativo ("abra", "não use").'],
+ ['Gêneros que mais caem','**Notícia**: relata um fato recente de forma impessoal (tipo narrativo/expositivo). **Editorial**: opinião do jornal, sem assinatura (argumentativo). **Artigo de opinião**: opinião de um autor que assina. **Crônica**: texto curto sobre o cotidiano, com tom leve ou reflexivo. **Charge**: desenho com crítica a um fato atual. **Ofício** e **e-mail profissional**: comunicação formal.'],
+ ['Tipo predominante','Quase todo texto mistura tipos. Uma notícia narra o fato e descreve o local; um artigo de opinião pode narrar um caso antes de argumentar. A pergunta da prova é sempre pelo tipo que **organiza** o texto como um todo: qual é o objetivo principal? Contar, descrever, explicar, convencer ou instruir?']
+],[
+ ['Texto do jornal, sem assinatura, que defende a posição do veículo sobre um tema:',['Editorial','Notícia','Crônica','Reportagem'],'O editorial expressa a opinião do jornal e não é assinado.'],
+ ['"Desligue o aparelho antes de limpar. Não use água." O tipo predominante é:',['Injuntivo','Narrativo','Descritivo','Argumentativo'],'Instruções com verbos no imperativo caracterizam o tipo injuntivo.']]);
+P('Ortografia e acentuação',[
+ ['Passo a passo para decidir o acento','1) Separe as sílabas. 2) Ache a tônica (a que você fala mais forte). 3) Classifique: oxítona, paroxítona ou proparoxítona. 4) Aplique a regra da terminação. Ex.: "ca-rá-ter" é paroxítona terminada em **r** → leva acento. "a-mor" é oxítona terminada em r → sem acento.'],
+ ['Hiatos e ditongos','Acentua-se o **i** e o **u** tônicos que formam hiato e ficam sozinhos na sílaba (ou com s): sa-**ú**-de, pa-**ís**, ba-**ú**. Não se acentuam se vierem antes de **nh** (ra-i-nha) ou se formarem sílaba com outra letra que não s (ju-**iz**, ra-**iz**). Paroxítonas com **ditongo aberto** éi e ói perderam o acento: ideia, assembleia, heroico, jiboia. Nas oxítonas, o acento continua: papéis, herói, anéis.'],
+ ['Porquês','**Por que** (separado, sem acento): perguntas e "pelo qual" ("Por que faltou?"; "O motivo por que saí"). **Por quê** (separado, com acento): no fim da frase ("Faltou por quê?"). **Porque** (junto): explicação, resposta ("Faltei porque choveu"). **Porquê** (junto, com acento): substantivo, vem com artigo ("Não sei o porquê").']
+],[
+ ['Qual palavra perdeu o acento com o Acordo Ortográfico?',['Ideia','Papéis','Herói','Saúde'],'Ditongo aberto "ei" em paroxítona perdeu o acento. Em oxítonas (papéis, herói) continua.'],
+ ['"Você não veio ___?" Complete:',['por quê','porque','por que','porquê'],'No fim da frase usa-se "por quê", separado e com acento.']]);
+P('Classes de palavras',[
+ ['Teste rápido para cada classe','**Substantivo**: aceita artigo antes ("o", "um"). **Adjetivo**: dá para colocar "muito" antes e ele caracteriza um nome ("muito bonito"). **Advérbio**: responde como? quando? onde? e não varia ("Falou bem", "Chegou ontem"). **Pronome**: pode ser trocado por outro pronome ou substitui um nome. **Conjunção**: liga duas orações (cada uma com seu verbo).'],
+ ['Palavras que mudam de classe','"**Bastante**": adjetivo/pronome quando acompanha substantivo e varia ("bastantes livros"); advérbio quando modifica verbo ou adjetivo e não varia ("estudou bastante", "bastante cansados"). "**Meio**": numeral/adjetivo quando significa metade ("meia hora"); advérbio quando significa "um pouco", e aí não varia ("ela ficou meio nervosa").'],
+ ['As quatro funções do "se"','**Pronome apassivador**: "Vendem-se casas" (= casas são vendidas). **Índice de indeterminação do sujeito**: "Precisa-se de ajuda". **Conjunção condicional**: "Se chover, não vou". **Conjunção integrante**: "Não sei se ele vem".']
+],[
+ ['Em "Ela estava meio cansada", a palavra "meio" é:',['Advérbio','Numeral','Adjetivo','Substantivo'],'No sentido de "um pouco", "meio" é advérbio e não varia: "meio cansada".'],
+ ['Em "Estudou bastante para a prova", "bastante" é:',['Advérbio','Adjetivo','Pronome','Substantivo'],'Modifica o verbo "estudou", então é advérbio.']]);
+P('Concordância verbal e nominal',[
+ ['Sujeito composto','Sujeito composto **antes** do verbo: verbo no plural ("Pedro e Ana **chegaram**"). Sujeito composto **depois** do verbo: plural ou concordância com o mais próximo ("**Chegaram** Pedro e Ana" ou "**Chegou** Pedro e Ana"). Com "um ou outro", verbo no singular ("Um ou outro **resolverá**").'],
+ ['Expressões partitivas e porcentagens','"A maioria dos alunos **faltou**/**faltaram**": as duas formas são aceitas. Com porcentagem, o verbo concorda com o número ou com o termo depois dele: "30% da turma **faltou**", "1% dos candidatos **passou**/**passaram**". Se houver artigo antes do número, concorda com o número: "**Os** 30% **faltaram**".'],
+ ['Casos nominais que caem','"**Menos**" e "**alerta**" não variam: "menos pessoas", "os soldados estão alerta". "**Bastante**" e "**meio**": veja a aula de classes de palavras. "**Só**": varia quando significa "sozinho" ("Elas ficaram sós"), não varia quando significa "somente" ("Só elas vieram"). Adjetivo depois de vários substantivos: plural ou concorda com o mais próximo ("camisa e calça **novas**/**nova**").']
+],[
+ ['Qual frase está de acordo com a norma culta?',['Faz dois anos que me formei.','Fazem dois anos que me formei.','Houveram muitas reclamações.','Devem haver soluções.'],'"Fazer" indicando tempo e "haver" com sentido de existir são impessoais: ficam no singular.'],
+ ['"As fotos seguem ___ ao e-mail." Complete:',['anexas','anexo','em anexas','anexos'],'"Anexo" é adjetivo e concorda com o substantivo: fotos anexas. "Em anexo" seria invariável.']]);
+P('Regência verbal e nominal',[
+ ['Como descobrir a regência','Pergunte ao verbo: quem assiste, assiste **a** algo? Se o sentido for "ver", sim. Monte a frase com um substantivo masculino para testar a preposição: "Assisti **ao** jogo" → então, com feminino, "Assisti **à** partida". Esse truque também resolve a crase.'],
+ ['Verbos que mudam de sentido','**Assistir**: ver (assistir a), ajudar (assistir alguém), caber/pertencer (assiste ao cidadão o direito). **Aspirar**: desejar (aspirar a), respirar (aspirar o ar). **Visar**: pretender (visar a), mirar/rubricar (visar o alvo, visar o documento). **Querer**: desejar (quero o livro), estimar (quero a meus pais).'],
+ ['Regência nominal','Nomes também pedem preposição: "acessível **a**", "apto **a**/**para**", "favorável **a**", "contrário **a**", "obediência **a**", "residente **em**", "situado **em**". Atenção: em endereços, a norma pede "**em**": "Resido **na** Rua X", "Empresa situada **na** Avenida Y" (e não "à Rua X").']
+],[
+ ['Qual frase segue a norma culta?',['Assisti ao jogo ontem.','Assisti o jogo ontem.','Prefiro mais futebol do que vôlei.','Cheguei no trabalho cedo.'],'"Assistir" no sentido de ver pede a preposição "a".'],
+ ['"Obedeça ___ regras do condomínio." Complete:',['às','as','das','nas'],'"Obedecer" pede "a"; com "as regras", forma crase: "às regras".']]);
+})();
+
 /* ===== aulas no site ===== */
 const slugA=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const TCNT={};AULAS.forEach(a=>{a.g=a.g||'concurso';if(a.g==='concurso')TCNT[a.t]=(TCNT[a.t]||0)+1});AULAS.forEach(a=>{a.id=a.g==='concurso'&&TCNT[a.t]===1?slugA(a.t):slugA(a.s+' '+a.t)});
@@ -4026,7 +4107,12 @@ function renderAulas(){const el=$('aulasL');if(!el)return;const ms=aulaMs(aulaG)
    <div class="row" style="gap:12px;margin-bottom:16px"><input type="search" id="aulaQ" placeholder="Buscar aula: crase, porcentagem, PROCV, redação…" style="flex:1;min-width:220px" aria-label="Buscar aula"><span class="note">${dn} de ${tot} aulas estudadas</span></div>`;
   drawAulas()}
 function drawAulas(){const q=($('aulaQ')&&$('aulaQ').value||'').trim(),nq=slugA(q);
-  if(!q){const ms=aulaF?[aulaF]:aulaMs(aulaG);$('aulasL').innerHTML=`<div class="mgrid">${ms.map(m=>{const M=matInfo(m,aulaG),pct=M.items.length?M.dn/M.items.length*100:0;return `<a class="mcard" href="${matHref(m)}" style="--c:${GCOL[aulaG]}"><div class="row" style="justify-content:space-between;align-items:start"><b><span class="mfi">📁</span>${esc(m)}</b><span class="note">${M.dn}/${M.items.length}</span></div><span class="mfc"><span>📄 ${M.items.length-M.dn} para estudar</span><span>✅ ${M.dn} estudados</span></span><span class="mc1">${M.items.length} ${aulaG==='office'?'módulos':'conteúdos'} · ${hrs(M.mins)}</span><div class="bar"><i style="width:${pct}%;background:var(--c)"></i></div><span class="mc2">Você vai ver: ${esc(M.items.slice(0,3).map(x=>x.t).join(' · '))}${M.items.length>3?'…':''}</span><em>${M.dn?'Continuar':'Ver conteúdo e começar'} →</em></a>`}).join('')}</div>`;return}
+  if(!q){const ms=aulaF?[aulaF]:aulaMs(aulaG),fc=m=>{const M=matInfo(m,aulaG),pct=M.items.length?M.dn/M.items.length*100:0;return `<a class="mcard" href="${matHref(m)}" style="--c:${GCOL[aulaG]}"><div class="row" style="justify-content:space-between;align-items:start"><b><span class="mfi">📁</span>${esc(m)}</b><span class="note">${M.dn}/${M.items.length}</span></div><span class="mfc"><span>📄 ${M.items.length-M.dn} para estudar</span><span>✅ ${M.dn} estudados</span></span><span class="mc1">${M.items.length} ${aulaG==='office'?'módulos':'conteúdos'} · ${hrs(M.mins)}</span><div class="bar"><i style="width:${pct}%;background:var(--c)"></i></div><span class="mc2">Você vai ver: ${esc(M.items.slice(0,3).map(x=>x.t).join(' · '))}${M.items.length>3?'…':''}</span><em>${M.dn?'Continuar':'Ver conteúdo e começar'} →</em></a>`};
+    const c=hasPlan()&&cat(),pg=c?(c.tipo==='enem'?'enem':c.tipo==='curso'?'office':'concurso'):'',ps=c&&pg===aulaG?new Set((pg==='office'?[c.n]:mats().map(x=>x.n)).flatMap(n=>pg==='office'?[n]:aulasDaMateria(n,c).map(a=>a.s))):null;
+    const last=S.lastAula&&AULAS.find(a=>a.id===S.lastAula),nx=last&&last.g===aulaG?(aulaDone(last.id)?AULAS.filter(a=>a.s===last.s).find(a=>!aulaDone(a.id)):last):null;
+    const mine=ps?ms.filter(m=>ps.has(m)):[],rest=ms.filter(m=>!mine.includes(m));
+    $('aulasL').innerHTML=(nx?`<a class="acont" href="#aula-${nx.id}"><span>▶</span><div><small>Continuar de onde parou</small><b>${esc(nx.t)}</b><em>${esc(nx.s)}</em></div></a>`:'')
+     +(mine.length?`<h2 class="ash">Do seu plano · ${esc(c.n)}</h2><div class="mgrid">${mine.map(fc).join('')}</div><h2 class="ash">Outras matérias</h2>`:'')+`<div class="mgrid">${rest.map(fc).join('')}</div>`;return}
   const pool=q?AULAS:AULAS.filter(a=>a.g===aulaG),ms=q?[...new Set(pool.map(a=>a.s))]:(aulaF?[aulaF]:aulaMs(aulaG));
   $('aulasL').innerHTML=ms.map(m=>{const all=AULAS.filter(a=>a.s===m),ls=all.filter(a=>!q||slugA(a.t+' '+a.s+' '+a.r.join(' ')+' '+a.k.join(' ')).includes(nq));if(!ls.length)return'';
    const dn=all.filter(a=>aulaDone(a.id)).length;
@@ -4037,6 +4123,7 @@ const aulaMin=a=>Math.max(3,Math.round([...a.r,...a.k,a.ex,a.pg].join(' ').split
 function renderAula(id){const a=AULAS.find(x=>x.id===id);if(!a)return false;if(S.lastAula!==id){S.lastAula=id;save()}
   const ls=AULAS.filter(x=>x.s===a.s),i=ls.indexOf(a),pv=ls[i-1],nx=ls[i+1],of=a.g==='office',c=of?CURSOS.find(x=>x.n===a.s):null;
   if(!AQ||AQ.id!==id)AQ={id,ans:{},ord:a.q.map(q=>q[1].map((_,k)=>k).sort(()=>Math.random()-.5))};
+  if((S.aview||'cards')!=='page')return renderAulaCards(a);ACD=null;
   const L={k:of?'Passo a passo':'Pontos-chave',ex:of?'Pratique agora':'Exemplo',pg:of?'⚠ Erro comum':'⚠ Pegadinha de prova'};
   const back=a.g==='enem'?['#aulas-enem','Aulas do ENEM']:of?['#aulas-office','Aulas de Office']:['#aulas','Aulas'];
   const ok=Object.keys(AQ.ans).length,hit=Object.values(AQ.ans).filter(v=>v===0).length;
@@ -4045,10 +4132,11 @@ function renderAula(id){const a=AULAS.find(x=>x.id===id);if(!a)return false;if(S
    <span class="phk">${esc(a.s)} · aula ${i+1} de ${ls.length}</span><h1>${esc(a.t)}</h1>
    <div class="row" style="gap:10px;margin-top:6px"><span class="chip y">⏱ ${aulaMin(a)} min de leitura</span><span class="chip">${a.q.length} questões com correção</span>${aulaDone(a.id)?'<span class="chip ok">✓ Estudada</span>':''}</div></div></div>
   <div class="atb"><div class="wrap"><nav class="atoc" aria-label="Partes da aula"><a href="#ax-r">Resumo</a><a href="#ax-k">${L.k}</a><a href="#ax-ex">${of?'Prática':'Exemplo'}</a>${iluFor(a)?'<a href="#ax-il">🧪 Ao vivo</a>':''}<a href="#ax-v">▶ Assistir</a><a href="#ax-q">Questões</a></nav>
-   <div class="atools"><button data-afs="-1" aria-label="Diminuir letra">A−</button><button data-afs="1" aria-label="Aumentar letra">A+</button><button data-afoc="1" aria-pressed="${!!S.afoc}" class="${S.afoc?'on':''}">${S.afoc?'✓ Leitura':'📖 Leitura'}</button><button data-aouvir="1">🔊 Ouvir</button></div></div></div>
+   <div class="atools"><button data-acview="1" class="pri">🃏 Cartões</button><button data-afs="-1" aria-label="Diminuir letra">A−</button><button data-afs="1" aria-label="Aumentar letra">A+</button><button data-afoc="1" aria-pressed="${!!S.afoc}" class="${S.afoc?'on':''}">${S.afoc?'✓ Leitura':'📖 Leitura'}</button><button data-aouvir="1">🔊 Ouvir</button></div></div></div>
   <div class="band"><div class="wrap dgrid aw${S.afoc?' foc':''}" style="--afs:${[0.94,1,1.1,1.22][S.afs??1]}">
    <article class="aula">
     <section class="panel" id="ax-r"><h3>Resumo</h3>${a.r.map(p=>`<p>${mdA(p)}</p>`).join('')}</section>
+    ${a.d?`<section class="panel" id="ax-d"><h3>📚 Aprofunde</h3>${a.d.map(([t,x])=>`<h4 class="adh">${esc(t)}</h4>${paras(x)}`).join('')}</section>`:''}
     <section class="panel" id="ax-k"><h3>${L.k}</h3>${of?`<ol class="kl">${a.k.map(x=>`<li>${mdA(x)}</li>`).join('')}</ol>`:`<ul class="kl">${a.k.map(x=>`<li>${mdA(x)}</li>`).join('')}</ul>`}</section>
     <section class="panel ex" id="ax-ex"><h3>${L.ex}</h3><p>${mdA(a.ex)}</p>${of&&c?`<div class="afl">${c.files.map(fileLink).join('')}</div>`:''}</section>
     <section class="panel pg"><h3>${L.pg}</h3><p>${mdA(a.pg)}</p></section>${iluFor(a)?`<section class="panel ilsec" id="ax-il"><h3>🧪 Exemplo ao vivo</h3><p class="note" style="margin:-4px 0 12px">${iluFor(a).tipo==='planilha'?'Uma planilha de verdade: veja passo a passo e depois mude os valores.':'Veja o esquema e use para revisar.'}</p>${ilHTML(iluFor(a),'au-'+a.id)}</section>`:''}
@@ -4075,6 +4163,7 @@ $('aula').addEventListener('click',e=>{const tg=e.target.closest('a[href^="#ax-"
   else if(d.adone){S.aulas=S.aulas||{};if(S.aulas[a.id])delete S.aulas[a.id];else S.aulas[a.id]=iso(new Date());save();keep();toast(aulaDone(a.id)?'Aula marcada como estudada':'Marcação removida')}
   else if(d.afs){S.afs=Math.min(3,Math.max(0,(S.afs??1)+(+d.afs)));save();keep()}
   else if(d.afoc){S.afoc=!S.afoc;save();keep()}
+  else if(d.acview){S.aview='cards';save();renderAula(a.id)}
   else if(d.aside){popSide(d.aside)}
   else if(d.acards){S.cards=S.cards||[];let n=0;a.q.forEach(q=>{if(!S.cards.some(c=>c.f===q[0])){S.cards.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),cid:S.cid,m:a.s,f:q[0],b:q[1][0]+'. '+q[2],lv:-1,due:iso(new Date())});n++}});save();fcQ=null;toast(n?`${n} cartões criados no Modo ônibus`:'Os cartões desta aula já existem')}
   else if(d.aouvir){const ss=window.speechSynthesis;if(!ss){toast('Este navegador não lê em voz alta');return}if(ss.speaking){ss.cancel();b.textContent='🔊 Ouvir';return}
@@ -4083,6 +4172,59 @@ $('aula').addEventListener('click',e=>{const tg=e.target.closest('a[href^="#ax-"
 $('apm').innerHTML=AGRP.map(([g,n])=>`<span>${n} · ${AULAS.filter(a=>a.g===g).length}</span>`).join('');
 $('aulas').addEventListener('click',e=>{const g=e.target.closest('[data-ag]');if(g){aulaG=g.dataset.ag;aulaF='';renderAulas();return}const b=e.target.closest('[data-af]');if(!b)return;aulaF=b.dataset.af;renderAulas()});
 $('aulas').addEventListener('input',e=>{if(e.target.id==='aulaQ')drawAulas()});
+
+/* ===== aula em cartões ===== */
+let ACD=null;
+const paras=s=>String(s).split(/\n\n+/).map(p=>`<p>${mdA(p)}</p>`).join('');
+function aCards(a){const of=a.g==='office',C=[],K=a.k.length,mid=Math.ceil(K/2);
+  C.push({t:'cap'});
+  a.r.forEach((p,i)=>C.push({t:'txt',tag:i?'📌 Continuando':'📌 Para começar',body:p}));
+  (a.d||[]).forEach(([h,t],i)=>C.push({t:'txt',tag:`📚 Aprofunde · ${i+1} de ${a.d.length}`,h,body:t}));
+  a.k.forEach((p,i)=>{const m=/^\*{0,2}([^:*]{2,80})\*{0,2}:\s+([\s\S]+)$/.exec(p);C.push({t:'txt',tag:of?`🛠 Passo ${i+1} de ${K}`:`🔑 Ponto-chave ${i+1} de ${K}`,h:m?m[1]:'',body:m?m[2]:p});if(K>=2&&i===mid-1&&a.q[0])C.push({t:'q',qi:0})});
+  C.push({t:'caso'});if(iluFor(a))C.push({t:'ilu'});C.push({t:'pg'});
+  a.q.forEach((q,qi)=>{if(qi>0||K<2)C.push({t:'q',qi})});
+  const qd=iluAuto(a);if(qd&&qd.tipo==='tabela')C.push({t:'quadro',qd});
+  C.push({t:'fim'});return C}
+function cardHTML(a,c){const of=a.g==='office',ls=AULAS.filter(x=>x.s===a.s),i=ls.indexOf(a);
+  if(c.t==='cap'){const terms=a.k.map(k=>{const m=/^\*{0,2}([^:*]{2,60})\*{0,2}:/.exec(k);return m?m[1]:''}).filter(Boolean).slice(0,5);
+    return`<div class="ac-cap"><span class="ac-tag">${esc(a.s)} · aula ${i+1} de ${ls.length}</span><h1>${esc(a.t)}</h1><p class="ac-meta">${ACD.C.length-2} cartões · ${aulaMin(a)+(a.d?a.d.length*2:0)} min · ${a.q.length} perguntas</p>
+      ${terms.length?`<div class="ac-learn"><b>Você vai aprender</b><ul>${terms.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:`<p class="ac-lead">${mdA(sum1(a))}</p>`}
+      ${aulaDone(a.id)?'<p class="ac-done">✓ Você já estudou esta aula. Bora revisar?</p>':''}</div>`}
+  if(c.t==='txt')return`<span class="ac-tag">${c.tag}</span>${c.h?`<h2>${esc(c.h)}</h2>`:''}<div class="ac-body">${paras(c.body)}</div>`;
+  if(c.t==='caso'){const k=casoFor(a),L=k.of?['📌 Tarefa','🛠 Como fazer','✅ Resultado']:['📌 Situação','📐 A regra','✅ Conclusão'];
+    return`<span class="ac-tag">${of?'🧪 Vamos praticar':'💡 Exemplo resolvido'}</span><div class="ac-caso">${[k.sit,k.regra,k.concl].map((t,j)=>t?`<div class="c${j}"><small>${L[j]}</small><p>${mdA(t)}</p></div>`:'').join('')}</div>`}
+  if(c.t==='ilu')return`<span class="ac-tag">${iluFor(a).tipo==='planilha'?'📊 Na planilha':'🧪 Na prática'}</span>${ilHTML(iluFor(a),'ac-'+a.id)}`;
+  if(c.t==='pg')return`<span class="ac-tag ac-warn">${of?'⚠ Erro comum':'⚠ Pegadinha de prova'}</span><div class="ac-body ac-pg">${paras(a.pg)}</div>`;
+  if(c.t==='q'){const q=a.q[c.qi],ans=AQ.ans[c.qi];return`<span class="ac-tag">✋ ${c.qi===0&&ACD.C.findIndex(x=>x.t==='q')<ACD.C.findIndex(x=>x.t==='caso')?'Rapidinho':'Treine'}</span><h2 class="ac-q">${esc(q[0])}</h2>
+    <div class="ac-opts">${AQ.ord[c.qi].map((k,j)=>`<button data-acq="${c.qi}|${k}" class="${ans!==undefined?(k===0?'right':ans===k?'wrong':''):''}" ${ans!==undefined?'disabled':''}><b>${'ABCD'[j]}</b>${esc(q[1][k])}</button>`).join('')}</div>
+    ${ans!==undefined?`<div class="ac-fb ${ans===0?'ok':'no'}"><b>${ans===0?'Acertou! 🎉':'Quase! A certa é: '+esc(q[1][0])}</b><p>${esc(q[2])}</p></div>`:''}`}
+  if(c.t==='quadro')return`<span class="ac-tag">📋 Para revisar</span><h2>Quadro-resumo</h2><table class="ac-tab">${c.qd.linhas.map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</table>`;
+  if(c.t==='fim'){const nq=Object.keys(AQ.ans).length,ok=Object.values(AQ.ans).filter(v=>v===0).length,nx=ls[i+1];
+    return`<div class="ac-end"><span>🎉</span><h2>Aula concluída!</h2><p>${nq?`Você acertou <b>${ok} de ${nq}</b> ${nq===1?'pergunta':'perguntas'}.`:'Que tal responder as perguntas da aula?'}</p>
+     <div class="ac-endb">${nx?`<a class="abtn" href="#aula-${nx.id}">Próxima aula: ${esc(nx.t)} →</a>`:`<a class="abtn" href="${matHref(a.s)}">Ver a matéria ${esc(a.s)} →</a>`}
+      <a class="more" href="#sala-${a.id}">🎬 Assistir com o Prof. Ari</a><a class="more" href="#professor-${a.id}">🎓 Tirar uma dúvida</a><button data-acpage="1">📄 Ver a aula numa página (vídeos e links)</button><button data-acgo="first">↺ Rever os cartões</button></div></div>`}
+  return''}
+function renderAulaCards(a){const C=aCards(a);S.apos=S.apos||{};const i=Math.max(0,Math.min(S.apos[a.id]||0,C.length-1));ACD={id:a.id,C,i};
+  $('aula').innerHTML=`<div class="acw" style="--afs:${[0.94,1,1.1,1.22][S.afs??1]}"><div class="achd"><a class="acx" href="${matHref(a.s)}" aria-label="Voltar para a matéria">✕</a><div class="acbar"><i></i></div><span class="acn"></span>
+    <button data-afs2="1" aria-label="Tamanho da letra">Aa</button><button data-acpage="1" aria-label="Ver a aula numa página">📄</button></div>
+   <div class="accard" id="acCard"></div><div class="acnav"><button data-acgo="-1" aria-label="Cartão anterior">◀</button><button class="pri" id="acNext" data-acgo="1">Continuar</button></div></div>`;
+  drawCard(0);return true}
+function drawCard(dir){if(!ACD)return;const a=AULAS.find(x=>x.id===ACD.id),c=ACD.C[ACD.i],n=ACD.C.length,el=$('acCard');if(!el)return;
+  el.className='accard act-'+c.t+(dir>0?' in-r':dir<0?' in-l':'');el.innerHTML=cardHTML(a,c);
+  document.querySelector('.acbar i').style.width=(ACD.i/(n-1)*100)+'%';document.querySelector('.acn').textContent=ACD.i&&ACD.i<n-1?`${ACD.i}/${n-2}`:'';
+  const nb=$('acNext'),unans=c.t==='q'&&AQ.ans[c.qi]===undefined;nb.textContent=c.t==='cap'?(S.apos[a.id]?'Continuar ▶':'Começar ▶'):unans?'Pular':ACD.i===n-2?'Concluir ▶':'Continuar ▶';
+  nb.classList.toggle('ghostb',unans);document.querySelector('.acnav').style.display=c.t==='fim'?'none':'';document.querySelector('[data-acgo="-1"]').disabled=ACD.i===0;
+  if(c.t==='fim'&&!aulaDone(a.id)){S.aulas=S.aulas||{};S.aulas[a.id]=iso(new Date());toast('Aula marcada como estudada')}
+  S.apos[a.id]=c.t==='fim'?0:ACD.i;save();scrollTo({top:0,behavior:'instant'})}
+function acGo(d){if(!ACD)return;const n=ACD.C.length;const j=d==='first'?0:Math.max(0,Math.min(n-1,ACD.i+d));if(j===ACD.i)return;ACD.i=j;drawCard(d==='first'?-1:d)}
+$('aula').addEventListener('click',e=>{if(!ACD||!e.target.closest('.acw'))return;const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.acgo){e.stopPropagation();acGo(d.acgo==='first'?'first':+d.acgo);return}
+  if(d.acq){e.stopPropagation();const [qi,k]=d.acq.split('|').map(Number);if(AQ.ans[qi]===undefined){AQ.ans[qi]=k;drawCard(0);const f=document.querySelector('.ac-fb');f&&f.scrollIntoView({block:'nearest',behavior:'smooth'})}return}
+  if(d.acpage){e.stopPropagation();S.aview='page';save();renderAula(ACD.id);scrollTo({top:0,behavior:'instant'});return}
+  if(d.afs2){e.stopPropagation();S.afs=((S.afs??1)+1)%4;save();document.querySelector('.acw').style.setProperty('--afs',[0.94,1,1.1,1.22][S.afs]);return}},true);
+addEventListener('keydown',e=>{if(curPage!=='aula'||!ACD||!$('acCard')||/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||'')))return;if(e.key==='ArrowRight')acGo(1);else if(e.key==='ArrowLeft')acGo(-1)});
+{let sx=null,sy=0;document.addEventListener('touchstart',e=>{const c=e.target.closest&&e.target.closest('#acCard');if(!c||e.target.closest('.ilu,.ac-tab'))return sx=null;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ document.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){const c=ACD&&ACD.C[ACD.i];if(dx<0&&c&&c.t==='fim')return;acGo(dx<0?1:-1)}},{passive:true})}
 
 /* ===== painel do aluno ===== */
 const hasPlan=()=>!!(S.planOk||Object.keys(S.feitos||{}).length);
