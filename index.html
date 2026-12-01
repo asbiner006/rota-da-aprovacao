@@ -244,6 +244,17 @@ body.wiz #wiz{display:flex}
 .dist div{display:grid;grid-template-columns:minmax(0,1fr) 3.5em;gap:8px;align-items:center;font-size:14px;padding:5px 0}
 .dist .bar{grid-column:1/-1;height:6px}
 @media(max-width:600px){#wiz{padding:0}.wz{max-height:100vh;height:100%;border-radius:0}}
+
+.wb{position:relative;cursor:grab}.wb.dragging{opacity:.45}.wb.sel{outline:3px solid var(--hi);outline-offset:1px}
+.wbt{display:flex;gap:4px;justify-content:flex-end;align-items:center;margin-top:2px}
+.hdl{margin-right:auto;font-size:14px;letter-spacing:-2px;white-space:nowrap;color:var(--mut);cursor:grab;padding:6px 4px;user-select:none}
+@media(hover:none){.hdl{display:none}}
+.wbt button{min-height:32px;padding:0 9px;font-size:12.5px;border-radius:7px;color:var(--mut)}
+.addb{width:100%;min-height:38px;margin-top:8px;font-size:13px;border-style:dashed;color:var(--mut);background:transparent}
+.drop{width:100%;min-height:44px;margin-top:8px;background:var(--hi);border-color:var(--hi);color:var(--hiInk)}
+.dz.over{outline:3px dashed var(--blue);outline-offset:2px}
+.movebar{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--hi);color:var(--hiInk);padding:8px 8px 8px 14px;border-radius:12px;margin-bottom:12px;font-weight:600;font-size:14px;position:sticky;top:-20px;z-index:2}
+.movebar button{min-height:36px}
 footer{background:#0b1240;color:#c7cdf0}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
 footer a{color:#fff}
@@ -521,22 +532,31 @@ const $=id=>document.getElementById(id);
 const iso=d=>{const z=new Date(d);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
 const add=(d,n)=>{const z=new Date(d);z.setDate(z.getDate()+n);return z};
 const mon=d=>{const z=new Date(d);z.setHours(12,0,0,0);z.setDate(z.getDate()-((z.getDay()+6)%7));return z};
-const def=()=>({cid:'inss',mats:{},dias:[60,120,120,120,120,90,120],bloco:50,prova:'',feitos:{},revs:[],quest:{},sims:[],over:{}});
+const def=()=>({cid:'inss',mats:{},dias:[60,120,120,120,120,90,120],bloco:50,prova:'',feitos:{},revs:[],quest:{},sims:[],lay:{}});
 let S;try{S=JSON.parse(localStorage.getItem('rota-v1'))||def()}catch(e){S=def()}
 S={...def(),...S};
-const clearOv=()=>{S.over=S.over||{};S.over[S.cid]={}};
+const clearOv=()=>{S.lay=S.lay||{};delete S.lay[S.cid]};
 const save=()=>{try{localStorage.setItem('rota-v1',JSON.stringify(S))}catch(e){}};
 let wOff=0;
 const cat=()=>CAT.find(c=>c.id===S.cid)||CAT[0];
 const mats=()=>{if(!S.mats[S.cid]){const c=cat();S.mats[S.cid]=c.m.map(([n,q])=>({n,peso:pesoOf(c,q),nivel:1}))}return S.mats[S.cid]};
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
 
+
+const layOk=(L,n)=>Array.isArray(L)&&L.length===7&&L.every(a=>Array.isArray(a)&&a.every(v=>v===-1||(Number.isInteger(v)&&v>=0&&v<n)));
+function applyLay(out,ms){
+  const L=S.lay&&S.lay[S.cid];
+  if(layOk(L,ms.length)){const seen=ms.map(()=>0);
+    out.dias.forEach((d,i)=>{d.bl=L[i].map(v=>{if(v===-1)return{m:-1,nome:'Revisão da semana',tipo:'Resumos + mini simulado'};seen[v]++;return{m:v,nome:ms[v].n,tipo:seen[v]%2?'Teoria + exercícios':'Questões e correção'}})});
+    out.total=out.dias.reduce((a,d)=>a+d.bl.length,0)}
+  out.cota=ms.map((_,x)=>out.dias.reduce((a,d)=>a+d.bl.filter(b=>b.m===x).length,0));
+}
 function gerar(){
   const ms=mats(),B=+S.bloco;
   const slots=ORD.map(d=>Math.floor((+S.dias[d]||0)/B));
   let total=slots.reduce((a,b)=>a+b,0);
   const out={dias:ORD.map((d,i)=>({d,bl:[]})),cota:ms.map(()=>0),total};
-  if(!total||!ms.length)return out;
+  if(!total||!ms.length){applyLay(out,ms);return out}
   const temRev=total>=8;const est=temRev?total-1:total;
   const pr=ms.map(m=>Math.max(1,m.peso*(6-m.nivel))),P=pr.reduce((a,b)=>a+b,0);
   const raw=pr.map(p=>p/P*est),base=raw.map(Math.floor);
@@ -553,10 +573,7 @@ function gerar(){
   }
   if(temRev)seq.push({m:-1,nome:'Revisão da semana',tipo:'Resumos + mini simulado'});
   let k=0;slots.forEach((n,i)=>{for(let j=0;j<n;j++)out.dias[i].bl.push(seq[k++])});
-  const ov=(S.over&&S.over[S.cid])||{};
-  out.dias.forEach((d,i)=>d.bl.forEach((b,j)=>{const v=ov[i+'|'+j];if(v===undefined)return;
-    if(v===-1)d.bl[j]={m:-1,nome:'Revisão da semana',tipo:'Resumos + mini simulado'};else if(ms[v])d.bl[j]={m:v,nome:ms[v].n,tipo:'Escolhido por você'}}));
-  out.cota=ms.map((_,x)=>out.dias.reduce((a,d)=>a+d.bl.filter(b=>b.m===x).length,0));
+  applyLay(out,ms);
   return out;
 }
 
@@ -816,12 +833,12 @@ $('detalhe').addEventListener('click',e=>{const id=e.target.dataset.c;if(!id)ret
 const WS=['Concurso','O que estudar','Seu tempo','Sua semana'];
 const NIV=[['Nunca estudei',0],['Sei pouco',1],['Sei o básico',3],['Domino',5]];
 const MINS=[0,30,60,90,120,180,240];
-let wStep=0,wSnap=null,wFil='todos';
+let wStep=0,wSnap=null,wFil='todos',wMove=null,wDrag=null;
 const fmtH=m=>m?(m>=60?(m/60).toLocaleString('pt-BR',{maximumFractionDigits:1})+'h':m+' min'):'Livre';
 function openWiz(step,cid){
   wSnap=JSON.stringify(S);
   if(cid){S.cid=cid;mats()}
-  wStep=step||0;document.body.classList.add('wiz');renderWiz();
+  wStep=step||0;wMove=null;document.body.classList.add('wiz');renderWiz();
   setTimeout(()=>{const f=$('wzB').querySelector('button,input,select');f&&f.focus()},50);
 }
 function closeWiz(saveIt){
@@ -856,12 +873,25 @@ function wizBody(){
   }
   const g=gerar(),max=Math.max(1,...g.cota);
   const opt=(sel)=>ms.map((m,i)=>`<option value="${i}" ${sel===i?'selected':''}>${esc(m.n)}</option>`).join('')+`<option value="-1" ${sel===-1?'selected':''}>Revisão da semana</option>`;
-  return `<p class="sub" style="margin:0 0 14px">Sua semana está montada. Quer mudar alguma coisa? Toque no bloco e escolha outra matéria.</p>
-  <div class="sum"><div class="wweek">${g.dias.map((d,i)=>`<div class="day"><h3>${DN[d.d]}<small>${d.bl.length?d.bl.length*S.bloco+' min':''}</small></h3>${d.bl.map((b,j)=>`<div class="wb" style="--c:${b.m<0?'#9aa3c4':COR[b.m%COR.length]}"><select title="${esc(b.nome)}" data-wi="${i}" data-wj="${j}" aria-label="${DN[d.d]}, bloco ${j+1}">${opt(b.m)}</select></div>`).join('')||'<p class="empty">Dia livre</p>'}</div>`).join('')}</div>
-  <div class="panel"><h3>Tempo por matéria</h3><div class="dist">${ms.map((m,i)=>`<div><span>${esc(m.n)}</span><span class="note" style="text-align:right">${g.cota[i]} ${g.cota[i]===1?'bloco':'blocos'}</span><div class="bar"><i style="width:${g.cota[i]/max*100}%;background:${COR[i%COR.length]}"></i></div></div>`).join('')}</div>
-  ${g.cota.some(x=>x===0)?'<p class="note" style="margin-top:10px">Alguma matéria ficou sem bloco. Coloque mais tempo na semana ou troque um bloco para ela.</p>':''}
+  const mv=wMove;
+  return `<p class="sub" style="margin:0 0 14px">Sua semana está montada. Arraste os blocos entre os dias (no celular, toque em <b>Mover</b>), troque a matéria, ou use <b>+ bloco</b> e <b>✕</b> para encaixar mais ou menos tempo.</p>
+  ${mv?`<div class="movebar" role="status">Escolha o dia para onde o bloco vai. <button id="wzMvX">Cancelar</button></div>`:''}
+  <div class="sum"><div class="wweek${mv?' moving':''}">${g.dias.map((d,i)=>`<div class="day dz" data-di="${i}"><h3>${DN[d.d]}<small>${d.bl.length?fmtH(d.bl.length*S.bloco):'Livre'}</small></h3>
+    ${d.bl.map((b,j)=>`<div class="wb${mv&&mv[0]===i&&mv[1]===j?' sel':''}" draggable="true" data-bi="${i}" data-bj="${j}" style="--c:${b.m<0?'#9aa3c4':COR[b.m%COR.length]}">
+      <select title="${esc(b.nome)}" data-wi="${i}" data-wj="${j}" aria-label="${DN[d.d]}, bloco ${j+1}">${opt(b.m)}</select>
+      <div class="wbt"><span class="hdl" title="Arraste para outro dia" aria-hidden="true">⠿⠿</span><button data-mv="${i}|${j}" aria-label="Mover este bloco">Mover</button><button data-del="${i}|${j}" aria-label="Tirar este bloco">✕</button></div></div>`).join('')}
+    ${mv&&mv[0]!==i?`<button class="drop" data-to="${i}">Soltar aqui</button>`:''}
+    <button class="addb" data-add="${i}" aria-label="Adicionar um bloco na ${DN[d.d]}">+ bloco</button></div>`).join('')}</div>
+  <div class="panel"><h3>Tempo por matéria</h3><div class="big" style="margin:0 0 8px"><div><b>${fmtH(g.total*S.bloco)}</b><span>por semana</span></div><div><b>${g.total}</b><span>blocos</span></div></div>
+  <div class="dist">${ms.map((m,i)=>`<div><span>${esc(m.n)}</span><span class="note" style="text-align:right">${g.cota[i]} ${g.cota[i]===1?'bloco':'blocos'}</span><div class="bar"><i style="width:${g.cota[i]/max*100}%;background:${COR[i%COR.length]}"></i></div></div>`).join('')}</div>
+  ${g.cota.some(x=>x===0)?'<p class="note" style="margin-top:10px">Alguma matéria ficou sem bloco. Use + bloco ou troque um bloco para ela.</p>':''}
   <button id="wzAuto" style="width:100%;margin-top:12px">Voltar para a distribuição automática</button></div></div>`;
 }
+
+function curLay(){const ms=mats();S.lay=S.lay||{};let L=S.lay[S.cid];if(!layOk(L,ms.length)){L=gerar().dias.map(d=>d.bl.map(b=>b.m));S.lay[S.cid]=L}return L}
+function syncDias(){const L=S.lay[S.cid];ORD.forEach((d,i)=>{S.dias[d]=L[i].length*S.bloco})}
+function moveBlk(i,j,k,at){const L=curLay();if(!L[i]||L[i][j]===undefined)return;const [v]=L[i].splice(j,1);if(at==null||at>L[k].length)L[k].push(v);else L[k].splice(at,0,v);syncDias();wMove=null;renderWiz()}
+function nextMat(){const g=gerar(),ms=mats();let best=0,bv=-1;ms.forEach((m,i)=>{const p=Math.max(1,m.peso*(6-m.nivel)),v=p/(g.cota[i]+1);if(v>bv){bv=v;best=i}});return ms.length?best:-1}
 function renderWiz(){
   $('wzS').innerHTML=WS.map((t,i)=>`<div class="${i===wStep?'on':i<wStep?'ok':''}">${i<wStep?'✓ ':''}${t}</div>`).join('');
   $('wzB').innerHTML=wizBody();$('wzB').scrollTop=0;
@@ -879,14 +909,26 @@ $('wzB').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   else if(t.id==='wzAddM'){const v=$('wzNewM').value.trim();if(v){mats().push({n:v,peso:3,nivel:1});clearOv();renderWiz()}}
   else if(d.wr){const r=ROT.find(x=>x.id===d.wr);S.dias=r.dias.slice();S.bloco=r.bloco;clearOv();renderWiz()}
   else if(d.wd!==undefined){S.dias[+d.wd]=+d.wm;clearOv();renderWiz()}
-  else if(t.id==='wzAuto'){clearOv();renderWiz()}
+  else if(t.id==='wzAuto'){clearOv();wMove=null;renderWiz()}
+  else if(d.mv){const [i,j]=d.mv.split('|').map(Number);wMove=(wMove&&wMove[0]===i&&wMove[1]===j)?null:[i,j];renderWiz()}
+  else if(d.to!==undefined&&wMove){moveBlk(wMove[0],wMove[1],+d.to)}
+  else if(t.id==='wzMvX'){wMove=null;renderWiz()}
+  else if(d.del){const [i,j]=d.del.split('|').map(Number);const L=curLay();L[i].splice(j,1);syncDias();wMove=null;renderWiz()}
+  else if(d.add!==undefined){const L=curLay(),m=nextMat();if(m<0)return;L[+d.add].push(m);syncDias();renderWiz()}
 });
 $('wzB').addEventListener('change',e=>{const t=e.target;
   if(t.id==='wzBl'){S.bloco=+t.value;clearOv();renderWiz()}
   else if(t.id==='wzPv'){S.prova=t.value}
-  else if(t.dataset.wi!==undefined){S.over=S.over||{};const o=S.over[S.cid]=S.over[S.cid]||{};o[t.dataset.wi+'|'+t.dataset.wj]=+t.value;renderWiz()}
+  else if(t.dataset.wi!==undefined){const L=curLay();L[+t.dataset.wi][+t.dataset.wj]=+t.value;renderWiz()}
 });
 $('wzB').addEventListener('keydown',e=>{if(e.target.id==='wzNewM'&&e.key==='Enter'){e.preventDefault();$('wzAddM').click()}});
+
+$('wzB').addEventListener('dragstart',e=>{const b=e.target.closest&&e.target.closest('.wb');if(!b)return;wDrag=[+b.dataset.bi,+b.dataset.bj];b.classList.add('dragging');try{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',wDrag.join('|'))}catch(x){}});
+$('wzB').addEventListener('dragend',()=>{wDrag=null;document.querySelectorAll('.dz.over').forEach(x=>x.classList.remove('over'))});
+$('wzB').addEventListener('dragover',e=>{const z=e.target.closest&&e.target.closest('.dz');if(!z||!wDrag)return;e.preventDefault();document.querySelectorAll('.dz.over').forEach(x=>x!==z&&x.classList.remove('over'));z.classList.add('over')});
+$('wzB').addEventListener('drop',e=>{const z=e.target.closest&&e.target.closest('.dz');if(!z||!wDrag)return;e.preventDefault();const k=+z.dataset.di;const tb=e.target.closest('.wb');let at=null;
+  if(tb&&+tb.dataset.bi===k){at=+tb.dataset.bj;if(wDrag[0]===k&&wDrag[1]<at)at--}
+  const [i,j]=wDrag;wDrag=null;moveBlk(i,j,k,at)});
 $('wzNext').onclick=()=>{if(wStep<3){wStep++;renderWiz()}else closeWiz(true)};
 $('wzBack').onclick=()=>{if(wStep>0){wStep--;renderWiz()}};
 $('wzX').onclick=()=>closeWiz(false);
