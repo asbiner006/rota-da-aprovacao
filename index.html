@@ -1076,6 +1076,46 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
 .acont{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#2340c8,#1a2a80);color:#fff!important;text-decoration:none;margin-bottom:16px}
 .acont>span{width:40px;height:40px;border-radius:50%;background:#ffe14d;color:#1a1600;display:grid;place-items:center;font-size:16px;flex:none}.acont div{display:grid;min-width:0}.acont small{opacity:.8;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}.acont b{font-size:16px}.acont em{font-style:normal;opacity:.8;font-size:13px}
 .ash{font-size:15px;margin:18px 0 10px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+
+/* ===== formato tema ===== */
+.tmw{font-size:calc(16.5px*var(--afs,1))}
+.tmhd{background:linear-gradient(135deg,#1b2a7a,#2340c8 60%,#3b5bfd);color:#fff}.tmhd.tm-enem{background:linear-gradient(135deg,#075e6b,#0c8599 60%,#15aabf)}.tmhd.tm-office{background:linear-gradient(135deg,#14532d,#2b8a3e 60%,#37b24d)}
+.tmhdi{max-width:1100px;margin:0 auto;padding:18px 20px 20px}.tmback{color:#fff!important;opacity:.85;font-size:14px;text-decoration:none;font-weight:600}
+.tmk{display:block;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;opacity:.85;margin-top:12px}.tmsec .tmk{color:var(--blue);opacity:1;margin:0 0 2px}
+.tmhd h1{font-size:clamp(26px,4vw,38px);margin:4px 0 8px;color:#fff;line-height:1.15}.tmhd p{margin:0;opacity:.92;max-width:760px;line-height:1.55;font-size:15px}
+.tmchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.tmchips span{background:rgba(255,255,255,.16);border-radius:99px;padding:5px 11px;font-size:13px;font-weight:600}
+.tmprog{margin-top:16px;display:flex;align-items:center;gap:12px}.tmprog div{flex:1;max-width:420px;height:8px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}.tmprog i{display:block;height:100%;background:#ffe14d;border-radius:99px;transition:width .4s}.tmprog small{font-weight:700;font-size:13px}
+.tmgrid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;padding:22px 20px 30px}
+.tmnav{position:sticky;top:84px;align-self:start;display:grid;gap:4px}
+.tmnav button{display:flex;align-items:center;gap:10px;text-align:left;height:auto;min-height:48px;padding:8px 10px;border:0;border-radius:12px;background:transparent;font-weight:600;color:var(--mut)}
+.tmnav button span{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-size:12.5px;font-weight:800;background:var(--card)}
+.tmnav button em{font-style:normal;display:grid;line-height:1.25}.tmnav button small{font-weight:500;font-size:12.5px;color:var(--mut)}
+.tmnav button.on{background:var(--soft);color:var(--ink)}.tmnav button.on span{border-color:var(--blue);color:var(--blue)}
+.tmnav button.ok span{background:#1e9e58;border-color:#1e9e58;color:#fff}
+.tmsec h2{font-size:calc(26px*var(--afs,1));margin:0 0 8px}.tmo{color:var(--mut);margin:0 0 18px;font-size:.95em}
+.tmtxt p{line-height:1.75;margin:0 0 14px}.tmtxt h3,.tmh{font-size:1.1em;margin:22px 0 8px}.tmtxt b{color:var(--ink)}
+.tmobj{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:18px 0}.tmobj>b{display:block;margin-bottom:8px}.tmobj div{padding:6px 0;border-top:1px solid var(--line);line-height:1.5}.tmobj div span{display:block;font-size:12.5px;font-weight:800;color:var(--blue);text-transform:uppercase}
+.tmvid{margin:22px 0;border-radius:16px;background:linear-gradient(135deg,#1b1f3b,#2a2f5e);color:#fff;padding:16px}.tmvh{display:flex;gap:12px;align-items:center}.tmvh>span{font-size:28px}.tmvh b{display:block;font-size:17px}.tmvh small{opacity:.8}
+.tmvl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.tmvl a{background:rgba(255,255,255,.12);color:#fff!important;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600;font-size:14px}.tmvl a:first-child{background:#ffe14d;color:#1a1600!important}
+.tmver{margin-top:26px;border-top:2px solid var(--line);padding-top:18px}.tmver h3{margin:0 0 12px}
+.tmq{margin-bottom:18px}.tmqq{line-height:1.6}.tmqq b{display:block;color:var(--blue);font-size:13px;text-transform:uppercase;letter-spacing:.03em}
+.tmqo{display:grid;gap:8px}.tmqo button{display:flex;gap:10px;align-items:flex-start;text-align:left;height:auto;min-height:48px;padding:11px 13px;border-radius:12px;font-weight:500;line-height:1.45;font-size:.95em}
+.tmqo button b{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:12.5px}
+.tmqo button.right{border-color:#1e9e58;background:light-dark(#e2f6e9,#163b26)}.tmqo button.wrong{border-color:#e0483e;background:light-dark(#ffe6e6,#4a1d26)}.tmqo button:disabled{opacity:1}
+.tmfb{margin-top:10px;padding:12px 14px;border-radius:12px}.tmfb.ok{background:light-dark(#e2f6e9,#163b26)}.tmfb.no{background:light-dark(#fff8e6,#33290f)}.tmfb p{margin:4px 0 0;line-height:1.55}
+.tmcaso{display:grid;gap:10px}.tmcaso div{border-radius:14px;padding:12px 14px;background:var(--soft)}.tmcaso small{font-weight:800;font-size:12.5px;color:var(--mut);text-transform:uppercase}.tmcaso p{margin:4px 0 0;line-height:1.6}.tmcaso .c1{background:light-dark(#eef2ff,#1b2558)}.tmcaso .c2{background:light-dark(#e2f6e9,#163b26)}
+.tmatt{margin-top:20px;background:light-dark(#fff8e6,#33290f);border-left:4px solid #e8a10c;border-radius:12px;padding:12px 16px}.tmatt p{margin:6px 0 0;line-height:1.6}
+.tmtab{width:100%;border-collapse:collapse;font-size:.93em}.tmtab th{text-align:left;vertical-align:top;padding:9px 10px 9px 0;width:36%;color:var(--blue)}.tmtab td{padding:9px 0;line-height:1.5}.tmtab tr{border-bottom:1px solid var(--line)}
+.tmscore{margin:20px 0;padding:14px 16px;border-radius:14px;background:var(--soft);display:grid}.tmscore small{color:var(--mut)}
+.tmend{display:grid;gap:8px}.tmend>*{justify-content:center;text-align:center}
+.tmnext{display:flex;justify-content:space-between;gap:10px;margin-top:28px;padding-top:16px;border-top:1px solid var(--line)}.tmnext button{min-height:48px;padding:0 18px;border-radius:12px}
+.tmtools{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:16px}.tmtools button,.linkb{background:none!important;border:0!important;padding:4px 0!important;min-height:0!important;height:auto!important;color:var(--mut)!important;font-weight:600;font-size:13px}
+@media (max-width:899px){.tmgrid{grid-template-columns:1fr;gap:0;padding:0 16px 30px}
+ .tmnav{top:64px;z-index:4;display:flex;overflow-x:auto;gap:6px;margin:0 -16px;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}.tmnav::-webkit-scrollbar{display:none}
+ .tmnav button{flex:none;min-height:38px;padding:4px 12px 4px 4px;border:1px solid var(--line);border-radius:99px;font-size:13.5px}.tmnav button small{display:none}.tmnav button span{width:26px;height:26px}
+ .tmsec{padding-top:18px}.tmhdi{padding:14px 16px 18px}.tmhd p{font-size:14.5px}
+ .tmnext{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 25%);border:0;margin:20px -16px 0;padding:14px 16px}
+ .tmnext #tmPrev{flex:0 0 auto}.tmnext #tmNx{flex:1}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -4123,7 +4163,7 @@ const aulaMin=a=>Math.max(3,Math.round([...a.r,...a.k,a.ex,a.pg].join(' ').split
 function renderAula(id){const a=AULAS.find(x=>x.id===id);if(!a)return false;if(S.lastAula!==id){S.lastAula=id;save()}
   const ls=AULAS.filter(x=>x.s===a.s),i=ls.indexOf(a),pv=ls[i-1],nx=ls[i+1],of=a.g==='office',c=of?CURSOS.find(x=>x.n===a.s):null;
   if(!AQ||AQ.id!==id)AQ={id,ans:{},ord:a.q.map(q=>q[1].map((_,k)=>k).sort(()=>Math.random()-.5))};
-  if((S.aview||'cards')!=='page')return renderAulaCards(a);ACD=null;
+  const vw=S.aview||'tema';if(vw==='tema'){ACD=null;return renderTema(a)}if(vw==='cards'){TM=null;return renderAulaCards(a)}ACD=null;TM=null;
   const L={k:of?'Passo a passo':'Pontos-chave',ex:of?'Pratique agora':'Exemplo',pg:of?'⚠ Erro comum':'⚠ Pegadinha de prova'};
   const back=a.g==='enem'?['#aulas-enem','Aulas do ENEM']:of?['#aulas-office','Aulas de Office']:['#aulas','Aulas'];
   const ok=Object.keys(AQ.ans).length,hit=Object.values(AQ.ans).filter(v=>v===0).length;
@@ -4132,7 +4172,7 @@ function renderAula(id){const a=AULAS.find(x=>x.id===id);if(!a)return false;if(S
    <span class="phk">${esc(a.s)} · aula ${i+1} de ${ls.length}</span><h1>${esc(a.t)}</h1>
    <div class="row" style="gap:10px;margin-top:6px"><span class="chip y">⏱ ${aulaMin(a)} min de leitura</span><span class="chip">${a.q.length} questões com correção</span>${aulaDone(a.id)?'<span class="chip ok">✓ Estudada</span>':''}</div></div></div>
   <div class="atb"><div class="wrap"><nav class="atoc" aria-label="Partes da aula"><a href="#ax-r">Resumo</a><a href="#ax-k">${L.k}</a><a href="#ax-ex">${of?'Prática':'Exemplo'}</a>${iluFor(a)?'<a href="#ax-il">🧪 Ao vivo</a>':''}<a href="#ax-v">▶ Assistir</a><a href="#ax-q">Questões</a></nav>
-   <div class="atools"><button data-acview="1" class="pri">🃏 Cartões</button><button data-afs="-1" aria-label="Diminuir letra">A−</button><button data-afs="1" aria-label="Aumentar letra">A+</button><button data-afoc="1" aria-pressed="${!!S.afoc}" class="${S.afoc?'on':''}">${S.afoc?'✓ Leitura':'📖 Leitura'}</button><button data-aouvir="1">🔊 Ouvir</button></div></div></div>
+   <div class="atools"><button data-tmback="1" class="pri">📘 Tema</button><button data-acview="1">🃏 Cartões</button><button data-afs="-1" aria-label="Diminuir letra">A−</button><button data-afs="1" aria-label="Aumentar letra">A+</button><button data-afoc="1" aria-pressed="${!!S.afoc}" class="${S.afoc?'on':''}">${S.afoc?'✓ Leitura':'📖 Leitura'}</button><button data-aouvir="1">🔊 Ouvir</button></div></div></div>
   <div class="band"><div class="wrap dgrid aw${S.afoc?' foc':''}" style="--afs:${[0.94,1,1.1,1.22][S.afs??1]}">
    <article class="aula">
     <section class="panel" id="ax-r"><h3>Resumo</h3>${a.r.map(p=>`<p>${mdA(p)}</p>`).join('')}</section>
@@ -4164,6 +4204,7 @@ $('aula').addEventListener('click',e=>{const tg=e.target.closest('a[href^="#ax-"
   else if(d.afs){S.afs=Math.min(3,Math.max(0,(S.afs??1)+(+d.afs)));save();keep()}
   else if(d.afoc){S.afoc=!S.afoc;save();keep()}
   else if(d.acview){S.aview='cards';save();renderAula(a.id)}
+  else if(d.tmback){S.aview='tema';save();renderAula(a.id);scrollTo({top:0,behavior:'instant'})}
   else if(d.aside){popSide(d.aside)}
   else if(d.acards){S.cards=S.cards||[];let n=0;a.q.forEach(q=>{if(!S.cards.some(c=>c.f===q[0])){S.cards.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),cid:S.cid,m:a.s,f:q[0],b:q[1][0]+'. '+q[2],lv:-1,due:iso(new Date())});n++}});save();fcQ=null;toast(n?`${n} cartões criados no Modo ônibus`:'Os cartões desta aula já existem')}
   else if(d.aouvir){const ss=window.speechSynthesis;if(!ss){toast('Este navegador não lê em voz alta');return}if(ss.speaking){ss.cancel();b.textContent='🔊 Ouvir';return}
@@ -4206,7 +4247,7 @@ function cardHTML(a,c){const of=a.g==='office',ls=AULAS.filter(x=>x.s===a.s),i=l
   return''}
 function renderAulaCards(a){const C=aCards(a);S.apos=S.apos||{};const i=Math.max(0,Math.min(S.apos[a.id]||0,C.length-1));ACD={id:a.id,C,i};
   $('aula').innerHTML=`<div class="acw" style="--afs:${[0.94,1,1.1,1.22][S.afs??1]}"><div class="achd"><a class="acx" href="${matHref(a.s)}" aria-label="Voltar para a matéria">✕</a><div class="acbar"><i></i></div><span class="acn"></span>
-    <button data-afs2="1" aria-label="Tamanho da letra">Aa</button><button data-acpage="1" aria-label="Ver a aula numa página">📄</button></div>
+    <button data-afs2="1" aria-label="Tamanho da letra">Aa</button><button data-actema="1" aria-label="Ver no formato tema">📘</button></div>
    <div class="accard" id="acCard"></div><div class="acnav"><button data-acgo="-1" aria-label="Cartão anterior">◀</button><button class="pri" id="acNext" data-acgo="1">Continuar</button></div></div>`;
   drawCard(0);return true}
 function drawCard(dir){if(!ACD)return;const a=AULAS.find(x=>x.id===ACD.id),c=ACD.C[ACD.i],n=ACD.C.length,el=$('acCard');if(!el)return;
@@ -4220,11 +4261,75 @@ function acGo(d){if(!ACD)return;const n=ACD.C.length;const j=d==='first'?0:Math.
 $('aula').addEventListener('click',e=>{if(!ACD||!e.target.closest('.acw'))return;const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.acgo){e.stopPropagation();acGo(d.acgo==='first'?'first':+d.acgo);return}
   if(d.acq){e.stopPropagation();const [qi,k]=d.acq.split('|').map(Number);if(AQ.ans[qi]===undefined){AQ.ans[qi]=k;drawCard(0);const f=document.querySelector('.ac-fb');f&&f.scrollIntoView({block:'nearest',behavior:'smooth'})}return}
+  if(d.actema){e.stopPropagation();S.aview='tema';save();const id=ACD.id;ACD=null;renderAula(id);scrollTo({top:0,behavior:'instant'});return}
   if(d.acpage){e.stopPropagation();S.aview='page';save();renderAula(ACD.id);scrollTo({top:0,behavior:'instant'});return}
   if(d.afs2){e.stopPropagation();S.afs=((S.afs??1)+1)%4;save();document.querySelector('.acw').style.setProperty('--afs',[0.94,1,1.1,1.22][S.afs]);return}},true);
 addEventListener('keydown',e=>{if(curPage!=='aula'||!ACD||!$('acCard')||/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||'')))return;if(e.key==='ArrowRight')acGo(1);else if(e.key==='ArrowLeft')acGo(-1)});
 {let sx=null,sy=0;document.addEventListener('touchstart',e=>{const c=e.target.closest&&e.target.closest('#acCard');if(!c||e.target.closest('.ilu,.ac-tab'))return sx=null;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
  document.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){const c=ACD&&ACD.C[ACD.i];if(dx<0&&c&&c.t==='fim')return;acGo(dx<0?1:-1)}},{passive:true})}
+
+/* ===== aula no formato "tema" (introdução, módulos, verificando o aprendizado, considerações finais, explore +) ===== */
+let TM=null;
+function temaMods(a){const of=a.g==='office',M=[],nq=a.q.length,hasD=!!(a.d&&a.d.length),hasIl=!!iluFor(a);
+  const mods=[{k:'conc',h:of?'Passo a passo':'Conceitos e regras',obj:(of?'Executar o passo a passo de ':'Reconhecer os conceitos e as regras de ')+a.t}];
+  if(hasD)mods.push({k:'deep',h:'Aprofundando',obj:'Aprofundar '+a.t+' com mais explicações e exemplos'});
+  mods.push({k:'prat',h:'Na prática',obj:'Aplicar '+a.t+' em exemplos e evitar as pegadinhas da prova'});
+  const per=Math.max(1,Math.ceil(nq/mods.length));let qi=0;
+  mods.forEach(m=>{m.q=[];for(let j=0;j<per&&qi<nq;j++)m.q.push(qi++)});while(qi<nq)mods[mods.length-1].q.push(qi++);
+  M.push({k:'intro',h:'Introdução'});mods.forEach((m,i)=>M.push({...m,n:i+1}));M.push({k:'fim',h:'Considerações finais'});M.push({k:'more',h:'Explore +'});return M}
+const tmQ=(a,qi)=>{const q=a.q[qi],ans=AQ.ans[qi];return`<div class="tmq"><p class="tmqq"><b>Questão ${qi+1}</b>${esc(q[0])}</p><div class="tmqo">${AQ.ord[qi].map((k,j)=>`<button data-tmq="${qi}|${k}" class="${ans!==undefined?(k===0?'right':ans===k?'wrong':''):''}" ${ans!==undefined?'disabled':''}><b>${'ABCD'[j]}</b><span>${esc(q[1][k])}</span></button>`).join('')}</div>
+  ${ans!==undefined?`<div class="tmfb ${ans===0?'ok':'no'}"><b>${ans===0?'Parabéns! A alternativa está correta.':'Resposta incorreta. A correta é: '+esc(q[1][0])}</b><p>${esc(q[2])}</p></div>`:''}</div>`};
+const tmVid=a=>`<div class="tmvid"><div class="tmvh"><span>🎬</span><div><b>Vem que eu te explico!</b><small>O Prof. Ari explica este tema em voz alta, e há videoaulas grátis selecionadas.</small></div></div>
+  <div class="tmvl"><a href="#sala-${a.id}">▶ Assistir com o Prof. Ari</a>${chFor(a).slice(0,2).map(k=>`<a href="${YT(vidQ(a,k))}" target="_blank" rel="noopener">▶ ${esc(CH[k][0])} ↗</a>`).join('')}</div></div>`;
+function tmBody(a,m){const of=a.g==='office';
+  if(m.k==='intro')return`<div class="tmtxt">${a.r.map(p=>`<p>${mdA(p)}</p>`).join('')}</div>
+    <div class="tmobj"><b>Objetivos</b>${temaMods(a).filter(x=>x.n).map(x=>`<div><span>Módulo ${x.n}</span>${esc(x.obj)}</div>`).join('')}</div>${tmVid(a)}`;
+  let h='';
+  if(m.k==='conc')h=`<div class="tmtxt">${a.k.map((p,i)=>{const mm=/^\*{0,2}([^:*]{2,80})\*{0,2}:\s+([\s\S]+)$/.exec(p);return mm?`<h3>${of?`${i+1}. `:''}${esc(mm[1])}</h3><p>${mdA(mm[2])}</p>`:`<p>${of?`<b>${i+1}.</b> `:''}${mdA(p)}</p>`}).join('')}</div>`;
+  if(m.k==='deep')h=`<div class="tmtxt">${a.d.map(([t,x])=>`<h3>${esc(t)}</h3>${paras(x)}`).join('')}</div>`;
+  if(m.k==='prat'){const c=casoFor(a),L=c.of?['Tarefa','Como fazer','Resultado']:['Situação','A regra','Conclusão'];
+    h=`<h3 class="tmh">${of?'Mão na massa':'Exemplo resolvido'}</h3><div class="tmcaso">${[c.sit,c.regra,c.concl].map((t,j)=>t?`<div class="c${j}"><small>${L[j]}</small><p>${mdA(t)}</p></div>`:'').join('')}</div>
+     ${iluFor(a)?`<h3 class="tmh">${iluFor(a).tipo==='planilha'?'Veja na planilha':'Veja no esquema'}</h3>${ilHTML(iluFor(a),'tm-'+a.id)}`:''}
+     <div class="tmatt"><b>${of?'⚠ Atenção: erro comum':'⚠ Atenção: pegadinha de prova'}</b>${paras(a.pg)}</div>`}
+  if(m.k==='fim'){const qd=iluAuto(a),nq=Object.keys(AQ.ans).length,ok=Object.values(AQ.ans).filter(v=>v===0).length,ls=AULAS.filter(x=>x.s===a.s),nx=ls[ls.indexOf(a)+1];
+    return`<div class="tmtxt"><p>Neste tema você estudou <b>${esc(a.t)}</b>. ${esc(sum1(a))}</p></div>
+     ${qd&&qd.tipo==='tabela'?`<h3 class="tmh">Quadro-resumo</h3><table class="tmtab">${qd.linhas.map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</table>`:''}
+     <div class="tmscore"><b>${nq?`Você acertou ${ok} de ${nq} questões`:'Você ainda não respondeu as questões'}</b>${nq<a.q.length?'<small>Volte aos módulos para responder todas.</small>':''}</div>
+     <div class="tmend">${nx?`<a class="abtn" href="#aula-${nx.id}">Próximo tema: ${esc(nx.t)} →</a>`:`<a class="abtn" href="${matHref(a.s)}">Voltar para ${esc(a.s)} →</a>`}<a class="more" href="#professor-${a.id}">🎓 Tirar uma dúvida com o professor</a></div>`}
+  if(m.k==='more'){const lw=a.g==='concurso'?lawFor(a.t,a.s):null;
+    return`<p class="note" style="margin:0 0 12px">Para ir além do tema, veja os materiais gratuitos abaixo.</p>${lw?`<a class="lk" href="${lw[1]}" target="_blank" rel="noopener"><b>📜 ${esc(lw[0])} ↗</b><span>Leia a lei no site oficial</span></a>`:''}
+     <h3 class="tmh">Assista</h3>${chFor(a).map(k=>`<a class="lk" href="${YT(vidQ(a,k))}" target="_blank" rel="noopener"><b>▶ ${esc(CH[k][0])} ↗</b><span>${esc(CH[k][1])}</span></a>`).join('')}
+     <h3 class="tmh">Leia e pratique</h3>${readFor(a).map(([n,d,u])=>`<a class="lk" href="${u}" target="_blank" rel="noopener"><b>${esc(n)} ↗</b><span>${esc(d)}</span></a>`).join('')}
+     <p class="note" style="margin-top:14px"><button class="linkb" data-tmview="cards">🃏 Estudar este tema em cartões</button> · <button class="linkb" data-tmview="page">📄 Ver tudo numa página</button></p>`}
+  return h+(m.k==='conc'?tmVid(a):'')+(m.q&&m.q.length?`<div class="tmver"><h3>✅ Verificando o aprendizado</h3>${m.q.map(qi=>tmQ(a,qi)).join('')}</div>`:'')}
+const tmDone=(a,m)=>{const p=(S.tprog||{})[a.id]||{};if(m.q&&m.q.length)return m.q.every(qi=>AQ.ans[qi]!==undefined)||!!p[m.k];return!!p[m.k]};
+function renderTema(a){const M=temaMods(a);S.tpos=S.tpos||{};S.tprog=S.tprog||{};const i=Math.max(0,Math.min(S.tpos[a.id]||0,M.length-1));TM={id:a.id,M,i};
+  const ls=AULAS.filter(x=>x.s===a.s),n=ls.indexOf(a);
+  $('aula').innerHTML=`<div class="tmw" style="--afs:${[0.94,1,1.1,1.22][S.afs??1]}">
+   <header class="tmhd tm-${a.g}"><div class="tmhdi"><a class="tmback" href="${matHref(a.s)}">← ${esc(a.s)}</a><span class="tmk">Tema ${n+1} de ${ls.length}</span><h1>${esc(a.t)}</h1>
+    <p>${esc(sum1(a))}</p><div class="tmchips"><span>⏱ ${aulaMin(a)+(a.d?a.d.length*2:0)+a.q.length*2} min</span><span>📚 ${M.filter(x=>x.n).length} módulos</span><span>✅ ${a.q.length} questões</span></div>
+    <div class="tmprog"><div><i></i></div><small></small></div></div></header>
+   <div class="tmgrid"><nav class="tmnav" id="tmNav" aria-label="Partes do tema"></nav>
+    <main class="tmmain"><div id="tmSec"></div><div class="tmnext"><button data-tmgo="-1" id="tmPrev">◀ Anterior</button><button class="pri" data-tmgo="1" id="tmNx">Próximo ▶</button></div>
+     <div class="tmtools"><button data-afs2t="1">Aa Tamanho da letra</button><button data-tmview="cards">🃏 Cartões</button><button data-tmview="page">📄 Página única</button></div></main></div></div>`;
+  tmDraw();return true}
+function tmDraw(){if(!TM)return;const a=AULAS.find(x=>x.id===TM.id),M=TM.M,m=M[TM.i],p=S.tprog[a.id]=S.tprog[a.id]||{};
+  if(!m.q||!m.q.length)p[m.k]=1;
+  const mods=M.filter(x=>x.n||x.k==='intro'||x.k==='fim'),dn=mods.filter(x=>tmDone(a,x)).length,pct=Math.round(dn/mods.length*100);
+  if(pct===100&&!aulaDone(a.id)){S.aulas=S.aulas||{};S.aulas[a.id]=iso(new Date());toast('Tema concluído e marcado como estudado')}
+  document.querySelector('.tmprog i').style.width=pct+'%';document.querySelector('.tmprog small').textContent=`Seu progresso no tema: ${pct}%`;
+  $('tmNav').innerHTML=M.map((x,j)=>`<button data-tmi="${j}" class="${j===TM.i?'on':''}${tmDone(a,x)?' ok':''}"><span>${tmDone(a,x)?'✓':x.n||(x.k==='intro'?'i':x.k==='fim'?'★':'+')}</span><em>${x.n?`Módulo ${x.n}<small>${esc(x.h)}</small>`:esc(x.h)}</em></button>`).join('');
+  const cur=$('tmNav').querySelector('.on');cur&&cur.scrollIntoView({block:'nearest',inline:'center'});
+  $('tmSec').innerHTML=`<div class="tmsec">${m.n?`<span class="tmk">Módulo ${m.n}</span>`:''}<h2>${esc(m.h)}</h2>${m.obj?`<p class="tmo">🎯 ${esc(m.obj)}</p>`:''}${tmBody(a,m)}</div>`;
+  $('tmPrev').disabled=TM.i===0;const nx=M[TM.i+1];$('tmNx').style.display=nx?'':'none';if(nx)$('tmNx').textContent=(nx.n?`Módulo ${nx.n}`:nx.h)+' ▶';
+  S.tpos[a.id]=TM.i;save()}
+function tmGo(j){if(!TM)return;j=Math.max(0,Math.min(TM.M.length-1,j));if(j===TM.i)return;TM.i=j;tmDraw();const el=document.querySelector('.tmgrid');el&&scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-(innerWidth>1099?80:70)),behavior:'instant'})}
+$('aula').addEventListener('click',e=>{if(!TM||!e.target.closest('.tmw'))return;const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.tmgo){e.stopPropagation();tmGo(TM.i+(+d.tmgo));return}
+  if(d.tmi!==undefined){e.stopPropagation();tmGo(+d.tmi);return}
+  if(d.tmq){e.stopPropagation();const [qi,k]=d.tmq.split('|').map(Number);if(AQ.ans[qi]===undefined){AQ.ans[qi]=k;const y=scrollY;tmDraw();scrollTo({top:y,behavior:'instant'})}return}
+  if(d.tmview){e.stopPropagation();S.aview=d.tmview;save();const id=TM.id;TM=null;renderAula(id);scrollTo({top:0,behavior:'instant'});return}
+  if(d.afs2t){e.stopPropagation();S.afs=((S.afs??1)+1)%4;save();document.querySelector('.tmw').style.setProperty('--afs',[0.94,1,1.1,1.22][S.afs]);return}},true);
 
 /* ===== painel do aluno ===== */
 const hasPlan=()=>!!(S.planOk||Object.keys(S.feitos||{}).length);
