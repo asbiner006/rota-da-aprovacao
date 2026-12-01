@@ -309,6 +309,35 @@ body.menu .scrim{opacity:1;pointer-events:auto}body.menu .drawer{transform:none}
 .gocard:hover{transform:translateY(-2px);border-color:var(--blue)}
 .gocard b{font:600 18px Sora,sans-serif}.gocard span{color:var(--mut);font-size:14.5px}
 .gocard.hl{background:var(--hi);border-color:var(--hi);color:var(--hiInk)}.gocard.hl span{color:#3d3500}
+
+.edsum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;margin-bottom:16px}
+@media(max-width:700px){.edsum{grid-template-columns:minmax(0,1fr)}}
+.ed{border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:10px;overflow:hidden}
+.ed>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:14px 16px;border-left:5px solid var(--c)}
+.ed>summary::-webkit-details-marker{display:none}
+.ed>summary b{font-size:16px}.ed>summary .n{font-weight:700;white-space:nowrap;font-size:14px}
+.ed>summary .bar{grid-column:1/-1;height:6px}
+.ed>summary:after{content:"▾";position:absolute;opacity:0}
+.ed[open]>summary{border-bottom:1px solid var(--line)}
+.edb{padding:6px 16px 14px}
+.tp{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.tp:last-of-type{border-bottom:0}
+.tp input{width:22px;height:22px;accent-color:var(--blue)}
+.tp label{font-size:15px;cursor:pointer}
+.tp.ok label{text-decoration:line-through;text-decoration-color:var(--hi);text-decoration-thickness:5px;color:var(--mut)}
+.tp a,.tp button{font-size:13px;min-height:36px;display:inline-flex;align-items:center;padding:0 10px;border-radius:8px;text-decoration:none;border:1px solid var(--line);color:var(--blue);background:var(--card);font-weight:600}
+:root[data-theme=dark] .tp a{color:var(--hi)}
+.tp button{color:var(--mut)}
+@media(max-width:560px){.tp{grid-template-columns:auto minmax(0,1fr) auto}.tp button{display:none}}
+.edh{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin:6px 0 4px}
+.vid{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;color:var(--blue);text-decoration:none}
+:root[data-theme=dark] .vid{color:var(--hi)}
+.vid:hover{text-decoration:underline}
+.fc-vid{display:block;margin-top:12px;color:var(--hi);font-weight:600;font-size:14px;text-decoration:none}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.sgrid a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.sgrid a:hover{border-color:var(--blue)}.sgrid b{display:block;font-size:15px}.sgrid span{font-size:13px;color:var(--mut)}
+.callout{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px}
 footer{background:#0b1240;color:#c7cdf0}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
 footer a{color:#fff}
@@ -490,7 +519,7 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
 <section class="band" id="app" data-page="app"><div class="wrap">
 <h2 class="sec-h">Meu plano</h2><p class="sub" style="margin-bottom:20px">Tudo fica salvo neste navegador.</p>
 <div class="appbox">
-<div class="tabs" role="tablist"><button data-t="plano" class="on">Minha semana</button><button data-t="ajustes">Meu tempo e matérias</button><button data-t="progresso">Revisões e questões</button></div>
+<div class="tabs" role="tablist"><button data-t="plano" class="on">Minha semana</button><button data-t="edital">Edital em tópicos</button><button data-t="progresso">Revisões e simulados</button><button data-t="ajustes">Meu tempo e matérias</button></div>
 <div class="pane on" data-v="plano"><div class="wrap">
   <div class="top">
     <div><h2 id="pTitle"></h2><p class="sub" id="pSub"></p></div>
@@ -537,6 +566,11 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
   </div>
 </div></div>
 
+<div class="pane" data-v="edital"><div class="wrap">
+  <div class="top"><div><h2 id="edT">Edital em tópicos</h2><p class="sub">Marque cada assunto quando terminar de estudar. Os tópicos são os que mais aparecem nos editais dessa matéria: confira o conteúdo programático do seu edital e adicione ou tire o que precisar.</p></div></div>
+  <div class="edsum" id="edSum"></div>
+  <div id="edL"></div>
+</div></div>
 <div class="pane" data-v="progresso"><div class="wrap grid2">
   <div class="panel">
     <h3>Revisões para hoje</h3>
@@ -554,6 +588,7 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
     <div id="qs"></div>
     <p class="note" style="margin-top:10px">Abaixo de 70% de acertos? Coloque o nível dessa matéria mais baixo e ela ganha mais blocos.</p>
   </div>
+  <div class="panel" style="grid-column:1/-1" id="simSug"></div>
   <div class="panel" style="grid-column:1/-1">
     <h3>Meus simulados</h3>
     <div class="row" style="margin-bottom:10px">
@@ -582,6 +617,7 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
   <div class="bar fc-bar"><i id="fcBar"></i></div>
   <div class="fc-seq" id="fcSeq"></div>
   <div class="fc-b"><button class="pri" id="fcP">Pausar</button><button id="fcSkip">Pular pausa</button><button class="hl" id="fcDone">Concluir</button><button id="fcStop">Sair</button></div>
+  <a id="fcVid" class="fc-vid" target="_blank" rel="noopener" href="https://www.youtube.com/">▶ Videoaulas grátis desta matéria ↗</a>
   <p class="note" id="fcHint">Deixe esta página aberta. Um aviso sonoro toca no fim de cada etapa.</p>
 </div><button id="fcMini" class="fc-mini" aria-label="Abrir cronômetro"></button></div>
 <div id="wiz" role="dialog" aria-modal="true" aria-labelledby="wzT"><div class="wz">
@@ -618,7 +654,7 @@ const $=id=>document.getElementById(id);
 const iso=d=>{const z=new Date(d);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
 const add=(d,n)=>{const z=new Date(d);z.setDate(z.getDate()+n);return z};
 const mon=d=>{const z=new Date(d);z.setHours(12,0,0,0);z.setDate(z.getDate()-((z.getDay()+6)%7));return z};
-const def=()=>({cid:'inss',mats:{},dias:[60,120,120,120,120,90,120],bloco:50,prova:'',feitos:{},revs:[],quest:{},sims:[],lay:{},free:[]});
+const def=()=>({cid:'inss',mats:{},dias:[60,120,120,120,120,90,120],bloco:50,prova:'',feitos:{},revs:[],quest:{},sims:[],lay:{},free:[],top:{}});
 let S;try{S=JSON.parse(localStorage.getItem('rota-v1'))||def()}catch(e){S=def()}
 S={...def(),...S};
 const clearOv=()=>{S.lay=S.lay||{};delete S.lay[S.cid]};
@@ -721,7 +757,7 @@ function renderProg(){
 }
 
 function renderStats(){const g=gerar();$('stats').innerHTML=`<div><b>${CAT.length-2}</b><span>concursos com matérias prontas</span></div><div><b>${g.total}</b><span>blocos na sua semana</span></div><div><b>1 · 7 · 30</b><span>dias de revisão</span></div>`}
-function all(){renderSims();preSim();renderStats();renderCount();renderPlano();renderCards();renderAjustes();renderProg()}
+function all(){renderSims();renderEdital();renderSimSug();preSim();renderStats();renderCount();renderPlano();renderCards();renderAjustes();renderProg()}
 function tab(v){document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.dataset.v===v));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===v))}
 document.querySelector('.tabs').addEventListener('click',e=>{const t=e.target.dataset.t;if(t)tab(t)});
 
@@ -896,7 +932,7 @@ function renderDet(id){
   </div></div>
   <div class="band"><div class="wrap dgrid">
    <div class="panel"><h3>O que estudar primeiro</h3>
-    ${ord.map(([n,q])=>{const p=pesoOf(c,q);return `<div class="mt"><div class="row"><b>${esc(n)}</b><span class="row" style="gap:10px">${c.ap?'':`<span class="note">${q} ${q===1?'questão':'questões'}</span>`}<span class="pw" aria-label="Peso ${p} de 5">${[1,2,3,4,5].map(k=>`<i class="${k<=p?'f':''}"></i>`).join('')}</span></span></div><p>${esc(tipFor(n))}</p></div>`}).join('')}
+    ${ord.map(([n,q])=>{const p=pesoOf(c,q);return `<div class="mt"><div class="row"><b>${esc(n)}</b><span class="row" style="gap:10px">${c.ap?'':`<span class="note">${q} ${q===1?'questão':'questões'}</span>`}<span class="pw" aria-label="Peso ${p} de 5">${[1,2,3,4,5].map(k=>`<i class="${k<=p?'f':''}"></i>`).join('')}</span></span></div><p>${esc(tipFor(n))}</p><a class="vid" href="${ytFor(n,'',c)}" target="_blank" rel="noopener">▶ Videoaulas grátis de ${esc(n)} ↗</a></div>`}).join('')}
     <p class="note" style="margin-top:10px">${c.ap?'Peso estimado a partir da última prova: a banca não divide as questões por matéria, ou o edital varia.':'Quantidade de questões do último edital.'} Sempre confira o edital oficial.</p>
    </div>
    <div style="display:grid;gap:24px">
@@ -934,6 +970,84 @@ $('menu').addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 addEventListener('hashchange',route);
 $('detalhe').addEventListener('click',e=>{const id=e.target.dataset.c;if(!id)return;openWiz(1,id)});
+/* ===== edital em tópicos e vídeos ===== */
+const TOP=[
+ [/processual civil/i,['Normas fundamentais e aplicação do CPC','Jurisdição e competência','Partes, procuradores e litisconsórcio','Intervenção de terceiros','Atos processuais e prazos','Petição inicial e citação','Contestação e reconvenção','Provas','Sentença e coisa julgada','Recursos','Cumprimento de sentença e execução','Juizados Especiais Cíveis']],
+ [/direito civil/i,['Lei de Introdução às Normas do Direito Brasileiro','Pessoas naturais e jurídicas','Bens','Fatos e negócios jurídicos','Prescrição e decadência','Obrigações','Contratos em geral','Responsabilidade civil']],
+ [/processo penal militar|penal militar/i,['Aplicação da lei penal militar','Crime militar próprio e impróprio','Crimes contra a autoridade ou disciplina militar','Crimes contra o serviço e o dever militar','Inquérito policial militar','Prisão em flagrante e preventiva no CPPM']],
+ [/^(no[çc][õo]es de )?(direito )?process(o|ual) penal$/i,['Princípios do processo penal','Inquérito policial','Ação penal','Competência','Provas','Prisão em flagrante, preventiva e temporária','Medidas cautelares diversas da prisão','Liberdade provisória e fiança','Procedimentos','Recursos e habeas corpus']],
+ [/legisla[çc][ãa]o especial/i,['Lei de Drogas (Lei 11.343/2006)','Estatuto do Desarmamento (Lei 10.826/2003)','Crimes hediondos (Lei 8.072/1990)','Abuso de autoridade (Lei 13.869/2019)','Lei Maria da Penha (Lei 11.340/2006)','Tortura (Lei 9.455/1997)','Organizações criminosas (Lei 12.850/2013)','Interceptação telefônica (Lei 9.296/1996)','Estatuto da Criança e do Adolescente: atos infracionais']],
+ [/penal/i,['Princípios do direito penal','Aplicação da lei penal no tempo e no espaço','Fato típico: conduta, resultado e nexo','Crime doloso, culposo e preterdoloso','Tentativa, desistência e arrependimento','Excludentes de ilicitude','Culpabilidade e imputabilidade','Concurso de pessoas','Penas e extinção da punibilidade','Crimes contra a pessoa','Crimes contra o patrimônio','Crimes contra a administração pública']],
+ [/portugu/i,['Compreensão e interpretação de textos','Tipologia e gêneros textuais','Ortografia e acentuação','Classes de palavras','Concordância verbal e nominal','Regência verbal e nominal','Crase','Pontuação','Colocação pronominal','Coesão e coerência','Reescrita de frases','Semântica: sinônimos, antônimos e sentido']],
+ [/financeira/i,['Porcentagem e juros simples','Juros compostos','Taxas: nominal, efetiva e equivalentes','Descontos simples e compostos','Equivalência de capitais','Séries de pagamentos (rendas)','Sistemas de amortização: Price e SAC','Inflação e taxa real']],
+ [/^matem[áa]tica$/i,['Conjuntos numéricos e operações','Frações e números decimais','Porcentagem','Razão, proporção e regra de três','Equações e inequações','Funções de 1º e 2º grau','Progressões aritméticas e geométricas','Análise combinatória','Probabilidade','Geometria básica']],
+ [/racioc|l[óo]gic|matem[áa]tica/i,['Proposições e conectivos lógicos','Tabela-verdade','Equivalências e negações','Argumentação lógica','Conjuntos','Porcentagem','Razão, proporção e regra de três','Frações e operações','Equações e problemas','Análise combinatória','Probabilidade','Sequências e raciocínio sequencial']],
+ [/inform[áa]tica/i,['Conceitos de hardware e software','Windows: arquivos, pastas e atalhos','Word ou Writer','Excel ou Calc: fórmulas e funções','PowerPoint ou Impress','Internet e navegadores','Correio eletrônico','Redes de computadores','Segurança: vírus, malware e golpes','Backup e computação em nuvem']],
+ [/constitucional/i,['Princípios fundamentais (arts. 1º a 4º)','Direitos e garantias fundamentais (art. 5º)','Remédios constitucionais','Direitos sociais','Nacionalidade e direitos políticos','Organização do Estado','Administração pública (arts. 37 a 41)','Poder Legislativo','Poder Executivo','Poder Judiciário','Funções essenciais à Justiça','Segurança pública (art. 144)']],
+ [/administrativo|administra[çc][ãa]o p[úu]blica e [ée]tica/i,['Princípios da administração pública','Organização administrativa: direta e indireta','Poderes administrativos','Atos administrativos','Agentes públicos','Licitações (Lei 14.133/2021)','Contratos administrativos','Serviços públicos','Responsabilidade civil do Estado','Improbidade administrativa (Lei 8.429/1992)','Processo administrativo (Lei 9.784/1999)','Controle da administração']],
+ [/previdenci|seguridade/i,['Seguridade social: conceito e princípios','Custeio da seguridade (Lei 8.212/1991)','Segurados obrigatórios e facultativo','Dependentes','Filiação e inscrição','Salário de contribuição','Carência','Salário de benefício e renda mensal','Aposentadorias','Auxílios por incapacidade e auxílio-acidente','Salário-maternidade e salário-família','Pensão por morte e auxílio-reclusão','Reabilitação profissional','Benefício assistencial (BPC/LOAS)']],
+ [/8\.112|regime jur/i,['Provimento e investidura','Vacância','Remoção, redistribuição e substituição','Direitos e vantagens','Licenças e afastamentos','Regime disciplinar: deveres e proibições','Penalidades','Processo administrativo disciplinar']],
+ [/[ée]tica no servi[çc]o|^[ée]tica$|[ée]tica e cidadania/i,['Código de Ética do servidor (Decreto 1.171/1994)','Ética e moral','Ética no setor público','Conflito de interesses (Lei 12.813/2013)','Acesso à informação (Lei 12.527/2011)']],
+ [/direitos humanos/i,['Teoria geral dos direitos humanos','Declaração Universal dos Direitos Humanos','Pacto de San José da Costa Rica','Direitos humanos na Constituição','Uso da força e abordagem policial','Sistema interamericano de direitos humanos']],
+ [/tr[âa]nsito/i,['Código de Trânsito: disposições gerais','Sistema Nacional de Trânsito','Normas gerais de circulação e conduta','Sinalização de trânsito','Veículos: classificação e equipamentos','Habilitação','Infrações','Penalidades','Medidas administrativas','Processo administrativo','Crimes de trânsito','Resoluções do Contran']],
+ [/f[íi]sica/i,['Cinemática','Leis de Newton','Trabalho e energia','Quantidade de movimento e colisões','Atrito e frenagem']],
+ [/vendas|atendimento/i,['Técnicas de vendas','Marketing de relacionamento','Qualidade no atendimento','Ética nas vendas','Código de Defesa do Consumidor','Satisfação e retenção de clientes']],
+ [/atualidades do mercado/i,['Política monetária e taxa Selic','Inflação e índices de preços','Câmbio e cenário internacional','Mercado de crédito','Bancos digitais e fintechs','Pix e Open Finance','Notícias de economia dos últimos 12 meses']],
+ [/banc[áa]rio|mercado financeiro/i,['Sistema Financeiro Nacional','CMN, Banco Central e CVM','Produtos bancários','Mercado de capitais','Mercado de câmbio','Garantias do sistema financeiro','Prevenção à lavagem de dinheiro','Open Finance e Pix']],
+ [/ingl|estrangeira/i,['Interpretação de textos','Vocabulário da área','Falsos cognatos','Tempos verbais básicos','Conectivos']],
+ [/direito tribut/i,['Sistema Tributário Nacional','Competência tributária','Limitações ao poder de tributar','Espécies de tributos','Obrigação tributária','Crédito tributário e lançamento','Suspensão, extinção e exclusão do crédito','Garantias e privilégios','Administração tributária']],
+ [/legisla[çc][ãa]o tribut/i,['IRPF e IRPJ','IPI','PIS e Cofins','Contribuições previdenciárias','Simples Nacional','Processo administrativo fiscal']],
+ [/aduaneir/i,['Jurisdição e controle aduaneiro','Imposto de importação','Imposto de exportação','Regimes aduaneiros especiais','Despacho aduaneiro','Infrações e penalidades aduaneiras']],
+ [/com[ée]rcio internacional/i,['Organização Mundial do Comércio','Blocos econômicos e Mercosul','Política comercial','Incoterms','Câmbio e pagamentos internacionais']],
+ [/contab/i,['Patrimônio e equação patrimonial','Contas e plano de contas','Lançamentos contábeis','Balancete','Balanço patrimonial','Demonstração do resultado (DRE)','Operações com mercadorias','Depreciação']],
+ [/flu[êe]ncia em dados/i,['Banco de dados relacional','Linguagem SQL','Tratamento e qualidade de dados','Visualização de dados','Noções de ciência de dados e IA','Proteção de dados (LGPD)']],
+ [/estat[íi]stica|probabilidade/i,['Estatística descritiva','Medidas de posição: média, moda e mediana','Medidas de dispersão','Gráficos e tabelas','Probabilidade','Distribuições de probabilidade']],
+ [/administra[çc][ãa]o (geral|e gest)|gest[ãa]o p[úu]blica|administra[çc][ãa]o geral e p/i,['Funções da administração','Estruturas organizacionais','Gestão de pessoas','Gestão de processos','Planejamento estratégico','Modelos de administração pública','Governança e gestão de riscos']],
+ [/processual do trabalho/i,['Organização da Justiça do Trabalho','Competência','Partes e procuradores','Atos e prazos processuais','Reclamação trabalhista e audiência','Provas','Recursos','Execução']],
+ [/direito do trabalho/i,['Princípios do direito do trabalho','Relação de emprego','Contrato de trabalho','Jornada de trabalho','Férias','Remuneração e salário','Rescisão do contrato','FGTS','Reforma trabalhista']],
+ [/hist[óo]ria e geografia do cear/i,['Formação histórica do Ceará','Abolição da escravidão no Ceará','Seca e migrações','Regiões e municípios do Ceará','Clima, relevo e bacias do Ceará','Economia cearense']],
+ [/hist[óo]ria do cear|atualidades e hist/i,['Formação histórica do Ceará','Abolição da escravidão no Ceará','Seca e migrações','Economia cearense','Atualidades do Ceará e do Brasil']],
+ [/geografia/i,['Cartografia: escala, coordenadas e fusos','Relevo, clima e vegetação do Brasil','Regiões brasileiras','População e urbanização','Economia e agropecuária','Questões ambientais']],
+ [/criminolog/i,['Conceito, objeto e métodos','Escolas criminológicas','Teorias do crime','Vitimologia','Prevenção do delito']],
+ [/medicina legal/i,['Traumatologia','Tanatologia','Identificação','Sexologia forense','Toxicologia']],
+ [/seguran[çc]a p[úu]blica/i,['Art. 144 da Constituição','SUSP (Lei 13.675/2018)','Leis da segurança pública do Ceará','Polícia comunitária']],
+ [/guardas municipais|13\.022/i,['Princípios e competências (Lei 13.022/2014)','Criação e estrutura das guardas','Uso progressivo da força','Controle interno e externo']],
+ [/legisla[çc][ãa]o estadual/i,['Estatuto da Polícia Civil do Ceará','Constituição do Estado do Ceará','Leis estaduais citadas no edital']],
+ [/municipal|lei org[âa]nica/i,['Lei Orgânica do município','Estatuto dos servidores municipais','Regime disciplinar municipal']],
+ [/comportamentos digitais/i,['Segurança digital e golpes','Canais digitais do banco','Transformação digital']],
+ [/compliance/i,['Código de ética e de conduta','Prevenção à corrupção','Lavagem de dinheiro','Conflito de interesses']],
+ [/geopol/i,['Brasil no cenário internacional','Fronteiras e integração regional','Conflitos e temas atuais']],
+ [/deficiência|lgpd|legisla[çc][ãa]o \(/i,['LGPD (Lei 13.709/2018)','Estatuto da Pessoa com Deficiência (Lei 13.146/2015)','Acessibilidade','Regimento interno do tribunal']],
+ [/ibge|t[ée]cnicos/i,['O que o IBGE faz','Censos e pesquisas','Conceitos de domicílio e família','Coleta de dados em campo','Noções de estatística']]
+];
+const topicsFor=n=>{const f=TOP.find(([r])=>r.test(n));return f?f[1].slice():[]};
+const ytFor=(m,t,c)=>'https://www.youtube.com/results?search_query='+encodeURIComponent(['aula',t||'',m,'para concurso',(c&&c.b&&c.b!=='—')?c.b.replace(/\(.*\)|…/g,'').split(/[ ,]/)[0]:''].join(' ').replace(/\s+/g,' ').trim());
+function edOf(mn){S.top=S.top||{};const k=S.cid+'|'+mn;if(!S.top[k])S.top[k]={l:topicsFor(mn),d:{}};return S.top[k]}
+function edPct(){let t=0,d=0;for(const m of mats()){const e=edOf(m.n);t+=e.l.length;d+=e.l.filter(x=>e.d[x]).length}return[d,t]}
+let edOpen=null;
+function renderEdital(){const c=cat(),ms=mats(),[d,t]=edPct();
+  $('edT').textContent='Edital em tópicos — '+c.n;
+  $('edSum').innerHTML=`<div class="pc"><b class="k">${t?Math.round(d/t*100):0}%</b><span>do edital estudado · ${d} de ${t} tópicos</span><div class="bar" style="margin-top:8px;height:6px"><i style="width:${t?d/t*100:0}%"></i></div></div>
+   <div class="pc callout" style="border:0"><b>Como usar:</b> estude o tópico no bloco do dia, marque aqui e use <b>▶ vídeo</b> quando quiser uma explicação. Comece pelos tópicos das matérias de maior peso.</div>`;
+  $('edL').innerHTML=ms.map((m,i)=>{const e=edOf(m.n),dn=e.l.filter(x=>e.d[x]).length,p=e.l.length?dn/e.l.length*100:0,op=edOpen===null?i===0:edOpen===m.n;
+   return `<details class="ed" data-mn="${esc(m.n)}" ${op?'open':''}><summary style="--c:${COR[i%COR.length]}"><b>${esc(m.n)}</b><span class="n">${dn}/${e.l.length}</span><div class="bar"><i style="width:${p}%;background:${COR[i%COR.length]}"></i></div></summary>
+   <div class="edb"><div class="edh"><span class="note">Peso ${m.peso} de 5</span><a class="vid" style="margin:0" href="${ytFor(m.n,'',c)}" target="_blank" rel="noopener">▶ Videoaulas grátis de ${esc(m.n)} ↗</a></div>
+   ${e.l.map((x,j)=>{const id='tp'+i+'_'+j;return `<div class="tp${e.d[x]?' ok':''}"><input type="checkbox" id="${id}" data-mi="${i}" data-tj="${j}" ${e.d[x]?'checked':''}><label for="${id}">${esc(x)}</label><a href="${ytFor(m.n,x,c)}" target="_blank" rel="noopener" aria-label="Vídeos sobre ${esc(x)}">▶ vídeo</a><button data-tdel="${i}|${j}" aria-label="Tirar ${esc(x)}">✕</button></div>`}).join('')||'<p class="empty">Sem tópicos cadastrados. Copie os assuntos do conteúdo programático do seu edital.</p>'}
+   <div class="row" style="margin-top:10px"><input type="text" placeholder="Adicionar tópico do edital" data-tadd="${i}" style="flex:1" aria-label="Novo tópico de ${esc(m.n)}"><button data-tbtn="${i}">Adicionar</button></div></div></details>`}).join('')||'<p class="empty">Monte seu plano primeiro para ver os tópicos.</p>'}
+$('edL').addEventListener('change',e=>{const x=e.target;if(x.dataset.tj===undefined)return;const m=mats()[+x.dataset.mi];const ed=edOf(m.n),tn=ed.l[+x.dataset.tj];if(x.checked)ed.d[tn]=1;else delete ed.d[tn];edOpen=m.n;save();renderEdital();renderProgStrip()});
+$('edL').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tdel){const [i,j]=b.dataset.tdel.split('|').map(Number);const m=mats()[i],ed=edOf(m.n);const [tn]=ed.l.splice(j,1);delete ed.d[tn];edOpen=m.n;save();renderEdital()}
+  else if(b.dataset.tbtn!==undefined){const i=+b.dataset.tbtn,inp=$('edL').querySelector(`input[data-tadd="${i}"]`),v=inp.value.trim();if(!v)return;const m=mats()[i],ed=edOf(m.n);if(!ed.l.includes(v))ed.l.push(v);edOpen=m.n;save();renderEdital()}});
+$('edL').addEventListener('keydown',e=>{if(e.target.dataset.tadd!==undefined&&e.key==='Enter'){e.preventDefault();$('edL').querySelector(`button[data-tbtn="${e.target.dataset.tadd}"]`).click()}});
+$('edL').addEventListener('toggle',e=>{if(e.target.open)edOpen=e.target.dataset.mn},true);
+function renderSimSug(){const c=cat(),g=c.c.split(/[–(]/)[0].trim(),bn=(c.b.match(/cebraspe|cesgranrio|fgv|fcc|funece|idecan/i)||[''])[0];
+  let wk=null;if(S.prova){wk=Math.ceil((new Date(S.prova+'T12:00')-new Date())/6048e5)}
+  const ritmo=wk===null?'Faça <b>1 simulado por mês</b>. Quando a data da prova estiver perto, passe para 1 por semana.':wk<=0?'A prova já passou ou é esta semana: revise seus resumos e descanse.':wk<=6?`Faltam cerca de <b>${wk} semanas</b>: é reta final. Faça <b>1 simulado por semana</b>, no mesmo horário da prova.`:`Faltam cerca de <b>${wk} semanas</b>. Faça <b>1 simulado a cada 3 ou 4 semanas</b> e, nas últimas 6 semanas, 1 por semana.`;
+  const L=c.id==='meu'?[]:simLinks(c.n,g,bn).slice(0,4);
+  $('simSug').innerHTML=`<h3>Simulados grátis para ${esc(c.n)}</h3><p class="callout" style="margin:6px 0 0">${ritmo}</p>
+  <div class="sgrid">${L.map(([n,u,d])=>`<a href="${u}" target="_blank" rel="noopener"><b>${esc(n)} ↗</b><span>${esc(d)}</span></a>`).join('')}${FIX.slice(0,2).map(([n,u,d])=>`<a href="${u}" target="_blank" rel="noopener"><b>${esc(n)} ↗</b><span>${esc(d)}</span></a>`).join('')}</div>
+  <p class="note" style="margin-top:10px">Depois de fazer, lance a nota logo abaixo em “Meus simulados”.</p>`}
+
 /* ===== cronômetro e sequência ===== */
 function minByDay(){const o={};for(const v of Object.values(S.feitos||{}))if(v&&typeof v==='object'&&v.d)o[v.d]=(o[v.d]||0)+(+v.min||0);
   for(const f of S.free||[])if(f.d)o[f.d]=(o[f.d]||0)+(+f.min||0);return o}
@@ -946,7 +1060,7 @@ function renderProgStrip(){const o=minByDay(),[st,best]=streak(o),wk=mon(new Dat
   const pm={};for(const [k,v] of Object.entries(S.feitos||{}))if(v&&typeof v==='object'&&k.startsWith(iso(wk))){const p=k.split('|'),b=gerar().dias[+p[1]]?.bl[+p[2]];if(b&&b.m>=0)pm[b.nome]=(pm[b.nome]||0)+v.min}
   for(const f of S.free||[])if(f.d>=iso(wk)&&f.m)pm[f.m]=(pm[f.m]||0)+f.min;
   const top=Object.entries(pm).sort((a,b)=>b[1]-a[1])[0];
-  $('prog').innerHTML=`<div class="pc"><b class="k">${flame}${st} ${st===1?'dia':'dias'}</b><span>${st?'seguidos estudando':'Estude hoje para começar sua sequência'}${best>st?` · recorde ${best}`:''}</span></div>
+  $('prog').innerHTML=`<div class="pc"><b class="k">${flame}${st} ${st===1?'dia':'dias'}</b><span>${st?'seguidos estudando':'Estude hoje para começar sua sequência'}${best>st?` · recorde ${best}`:''} · edital ${(()=>{const [a,b]=edPct();return b?Math.round(a/b*100):0})()}% visto</span></div>
   <div class="pc"><b class="k">${fmtH(done)}</b><span>estudadas nesta semana${plan?` de ${fmtH(plan)} planejadas`:''}${top?` · mais estudada: ${esc(top[0])}`:''}</span><div class="bar" style="margin-top:8px;height:6px"><i style="width:${plan?Math.min(100,done/plan*100):0}%"></i></div></div>
   <div class="pc"><span>Minutos por dia</span><div class="mini">${days.map(x=>`<div title="${x.l}: ${x.v} min"><i class="${x.v?'':'z'}${x.k===today?' t':''}" style="height:${x.v?Math.max(8,x.v/mx*100):6}%"></i><small>${x.l}</small></div>`).join('')}</div></div>`}
 let T=null,AC=null,tInt=null;
@@ -969,7 +1083,7 @@ function tick(){if(!T)return;const sg=T.segs[T.i];const left=T.paused?T.left:(T.
     const n=T.segs[T.i];T.end=Date.now()+n.sec*1000;toast(n.t==='p'?'Hora da pausa: 5 minutos':'Pausa acabou, bora voltar!');return tick()}
   $('fcT').textContent=mmss(left);$('fcMini').textContent=(sg.t==='p'?'Pausa ':'')+mmss(left);
   $('fcPh').textContent=sg.t==='p'?'Pausa':'Foco';$('fcPh').className='fc-ph'+(sg.t==='p'?' p':'');
-  $('fcN').textContent=T.k?T.nome:'Cronômetro livre';
+  $('fcN').textContent=T.k?T.nome:'Cronômetro livre';$('fcVid').href=ytFor(T.nome,'',cat());$('fcVid').textContent='▶ Videoaulas grátis de '+T.nome+' ↗';
   $('fcBar').style.width=(100-left/sg.sec*100)+'%';
   $('fcSeq').innerHTML=T.segs.map((s,i)=>s.t==='s'?`<i class="${i<T.i?'d':i===T.i?'c':''}"></i>`:'').join('');
   $('fcP').textContent=T.paused?'Continuar':'Pausar';$('fcSkip').style.display=sg.t==='p'?'':'none';
