@@ -297,8 +297,8 @@ body.timing.fmin .fc{display:none}body.timing.fmin .fc-mini{display:block}
 @media(max-width:1180px){.links a[data-nav]{display:none}}
 @media(max-width:520px){.links a.cta{display:none}}
 .scrim{position:fixed;inset:0;background:rgba(8,12,40,.5);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(320px,86vw);background:var(--bg);z-index:61;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;gap:2px;padding-bottom:20px;box-shadow:-20px 0 50px rgba(0,0,30,.25);overflow:auto}
-body.menu .scrim{opacity:1;pointer-events:auto}body.menu .drawer{transform:none}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(320px,86vw);background:var(--bg);z-index:61;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;gap:2px;padding-bottom:20px;box-shadow:none;overflow:auto;visibility:hidden;transition:transform .25s,visibility 0s .25s}
+body.menu .scrim{opacity:1;pointer-events:auto}body.menu .drawer{transform:none;visibility:visible;box-shadow:-20px 0 50px rgba(0,0,30,.25);transition:transform .25s}
 .dr-h{display:flex;justify-content:space-between;align-items:center;padding:14px 10px 10px 18px;border-bottom:1px solid var(--line);margin-bottom:6px}
 .drawer a[data-nav]{display:flex;align-items:center;min-height:52px;padding:0 18px;text-decoration:none;font-weight:600;font-size:17px;border-left:4px solid transparent}
 .drawer a[data-nav]:hover{background:var(--soft)}
@@ -377,6 +377,38 @@ tr.me td{background:var(--soft)}
 .qopts button.wrong{border:2px solid #c92a2a;background:light-dark(#fdecec,#3a1515)}
 #teste .crumb a{color:var(--blue)}
 
+/* ===== aulas ===== */
+.apromo{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:28px 30px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#5b3fd6,#2340c8 70%);box-shadow:0 18px 40px -18px rgba(60,40,200,.6)}
+.apromo h2{color:#fff;margin:6px 0}.apromo p{color:#e4e2ff;margin:0 0 12px;max-width:560px}
+.apromo .phk{display:inline-block;background:#ffe14d;color:#1a1600;border-radius:99px;padding:3px 12px;font-size:12px;font-weight:800}
+.apromo em{font-style:normal;background:#ffe14d;color:#1a1600;font-weight:800;padding:12px 18px;border-radius:12px;white-space:nowrap}
+.apm{display:flex;gap:8px;flex-wrap:wrap}.apm span{background:rgba(255,255,255,.16);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600}
+.hc4{box-shadow:inset 3px 0 0 #b197fc}
+
+.acards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.acard{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);text-decoration:none;transition:transform .15s,border-color .15s}
+.acard:hover{transform:translateY(-2px);border-color:var(--blue)}
+.acard .an{grid-row:span 2;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,#2340c8,#5b3fd6);color:#fff;font-size:14px}
+.acard.ok .an{background:#22a06b}
+.acard b{font-size:16px;line-height:1.3}.acard span:last-child{color:var(--mut);font-size:13.5px;line-height:1.45}
+.am{margin-bottom:34px}.am h2{font-size:clamp(20px,2.6vw,26px)}
+.fil button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ahd{background:linear-gradient(120deg,#5b3fd6,#2340c8 60%,#162a86)!important}
+.ahd .phk{display:inline-block;background:rgba(255,255,255,.16);color:#fff;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:10px}
+.ahd h1{color:#fff}.chip.ok{background:#22a06b;color:#fff}
+.aula{display:grid;gap:18px}.aula .panel p{margin:0 0 10px;line-height:1.7;font-size:16.5px}.aula .panel p:last-child{margin:0}
+.kl{margin:0;padding-left:20px;display:grid;gap:8px;line-height:1.6;font-size:16px}
+.aula .ex{border-left:5px solid #22a06b;background:light-dark(#f0faf4,#10291d)}
+.aula .pg{border-left:5px solid #f2b705;background:light-dark(#fff9e0,#2d2608)}
+.aq{padding:12px 0;border-bottom:1px solid var(--line)}.aq:last-child{border:0}.aqq{font-weight:600;margin:0 0 10px!important}
+.anav{justify-content:space-between;gap:10px;flex-wrap:wrap}.anav .more{max-width:40%;font-size:14px;line-height:1.3;padding:8px 14px}
+@media(max-width:600px){.anav .more{max-width:100%;flex:1}.anav .pri{order:-1;width:100%}}
+.alist{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:center;padding:8px 6px;border-radius:8px;text-decoration:none;font-size:14.5px}
+.alist span{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--soft);font-size:12px;font-weight:700}
+.alist.ok span{background:#22a06b;color:#fff}.alist.cur{background:var(--soft);font-weight:700}.alist:hover{background:var(--soft)}
+.tpa{display:flex;gap:6px}.tp a.al{color:#5b3fd6;border-color:#cfc6f5}.tp a.al.ok{color:#22a06b;border-color:#b7e4cd}
+:root[data-theme=dark] .tp a.al{color:#b9a8ff}
+a.vid.al2{color:#5b3fd6;margin-left:12px}
 /* ===== visual mais chamativo ===== */
 a.more{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:600;background:var(--card);padding:0 16px}
 a.more:hover{border-color:var(--blue)}
@@ -519,7 +551,7 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
 <body>
 <header class="site"><div class="wrap">
   <a class="logo" href="#inicio"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="4" width="22" height="24" rx="4" fill="#fff"/><rect x="7" y="10" width="14" height="4" rx="2" fill="#ffe14d"/><rect x="7" y="17" width="10" height="3" rx="1.5" fill="#2340c8" opacity=".5"/><path d="M19 22l3 3 6-8" stroke="#ffe14d" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Rota da Aprovação</a>
-  <div class="links"><a href="#inicio" data-nav="inicio">Início</a><a href="#concursos" data-nav="concursos">Concursos</a><a href="#enem" data-nav="enem">ENEM</a><a href="#cursos" data-nav="cursos">Cursos grátis</a><a href="#app" data-nav="app">Meu plano</a><a class="cta" href="#montar">Montar meu plano</a></div>
+  <div class="links"><a href="#inicio" data-nav="inicio">Início</a><a href="#concursos" data-nav="concursos">Concursos</a><a href="#enem" data-nav="enem">ENEM</a><a href="#cursos" data-nav="cursos">Cursos grátis</a><a href="#aulas" data-nav="aulas">Aulas</a><a href="#app" data-nav="app">Meu plano</a><a class="cta" href="#montar">Montar meu plano</a></div>
   <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></button>
 </div></header>
 <div class="scrim" id="scrim"></div>
@@ -529,6 +561,7 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
   <a href="#concursos" data-nav="concursos">Concursos</a>
   <a href="#enem" data-nav="enem">ENEM</a>
   <a href="#cursos" data-nav="cursos">Cursos grátis (Office)</a>
+  <a href="#aulas" data-nav="aulas">Aulas no site</a>
   <a href="#app" data-nav="app">Meu plano</a>
   <span class="dr-sep">Ferramentas</span>
   <a href="#colar" data-nav="colar">Cole seu edital</a>
@@ -542,9 +575,9 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
 
 <section class="hero pg-on" id="inicio" data-page="inicio"><div class="hdeco" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap">
   <div>
-    <div class="hchips"><a href="#concursos" class="hc hc1">Concursos</a><a href="#enem" class="hc hc2">ENEM</a><a href="#cursos" class="hc hc3">Pacote Office</a></div>
+    <div class="hchips"><a href="#concursos" class="hc hc1">Concursos</a><a href="#enem" class="hc hc2">ENEM</a><a href="#cursos" class="hc hc3">Pacote Office</a><a href="#aulas" class="hc hc4">Aulas no site</a></div>
     <h1>Estude <span class="mk">grátis</span> para concurso, ENEM ou cursos de Office, no seu tempo livre</h1>
-    <p class="lead">Escolha o que quer estudar, diga quantas horas você tem em cada dia e receba a semana pronta, com videoaulas, exercícios, testes e simulados. Só conteúdo gratuito, sem cadastro.</p>
+    <p class="lead">Escolha o que quer estudar, diga quantas horas você tem em cada dia e receba a semana pronta, com aulas no próprio site, videoaulas, exercícios, testes e simulados. Só conteúdo gratuito, sem cadastro.</p>
     <div class="row"><a class="cta" href="#montar">Montar meu plano</a><a class="ghost" href="#concursos">Ver concursos</a></div>
     <div class="stats" id="stats"></div>
   </div>
@@ -576,6 +609,9 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
     <a href="#cursos" class="door rv"><span class="dic"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="52" height="40" rx="6" fill="rgba(255,255,255,.16)"/><path d="M6 22h52M24 22v28M41 22v28M6 36h52" stroke="#fff" stroke-width="2.5" opacity=".8"/><rect x="24" y="22" width="17" height="14" fill="#ffe14d"/><path d="M22 58h20" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg></span><span class="dnum">4 cursos · 7 exercícios</span><b>Cursos grátis</b><span>Excel, Word e PowerPoint com exercícios, testes e certificado grátis.</span><em>Ver cursos <i>→</i></em></a>
 </div>
 </div></section>
+<section class="band pg-on" data-page="inicio" style="padding-top:0"><div class="wrap"><a class="apromo rv" href="#aulas">
+ <div><span class="phk">Novo</span><h2>Aulas no próprio site</h2><p>Resumo, exemplo, pegadinha de prova e questões com correção. Sem sair daqui e sem cadastro.</p>
+ <div class="apm" id="apm"></div></div><em>Começar a estudar <i>→</i></em></a></div></section>
 <section class="band how pg-on" id="como-funciona" data-page="inicio"><div class="wrap">
   <h2>Como funciona</h2><p class="sub">Três passos e sua semana está organizada.</p>
   <div class="steps sconn">
@@ -603,6 +639,10 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
 </div></section>
 <main>
 <section id="detalhe" data-page="detalhe"></section>
+<section id="aula" data-page="aula"></section>
+<div class="phead" data-page="aulas" style="--p1:#5b3fd6;--p2:#1f2a8a"><div class="wrap"><span class="phk">Estude aqui mesmo</span><h1>Aulas grátis no site</h1><p>Resumo, pontos-chave, exemplo, pegadinha de prova e questões com correção. Leia no celular, ouça no ônibus e marque o que já estudou.</p></div></div>
+<section class="band" id="aulas" data-page="aulas"><div class="wrap"><div id="aulasTop"></div><div id="aulasL"></div>
+<p class="note" style="margin-top:8px">Aulas escritas para o Rota da Aprovação com base na Constituição, nas leis citadas e na norma culta. Sempre confira o conteúdo do seu edital e a lei atualizada no site do Planalto.</p></div></section>
 <div class="phead" data-page="concursos" style="--p1:#162a86;--p2:#0d1847"><div class="wrap"><span class="phk">Concursos públicos</span><h1>Concursos para mirar</h1><p>Matérias com base no último edital de cada um. Quando sair o edital novo, ajuste em “Meu tempo e matérias”.</p></div></div>
 <section class="band alt" id="concursos" data-page="concursos"><div class="wrap">
   
@@ -804,6 +844,7 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
   <div class="bar fc-bar"><i id="fcBar"></i></div>
   <div class="fc-seq" id="fcSeq"></div>
   <div class="fc-b"><button class="pri" id="fcP">Pausar</button><button id="fcSkip">Pular pausa</button><button class="hl" id="fcDone">Concluir</button><button id="fcStop">Sair</button></div>
+  <a id="fcAula" class="fc-vid" href="#aulas" style="display:none">📖 Ler a aula</a>
   <a id="fcVid" class="fc-vid" target="_blank" rel="noopener" href="https://www.youtube.com/">▶ Videoaulas grátis desta matéria ↗</a>
   <p class="note" id="fcHint">Deixe esta página aberta. Um aviso sonoro toca no fim de cada etapa.</p>
 </div><button id="fcMini" class="fc-mini" aria-label="Abrir cronômetro"></button></div>
@@ -1287,7 +1328,7 @@ function renderDet(id){
   </div></div>
   <div class="band"><div class="wrap dgrid">
    <div class="panel"><h3>O que estudar primeiro</h3>
-    ${ord.map(([n,q])=>{const p=pesoOf(c,q);return `<div class="mt"><div class="row"><b>${esc(n)}</b><span class="row" style="gap:10px">${c.ap?'':`<span class="note">${q} ${q===1?'questão':'questões'}</span>`}<span class="pw" aria-label="Peso ${p} de 5">${[1,2,3,4,5].map(k=>`<i class="${k<=p?'f':''}"></i>`).join('')}</span></span></div><p>${esc(c.tipo==='enem'&&ENEM_TIPS[n]?ENEM_TIPS[n]:tipFor(n))}</p><a class="vid" href="${ytFor(n,'',c)}" target="_blank" rel="noopener">▶ Videoaulas grátis de ${esc(n)} ↗</a></div>`}).join('')}
+    ${ord.map(([n,q])=>{const p=pesoOf(c,q);return `<div class="mt"><div class="row"><b>${esc(n)}</b><span class="row" style="gap:10px">${c.ap?'':`<span class="note">${q} ${q===1?'questão':'questões'}</span>`}<span class="pw" aria-label="Peso ${p} de 5">${[1,2,3,4,5].map(k=>`<i class="${k<=p?'f':''}"></i>`).join('')}</span></span></div><p>${esc(c.tipo==='enem'&&ENEM_TIPS[n]?ENEM_TIPS[n]:tipFor(n))}</p><a class="vid" href="${ytFor(n,'',c)}" target="_blank" rel="noopener">▶ Videoaulas grátis de ${esc(n)} ↗</a>${(()=>{const al=aulasDaMateria(n,c);return al.length?`<a class="vid al2" href="#aula-${al[0].id}">📖 ${al.length} aulas no site ↗</a>`:''})()}</div>`}).join('')}
     <p class="note" style="margin-top:10px">${c.ap?'Peso estimado a partir da última prova: a banca não divide as questões por matéria, ou o edital varia.':'Quantidade de questões do último edital.'} Sempre confira o edital oficial.</p>
    </div>
    <div style="display:grid;gap:24px">
@@ -1304,13 +1345,13 @@ function renderDet(id){
   </div></div>`;
   return true;
 }
-const PAGES=['inicio','concursos','enem','cursos','mapa','simulados','app','rapido','grupo'],INNER={'como-funciona':'inicio','atalhos':'inicio','caminhos':'inicio'};
-const PT={inicio:'Rota da Aprovação – plano de estudos grátis para concurso',concursos:'Concursos · Rota da Aprovação',mapa:'Mapa de estudo · Rota da Aprovação',simulados:'Simulados grátis · Rota da Aprovação',app:'Meu plano · Rota da Aprovação',rapido:'Modo ônibus · Rota da Aprovação',enem:'ENEM grátis · Rota da Aprovação',cursos:'Cursos grátis de Pacote Office · Rota da Aprovação',teste:'Teste · Rota da Aprovação',grupo:'Grupo de estudo · Rota da Aprovação'};
+const PAGES=['inicio','concursos','enem','cursos','aulas','mapa','simulados','app','rapido','grupo'],INNER={'como-funciona':'inicio','atalhos':'inicio','caminhos':'inicio'};
+const PT={inicio:'Rota da Aprovação – plano de estudos grátis para concurso',concursos:'Concursos · Rota da Aprovação',mapa:'Mapa de estudo · Rota da Aprovação',simulados:'Simulados grátis · Rota da Aprovação',app:'Meu plano · Rota da Aprovação',rapido:'Modo ônibus · Rota da Aprovação',enem:'ENEM grátis · Rota da Aprovação',cursos:'Cursos grátis de Pacote Office · Rota da Aprovação',teste:'Teste · Rota da Aprovação',aulas:'Aulas grátis · Rota da Aprovação',grupo:'Grupo de estudo · Rota da Aprovação'};
 let curPage='inicio';
 function setPage(p,anchor){curPage=p;document.querySelectorAll('[data-page]').forEach(s=>s.classList.toggle('pg-on',s.dataset.page===p));
   document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('cur',a.dataset.nav===p));
   if(PT[p]&&!T)document.title=PT[p];closeMenu();
-  const el=anchor&&document.getElementById(anchor);if(el)el.scrollIntoView();else{scrollTo(0,0);requestAnimationFrame(()=>scrollTo(0,0));setTimeout(()=>scrollTo(0,0),80)}}
+  const el=anchor&&document.getElementById(anchor);if(el)el.scrollIntoView();else{const t0=()=>scrollTo({top:0,left:0,behavior:'instant'});t0();requestAnimationFrame(t0);setTimeout(t0,80)}}
 
 /* ===== páginas de cursos, ENEM e teste ===== */
 const fileLink=k=>{const [n,f,d]=FILES[k];return `<a class="lk" href="${EXB+f}" target="_blank" rel="noopener"><b>${esc(n)} ↓</b><span>${esc(d)}</span></a>`};
@@ -1384,12 +1425,586 @@ function renderEnemPage(){const c=CAT.find(x=>x.id==='enem');$('enemS').textCont
    ['Ciências Humanas',['História','Geografia','Filosofia e Sociologia'],'1º dia'],['Ciências da Natureza',['Biologia','Química','Física'],'2º dia'],['Matemática',['Matemática'],'2º dia']]
    .map(([a,ms,d],i)=>`<div class="panel"><span class="note">${d} · 45 questões${a.includes('Redação')?' + redação':''}</span><h3 style="margin-top:4px">${a}</h3>${ms.map(m=>`<a class="lk" href="${ytFor(m,'',c)}" target="_blank" rel="noopener"><b>${esc(m)}</b><span>▶ videoaulas grátis ↗</span></a>`).join('')}</div>`).join('')}
 
+const AULAS=[];
+AULAS.push(
+{s:'Língua Portuguesa',t:'Compreensão e interpretação de textos',
+r:['**Compreender** é entender o que o texto diz de forma explícita: a informação está escrita. **Interpretar** é tirar conclusões a partir do texto: a informação está implícita, mas o texto autoriza a conclusão.',
+'Na prova, a maioria dos erros vem de responder com a própria opinião ou com o que você sabe sobre o assunto. A resposta certa sempre tem apoio no texto. Leia primeiro o enunciado da questão, depois o texto, sublinhando a ideia central de cada parágrafo.'],
+k:['Ideia central: costuma estar no 1º parágrafo ou na conclusão.','Pressuposto: informação que vem marcada por palavras do texto ("ainda", "voltou a", "deixou de").','Subentendido: insinuação que depende do contexto; o autor pode negar que disse.','Desconfie de alternativas com "sempre", "nunca", "todos", "apenas": costumam extrapolar o texto.'],
+ex:'"Pedro deixou de fumar." Pressuposto: Pedro fumava antes. A palavra "deixou" marca isso no texto.',
+pg:'Três erros que a banca explora: extrapolação (vai além do texto), redução (pega só parte da ideia) e contradição (diz o oposto). Se a alternativa estiver certa no mundo real mas não estiver no texto, ela está errada na prova.',
+q:[['Na frase "O prefeito voltou a prometer o hospital", qual informação é um pressuposto?',['O prefeito já tinha prometido o hospital antes','O hospital será construído','O prefeito mente com frequência','A população não acredita no prefeito'],'"Voltou a" indica que a promessa já tinha sido feita antes. As demais são opiniões ou subentendidos que o texto não garante.'],
+['Uma alternativa traz uma informação verdadeira, mas que o texto não menciona. Ela deve ser:',['Descartada, pois extrapola o texto','Marcada, pois é verdadeira','Marcada se for a mais completa','Considerada correta se a banca for FGV'],'Na interpretação vale só o que o texto diz ou autoriza concluir. Informação externa, mesmo verdadeira, é extrapolação.']]},
+
+{s:'Língua Portuguesa',t:'Tipologia e gêneros textuais',
+r:['**Tipo textual** é o modo de organizar o texto: narrativo, descritivo, dissertativo (expositivo ou argumentativo), injuntivo e dialogal. São poucos e fixos.',
+'**Gênero textual** é o texto concreto que circula na sociedade: notícia, crônica, receita, bula, editorial, carta, e-mail, artigo de opinião. São muitos, e um gênero pode misturar vários tipos.'],
+k:['Narrativo: fatos em sequência, com personagens, tempo e espaço.','Descritivo: retrata características, como uma fotografia em palavras.','Dissertativo-expositivo: explica um assunto sem defender opinião.','Dissertativo-argumentativo: defende um ponto de vista com argumentos.','Injuntivo: dá instruções e ordens, com verbos no imperativo (receita, manual).'],
+ex:'Uma receita de bolo é um gênero (receita) que usa o tipo injuntivo ("misture", "asse") e também o descritivo (lista dos ingredientes).',
+pg:'Não confunda: "editorial" e "artigo de opinião" são gêneros; "argumentativo" é o tipo predominante neles. A banca pergunta qual é o tipo predominante, não o único.',
+q:[['Um manual de instalação de impressora tem como tipo predominante o:',['Injuntivo','Narrativo','Descritivo','Argumentativo'],'Manuais orientam o leitor a fazer algo, com verbos no imperativo: tipo injuntivo.'],
+['Qual destes é um gênero textual, e não um tipo?',['Notícia','Narração','Descrição','Dissertação'],'Narração, descrição e dissertação são tipos. Notícia é um gênero.']]},
+
+{s:'Língua Portuguesa',t:'Ortografia e acentuação',
+r:['A acentuação segue regras pela **sílaba tônica** (a mais forte). Oxítona: última sílaba (café). Paroxítona: penúltima (fácil). Proparoxítona: antepenúltima (lâmpada).',
+'Desde o Acordo Ortográfico, o trema sumiu (linguiça), "ideia" e "heroico" perderam o acento (ditongos abertos éi e ói em paroxítonas) e "voo" e "enjoo" perderam o circunflexo.'],
+k:['Proparoxítonas: todas são acentuadas (médico, público).','Oxítonas: acentua as terminadas em a(s), e(s), o(s), em, ens (sofá, você, avô, também, parabéns).','Paroxítonas: acentua as terminadas em l, n, r, x, ps, i(s), us, um, ão, ã, ditongo (útil, hífen, caráter, tórax, júri, órfão, história).','Monossílabos tônicos terminados em a, e, o: pá, pé, nó.'],
+ex:'"Saúde" leva acento porque o "u" é hiato tônico sozinho na sílaba (sa-ú-de). Já "juiz" não, porque o "i" forma sílaba com o "z".',
+pg:'Acentos diferenciais que continuam: pôde (passado) x pode (presente); pôr (verbo) x por (preposição); têm (eles) x tem (ele); vêm x vem. "Para" (verbo) perdeu o acento.',
+q:[['Qual palavra está acentuada corretamente segundo o Acordo Ortográfico vigente?',['Pôde (passado de poder)','Idéia','Vôo','Heróico'],'Ideia, voo e heroico perderam o acento. "Pôde" mantém o acento diferencial do passado.'],
+['"Lâmpada" é acentuada porque é:',['Proparoxítona','Oxítona terminada em a','Paroxítona terminada em a','Monossílabo tônico'],'A sílaba tônica é "lâm", a antepenúltima. Toda proparoxítona é acentuada.']]},
+
+{s:'Língua Portuguesa',t:'Classes de palavras',
+r:['São 10 classes: substantivo, adjetivo, artigo, numeral, pronome, verbo, advérbio, preposição, conjunção e interjeição. As 6 primeiras variam (gênero, número ou tempo); advérbio, preposição, conjunção e interjeição não variam.',
+'A classe depende da função na frase, não da palavra isolada. "O andar dele é rápido": "andar" é substantivo porque vem com artigo.'],
+k:['Substantivo nomeia; adjetivo caracteriza o substantivo.','Advérbio modifica verbo, adjetivo ou outro advérbio (muito, bem, ontem, não).','Preposição liga termos (a, de, em, para, com, por, sem).','Conjunção liga orações (e, mas, porque, embora, quando, se).','Pronome substitui ou acompanha o nome (eu, ele, este, meu, que).'],
+ex:'"Ela chegou **muito** cedo": "muito" é advérbio intensificando o advérbio "cedo". Em "Comprei **muitos** livros", "muitos" é pronome indefinido, porque acompanha e concorda com "livros".',
+pg:'A palavra "que" pode ser pronome relativo (substitui um termo: "O livro que li"), conjunção ("Disse que vem") e até substantivo ("um quê de mistério"). Teste o relativo trocando por "o qual".',
+q:[['Em "Ela fala bem", a palavra "bem" é:',['Advérbio','Adjetivo','Substantivo','Preposição'],'"Bem" modifica o verbo "fala", indicando modo. É advérbio.'],
+['Em "O livro que comprei é ótimo", o "que" é:',['Pronome relativo','Conjunção integrante','Advérbio','Preposição'],'Dá para trocar por "o qual" (o livro o qual comprei): é pronome relativo, retomando "livro".']]},
+
+{s:'Língua Portuguesa',t:'Concordância verbal e nominal',
+r:['**Concordância verbal**: o verbo concorda com o sujeito em número e pessoa. Ache o sujeito perguntando "quem?" ou "o quê?" ao verbo; ele pode vir depois do verbo.',
+'**Concordância nominal**: adjetivos, artigos, numerais e pronomes concordam com o substantivo a que se referem.'],
+k:['Sujeito posposto continua mandando: "Faltam três dias" (três dias faltam).','Verbo "haver" no sentido de existir é impessoal e fica no singular: "Havia muitos problemas".','Verbo "fazer" indicando tempo também: "Faz dez anos".','Com a partícula "se" apassivadora, o verbo concorda: "Vendem-se casas". Com "se" de indeterminação (verbo + preposição), fica no singular: "Precisa-se de vendedores".','"Anexo", "obrigado", "mesmo" e "quite" concordam: "As cópias seguem anexas".'],
+ex:'Errado: "Haviam muitas pessoas". Certo: "Havia muitas pessoas". Certo também: "Existiam muitas pessoas", porque "existir" é pessoal.',
+pg:'"É proibido entrada" (sem artigo, fica invariável) x "É proibida a entrada" (com artigo, concorda). O mesmo vale para "é necessário", "é bom", "é permitido".',
+q:[['Qual frase está correta?',['Vendem-se apartamentos','Vende-se apartamentos','Precisam-se de técnicos','Haviam várias vagas'],'Em "vendem-se apartamentos", o sujeito é "apartamentos" (apartamentos são vendidos), então o verbo vai ao plural.'],
+['Complete: "___ dois anos que não o vejo."',['Faz','Fazem','Fizeram','Farão'],'"Fazer" indicando tempo decorrido é impessoal e fica no singular.']]},
+
+{s:'Língua Portuguesa',t:'Regência verbal e nominal',
+r:['Regência é a relação entre um termo que pede complemento (verbo ou nome) e esse complemento, muitas vezes com preposição. A preposição certa muda o sentido ou é exigida pela norma culta.'],
+k:['Assistir (ver) pede "a": "Assisti ao filme". Assistir (ajudar) não pede: "O médico assistiu o paciente".','Aspirar (desejar) pede "a": "Aspiro ao cargo". Aspirar (respirar) não pede.','Visar (pretender) pede "a": "Visa ao sucesso". Visar (mirar, dar visto) não pede.','Obedecer e desobedecer pedem "a": "Obedeça às regras".','Preferir: "Prefiro X a Y" (nunca "mais do que" ou "do que").','Chegar e ir pedem "a": "Cheguei ao trabalho" (na fala se diz "cheguei no", mas a norma pede "a").','Implicar (acarretar) não pede preposição: "Isso implica risco".'],
+ex:'"Prefiro estudar de manhã a estudar à noite." Errado: "Prefiro mais estudar de manhã do que à noite."',
+pg:'Pronome "lhe" substitui complemento com preposição (objeto indireto): "Obedeço-lhe". Com verbo que não pede preposição, use "o/a": "Eu o vi", nunca "Eu lhe vi".',
+q:[['Qual frase segue a norma culta?',['Assistimos ao jogo ontem','Assistimos o jogo ontem','Prefiro café do que chá','Cheguei no escritório cedo'],'Assistir, no sentido de ver, pede a preposição "a": assistimos ao jogo.'],
+['"A medida implica ___ aumento de custos." Complete:',['(sem preposição)','em','no','ao'],'Implicar no sentido de acarretar é transitivo direto: implica aumento.']]},
+
+{s:'Língua Portuguesa',t:'Crase',
+r:['Crase é a junção da preposição "a" com o artigo "a" (ou com o "a" de aquele, aquela, aquilo). O acento grave (à) marca essa junção. Só existe crase se houver as duas coisas: um termo que pede "a" e uma palavra feminina que aceita "a".',
+'Truque: troque a palavra feminina por uma masculina. Se virar "ao", tem crase. "Fui à praia" → "Fui ao clube".'],
+k:['Não há crase antes de palavra masculina, verbo, pronome pessoal e a maioria dos pronomes de tratamento ("a você", "a Vossa Senhoria").','Não há crase em "a" no singular antes de palavra no plural: "Fui a festas".','Há crase em horas: "às 8h". E em locuções femininas: à noite, às pressas, à medida que, à vista.','Nomes de lugar: "Vou a Fortaleza, volto de Fortaleza" (sem crase). "Vou à Bahia, volto da Bahia" (com crase).','Facultativa: antes de pronome possessivo feminino ("à minha casa" ou "a minha casa") e antes de nome de mulher.'],
+ex:'"Entreguei o documento à diretora" (ao diretor). "Entreguei o documento a ela" (pronome pessoal, sem crase).',
+pg:'"Casa" (o próprio lar) e "terra" (oposto de bordo) sem determinante não levam crase: "Voltei a casa cedo". Com determinante, leva: "Voltei à casa dos meus pais".',
+q:[['Em qual frase o uso da crase está correto?',['Chegamos às 10h','Ele começou à trabalhar','Fiz referência à este caso','Fui à pé'],'Horas determinadas levam crase. Antes de verbo, pronome demonstrativo "este" e palavra masculina não há crase.'],
+['"Vou ___ Fortaleza e depois ___ Bahia." Complete:',['a / à','à / à','à / a','a / a'],'Volto de Fortaleza (sem artigo) → a. Volto da Bahia (com artigo) → à.']]},
+
+{s:'Língua Portuguesa',t:'Pontuação',
+r:['A vírgula separa termos e orações, mas **não separa sujeito do verbo** nem o verbo de seus complementos, quando estão na ordem direta (sujeito + verbo + complemento).',
+'Ponto e vírgula separa itens longos ou orações que já têm vírgula. Dois-pontos anunciam explicação, enumeração ou citação.'],
+k:['Use vírgula para separar vocativo: "Maria, venha cá".','Use vírgula para isolar aposto explicativo: "Fortaleza, capital do Ceará, é quente".','Use vírgula para adjunto adverbial deslocado (obrigatória se for longo): "Na semana passada, ele viajou".','Use vírgula antes de "mas", "porém", "contudo" (adversativas) e para isolar conectivos no meio da frase.','Oração adjetiva explicativa vem entre vírgulas; a restritiva não.'],
+ex:'"Os alunos, que estudaram, passaram" = todos estudaram e passaram (explicativa). "Os alunos que estudaram passaram" = só os que estudaram passaram (restritiva).',
+pg:'Errado: "O diretor da escola, aprovou o projeto." A vírgula separou o sujeito do verbo. Essa é uma das pegadinhas mais cobradas.',
+q:[['Qual frase está pontuada corretamente?',['Ontem à noite, os técnicos consertaram o servidor','Os técnicos, consertaram o servidor ontem','Os técnicos consertaram, o servidor ontem','Os técnicos de suporte, consertaram o servidor'],'A vírgula isola o adjunto adverbial deslocado. Nas outras, ela separa sujeito de verbo ou verbo de complemento.'],
+['"Os candidatos que faltaram foram eliminados." Sem vírgulas, a frase indica que:',['Só os candidatos que faltaram foram eliminados','Todos os candidatos faltaram','Todos foram eliminados','Nenhum faltou'],'Sem vírgulas, a oração "que faltaram" é restritiva: limita o grupo aos que faltaram.']]},
+
+{s:'Língua Portuguesa',t:'Colocação pronominal',
+r:['Trata da posição dos pronomes oblíquos átonos (me, te, se, o, a, lhe, nos, vos, os, as, lhes) em relação ao verbo: antes (próclise), no meio (mesóclise) ou depois (ênclise).'],
+k:['Próclise é obrigatória com palavras atrativas: negativas (não, nunca), advérbios sem vírgula, pronomes relativos e indefinidos, conjunções subordinativas. "Não me diga".','Não se inicia frase com pronome oblíquo na norma culta: "Me empresta" (errado) → "Empresta-me".','Mesóclise só com futuro do presente e do pretérito, sem palavra atrativa: "Dar-te-ei", "Far-se-ia".','Ênclise com verbo no início da frase, imperativo afirmativo e infinitivo impessoal: "Diga-me".','Nunca há ênclise com particípio: "Tinha-me chamado" ou "Me tinha chamado", nunca "chamado-me".'],
+ex:'"Ninguém me avisou" (próclise, por causa de "ninguém"). "Avisaram-me ontem" (ênclise, verbo inicia a frase).',
+pg:'Se houver vírgula entre o advérbio e o verbo, a atração some: "Aqui, trabalha-se muito". Sem vírgula: "Aqui se trabalha muito".',
+q:[['Qual frase segue a norma culta?',['Nunca me disseram isso','Nunca disseram-me isso','Me disseram isso ontem','Dir-me-ão não isso'],'"Nunca" é palavra negativa e atrai o pronome para antes do verbo (próclise).'],
+['A mesóclise é usada com verbos no:',['Futuro do presente e futuro do pretérito','Presente do indicativo','Pretérito perfeito','Imperativo'],'Só no futuro do presente (dar-te-ei) e do pretérito (dar-te-ia), quando não há palavra atrativa.']]},
+
+{s:'Língua Portuguesa',t:'Coesão e coerência',
+r:['**Coesão** é a ligação entre as partes do texto, feita por palavras: pronomes, sinônimos e conectivos. **Coerência** é o sentido lógico do texto: as ideias não se contradizem e fazem sentido juntas.',
+'Um texto pode ser coeso e incoerente ("Choveu, portanto o chão ficou seco") ou ter pouca coesão e ainda fazer sentido.'],
+k:['Coesão referencial: retoma termos (ele, este, o qual, o referido, sinônimos).','Coesão sequencial: conectivos que dão relação de sentido entre ideias.','Adição: e, além disso, também. Oposição: mas, porém, contudo, entretanto, todavia, no entanto.','Concessão: embora, ainda que, mesmo que (a ideia não impede a outra).','Causa: porque, visto que, já que. Consequência: portanto, logo, por isso. Conclusão: portanto, logo, pois (depois do verbo).','Condição: se, caso. Finalidade: para que, a fim de que.'],
+ex:'"Estudou muito, **porém** não passou" (oposição). "**Embora** tenha estudado muito, não passou" (concessão). Mesmo sentido, com estrutura diferente: "embora" pede verbo no subjuntivo.',
+pg:'A banca troca um conectivo por outro e pergunta se o sentido foi mantido. "Porém" pode virar "contudo", "todavia", "no entanto". Já "porém" por "portanto" muda tudo.',
+q:[['"O projeto era bom; ___, foi recusado." Qual conectivo mantém o sentido de oposição?',['no entanto','portanto','porque','assim'],'"No entanto" é adversativo, como porém e contudo. "Portanto" indica conclusão.'],
+['"Embora estivesse cansado, terminou o relatório." O conectivo indica:',['Concessão','Causa','Consequência','Finalidade'],'"Embora" introduz um fato que poderia impedir o outro, mas não impede: concessão.']]},
+
+{s:'Língua Portuguesa',t:'Reescrita de frases',
+r:['Nessas questões, a banca reescreve um trecho e pergunta se a nova versão mantém o **sentido original** e a **correção gramatical**. É preciso checar as duas coisas.',
+'Os tipos mais comuns: troca de conectivo, mudança de voz (ativa e passiva), troca de pontuação, mudança da ordem das palavras e substituição por sinônimo.'],
+k:['Voz ativa → passiva: "A empresa contratou o técnico" → "O técnico foi contratado pela empresa". O tempo verbal deve ser mantido.','Trocar conectivo: verifique se a relação (causa, oposição, concessão) continua a mesma e se o modo verbal precisa mudar.','Deslocar termos pode criar ou desfazer ambiguidade.','Trocar vírgula por travessão ou parênteses geralmente mantém o sentido em apostos.'],
+ex:'Original: "Como choveu, o jogo foi adiado." Reescrita correta: "O jogo foi adiado porque choveu." Mesma relação de causa.',
+pg:'Cuidado com o tempo verbal na passiva: "O técnico contratou" (passado) → "foi contratado", e não "é contratado".',
+q:[['"Os fiscais vistoriaram as obras." Qual é a voz passiva correta?',['As obras foram vistoriadas pelos fiscais','As obras são vistoriadas pelos fiscais','As obras serão vistoriadas pelos fiscais','Vistoriou-se as obras'],'O verbo original está no pretérito perfeito ("vistoriaram"), então a passiva também: "foram vistoriadas".'],
+['"Saiu cedo, pois estava doente." Que reescrita mantém o sentido?',['Saiu cedo porque estava doente','Saiu cedo, portanto estava doente','Embora estivesse doente, saiu cedo','Saiu cedo para ficar doente'],'"Pois" antes do verbo, aqui, explica a causa, como "porque".']]},
+
+{s:'Língua Portuguesa',t:'Semântica: sinônimos, antônimos e sentido',
+r:['Semântica estuda o significado. Na prova, aparece como troca de palavras por sinônimos no contexto, sentido figurado, palavras parecidas (parônimos) e palavras iguais com sentidos diferentes (homônimos).'],
+k:['Sinônimo depende do contexto: "pesado" pode ser "difícil" (trabalho pesado) ou "ofensivo" (comentário pesado).','Sentido denotativo é o literal; conotativo é o figurado.','Parônimos: parecidos na escrita, sentidos diferentes (descrição x discrição; eminente x iminente; ratificar x retificar).','Homônimos: mesma pronúncia ou escrita, sentidos diferentes (cela x sela; concerto x conserto).','Polissemia: uma palavra com vários sentidos relacionados (o "pé" da pessoa, o "pé" da mesa, o "pé" de manga).'],
+ex:'"O perigo é **iminente**" (está para acontecer). "Um médico **eminente**" (importante, destacado).',
+pg:'Ratificar = confirmar. Retificar = corrigir. Despensa = lugar de mantimentos. Dispensa = liberação. A banca adora trocar esses pares.',
+q:[['"A diretoria ratificou a decisão." O verbo significa:',['Confirmou','Corrigiu','Cancelou','Adiou'],'Ratificar é confirmar. Retificar seria corrigir.'],
+['Em "Ela tem um coração de pedra", a linguagem é:',['Conotativa (figurada)','Denotativa (literal)','Técnica','Ambígua por erro'],'O coração não é literalmente de pedra; o sentido é figurado, de pessoa insensível.']]}
+);
+
+AULAS.push(
+{s:'Raciocínio Lógico',t:'Proposições e conectivos lógicos',
+r:['**Proposição** é uma frase declarativa que pode ser julgada como verdadeira (V) ou falsa (F), nunca as duas. Perguntas, ordens, exclamações e frases com variável ("x + 2 = 5") não são proposições.',
+'Os conectivos ligam proposições simples e formam proposições compostas.'],
+k:['Negação (~p): "não p". Inverte o valor.','Conjunção (p ∧ q): "p e q". Só é V se as duas forem V.','Disjunção (p ∨ q): "p ou q". Só é F se as duas forem F.','Disjunção exclusiva (p ⊻ q): "ou p ou q". V quando só uma é V.','Condicional (p → q): "se p, então q". Só é F quando p é V e q é F (Vera Fischer).','Bicondicional (p ↔ q): "p se e somente se q". V quando as duas têm o mesmo valor.'],
+ex:'"Se chover, levo guarda-chuva." Só é mentira se chover (V) e eu não levar (F). Se não chover, a frase é verdadeira qualquer que seja a outra parte.',
+pg:'"Que dia lindo!" e "Estude mais." não são proposições. "Ele é médico" também não, porque "ele" é indeterminado, salvo se o contexto disser quem é.',
+q:[['Qual destas é uma proposição?',['Fortaleza é a capital do Ceará','Que horas são?','Feche a porta','x + 3 = 7'],'É uma frase declarativa que pode ser julgada como V ou F. As outras são pergunta, ordem e sentença aberta.'],
+['"Se p, então q" é falsa quando:',['p é verdadeira e q é falsa','p é falsa e q é verdadeira','p e q são falsas','p e q são verdadeiras'],'A condicional só é falsa no caso V → F.']]},
+
+{s:'Raciocínio Lógico',t:'Tabela-verdade',
+r:['A tabela-verdade lista todas as combinações possíveis de valores das proposições simples e mostra o valor da proposição composta em cada caso.',
+'O número de linhas é **2ⁿ**, onde n é o número de proposições simples diferentes. Com 2 proposições: 4 linhas. Com 3: 8 linhas.'],
+k:['Monte as colunas de p, q (e r) alternando V e F de forma organizada.','Resolva primeiro parênteses e negações, depois ∧ e ∨, por fim → e ↔.','Tautologia: verdadeira em todas as linhas (ex.: p ∨ ~p).','Contradição: falsa em todas as linhas (ex.: p ∧ ~p).','Contingência: tem V e F.'],
+ex:'p ∧ q com 2 proposições: VV → V, VF → F, FV → F, FF → F. Só a primeira linha é verdadeira.',
+pg:'Conte as proposições diferentes, não as repetições. "(p ∧ q) → (p ∨ r)" tem 3 proposições (p, q, r) e, portanto, 8 linhas.',
+q:[['Quantas linhas tem a tabela-verdade de (p ∨ q) → (r ∧ s)?',['16','8','4','32'],'São 4 proposições simples (p, q, r, s): 2⁴ = 16 linhas.'],
+['"p ∨ ~p" é um exemplo de:',['Tautologia','Contradição','Contingência','Equivalência'],'Uma das duas é sempre V, então a disjunção é sempre V: tautologia.']]},
+
+{s:'Raciocínio Lógico',t:'Equivalências e negações',
+r:['Duas proposições são **equivalentes** quando têm a mesma tabela-verdade: dizem a mesma coisa de outro jeito. A **negação** tem sempre o valor oposto.',
+'São as questões mais cobradas de lógica em concurso. Decore as fórmulas abaixo.'],
+k:['Negar "p e q": "não p ou não q" (~p ∨ ~q). Leis de De Morgan.','Negar "p ou q": "não p e não q" (~p ∧ ~q).','Negar "se p, então q": "p e não q" (p ∧ ~q). Mantém a 1ª e nega a 2ª.','Equivalência da condicional: p → q ≡ ~q → ~p (contrapositiva) ≡ ~p ∨ q.','Negar "todo A é B": "algum A não é B". Negar "nenhum A é B": "algum A é B".','Negar "algum A é B": "nenhum A é B".'],
+ex:'Negação de "Se estudo, então passo": "Estudo e não passo". Equivalente: "Se não passo, então não estudo" ou "Não estudo ou passo".',
+pg:'A negação de "todo político é honesto" não é "nenhum político é honesto". Basta um exemplo contrário: "algum político não é honesto".',
+q:[['A negação de "Se chove, então a rua alaga" é:',['Chove e a rua não alaga','Não chove e a rua não alaga','Se não chove, a rua não alaga','Chove ou a rua não alaga'],'Negação da condicional: mantém a primeira e nega a segunda, com "e".'],
+['A negação de "Todos os servidores são pontuais" é:',['Algum servidor não é pontual','Nenhum servidor é pontual','Todos os servidores são impontuais','Algum servidor é pontual'],'Para negar "todo", basta mostrar que pelo menos um não é: "algum ... não é".']]},
+
+{s:'Raciocínio Lógico',t:'Argumentação lógica',
+r:['Um **argumento** tem premissas (afirmações dadas) e uma conclusão. Ele é **válido** quando, se as premissas forem verdadeiras, a conclusão tem que ser verdadeira. A validade depende da forma, não do conteúdo.',
+'Método prático: considere todas as premissas verdadeiras e comece pela premissa simples (sem conectivo) ou pela conjunção, que só tem um jeito de ser V.'],
+k:['Modus ponens: p → q; p; logo q (válido).','Modus tollens: p → q; ~q; logo ~p (válido).','Falácia da afirmação do consequente: p → q; q; logo p (inválido).','Falácia da negação do antecedente: p → q; ~p; logo ~q (inválido).','Silogismo hipotético: p → q; q → r; logo p → r (válido).'],
+ex:'"Se estudo, passo. Não passei. Logo, não estudei." É válido (modus tollens).',
+pg:'"Se estudo, passo. Passei. Logo, estudei." É inválido: dá para passar sem estudar, a premissa não proíbe isso.',
+q:[['"Se Ana viaja, Bia fica. Bia não ficou." Conclui-se que:',['Ana não viajou','Ana viajou','Bia viajou','Nada se conclui'],'Modus tollens: se a consequência é falsa, a condição também é.'],
+['O argumento "Se chove, molha. Molhou. Logo, choveu" é:',['Inválido','Válido','Tautológico','Uma contradição'],'É a falácia da afirmação do consequente. Pode ter molhado por outro motivo.']]},
+
+{s:'Raciocínio Lógico',t:'Conjuntos',
+r:['Conjunto é uma coleção de elementos. As operações básicas são união (A ∪ B: está em A ou em B), interseção (A ∩ B: está nos dois) e diferença (A − B: está em A, mas não em B).',
+'Em problemas com pesquisas ("quantos gostam de X e Y"), use o **diagrama de Venn** e sempre comece pela interseção.'],
+k:['n(A ∪ B) = n(A) + n(B) − n(A ∩ B).','Com três conjuntos: n(A ∪ B ∪ C) = n(A) + n(B) + n(C) − n(A∩B) − n(A∩C) − n(B∩C) + n(A∩B∩C).','Um conjunto com n elementos tem 2ⁿ subconjuntos.','Conjunto vazio está contido em qualquer conjunto.'],
+ex:'Em 50 pessoas, 30 leem jornal, 25 veem TV e 10 fazem as duas coisas. Leem ou veem: 30 + 25 − 10 = 45. Não fazem nenhuma: 50 − 45 = 5.',
+pg:'"30 leem jornal" inclui quem também vê TV. Quem só lê jornal: 30 − 10 = 20. Não some os totais direto.',
+q:[['Numa turma, 20 estudam inglês, 15 espanhol e 5 estudam os dois. Quantos estudam pelo menos um idioma?',['30','35','40','25'],'20 + 15 − 5 = 30. A interseção foi contada duas vezes.'],
+['Quantos subconjuntos tem o conjunto {a, b, c}?',['8','6','3','9'],'2³ = 8, incluindo o vazio e o próprio conjunto.']]},
+
+{s:'Raciocínio Lógico',t:'Porcentagem',
+r:['Porcentagem é uma fração com denominador 100: 25% = 25/100 = 0,25. Para calcular x% de um valor, multiplique o valor por x/100.',
+'Aumentos e descontos ficam rápidos com o **fator multiplicativo**: aumento de 20% → × 1,20; desconto de 20% → × 0,80.'],
+k:['10% de um valor: ande a vírgula uma casa para a esquerda.','Aumentos sucessivos multiplicam: +10% e +10% = 1,1 × 1,1 = 1,21 → +21%, e não 20%.','Aumento de x% seguido de desconto de x% dá prejuízo: 1,2 × 0,8 = 0,96 → −4%.','Variação percentual = (valor final − valor inicial) ÷ valor inicial × 100.'],
+ex:'Um produto de R$ 200 tem aumento de 15%: 200 × 1,15 = R$ 230. Depois, desconto de 10%: 230 × 0,90 = R$ 207.',
+pg:'Se o preço subiu de 80 para 100, o aumento foi de 25% (20 ÷ 80). Se caiu de 100 para 80, a queda foi de 20% (20 ÷ 100). A base muda.',
+q:[['Um salário de R$ 2.000 teve aumento de 8%. O novo salário é:',['R$ 2.160','R$ 2.080','R$ 2.800','R$ 2.016'],'2.000 × 1,08 = 2.160.'],
+['Dois descontos sucessivos de 10% equivalem a um desconto único de:',['19%','20%','21%','18%'],'0,9 × 0,9 = 0,81 → paga 81%, desconto de 19%.']]},
+
+{s:'Raciocínio Lógico',t:'Razão, proporção e regra de três',
+r:['**Razão** é a divisão entre duas grandezas (a/b). **Proporção** é a igualdade entre duas razões (a/b = c/d), em que o produto dos meios é igual ao produto dos extremos: a·d = b·c.',
+'Na **regra de três**, descubra se as grandezas são diretamente proporcionais (uma aumenta, a outra aumenta) ou inversamente (uma aumenta, a outra diminui).'],
+k:['Direta: mais horas trabalhadas → mais peças. Multiplique em cruz.','Inversa: mais operários → menos dias. Inverta uma das razões antes de multiplicar.','Regra de três composta: compare cada grandeza com a que tem a incógnita, separadamente.','Divisão proporcional: some as partes, divida o total e multiplique por cada parte.'],
+ex:'6 operários fazem um muro em 10 dias. Quantos dias levam 4 operários? Inversa: 6 × 10 = 4 × x → x = 15 dias.',
+pg:'Não faça a conta antes de classificar. O erro mais comum é tratar como direta uma relação inversa (velocidade x tempo, operários x dias).',
+q:[['Um carro a 60 km/h faz um trajeto em 3 horas. A 90 km/h, levaria:',['2 horas','4,5 horas','2,5 horas','1,5 hora'],'Velocidade e tempo são inversamente proporcionais: 60 × 3 = 90 × x → x = 2.'],
+['R$ 900 serão divididos entre A e B na razão 2 para 7. A recebe:',['R$ 200','R$ 300','R$ 700','R$ 180'],'2 + 7 = 9 partes; 900 ÷ 9 = 100; A recebe 2 × 100 = 200.']]},
+
+{s:'Raciocínio Lógico',t:'Frações e operações',
+r:['Fração é parte de um inteiro: numerador (de cima) sobre denominador (de baixo). Para somar ou subtrair, os denominadores precisam ser iguais; use o MMC.',
+'Para multiplicar, multiplique em linha. Para dividir, conserve a primeira e multiplique pelo inverso da segunda.'],
+k:['Simplifique dividindo numerador e denominador pelo mesmo número.','1/2 + 1/3 = 3/6 + 2/6 = 5/6.','2/3 × 3/4 = 6/12 = 1/2.','(2/3) ÷ (4/5) = 2/3 × 5/4 = 10/12 = 5/6.','"Fração de fração" é multiplicação: metade de 2/3 = 1/2 × 2/3 = 1/3.'],
+ex:'Gastei 1/4 do salário com aluguel e 1/3 com comida. Gastei 1/4 + 1/3 = 3/12 + 4/12 = 7/12. Sobrou 5/12.',
+pg:'"1/3 do que restou" é diferente de "1/3 do total". Se sobrou 5/12 e gastei 1/3 do restante, gastei 1/3 × 5/12 = 5/36 do total.',
+q:[['Quanto é 3/4 − 1/6?',['7/12','2/10','1/2','5/12'],'MMC de 4 e 6 é 12: 9/12 − 2/12 = 7/12.'],
+['João gastou 2/5 do dinheiro e depois metade do que sobrou. Que fração do total sobrou?',['3/10','1/5','2/5','1/2'],'Sobrou 3/5; gastou metade disso (3/10); restam 3/10.']]},
+
+{s:'Raciocínio Lógico',t:'Equações e problemas',
+r:['Equação é uma igualdade com incógnita. Na de 1º grau (ax + b = 0), isole o x: o que soma passa subtraindo, o que multiplica passa dividindo.',
+'Em problemas, traduza o texto para a linguagem matemática antes de calcular: "o dobro" = 2x; "a metade" = x/2; "três a mais" = x + 3.'],
+k:['Equação do 2º grau ax² + bx + c = 0: Δ = b² − 4ac; x = (−b ± √Δ) / 2a.','Soma das raízes: −b/a. Produto: c/a. Ajuda a resolver mais rápido.','Sistemas com duas incógnitas: substituição ou soma das equações.','Confira a resposta substituindo no enunciado.'],
+ex:'"A soma de dois números é 30 e um é o dobro do outro." x + 2x = 30 → x = 10. Os números são 10 e 20.',
+pg:'Leia o que a questão pede no final: às vezes ela quer o dobro do número, a diferença ou o produto, e não o x.',
+q:[['Se 3x − 7 = 11, quanto vale x?',['6','4/3','18','7'],'3x = 18 → x = 6.'],
+['A idade de Pedro mais o triplo dela é 48. Pedro tem:',['12 anos','16 anos','24 anos','10 anos'],'x + 3x = 48 → 4x = 48 → x = 12.']]},
+
+{s:'Raciocínio Lógico',t:'Análise combinatória',
+r:['Conta de quantas maneiras algo pode acontecer. A base de tudo é o **princípio fundamental da contagem**: se uma escolha tem m opções e outra tem n, juntas têm m × n.',
+'A pergunta-chave: **a ordem importa?** Se trocar a ordem gera algo diferente (senha, fila, cargos), é arranjo ou permutação. Se não gera (grupo, comissão), é combinação.'],
+k:['Permutação (todos os elementos em fila): n! (ex.: 4! = 24).','Arranjo (escolhe p de n, ordem importa): n! / (n − p)!.','Combinação (escolhe p de n, ordem não importa): n! / [p! (n − p)!].','Anagramas com letras repetidas: divida pelo fatorial das repetições (ARARA = 5! / (3! 2!) = 10).'],
+ex:'Comissão de 3 pessoas entre 5: C(5,3) = 10. Presidente, vice e secretário entre 5: A(5,3) = 60.',
+pg:'Se os cargos forem diferentes, a ordem importa. "Escolher 2 representantes" é combinação; "escolher presidente e vice" é arranjo.',
+q:[['Quantos anagramas tem a palavra AMOR?',['24','12','16','4'],'4 letras diferentes: 4! = 24.'],
+['De quantas formas escolher 2 pessoas entre 6 para uma dupla?',['15','30','12','36'],'A ordem não importa: C(6,2) = 6 × 5 ÷ 2 = 15.']]},
+
+{s:'Raciocínio Lógico',t:'Probabilidade',
+r:['Probabilidade = casos favoráveis ÷ casos possíveis. Vai de 0 (impossível) a 1 (certo), ou de 0% a 100%.',
+'Para eventos sucessivos e independentes, multiplique. Para um evento "ou" outro (que não acontecem juntos), some.'],
+k:['P(não A) = 1 − P(A).','P(A e B), independentes = P(A) × P(B).','P(A ou B) = P(A) + P(B) − P(A e B).','"Sem reposição": o total diminui a cada retirada.','"Pelo menos um": calcule 1 − P(nenhum).'],
+ex:'Probabilidade de tirar cara duas vezes seguidas: 1/2 × 1/2 = 1/4 = 25%.',
+pg:'Retirar sem reposição muda a segunda conta. Numa urna com 3 azuis e 2 vermelhas, duas azuis seguidas: 3/5 × 2/4 = 6/20 = 3/10.',
+q:[['Ao lançar um dado, qual a probabilidade de sair número par?',['1/2','1/3','1/6','2/3'],'São 3 pares (2, 4, 6) em 6 resultados: 3/6 = 1/2.'],
+['Qual a probabilidade de sair pelo menos uma cara em duas moedas?',['3/4','1/2','1/4','1'],'Nenhuma cara (coroa e coroa) = 1/4. Pelo menos uma = 1 − 1/4 = 3/4.']]},
+
+{s:'Raciocínio Lógico',t:'Sequências e raciocínio sequencial',
+r:['O objetivo é descobrir a regra que gera a sequência: soma constante, multiplicação, alternância, posição de letras no alfabeto ou combinação de padrões.',
+'Teste primeiro a diferença entre termos vizinhos; se ela não for constante, olhe a diferença das diferenças ou a razão.'],
+k:['Progressão aritmética (PA): soma sempre o mesmo valor (2, 5, 8, 11...). aₙ = a₁ + (n − 1)·r.','Progressão geométrica (PG): multiplica sempre pelo mesmo valor (3, 6, 12, 24...). aₙ = a₁ · qⁿ⁻¹.','Sequências intercaladas: separe posições ímpares e pares.','Letras: use a posição no alfabeto (A = 1, B = 2...). Confira se a banca conta K, W e Y.','Repetições cíclicas: divida a posição pelo tamanho do ciclo e use o resto.'],
+ex:'Qual é o 100º termo de A, B, C, A, B, C...? Ciclo de 3: 100 ÷ 3 = 33, resto 1 → A.',
+pg:'Em sequências de figuras, observe mais de uma característica ao mesmo tempo: posição, cor e quantidade podem mudar com regras diferentes.',
+q:[['Qual o próximo termo: 2, 6, 18, 54, ...?',['162','108','72','216'],'Multiplica por 3 a cada termo: 54 × 3 = 162.'],
+['Qual o próximo termo: 1, 4, 9, 16, 25, ...?',['36','30','35','49'],'São os quadrados perfeitos: 6² = 36. As diferenças crescem de 2 em 2 (3, 5, 7, 9, 11).']]}
+);
+
+AULAS.push(
+{s:'Informática',t:'Conceitos de hardware e software',
+r:['**Hardware** é a parte física do computador (o que dá para tocar). **Software** são os programas. O sistema operacional (Windows, Linux) é o software básico que gerencia o hardware; os aplicativos (Word, navegador) rodam sobre ele.'],
+k:['CPU (processador): executa as instruções. É o "cérebro".','Memória RAM: temporária e volátil (apaga ao desligar). Guarda o que está em uso.','Memória ROM: só leitura, guarda o firmware (BIOS/UEFI), não apaga ao desligar.','Armazenamento (HD, SSD, pendrive): guarda arquivos de forma permanente. SSD é mais rápido que HD.','Periféricos de entrada: teclado, mouse, scanner. Saída: monitor, impressora. Entrada e saída: pendrive, multifuncional, tela sensível ao toque.','Memória cache: pequena e muito rápida, fica perto do processador.'],
+ex:'Abrir um documento: o arquivo sai do SSD (armazenamento), vai para a RAM e é processado pela CPU. Se faltar energia antes de salvar, o que estava só na RAM se perde.',
+pg:'Software livre (Linux, LibreOffice) pode ser estudado, alterado e redistribuído. Não quer dizer necessariamente gratuito, e gratuito (freeware) não quer dizer livre.',
+q:[['Qual memória perde os dados quando o computador é desligado?',['RAM','ROM','SSD','HD'],'A RAM é volátil. ROM, SSD e HD guardam os dados sem energia.'],
+['Uma impressora multifuncional com scanner é um periférico de:',['Entrada e saída','Somente entrada','Somente saída','Armazenamento'],'Imprime (saída) e digitaliza (entrada).']]},
+
+{s:'Informática',t:'Windows: arquivos, pastas e atalhos',
+r:['O Windows organiza tudo em arquivos e pastas, acessados pelo **Explorador de Arquivos** (Windows + E). A extensão (.docx, .pdf, .jpg) indica o tipo do arquivo e qual programa abre.',
+'A Lixeira guarda arquivos excluídos do disco local para que possam ser restaurados. Arquivos de pendrive e de rede costumam ser excluídos direto, sem passar por ela.'],
+k:['Ctrl + C copia, Ctrl + X recorta, Ctrl + V cola, Ctrl + Z desfaz.','Delete manda para a Lixeira; Shift + Delete exclui sem passar por ela.','Windows + D mostra a área de trabalho; Windows + L bloqueia o computador.','Alt + Tab alterna entre janelas; Alt + F4 fecha a janela ativa.','F2 renomeia o arquivo selecionado.','Arrastar com o mouse na mesma unidade move; para outra unidade, copia.'],
+ex:'Para copiar um relatório para o pendrive: selecione no Explorador, Ctrl + C, abra o pendrive, Ctrl + V. Arrastando do C: para o pendrive, ele também é copiado.',
+pg:'Atalhos (com a setinha no ícone) apenas apontam para o arquivo. Apagar o atalho não apaga o arquivo original.',
+q:[['Qual atalho exclui um arquivo sem enviá-lo para a Lixeira?',['Shift + Delete','Ctrl + Delete','Alt + Delete','Ctrl + Z'],'Shift + Delete exclui permanentemente, após confirmação.'],
+['No Windows, arrastar um arquivo do disco C: para um pendrive faz com que ele seja:',['Copiado','Movido','Excluído','Compactado'],'Entre unidades diferentes, arrastar copia. Na mesma unidade, move.']]},
+
+{s:'Informática',t:'Word ou Writer',
+r:['Editores de texto como o Microsoft Word e o LibreOffice Writer criam documentos formatados. O formato padrão do Word é **.docx**; o do Writer é **.odt**, mas ele abre e salva .docx.',
+'Na prova, caem atalhos, formatação de parágrafo e recursos como cabeçalho, sumário e controle de alterações.'],
+k:['Ctrl + N negrito no Word em português; Ctrl + B no Writer e no Word em inglês.','Ctrl + I itálico; Ctrl + S sublinhado (Word em português).','No Word em português: Ctrl + O cria documento novo, Ctrl + A abre e Ctrl + B salva. No Writer: Ctrl + N novo, Ctrl + O abre e Ctrl + S salva.','Alinhamento: Ctrl + E centraliza, Ctrl + J justifica (Word em português).','Quebra de página: Ctrl + Enter.','Sumário automático usa os estilos de título (Título 1, Título 2).'],
+ex:'Para gerar um sumário, aplique "Título 1" nos capítulos e "Título 2" nas seções. Depois, Referências → Sumário. Se mudar o texto, clique em "Atualizar sumário".',
+pg:'Atalhos mudam entre o Word em português e o Writer: no Word PT-BR, Ctrl + N é negrito e Ctrl + S é sublinhado; no Writer, Ctrl + B é negrito e Ctrl + S é salvar. A banca costuma dizer a versão.',
+q:[['No Word em português, qual atalho insere uma quebra de página?',['Ctrl + Enter','Shift + Enter','Alt + Enter','Ctrl + Q'],'Ctrl + Enter força o início de uma nova página.'],
+['Para o sumário automático funcionar, o texto deve usar:',['Estilos de título','Fonte maior nos capítulos','Negrito nos títulos','Numeração manual'],'O sumário lê os estilos (Título 1, Título 2...), não a aparência.']]},
+
+{s:'Informática',t:'Excel ou Calc: fórmulas e funções',
+r:['Planilhas são formadas por células identificadas por coluna e linha (A1, B3). Toda fórmula começa com **=**. O Excel usa .xlsx e o LibreOffice Calc usa .ods.',
+'Referência relativa (A1) muda quando a fórmula é copiada. Referência absoluta ($A$1) fica fixa. Mista ($A1 ou A$1) fixa só a coluna ou só a linha.'],
+k:['=SOMA(A1:A10) soma o intervalo. ":" indica intervalo; ";" separa argumentos.','=MÉDIA(), =MÁXIMO(), =MÍNIMO().','=CONT.NÚM() conta células com números; =CONT.VALORES() conta células não vazias.','=SE(teste; valor_se_verdadeiro; valor_se_falso).','=PROCV(valor; tabela; coluna; 0) busca na primeira coluna da tabela.','Operadores: + − * / ^ (potência) e & (junta textos).'],
+ex:'Para calcular a comissão de 5% sobre vendas em B2:B20, com a taxa em E1: digite =B2*$E$1 em C2 e arraste. O $ mantém E1 fixo em todas as linhas.',
+pg:'Copiando =A1+B1 de C1 para C2, ela vira =A2+B2. Copiando para D1, vira =B1+C1. A banca dá a fórmula e pergunta como ela fica depois de copiada.',
+q:[['A fórmula =A1*$B$1 em C1 é copiada para C3. Ela fica:',['=A3*$B$1','=A3*$B$3','=A1*$B$1','=C3*$B$1'],'A1 é relativa e desce duas linhas (A3). $B$1 é absoluta e não muda.'],
+['O que retorna =SE(A1>=7;"Aprovado";"Reprovado") se A1 for 6,5?',['Reprovado','Aprovado','6,5','FALSO'],'6,5 não é maior ou igual a 7, então retorna o valor se falso.']]},
+
+{s:'Informática',t:'PowerPoint ou Impress',
+r:['Programas de apresentação organizam o conteúdo em slides. O PowerPoint salva em .pptx; o LibreOffice Impress em .odp.',
+'Cobram-se os modos de exibição, transições (entre slides), animações (em objetos dentro do slide) e o slide mestre.'],
+k:['F5 inicia a apresentação do primeiro slide; Shift + F5 inicia do slide atual.','Esc encerra a apresentação.','Transição: efeito na passagem de um slide para outro.','Animação: efeito em um objeto (texto, imagem) dentro do slide.','Slide mestre: define o padrão visual de todos os slides (fontes, cores, logotipo).','Modo de classificação de slides: mostra miniaturas para reorganizar a ordem.'],
+ex:'Para colocar o logo da empresa em todos os slides de uma vez, insira a imagem no slide mestre (Exibir → Slide Mestre), e não em cada slide.',
+pg:'Não confunda transição com animação. A banca descreve um efeito em um texto do slide e chama de transição: está errado.',
+q:[['Para iniciar a apresentação a partir do slide atual no PowerPoint, usa-se:',['Shift + F5','F5','Ctrl + F5','Alt + F5'],'F5 começa do primeiro slide; Shift + F5, do slide atual.'],
+['O recurso que aplica o mesmo padrão visual a todos os slides é o:',['Slide mestre','Modo de classificação','Transição','Anotações'],'O slide mestre controla o layout e o estilo de todos os slides.']]},
+
+{s:'Informática',t:'Internet e navegadores',
+r:['A internet é a rede mundial de computadores. A **web** (www) é o serviço de páginas acessadas por navegadores (Chrome, Edge, Firefox) usando os protocolos HTTP e HTTPS.',
+'Uma URL é o endereço de um recurso: https://www.gov.br/inss. O "s" de HTTPS indica conexão criptografada, com cadeado no navegador.'],
+k:['HTTP: transfere páginas. HTTPS: o mesmo, com criptografia (TLS).','DNS: traduz nomes (gov.br) em endereços IP.','Navegação anônima/privada: não salva histórico, cookies nem formulários no computador, mas não esconde você do provedor ou do site.','Cookies: pequenos arquivos que os sites guardam no navegador (login, preferências).','Intranet: rede interna da empresa que usa a mesma tecnologia da internet. Extranet: parte da intranet liberada a parceiros.','Ctrl + T abre nova aba; Ctrl + Shift + T reabre a última fechada; Ctrl + H mostra o histórico.'],
+ex:'Ao acessar o site do banco, confira se o endereço começa com https e tem o cadeado. Isso não garante que o site é legítimo, só que a conexão é criptografada.',
+pg:'Navegação anônima não protege contra vírus e não deixa você invisível para o provedor de internet ou para a empresa. Ela só evita registros no próprio navegador.',
+q:[['O protocolo responsável por traduzir nomes de sites em endereços IP é o:',['DNS','HTTP','FTP','SMTP'],'O DNS funciona como uma "lista telefônica" da internet.'],
+['A navegação anônima do navegador:',['Não salva o histórico no computador','Esconde o acesso do provedor de internet','Impede a instalação de vírus','Torna a conexão criptografada'],'Ela apenas não guarda histórico, cookies e dados de formulários ao fechar a janela.']]},
+
+{s:'Informática',t:'Correio eletrônico',
+r:['O e-mail usa protocolos próprios: **SMTP** para enviar e **POP3** ou **IMAP** para receber. Pode ser acessado por webmail (Gmail no navegador) ou por programa cliente (Outlook, Thunderbird).',
+'O endereço tem o formato usuario@dominio, como joao@empresa.com.br.'],
+k:['Para (To): destinatários principais.','Cc (cópia): recebem uma cópia, e todos veem quem foi copiado.','Cco (cópia oculta): recebem, mas os outros destinatários não veem.','POP3 baixa as mensagens para o computador (geralmente apaga do servidor).','IMAP mantém as mensagens no servidor e sincroniza em vários aparelhos.','Responder: só ao remetente. Responder a todos: remetente e os outros destinatários (não os de Cco). Encaminhar: envia a mensagem a outra pessoa, com anexos.'],
+ex:'Para avisar 50 candidatos sem expor os e-mails de todos, coloque os endereços em Cco.',
+pg:'Ao clicar em "Responder", os anexos recebidos não voltam. Ao "Encaminhar", eles vão junto.',
+q:[['Para enviar um e-mail sem que os destinatários vejam os endereços uns dos outros, usa-se o campo:',['Cco','Cc','Para','Assunto'],'Cco (cópia carbono oculta) esconde os destinatários.'],
+['O protocolo usado para enviar e-mails é o:',['SMTP','IMAP','POP3','HTTP'],'SMTP envia; POP3 e IMAP recebem.']]},
+
+{s:'Informática',t:'Redes de computadores',
+r:['Rede é a ligação entre computadores para trocar dados. Classificação por tamanho: **PAN** (pessoal, ex.: Bluetooth), **LAN** (local, casa ou escritório), **MAN** (cidade) e **WAN** (países, como a internet).'],
+k:['Roteador: liga redes diferentes e direciona o tráfego (ex.: sua casa à internet).','Switch: liga computadores dentro da mesma rede local.','Wi-Fi: rede local sem fio (padrão IEEE 802.11).','Endereço IP identifica o aparelho na rede (IPv4: 192.168.0.1; IPv6 é mais longo).','Modelo TCP/IP: TCP garante a entrega dos dados; UDP é mais rápido e não garante (usado em vídeo e voz).','Firewall: filtra o tráfego que entra e sai da rede.'],
+ex:'No escritório, os computadores se ligam a um switch (LAN). O switch se liga ao roteador, que leva todos para a internet (WAN).',
+pg:'Firewall não é antivírus. Ele controla conexões; não remove vírus de arquivos.',
+q:[['A rede formada pelos computadores de um escritório é uma:',['LAN','WAN','MAN','PAN'],'Rede local, de alcance limitado: LAN.'],
+['O equipamento que conecta a rede da casa à internet é o:',['Roteador','Switch','Hub','Monitor'],'O roteador liga redes diferentes, como a rede local e a internet.']]},
+
+{s:'Informática',t:'Segurança: vírus, malware e golpes',
+r:['Malware é qualquer programa malicioso. Os tipos mudam na forma de agir e de se espalhar, e a banca cobra justamente essa diferença.',
+'Os pilares da segurança da informação são **confidencialidade** (só quem pode vê), **integridade** (não foi alterado) e **disponibilidade** (está acessível quando precisa). Muitas bancas incluem **autenticidade**.'],
+k:['Vírus: se anexa a arquivos e precisa ser executado para agir e se espalhar.','Worm: se espalha sozinho pela rede, sem precisar de um arquivo hospedeiro.','Cavalo de Troia (trojan): parece um programa útil, mas abre caminho para o atacante.','Ransomware: sequestra os dados com criptografia e pede resgate.','Spyware e keylogger: espionam e capturam o que é digitado.','Phishing: mensagem falsa que imita banco ou órgão para roubar dados. Não é um malware, é golpe de engenharia social.'],
+ex:'Um e-mail "da Receita Federal" pede para clicar num link e atualizar o CPF. É phishing. Órgãos públicos não pedem dados por link de e-mail.',
+pg:'Backup é a principal defesa contra ransomware. Antivírus ajuda, mas não recupera arquivos já criptografados.',
+q:[['O malware que se propaga sozinho pela rede, sem precisar ser anexado a um arquivo, é o:',['Worm','Vírus','Cavalo de Troia','Spyware'],'O worm explora falhas e se replica automaticamente.'],
+['O programa que criptografa os arquivos e exige pagamento para liberá-los é o:',['Ransomware','Adware','Keylogger','Phishing'],'Ransomware "sequestra" os dados e pede resgate.']]},
+
+{s:'Informática',t:'Backup e computação em nuvem',
+r:['**Backup** é uma cópia de segurança dos dados, guardada em outro local, para recuperação em caso de perda. **Computação em nuvem** é usar armazenamento ou programas pela internet (Google Drive, OneDrive, Microsoft 365).'],
+k:['Backup completo: copia tudo. Mais lento, mais fácil de restaurar.','Incremental: copia só o que mudou desde o último backup de qualquer tipo. Mais rápido; para restaurar precisa do completo e de todos os incrementais.','Diferencial: copia o que mudou desde o último completo. Para restaurar, precisa do completo e do último diferencial.','Regra 3-2-1: 3 cópias, em 2 tipos de mídia, 1 fora do local.','Nuvem: IaaS (infraestrutura), PaaS (plataforma para desenvolver) e SaaS (programa pronto, como o Gmail).'],
+ex:'Completo no domingo e incremental de segunda a sábado. Se perder tudo na quinta, restaure o domingo e os incrementais de segunda, terça e quarta.',
+pg:'Sincronizar uma pasta com a nuvem não é exatamente backup: se você apagar ou o ransomware criptografar o arquivo, a mudança também vai para a nuvem (salvo se houver histórico de versões).',
+q:[['O backup que copia apenas os arquivos alterados desde o último backup completo é o:',['Diferencial','Incremental','Completo','Espelhado'],'O diferencial sempre compara com o último completo; o incremental, com o último backup de qualquer tipo.'],
+['Usar o Gmail pelo navegador é exemplo de nuvem do tipo:',['SaaS','IaaS','PaaS','LAN'],'Software como serviço: o programa já vem pronto e roda na nuvem.']]}
+);
+
+AULAS.push(
+{s:'Direito Constitucional',t:'Princípios fundamentais (arts. 1º a 4º)',
+r:['O Título I da Constituição de 1988 define a base do Estado brasileiro: República Federativa formada pela união indissolúvel dos estados, municípios e Distrito Federal, constituída em Estado Democrático de Direito.',
+'Todo o poder emana do povo, que o exerce por meio de representantes eleitos ou diretamente (plebiscito, referendo e iniciativa popular).'],
+k:['Fundamentos (art. 1º), macete SO-CI-DI-VA-PLU: Soberania, Cidadania, Dignidade da pessoa humana, Valores sociais do trabalho e da livre iniciativa, Pluralismo político.','Poderes (art. 2º): Legislativo, Executivo e Judiciário, independentes e harmônicos entre si.','Objetivos (art. 3º), começam com verbos: construir uma sociedade livre, justa e solidária; garantir o desenvolvimento nacional; erradicar a pobreza e reduzir as desigualdades; promover o bem de todos sem preconceitos.','Relações internacionais (art. 4º): independência nacional, prevalência dos direitos humanos, autodeterminação dos povos, não intervenção, igualdade entre os Estados, defesa da paz, solução pacífica dos conflitos, repúdio ao terrorismo e ao racismo, cooperação, concessão de asilo político.'],
+ex:'"Erradicar a pobreza" é objetivo (art. 3º), pois começa com verbo. "Dignidade da pessoa humana" é fundamento (art. 1º).',
+pg:'"Pluralismo político" é fundamento, e não "pluripartidarismo". E "garantir o desenvolvimento nacional" é objetivo, não fundamento. Verbo no infinitivo → objetivo.',
+q:[['É fundamento da República Federativa do Brasil:',['A dignidade da pessoa humana','Erradicar a pobreza','A não intervenção','Garantir o desenvolvimento nacional'],'Fundamentos estão no art. 1º. Erradicar e garantir são objetivos (art. 3º); não intervenção rege as relações internacionais (art. 4º).'],
+['"Concessão de asilo político" é um princípio que rege:',['As relações internacionais','Os objetivos fundamentais','Os fundamentos da República','A administração pública'],'Está no art. 4º, entre os princípios das relações internacionais.']]},
+
+{s:'Direito Constitucional',t:'Direitos e garantias fundamentais (art. 5º)',
+r:['O art. 5º garante a brasileiros e estrangeiros residentes no país a inviolabilidade do direito à **vida, liberdade, igualdade, segurança e propriedade**. O STF estende a proteção também a estrangeiros de passagem.',
+'Direitos são os bens protegidos (liberdade); garantias são os instrumentos que os protegem (habeas corpus). Nenhum direito é absoluto: eles podem ser limitados por outros direitos.'],
+k:['Casa é asilo inviolável: sem consentimento, só se entra em flagrante delito, desastre, para prestar socorro ou, durante o dia, por ordem judicial.','Sigilo de correspondência e comunicações telefônicas: a interceptação telefônica só com ordem judicial, para investigação criminal ou instrução processual penal.','É livre a manifestação do pensamento, vedado o anonimato.','Reunião pacífica, sem armas, em local aberto: independe de autorização, mas exige aviso prévio à autoridade.','Associação para fins lícitos: independe de autorização; só pode ser dissolvida por decisão judicial transitada em julgado.','Racismo: crime inafiançável e imprescritível. Tortura, tráfico, terrorismo e hediondos: inafiançáveis e insuscetíveis de graça ou anistia.'],
+ex:'A polícia pode entrar numa casa à noite sem mandado? Só em flagrante delito, desastre ou para prestar socorro. Com ordem judicial, apenas durante o dia.',
+pg:'Reunião exige **aviso prévio**, e não autorização. E a suspensão das atividades de uma associação exige decisão judicial; a dissolução exige trânsito em julgado.',
+q:[['Sobre a inviolabilidade do domicílio, é correto afirmar que a entrada sem consentimento:',['É permitida a qualquer hora em caso de flagrante delito','É permitida à noite com ordem judicial','Nunca é permitida','Depende de autorização do delegado'],'Flagrante, desastre e socorro autorizam a qualquer hora. Ordem judicial, só durante o dia.'],
+['O crime de racismo, segundo a Constituição, é:',['Inafiançável e imprescritível','Afiançável e prescritível','Inafiançável e prescritível','Insuscetível de graça, mas prescritível'],'Art. 5º, XLII: racismo é inafiançável e imprescritível, sujeito a reclusão.']]},
+
+{s:'Direito Constitucional',t:'Remédios constitucionais',
+r:['São as ações que protegem os direitos fundamentais quando eles são violados ou ameaçados. São cinco: habeas corpus, habeas data, mandado de segurança, mandado de injunção e ação popular.'],
+k:['Habeas corpus: protege a liberdade de locomoção (ir e vir). Gratuito, qualquer pessoa pode impetrar, sem advogado.','Habeas data: acesso ou correção de informações pessoais em bancos de dados públicos ou de caráter público. Gratuito.','Mandado de segurança: protege direito líquido e certo não amparado por HC ou HD, contra ilegalidade ou abuso de autoridade. Prazo de 120 dias.','Mandado de injunção: quando a falta de norma regulamentadora impede o exercício de um direito constitucional.','Ação popular: qualquer cidadão (eleitor) pode propor para anular ato lesivo ao patrimônio público, à moralidade administrativa, ao meio ambiente ou ao patrimônio histórico. Isento de custas, salvo má-fé.'],
+ex:'Um órgão se nega a mostrar as informações sobre você no cadastro dele: habeas data. Uma pessoa foi presa ilegalmente: habeas corpus.',
+pg:'Ação popular só pode ser proposta por cidadão (com título de eleitor). Pessoa jurídica não pode. Já o habeas corpus pode ser impetrado por qualquer pessoa, até estrangeiro ou pessoa jurídica em favor de alguém.',
+q:[['O remédio para corrigir dados pessoais incorretos em um banco de dados público é o:',['Habeas data','Habeas corpus','Mandado de injunção','Ação popular'],'Habeas data garante acesso e retificação de informações pessoais.'],
+['Pode propor ação popular:',['Qualquer cidadão','Qualquer pessoa jurídica','Somente o Ministério Público','Somente partidos políticos'],'Art. 5º, LXXIII: qualquer cidadão é parte legítima.']]},
+
+{s:'Direito Constitucional',t:'Direitos sociais',
+r:['O art. 6º lista os direitos sociais: **educação, saúde, alimentação, trabalho, moradia, transporte, lazer, segurança, previdência social, proteção à maternidade e à infância e assistência aos desamparados**.',
+'O art. 7º traz os direitos dos trabalhadores urbanos e rurais, e os arts. 8º a 11 tratam da liberdade sindical e do direito de greve.'],
+k:['Macete do art. 6º: "EDU-SA-ALI-TRA-MO-TRANS-LA-SE-PRE-PRO-AS".','Salário mínimo nacionalmente unificado, vedada sua vinculação para qualquer fim.','Jornada de até 8 horas diárias e 44 semanais; turno ininterrupto de revezamento, 6 horas.','Férias com pelo menos 1/3 a mais do salário normal.','Licença-gestante de 120 dias; licença-paternidade nos termos da lei.','Proibido trabalho noturno, perigoso ou insalubre a menores de 18 e qualquer trabalho a menores de 16, salvo aprendiz a partir de 14.'],
+ex:'O transporte foi incluído como direito social pela Emenda Constitucional 90/2015, e a alimentação pela EC 64/2010.',
+pg:'A idade mínima para trabalhar é 16 anos; aprendiz, a partir de 14. A banca troca por 14 e 12. E o adicional de férias é de "pelo menos um terço".',
+q:[['Segundo a Constituição, a idade mínima para o trabalho, salvo na condição de aprendiz, é:',['16 anos','14 anos','18 anos','15 anos'],'Art. 7º, XXXIII: proibido qualquer trabalho a menores de 16, salvo aprendiz a partir de 14.'],
+['Qual destes NÃO está no rol do art. 6º?',['Propriedade','Transporte','Lazer','Moradia'],'Propriedade é direito individual do art. 5º, não direito social do art. 6º.']]},
+
+{s:'Direito Constitucional',t:'Nacionalidade e direitos políticos',
+r:['**Brasileiro nato** (art. 12, I): nascido no Brasil (mesmo de pais estrangeiros, desde que não estejam a serviço do país deles); nascido no exterior de pai ou mãe brasileiros a serviço do Brasil; ou nascido no exterior de pai ou mãe brasileiros, registrado em repartição brasileira ou que venha morar no Brasil e opte pela nacionalidade após os 18 anos.',
+'**Naturalizado**: adquire a nacionalidade por processo. Originários de países de língua portuguesa precisam de 1 ano ininterrupto de residência e idoneidade moral.'],
+k:['Cargos privativos de brasileiro nato (MP3.COM): Presidente e Vice, Presidentes da Câmara e do Senado, Ministros do STF, carreira diplomática, oficial das Forças Armadas, Ministro de Estado da Defesa.','Voto obrigatório: maiores de 18 anos. Facultativo: analfabetos, maiores de 70 e entre 16 e 18 anos.','Idade mínima: 35 anos (Presidente, Vice, Senador), 30 (Governador, Vice), 21 (Deputado, Prefeito, Vice, juiz de paz), 18 (Vereador).','É vedada a cassação de direitos políticos; a perda ou suspensão só nos casos do art. 15.'],
+ex:'Um deputado federal naturalizado pode ser eleito, mas não pode ser Presidente da Câmara, cargo privativo de brasileiro nato.',
+pg:'A Constituição não permite cassação de direitos políticos. Fala-se em perda (ex.: cancelamento da naturalização) ou suspensão (ex.: condenação criminal transitada em julgado, enquanto durarem os efeitos).',
+q:[['É cargo privativo de brasileiro nato:',['Ministro do STF','Ministro do STJ','Senador','Governador'],'Ministro do STF está no rol do art. 12, § 3º. Senador e Governador podem ser naturalizados.'],
+['A idade mínima para concorrer a Senador é:',['35 anos','30 anos','21 anos','25 anos'],'Art. 14, § 3º, VI: 35 anos para Presidente, Vice e Senador.']]},
+
+{s:'Direito Constitucional',t:'Organização do Estado',
+r:['O Brasil é uma **federação** formada pela União, estados, Distrito Federal e municípios, todos **autônomos** (auto-organização, autogoverno, autoadministração e autolegislação). Só a República Federativa do Brasil é soberana.',
+'A Constituição reparte as competências entre os entes: algumas são exclusivas, outras privativas, comuns ou concorrentes.'],
+k:['Competência exclusiva da União (art. 21): administrativa e indelegável, ex.: emitir moeda, manter o serviço postal.','Privativa da União (art. 22): legislar sobre direito civil, penal, processual, trabalho, trânsito. Pode ser delegada aos estados por lei complementar.','Comum (art. 23): todos os entes atuam juntos, ex.: proteger o meio ambiente, cuidar da saúde.','Concorrente (art. 24): União faz normas gerais; estados e DF suplementam. Ex.: direito tributário, financeiro, educação. Municípios não estão no art. 24.','Municípios: legislar sobre assuntos de interesse local e suplementar a legislação federal e estadual.','O DF acumula competências de estado e de município, mas não pode se dividir em municípios.'],
+ex:'Uma lei estadual que crie regras de trânsito é inconstitucional: trânsito é competência privativa da União (art. 22, XI).',
+pg:'Território federal não é ente federativo; é autarquia da União. Hoje não existe nenhum.',
+q:[['Legislar sobre direito penal é competência:',['Privativa da União','Concorrente da União e dos estados','Comum a todos os entes','Dos municípios'],'Art. 22, I: direito civil, penal, processual, eleitoral, agrário, do trabalho etc. são privativos da União.'],
+['Na competência legislativa concorrente, cabe à União:',['Estabelecer normas gerais','Legislar sobre todos os detalhes','Apenas fiscalizar','Delegar aos municípios'],'Art. 24, § 1º: a União fixa normas gerais e os estados suplementam.']]},
+
+{s:'Direito Constitucional',t:'Administração pública (arts. 37 a 41)',
+r:['O art. 37 é um dos mais cobrados em todas as provas. Ele traz os princípios da administração e as regras de acesso a cargos, acumulação, remuneração e estabilidade.',
+'Princípios expressos (LIMPE): **Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência**.'],
+k:['Concurso público é obrigatório para cargos e empregos efetivos; validade de até 2 anos, prorrogável uma vez por igual período.','Cargos em comissão: livre nomeação e exoneração, só para direção, chefia e assessoramento.','Acumulação remunerada é proibida, salvo com compatibilidade de horários: 2 de professor; 1 de professor + 1 técnico ou científico; 2 de profissional de saúde com profissão regulamentada.','Estabilidade: após 3 anos de efetivo exercício e avaliação especial de desempenho.','O estável só perde o cargo por sentença judicial transitada em julgado, processo administrativo com ampla defesa, avaliação periódica de desempenho ou excesso de despesa com pessoal.','Direito de greve do servidor: exercido nos termos de lei específica.'],
+ex:'Um concurso homologado em março de 2026 com validade de 2 anos pode ser prorrogado uma única vez por mais 2 anos, até março de 2030.',
+pg:'A validade é de "até" 2 anos e a prorrogação é "uma vez, por igual período". Se o edital fixar 1 ano, a prorrogação é de 1 ano. E a estabilidade é de 3 anos, não 2 (mudou com a EC 19/1998).',
+q:[['O prazo de validade do concurso público é de:',['Até 2 anos, prorrogável uma vez por igual período','2 anos, prorrogável duas vezes','Até 3 anos, sem prorrogação','1 ano, prorrogável por até 4 anos'],'Art. 37, III.'],
+['O servidor nomeado por concurso adquire estabilidade após:',['3 anos de efetivo exercício','2 anos de efetivo exercício','5 anos de serviço público','1 ano de estágio probatório'],'Art. 41: três anos de efetivo exercício, com avaliação especial de desempenho.']]},
+
+{s:'Direito Constitucional',t:'Poder Legislativo',
+r:['No âmbito federal, o Legislativo é exercido pelo **Congresso Nacional**, formado pela Câmara dos Deputados (representantes do povo) e pelo Senado Federal (representantes dos estados e do DF). É um sistema bicameral.',
+'Além de fazer leis, o Legislativo fiscaliza o Executivo, com auxílio do Tribunal de Contas da União.'],
+k:['Deputados: eleitos pelo sistema proporcional, mandato de 4 anos; mínimo de 8 e máximo de 70 por estado.','Senadores: sistema majoritário, 3 por estado e DF, mandato de 8 anos, renovação alternada de 1/3 e 2/3 a cada 4 anos.','Imunidade material: deputados e senadores são invioláveis civil e penalmente por opiniões, palavras e votos.','Imunidade formal: desde a diplomação, só podem ser presos em flagrante de crime inafiançável.','CPI: criada por 1/3 dos membros, para fato determinado e prazo certo; tem poderes de investigação de autoridade judicial, mas não pode julgar nem condenar.','Espécies normativas (art. 59): emendas, leis complementares, ordinárias, delegadas, medidas provisórias, decretos legislativos e resoluções.'],
+ex:'Uma CPI pode quebrar o sigilo bancário de um investigado, mas não pode decretar prisão (salvo em flagrante) nem determinar interceptação telefônica.',
+pg:'Lei complementar exige maioria absoluta; lei ordinária, maioria simples. Emenda constitucional: 3/5 dos votos, em dois turnos, em cada Casa.',
+q:[['O número de senadores por estado é:',['3','2','4','Proporcional à população'],'Art. 46: três senadores por estado e pelo DF.'],
+['A Comissão Parlamentar de Inquérito pode:',['Quebrar sigilo bancário do investigado','Condenar o investigado','Decretar interceptação telefônica','Determinar busca domiciliar sem ordem judicial'],'Tem poderes de investigação de autoridade judicial, mas não pratica atos sujeitos à reserva de jurisdição, como interceptação telefônica.']]},
+
+{s:'Direito Constitucional',t:'Poder Executivo',
+r:['O Executivo federal é exercido pelo **Presidente da República**, auxiliado pelos Ministros de Estado. O Brasil é presidencialista: o Presidente é chefe de Estado e chefe de Governo ao mesmo tempo.'],
+k:['Mandato de 4 anos, com uma reeleição permitida para o período seguinte.','Eleição por maioria absoluta dos votos válidos, sem contar brancos e nulos; se ninguém alcançar, segundo turno com os dois mais votados.','Linha sucessória: Vice-Presidente, Presidente da Câmara, Presidente do Senado, Presidente do STF.','Vacância dos dois cargos nos 2 primeiros anos: eleição direta em 90 dias. Nos 2 últimos: eleição indireta pelo Congresso em 30 dias.','Crimes de responsabilidade: autorização de 2/3 da Câmara; julgamento pelo Senado. Crimes comuns: julgamento pelo STF.','Medida provisória: em caso de relevância e urgência, vale por 60 dias, prorrogável uma vez por mais 60.'],
+ex:'Se Presidente e Vice deixam os cargos no 3º ano de mandato, o Congresso elege os sucessores em 30 dias, que apenas completam o mandato.',
+pg:'Só o Vice sucede (assume de vez). Os presidentes da Câmara, do Senado e do STF apenas substituem temporariamente.',
+q:[['Quem julga o Presidente da República nos crimes de responsabilidade?',['O Senado Federal','O STF','A Câmara dos Deputados','O STJ'],'A Câmara autoriza (2/3) e o Senado julga. Nos crimes comuns, o STF julga.'],
+['Na falta de Presidente e Vice, o primeiro a ser chamado ao exercício da Presidência é o:',['Presidente da Câmara dos Deputados','Presidente do Senado','Presidente do STF','Ministro da Justiça'],'Art. 80: Câmara, Senado e STF, nessa ordem.']]},
+
+{s:'Direito Constitucional',t:'Poder Judiciário',
+r:['O Judiciário aplica a lei aos casos concretos. Seus órgãos estão no art. 92: STF, CNJ, STJ, TST, tribunais e juízes federais, do trabalho, eleitorais, militares e dos estados e DF.',
+'O **STF** é o guardião da Constituição. O **STJ** uniformiza a interpretação das leis federais.'],
+k:['STF: 11 ministros, brasileiros natos, com mais de 35 e menos de 70 anos, notável saber jurídico e reputação ilibada; nomeados pelo Presidente após aprovação por maioria absoluta do Senado.','STJ: no mínimo 33 ministros.','CNJ: controle administrativo e financeiro do Judiciário; não tem função jurisdicional e não fiscaliza o STF.','Garantias dos juízes: vitaliciedade (após 2 anos no 1º grau), inamovibilidade e irredutibilidade de subsídio.','Quinto constitucional: 1/5 das vagas de alguns tribunais é de advogados e membros do Ministério Público.','Súmula vinculante: aprovada por 2/3 do STF, obriga o Judiciário e a administração pública.'],
+ex:'Uma decisão de um juiz que contraria súmula vinculante pode ser levada direto ao STF por meio de reclamação.',
+pg:'Vitaliciedade de juiz é adquirida após 2 anos de exercício (não 3, como a estabilidade do servidor). Ministros que entram direto nos tribunais já ganham vitaliciedade na posse.',
+q:[['O Supremo Tribunal Federal é composto por:',['11 ministros','33 ministros','15 ministros','27 ministros'],'Art. 101: onze ministros.'],
+['Os juízes de primeiro grau adquirem vitaliciedade após:',['2 anos de exercício','3 anos de exercício','5 anos de exercício','A posse'],'Art. 95, I: no 1º grau, depois de dois anos de exercício.']]},
+
+{s:'Direito Constitucional',t:'Funções essenciais à Justiça',
+r:['São instituições que não fazem parte do Judiciário, mas são indispensáveis ao funcionamento da Justiça: **Ministério Público**, **Advocacia Pública**, **Advocacia** e **Defensoria Pública**.'],
+k:['Ministério Público: instituição permanente que defende a ordem jurídica, o regime democrático e os interesses sociais e individuais indisponíveis.','Princípios do MP: unidade, indivisibilidade e independência funcional.','O MP promove privativamente a ação penal pública e pode propor ação civil pública.','Procurador-Geral da República: nomeado pelo Presidente entre membros da carreira com mais de 35 anos, após aprovação do Senado; mandato de 2 anos, permitida a recondução.','Advocacia-Geral da União: representa a União judicial e extrajudicialmente.','Defensoria Pública: orientação jurídica e defesa gratuita dos necessitados.'],
+ex:'Um morador sem condições de pagar advogado procura a Defensoria Pública para entrar com uma ação de alimentos.',
+pg:'O Ministério Público não pertence a nenhum dos três Poderes. E quem promove a ação penal pública é o MP, não a polícia nem a vítima.',
+q:[['É função institucional privativa do Ministério Público:',['Promover a ação penal pública','Julgar crimes','Defender os necessitados gratuitamente','Representar a União em juízo'],'Art. 129, I. Defesa dos necessitados é da Defensoria; representar a União é da AGU.'],
+['São princípios institucionais do Ministério Público:',['Unidade, indivisibilidade e independência funcional','Legalidade, moralidade e eficiência','Hierarquia, disciplina e unidade','Vitaliciedade, inamovibilidade e irredutibilidade'],'Art. 127, § 1º.']]},
+
+{s:'Direito Constitucional',t:'Segurança pública (art. 144)',
+r:['A segurança pública é dever do Estado, direito e responsabilidade de todos, exercida para preservar a ordem pública e a incolumidade das pessoas e do patrimônio.',
+'Muito cobrado em provas policiais. Decore quais são os órgãos e o que cada um faz.'],
+k:['Órgãos: Polícia Federal, Polícia Rodoviária Federal, Polícia Ferroviária Federal, polícias civis, polícias militares e corpos de bombeiros militares, e polícias penais (federal, estaduais e distrital).','PF: apura infrações contra bens e interesses da União, tráfico de drogas, contrabando; exerce a polícia marítima, aeroportuária e de fronteiras e é a polícia judiciária da União.','PRF: patrulhamento ostensivo das rodovias federais.','Polícia civil: polícia judiciária e apuração de infrações penais, exceto as militares; dirigida por delegado de carreira.','Polícia militar: polícia ostensiva e preservação da ordem pública.','Guardas municipais: proteção de bens, serviços e instalações do município, conforme a lei.'],
+ex:'Um roubo numa loja do centro: a PM faz o policiamento ostensivo e prende em flagrante; a Polícia Civil investiga no inquérito.',
+pg:'Guarda municipal não está entre os órgãos do caput do art. 144: ela aparece no § 8º. As polícias penais foram incluídas pela EC 104/2019.',
+q:[['O patrulhamento ostensivo das rodovias federais cabe à:',['Polícia Rodoviária Federal','Polícia Federal','Polícia Militar','Guarda Municipal'],'Art. 144, § 2º.'],
+['A polícia judiciária da União é exercida pela:',['Polícia Federal','Polícia Civil','Polícia Militar','Polícia Rodoviária Federal'],'Art. 144, § 1º, IV: a PF exerce, com exclusividade, as funções de polícia judiciária da União.']]}
+);
+
+AULAS.push(
+{s:'Direito Administrativo',t:'Princípios da administração pública',
+r:['Os princípios orientam toda a atuação da administração. Os **expressos** estão no art. 37 da Constituição (LIMPE). Os **implícitos** vêm da doutrina e de outras leis, como a Lei 9.784/1999.'],
+k:['Legalidade: o administrador só pode fazer o que a lei permite (o particular pode fazer tudo o que a lei não proíbe).','Impessoalidade: o ato atende ao interesse público, sem favorecer ou prejudicar ninguém; proíbe promoção pessoal em publicidade oficial.','Moralidade: agir com ética, honestidade e boa-fé.','Publicidade: os atos devem ser divulgados, salvo sigilo previsto em lei.','Eficiência: fazer bem, com rapidez e menor custo (incluído pela EC 19/1998).','Implícitos: supremacia e indisponibilidade do interesse público, razoabilidade, proporcionalidade, autotutela, segurança jurídica, continuidade do serviço público.'],
+ex:'Uma placa de obra com o nome e a foto do prefeito fere a impessoalidade: a publicidade deve ter caráter educativo, informativo ou de orientação social.',
+pg:'Nomear parente para cargo em comissão (nepotismo) é vedado pela Súmula Vinculante 13 do STF, com base na moralidade e na impessoalidade, mesmo sem lei específica.',
+q:[['O princípio que foi incluído no art. 37 pela Emenda Constitucional 19/1998 é o da:',['Eficiência','Moralidade','Publicidade','Legalidade'],'A EC 19/1998 (reforma administrativa) acrescentou a eficiência.'],
+['A proibição de nomes e imagens de autoridades em publicidade oficial decorre do princípio da:',['Impessoalidade','Eficiência','Legalidade','Continuidade'],'Art. 37, § 1º: a publicidade não pode caracterizar promoção pessoal.']]},
+
+{s:'Direito Administrativo',t:'Organização administrativa: direta e indireta',
+r:['A **administração direta** é formada pelos entes políticos (União, estados, DF e municípios) e seus órgãos (ministérios, secretarias). A **indireta** é formada por pessoas jurídicas criadas para descentralizar serviços: autarquias, fundações públicas, empresas públicas e sociedades de economia mista.'],
+k:['Desconcentração: distribuição de tarefas dentro da mesma pessoa jurídica, criando órgãos (com hierarquia). Ex.: criação de uma secretaria.','Descentralização: transferência para outra pessoa jurídica. Ex.: criação de uma autarquia.','Autarquia: pessoa jurídica de direito público, criada por lei, para atividades típicas do Estado. Ex.: INSS, Banco Central.','Empresa pública: direito privado, capital 100% público, qualquer forma societária. Ex.: Caixa, Correios.','Sociedade de economia mista: direito privado, maioria do capital votante público, sempre sociedade anônima. Ex.: Banco do Brasil, Petrobras.','Autarquia é criada por lei; empresa pública e sociedade de economia mista têm a criação autorizada por lei.'],
+ex:'O INSS é autarquia federal: tem personalidade jurídica própria, é criado por lei e ligado ao Ministério da Previdência, mas sem hierarquia, apenas supervisão (tutela).',
+pg:'Órgão público não tem personalidade jurídica. E entre a administração direta e a indireta não existe hierarquia, só controle finalístico (tutela).',
+q:[['O Banco do Brasil é uma:',['Sociedade de economia mista','Empresa pública','Autarquia','Fundação pública'],'Tem capital público e privado, com maioria votante da União, e é sociedade anônima.'],
+['A criação de uma autarquia é exemplo de:',['Descentralização','Desconcentração','Hierarquia','Delegação de competência entre órgãos'],'Há transferência de atividade para uma nova pessoa jurídica.']]},
+
+{s:'Direito Administrativo',t:'Poderes administrativos',
+r:['São instrumentos que a administração tem para atingir o interesse público. Não são faculdades: são **poderes-deveres**, e o agente não pode deixar de usá-los quando necessário.'],
+k:['Vinculado: a lei define todos os elementos, sem margem de escolha. Ex.: aposentadoria compulsória.','Discricionário: a lei deixa margem de conveniência e oportunidade (mérito). Ex.: autorização de uso de bem público.','Hierárquico: organizar, ordenar, rever, delegar e avocar dentro da mesma estrutura.','Disciplinar: punir infrações funcionais de servidores e de quem tem vínculo especial com a administração.','Regulamentar: editar decretos e regulamentos para a fiel execução das leis; não pode criar direitos ou obrigações novos.','De polícia: limitar e condicionar direitos individuais em favor do interesse público. Ex.: multa de trânsito, interdição de restaurante. Atributos: discricionariedade, autoexecutoriedade e coercibilidade.'],
+ex:'A vigilância sanitária fecha um restaurante sem higiene sem precisar de ordem judicial. É poder de polícia com autoexecutoriedade.',
+pg:'Multar um particular sem vínculo com a administração é poder de polícia, não disciplinar. Disciplinar exige vínculo especial (servidor, contratado, aluno de escola pública).',
+q:[['A interdição de um estabelecimento comercial pela vigilância sanitária é exercício do poder:',['De polícia','Disciplinar','Hierárquico','Regulamentar'],'Limita a atividade do particular em favor da saúde pública.'],
+['A aplicação de advertência a um servidor que faltou sem justificativa é exercício do poder:',['Disciplinar','De polícia','Regulamentar','Vinculado de polícia'],'Pune infração funcional de quem tem vínculo com a administração.']]},
+
+{s:'Direito Administrativo',t:'Atos administrativos',
+r:['Ato administrativo é a manifestação de vontade da administração, sob regime de direito público, que produz efeitos jurídicos. Tem **elementos** (requisitos de validade) e **atributos** (características).'],
+k:['Elementos (COFIFOMOB): Competência, Finalidade, Forma, Motivo e Objeto. Competência, finalidade e forma são sempre vinculados; motivo e objeto podem ser discricionários.','Atributos (PATI): Presunção de legitimidade, Autoexecutoriedade, Tipicidade e Imperatividade.','Anulação: por ilegalidade, feita pela administração ou pelo Judiciário, com efeitos retroativos (ex tunc). Prazo de 5 anos para a administração anular atos favoráveis, salvo má-fé.','Revogação: por conveniência e oportunidade, só pela própria administração, com efeitos para o futuro (ex nunc). Não se revoga ato vinculado.','Convalidação: corrige vício sanável (competência não exclusiva e forma não essencial).'],
+ex:'Um servidor sem competência assina uma licença. Se a competência não for exclusiva, a autoridade competente pode convalidar o ato, sem anular.',
+pg:'O Judiciário não revoga atos da administração (só os próprios). Ele anula atos ilegais. Revogação é exame de mérito, privativo de quem praticou o ato.',
+q:[['O desfazimento de um ato válido por não ser mais conveniente chama-se:',['Revogação','Anulação','Convalidação','Cassação'],'Revogação: ato legal retirado por conveniência e oportunidade, com efeitos para frente.'],
+['São elementos do ato administrativo sempre vinculados:',['Competência, finalidade e forma','Motivo e objeto','Objeto e finalidade','Motivo e forma'],'Motivo e objeto é que podem ter margem discricionária.']]},
+
+{s:'Direito Administrativo',t:'Agentes públicos',
+r:['Agente público é toda pessoa que exerce, mesmo que temporariamente ou sem remuneração, uma função pública. É o conceito mais amplo, que inclui várias espécies.'],
+k:['Agentes políticos: chefes do Executivo, ministros, secretários, parlamentares, magistrados e membros do MP (para parte da doutrina).','Servidores estatutários: ocupam cargo público, regidos por estatuto (ex.: Lei 8.112/1990).','Empregados públicos: ocupam emprego público, regidos pela CLT (empresas públicas e sociedades de economia mista).','Temporários: contratados por tempo determinado para necessidade temporária de excepcional interesse público (art. 37, IX).','Particulares em colaboração: mesários, jurados, conscritos, tabeliães.','Cargo efetivo exige concurso; cargo em comissão é de livre nomeação; função de confiança é exclusiva de servidor efetivo.'],
+ex:'O mesário da eleição é agente público (particular em colaboração) durante o serviço, mesmo sem salário.',
+pg:'Função de confiança é exercida só por servidores de cargo efetivo. Cargo em comissão pode ser ocupado por pessoa de fora, respeitado o percentual mínimo para servidores de carreira fixado em lei.',
+q:[['Um jurado no Tribunal do Júri é considerado:',['Particular em colaboração com o poder público','Servidor estatutário','Empregado público','Agente político'],'Exerce função pública temporária sem vínculo de cargo ou emprego.'],
+['As funções de confiança são exercidas:',['Exclusivamente por servidores ocupantes de cargo efetivo','Por qualquer pessoa, sem concurso','Por empregados temporários','Somente por agentes políticos'],'Art. 37, V, da Constituição.']]},
+
+{s:'Direito Administrativo',t:'Licitações (Lei 14.133/2021)',
+r:['A Nova Lei de Licitações substituiu as Leis 8.666/1993, 10.520/2002 (pregão) e parte da Lei 12.462/2011 (RDC). Licitação é o procedimento para escolher a proposta mais vantajosa, com igualdade entre os interessados.'],
+k:['Modalidades: pregão, concorrência, concurso, leilão e diálogo competitivo. Acabaram a tomada de preços e o convite.','Pregão: obrigatório para bens e serviços comuns, inclusive serviços comuns de engenharia; critério de menor preço ou maior desconto.','Concorrência: bens e serviços especiais, obras e serviços de engenharia.','Concurso: trabalho técnico, científico ou artístico, com prêmio.','Leilão: alienação de bens imóveis ou móveis inservíveis ou apreendidos.','Diálogo competitivo: contratações inovadoras, com diálogo com licitantes previamente selecionados.','Fases (regra): preparatória, edital, propostas e lances, julgamento, habilitação, recursos e homologação.','Contratação direta: dispensa (a lei permite licitar, mas dispensa) e inexigibilidade (competição inviável, ex.: fornecedor exclusivo).'],
+ex:'Uma prefeitura quer comprar papel A4: é bem comum, então usa pregão, de preferência eletrônico.',
+pg:'Na Lei 14.133, a habilitação vem, em regra, depois do julgamento. E as modalidades não são mais definidas por valor, e sim pelo objeto.',
+q:[['Não é modalidade de licitação na Lei 14.133/2021:',['Tomada de preços','Pregão','Diálogo competitivo','Leilão'],'Tomada de preços e convite foram extintos.'],
+['A contratação de um fornecedor exclusivo, quando a competição é inviável, é caso de:',['Inexigibilidade','Dispensa','Pregão','Concorrência'],'Inexigibilidade ocorre quando não há como competir.']]},
+
+{s:'Direito Administrativo',t:'Contratos administrativos',
+r:['Contrato administrativo é o acordo entre a administração e um particular, regido pelo direito público. A administração tem **cláusulas exorbitantes**, prerrogativas que a colocam em posição de superioridade para proteger o interesse público.'],
+k:['Cláusulas exorbitantes: alterar o contrato unilateralmente, extinguir unilateralmente, fiscalizar a execução, aplicar sanções e ocupar provisoriamente bens em alguns casos.','Alteração unilateral: acréscimos ou supressões de até 25% do valor inicial (50% para reforma de edifício ou equipamento, só acréscimos).','Equilíbrio econômico-financeiro: deve ser mantido; fatos imprevisíveis podem levar à revisão.','Sanções (Lei 14.133): advertência, multa, impedimento de licitar e contratar e declaração de inidoneidade.','Duração: serviços e fornecimentos contínuos podem ter contrato de até 5 anos, prorrogável até 10 anos.'],
+ex:'A prefeitura contratou 100 computadores e precisa de mais 20. Pode exigir esse acréscimo de 20% do contratado, dentro do limite de 25%.',
+pg:'O particular não tem as mesmas prerrogativas. Se a administração atrasar o pagamento por mais de 2 meses, o contratado pode pedir a extinção ou suspender a execução, conforme a Lei 14.133.',
+q:[['Na alteração unilateral de um contrato de compras, o limite de acréscimo é de:',['25% do valor inicial atualizado','50% do valor inicial','10% do valor inicial','Não há limite'],'Regra geral de 25%; 50% só para reforma de edifício ou equipamento.'],
+['As prerrogativas especiais da administração nos contratos são chamadas de:',['Cláusulas exorbitantes','Cláusulas leoninas','Cláusulas pétreas','Cláusulas de reajuste'],'Elas "exorbitam" o direito comum em favor do interesse público.']]},
+
+{s:'Direito Administrativo',t:'Serviços públicos',
+r:['Serviço público é a atividade que o Estado presta, direta ou indiretamente, para satisfazer necessidades da coletividade, sob regime de direito público. Pode ser prestado pelo próprio Estado ou delegado a particulares por **concessão** ou **permissão** (art. 175 da Constituição), sempre por licitação.'],
+k:['Princípios do serviço adequado (Lei 8.987/1995): regularidade, continuidade, eficiência, segurança, atualidade, generalidade, cortesia e modicidade das tarifas.','Concessão: contrato com pessoa jurídica ou consórcio, por licitação na modalidade concorrência ou diálogo competitivo, prazo determinado.','Permissão: contrato de adesão, precário, com pessoa física ou jurídica.','Autorização: ato unilateral e precário, para situações específicas.','Não é descontinuidade interromper o serviço em emergência ou, após aviso prévio, por razões técnicas ou inadimplemento do usuário.'],
+ex:'A empresa de energia pode cortar a luz por falta de pagamento, desde que avise antes. Em emergência, pode interromper sem aviso.',
+pg:'Permissão pode ser dada a pessoa física; concessão, não (só pessoa jurídica ou consórcio de empresas).',
+q:[['A delegação de serviço público a pessoa física só é possível por:',['Permissão','Concessão','Concessão patrocinada','Parceria público-privada'],'Concessão é só para pessoa jurídica ou consórcio de empresas.'],
+['O corte de energia por falta de pagamento, após aviso prévio:',['Não caracteriza descontinuidade do serviço','É sempre ilegal','Exige ordem judicial','Só pode ocorrer após 1 ano'],'Lei 8.987/1995, art. 6º, § 3º.']]},
+
+{s:'Direito Administrativo',t:'Responsabilidade civil do Estado',
+r:['O Estado responde pelos danos que seus agentes causarem a terceiros. Pelo art. 37, § 6º, a responsabilidade é **objetiva**: a vítima só precisa provar a conduta do agente, o dano e o nexo entre eles, sem provar culpa.',
+'Vale para pessoas jurídicas de direito público e de direito privado prestadoras de serviço público.'],
+k:['Teoria do risco administrativo: responsabilidade objetiva, mas admite excludentes.','Excludentes: culpa exclusiva da vítima, caso fortuito ou força maior e fato exclusivo de terceiro. Culpa concorrente reduz a indenização.','Ação regressiva: o Estado pode cobrar do agente, se ele agiu com dolo ou culpa (responsabilidade subjetiva do agente).','Omissão do Estado: em regra, responsabilidade subjetiva (falha do serviço), salvo quando havia dever específico de agir (ex.: preso sob custódia).','A vítima deve processar o Estado, não o agente diretamente (tese da dupla garantia, STF).'],
+ex:'Uma viatura em perseguição bate no carro de um cidadão parado no sinal. O Estado indeniza sem que a vítima precise provar culpa do policial.',
+pg:'O agente responde ao Estado só se tiver agido com dolo ou culpa. O Estado responde à vítima mesmo sem culpa.',
+q:[['Pelo art. 37, § 6º, da Constituição, a responsabilidade do Estado por atos de seus agentes é, em regra:',['Objetiva','Subjetiva','Integral, sem excludentes','Inexistente'],'Teoria do risco administrativo: independe de culpa, mas admite excludentes.'],
+['A responsabilidade do agente público perante o Estado, em ação regressiva, depende de:',['Dolo ou culpa','Apenas o dano','Autorização do Judiciário','Confissão'],'É subjetiva: o Estado precisa provar dolo ou culpa do agente.']]},
+
+{s:'Direito Administrativo',t:'Improbidade administrativa (Lei 8.429/1992)',
+r:['A Lei de Improbidade pune atos desonestos contra a administração. Foi muito alterada pela **Lei 14.230/2021**: agora só existe improbidade **dolosa**, com vontade livre e consciente de alcançar o resultado ilícito. Não há mais improbidade culposa.'],
+k:['Três tipos: enriquecimento ilícito (art. 9º), prejuízo ao erário (art. 10) e violação de princípios (art. 11, rol taxativo).','Sanções (art. 12): perda dos bens acrescidos ilicitamente, ressarcimento, perda da função pública, suspensão dos direitos políticos, multa civil e proibição de contratar com o poder público.','Suspensão dos direitos políticos: até 14 anos no enriquecimento ilícito; até 12 anos no prejuízo ao erário. Violação de princípios não tem suspensão.','A ação é proposta pelo Ministério Público.','Prescrição: 8 anos, contados do fato ou, nas infrações permanentes, do dia em que cessou.'],
+ex:'Um servidor recebe propina para liberar um alvará: enriquecimento ilícito (art. 9º).',
+pg:'Depois da Lei 14.230/2021, erro ou negligência sem dolo não é improbidade. E a sanção de suspensão de direitos políticos não existe mais para o art. 11.',
+q:[['Após a Lei 14.230/2021, o ato de improbidade exige:',['Dolo','Culpa ou dolo','Apenas o dano','Culpa grave'],'Foi eliminada a modalidade culposa; só há improbidade dolosa.'],
+['Receber vantagem econômica para facilitar um negócio da administração configura:',['Enriquecimento ilícito','Violação de princípios apenas','Ato culposo','Mera infração disciplinar'],'É hipótese típica do art. 9º.']]},
+
+{s:'Direito Administrativo',t:'Processo administrativo (Lei 9.784/1999)',
+r:['A Lei 9.784/1999 regula o processo administrativo na administração federal. Garante direitos ao cidadão e define prazos, competência, recursos e anulação de atos.'],
+k:['Princípios: legalidade, finalidade, motivação, razoabilidade, proporcionalidade, moralidade, ampla defesa, contraditório, segurança jurídica, interesse público e eficiência.','Não podem ser objeto de delegação: atos normativos, decisão de recursos administrativos e matérias de competência exclusiva.','Prazo geral para atos sem prazo específico: 5 dias, prorrogável até o dobro.','Recurso: prazo de 10 dias; tramita por no máximo 3 instâncias; dirigido a quem decidiu, que pode reconsiderar em 5 dias.','Decisão do processo: até 30 dias após a instrução, prorrogável por mais 30.','Anulação de atos favoráveis: prazo de 5 anos, salvo má-fé.'],
+ex:'Um servidor recebeu decisão desfavorável. Ele tem 10 dias para recorrer; se a autoridade não reconsiderar em 5 dias, o recurso sobe à autoridade superior.',
+pg:'A decisão de recurso administrativo não pode ser delegada. E o recurso, em regra, não tem efeito suspensivo.',
+q:[['Segundo a Lei 9.784/1999, o prazo para interpor recurso administrativo é de:',['10 dias','5 dias','15 dias','30 dias'],'Art. 59, salvo disposição legal específica.'],
+['Não pode ser objeto de delegação:',['A decisão de recursos administrativos','A assinatura de ofícios','A instrução do processo','A notificação dos interessados'],'Art. 13: atos normativos, recursos e competência exclusiva.']]},
+
+{s:'Direito Administrativo',t:'Controle da administração',
+r:['Controle é a fiscalização da atuação administrativa. Pode ser **interno** (feito pela própria administração) ou **externo** (por outro Poder), e prévio, concomitante ou posterior.'],
+k:['Autotutela: a administração anula seus atos ilegais e revoga os inconvenientes (Súmula 473 do STF).','Controle legislativo: o Congresso fiscaliza com auxílio do Tribunal de Contas da União (art. 70 e 71) e por meio de CPIs.','Tribunal de Contas: julga contas dos administradores, aplica multas e pode sustar atos; não faz parte do Judiciário.','Controle judicial: o Judiciário examina a legalidade dos atos, não o mérito (conveniência e oportunidade).','Controle social: o cidadão denuncia irregularidades ao TCU, propõe ação popular e usa a Lei de Acesso à Informação.'],
+ex:'Um cidadão vê superfaturamento numa obra federal. Pode denunciar ao TCU e propor ação popular para anular o contrato.',
+pg:'O Tribunal de Contas não julga as contas do Presidente da República: ele dá parecer prévio, e quem julga é o Congresso Nacional.',
+q:[['Quem julga as contas anuais do Presidente da República?',['O Congresso Nacional','O Tribunal de Contas da União','O STF','A Controladoria-Geral da União'],'O TCU emite parecer prévio; o julgamento é do Congresso (art. 49, IX).'],
+['O Judiciário, ao controlar atos administrativos, examina:',['A legalidade','A conveniência','A oportunidade','O mérito'],'O mérito administrativo não é revisto pelo Judiciário, só a legalidade em sentido amplo.']]}
+);
+
+/* ===== aulas no site ===== */
+const slugA=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+AULAS.forEach(a=>a.id=slugA(a.t));
+const AL={};AULAS.forEach(a=>AL[a.t]=a);
+const AULA_M=[...new Set(AULAS.map(a=>a.s))];
+const aulaFor=t=>AL[t]||null;
+const aulaDone=id=>!!(S.aulas&&S.aulas[id]);
+const mdA=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const aulasDaMateria=(n,c)=>topicsFor(n,c).map(aulaFor).filter(Boolean);
+const aulaBtn=t=>{const a=aulaFor(t);return a?`<a class="al${aulaDone(a.id)?' ok':''}" href="#aula-${a.id}" aria-label="Aula sobre ${esc(t)}">📖 Aula</a>`:''};
+let aulaF='';
+function renderAulas(){const el=$('aulasL');if(!el)return;const tot=AULAS.length,dn=AULAS.filter(a=>aulaDone(a.id)).length;
+  $('aulasTop').innerHTML=`<div class="fil">${['',...AULA_M].map(m=>`<button class="${aulaF===m?'on':''}" data-af="${esc(m)}">${m?esc(m):'Todas'}</button>`).join('')}</div>
+   <div class="row" style="gap:12px;margin-bottom:16px"><input type="search" id="aulaQ" placeholder="Buscar aula: crase, porcentagem, licitação…" style="flex:1;min-width:220px" aria-label="Buscar aula"><span class="note">${dn} de ${tot} aulas estudadas</span></div>`;
+  drawAulas()}
+function drawAulas(){const q=($('aulaQ')&&$('aulaQ').value||'').trim().toLowerCase(),nq=slugA(q);
+  const ms=aulaF?[aulaF]:AULA_M;
+  $('aulasL').innerHTML=ms.map(m=>{const ls=AULAS.filter(a=>a.s===m&&(!q||slugA(a.t+' '+a.r.join(' ')+' '+a.k.join(' ')).includes(nq)));if(!ls.length)return'';
+   const dn=AULAS.filter(a=>a.s===m&&aulaDone(a.id)).length,all=AULAS.filter(a=>a.s===m).length;
+   return `<div class="am"><div class="row" style="justify-content:space-between;align-items:end"><h2>${esc(m)}</h2><span class="note">${dn}/${all} estudadas</span></div><div class="bar" style="margin:6px 0 14px"><i style="width:${dn/all*100}%"></i></div>
+    <div class="acards">${ls.map((a,i)=>`<a class="acard${aulaDone(a.id)?' ok':''}" href="#aula-${a.id}"><span class="an">${aulaDone(a.id)?'✓':AULAS.filter(x=>x.s===m).indexOf(a)+1}</span><b>${esc(a.t)}</b><span>${esc(a.r[0].replace(/\*\*/g,'').slice(0,96))}…</span></a>`).join('')}</div></div>`}).join('')||'<p class="empty">Nenhuma aula com esse termo. Tente outra palavra.</p>'}
+let AQ=null;
+function renderAula(id){const a=AULAS.find(x=>x.id===id);if(!a)return false;
+  const ls=AULAS.filter(x=>x.s===a.s),i=ls.indexOf(a),pv=ls[i-1],nx=ls[i+1];
+  if(!AQ||AQ.id!==id)AQ={id,ans:{},ord:a.q.map(q=>q[1].map((_,k)=>k).sort(()=>Math.random()-.5))};
+  const yt='https://www.youtube.com/results?search_query='+encodeURIComponent('aula '+a.t+' '+a.s+' para concurso');
+  $('aula').innerHTML=`<div class="band dh ahd"><div class="wrap"><div class="crumb"><a href="#aulas">Aulas</a> / ${esc(a.s)}</div>
+   <span class="phk">${esc(a.s)} · aula ${i+1} de ${ls.length}</span><h1>${esc(a.t)}</h1>
+   <div class="row" style="gap:10px;margin-top:6px"><span class="chip y">Leitura de 5 a 8 min</span><span class="chip">${a.q.length} questões com correção</span>${aulaDone(a.id)?'<span class="chip ok">✓ Estudada</span>':''}</div></div></div>
+  <div class="band"><div class="wrap dgrid">
+   <article class="aula">
+    <div class="panel"><h3>Resumo</h3>${a.r.map(p=>`<p>${mdA(p)}</p>`).join('')}</div>
+    <div class="panel"><h3>Pontos-chave</h3><ul class="kl">${a.k.map(x=>`<li>${mdA(x)}</li>`).join('')}</ul></div>
+    <div class="panel ex"><h3>Exemplo</h3><p>${mdA(a.ex)}</p></div>
+    <div class="panel pg"><h3>⚠ Pegadinha de prova</h3><p>${mdA(a.pg)}</p></div>
+    <div class="panel"><h3>Fixe o conteúdo</h3>${a.q.map((q,qi)=>{const ans=AQ.ans[qi];return `<div class="aq"><p class="aqq"><b>${qi+1}.</b> ${esc(q[0])}</p><div class="qopts">${AQ.ord[qi].map(k=>`<button data-aq="${qi}|${k}" class="${ans!==undefined?(k===0?'right':(ans===k?'wrong':'')):''}" ${ans!==undefined?'disabled':''}>${esc(q[1][k])}</button>`).join('')}</div>${ans!==undefined?`<p class="callout" style="margin-top:10px"><b>${ans===0?'Acertou!':'Não foi dessa vez.'}</b> ${esc(q[2])}</p>`:''}</div>`}).join('')}</div>
+    <div class="row anav">${pv?`<a class="more" href="#aula-${pv.id}">← ${esc(pv.t)}</a>`:'<span></span>'}<button class="pri" data-adone="1">${aulaDone(a.id)?'✓ Aula estudada':'Marcar como estudada'}</button>${nx?`<a class="more" href="#aula-${nx.id}">${esc(nx.t)} →</a>`:'<span></span>'}</div>
+   </article>
+   <aside style="display:grid;gap:24px">
+    <div class="panel"><h3>Mais recursos</h3>
+     <button data-aouvir="1" style="width:100%;margin-bottom:8px">🔊 Ouvir esta aula</button>
+     <button data-acards="1" style="width:100%;margin-bottom:8px">🃏 Virar cartões de revisão</button>
+     <a class="lk" href="${yt}" target="_blank" rel="noopener"><b>▶ Prefere vídeo?</b><span>Videoaulas grátis ↗</span></a>
+     <a class="lk" href="#simulados"><b>Simulados grátis</b><span>Treine com provas</span></a></div>
+    <div class="panel"><h3>Aulas de ${esc(a.s)}</h3>${ls.map((x,j)=>`<a class="alist${x.id===id?' cur':''}${aulaDone(x.id)?' ok':''}" href="#aula-${x.id}"><span>${aulaDone(x.id)?'✓':j+1}</span>${esc(x.t)}</a>`).join('')}</div>
+   </aside>
+  </div></div>`;
+  document.title=a.t+' · Aulas · Rota da Aprovação';return true}
+$('aula').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!AQ)return;const a=AULAS.find(x=>x.id===AQ.id),d=b.dataset;
+  if(d.aq){const [qi,k]=d.aq.split('|').map(Number);if(AQ.ans[qi]===undefined){AQ.ans[qi]=k;const y=scrollY;renderAula(a.id);scrollTo(0,y)}}
+  else if(d.adone){S.aulas=S.aulas||{};if(S.aulas[a.id])delete S.aulas[a.id];else S.aulas[a.id]=iso(new Date());save();const y=scrollY;renderAula(a.id);scrollTo(0,y);toast(aulaDone(a.id)?'Aula marcada como estudada':'Marcação removida')}
+  else if(d.acards){S.cards=S.cards||[];let n=0;a.q.forEach(q=>{if(!S.cards.some(c=>c.f===q[0])){S.cards.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),cid:S.cid,m:a.s,f:q[0],b:q[1][0]+'. '+q[2],lv:-1,due:iso(new Date())});n++}});save();fcQ=null;toast(n?`${n} cartões criados no Modo ônibus`:'Os cartões desta aula já existem')}
+  else if(d.aouvir){const ss=window.speechSynthesis;if(!ss){toast('Este navegador não lê em voz alta');return}if(ss.speaking){ss.cancel();b.textContent='🔊 Ouvir esta aula';return}
+   const strip=s=>s.replace(/\*\*/g,''),parts=[a.t+'.',...a.r.map(strip),'Pontos-chave.',...a.k.map(strip),'Exemplo. '+strip(a.ex),'Pegadinha de prova. '+strip(a.pg)],v=ss.getVoices().find(x=>/pt(-|_)BR/i.test(x.lang));
+   ss.cancel();b.textContent='■ Parar leitura';parts.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';if(v)u.voice=v;if(i===parts.length-1)u.onend=()=>{b.textContent='🔊 Ouvir esta aula'};ss.speak(u)})}});
+
+$('apm').innerHTML=AULA_M.map(m=>`<span>${esc(m)} · ${AULAS.filter(a=>a.s===m).length}</span>`).join('');
+$('aulas').addEventListener('click',e=>{const b=e.target.closest('[data-af]');if(!b)return;aulaF=b.dataset.af;renderAulas()});
+$('aulas').addEventListener('input',e=>{if(e.target.id==='aulaQ')drawAulas()});
 function route(){const v=location.hash.slice(1);
   if(v==='montar'){if(!document.body.classList.contains('wiz'))openWiz(0);return}
   if(v==='colar'){if(!document.body.classList.contains('wiz'))openWiz(0,null,true);else{wEd=true;wStep=0;renderWiz()}return}
   if(v.startsWith('amigo-')){addFriend(v.slice(6));try{history.replaceState(null,'',location.pathname+location.search+'#grupo')}catch(e){}setPage('grupo');return}
   if(v.startsWith('c-')&&renderDet(v.slice(2))){setPage('detalhe');return}
   if(v.startsWith('teste-')&&startQuiz(v.slice(6))){setPage('teste');return}
+  if(v.startsWith('aula-')&&renderAula(v.slice(5))){setPage('aula');document.title=AULAS.find(x=>x.id===v.slice(5)).t+' · Aulas · Rota da Aprovação';return}
+  if(v==='aulas')renderAulas();
   if(PAGES.includes(v)){setPage(v);return}
   if(INNER[v]){setPage(INNER[v],v);return}
   setPage('inicio')}
@@ -1491,11 +2106,11 @@ let edOpen=null;
 function renderEdital(){const c=cat(),ms=mats(),[d,t]=edPct();
   $('edT').textContent=(c.tipo==='curso'?'Conteúdo do curso — ':'Edital em tópicos — ')+c.n;
   $('edSum').innerHTML=`<div class="pc"><b class="k">${t?Math.round(d/t*100):0}%</b><span>do edital estudado · ${d} de ${t} tópicos</span><div class="bar" style="margin-top:8px;height:6px"><i style="width:${t?d/t*100:0}%"></i></div></div>
-   <div class="pc callout" style="border:0"><b>Como usar:</b> estude o tópico no bloco do dia, marque aqui e use <b>▶ vídeo</b> quando quiser uma explicação. Comece pelos tópicos das matérias de maior peso.</div>`;
+   <div class="pc callout" style="border:0"><b>Como usar:</b> estude o tópico no bloco do dia, leia a <b>📖 Aula</b> aqui no site quando houver, use <b>▶ vídeo</b> se quiser uma explicação extra e marque o que terminou. Comece pelos tópicos das matérias de maior peso.</div>`;
   $('edL').innerHTML=ms.map((m,i)=>{const e=edOf(m.n),dn=e.l.filter(x=>e.d[x]).length,p=e.l.length?dn/e.l.length*100:0,op=edOpen===null?i===0:edOpen===m.n;
    return `<details class="ed" data-mn="${esc(m.n)}" ${op?'open':''}><summary style="--c:${COR[i%COR.length]}"><b>${esc(m.n)}</b><span class="n">${dn}/${e.l.length}</span><div class="bar"><i style="width:${p}%;background:${COR[i%COR.length]}"></i></div></summary>
    <div class="edb"><div class="edh"><span class="note">Peso ${m.peso} de 5</span><a class="vid" style="margin:0" href="${ytFor(m.n,'',c)}" target="_blank" rel="noopener">▶ Videoaulas grátis de ${esc(m.n)} ↗</a></div>
-   ${e.l.map((x,j)=>{const id='tp'+i+'_'+j;return `<div class="tp${e.d[x]?' ok':''}"><input type="checkbox" id="${id}" data-mi="${i}" data-tj="${j}" ${e.d[x]?'checked':''}><label for="${id}">${esc(x)}</label><a href="${ytFor(m.n,x,c)}" target="_blank" rel="noopener" aria-label="Vídeos sobre ${esc(x)}">▶ vídeo</a><button data-tdel="${i}|${j}" aria-label="Tirar ${esc(x)}">✕</button></div>`}).join('')||'<p class="empty">Sem tópicos cadastrados. Copie os assuntos do conteúdo programático do seu edital.</p>'}
+   ${e.l.map((x,j)=>{const id='tp'+i+'_'+j;return `<div class="tp${e.d[x]?' ok':''}"><input type="checkbox" id="${id}" data-mi="${i}" data-tj="${j}" ${e.d[x]?'checked':''}><label for="${id}">${esc(x)}</label><span class="tpa">${aulaBtn(x)}<a href="${ytFor(m.n,x,c)}" target="_blank" rel="noopener" aria-label="Vídeos sobre ${esc(x)}">▶ vídeo</a></span><button data-tdel="${i}|${j}" aria-label="Tirar ${esc(x)}">✕</button></div>`}).join('')||'<p class="empty">Sem tópicos cadastrados. Copie os assuntos do conteúdo programático do seu edital.</p>'}
    <div class="row" style="margin-top:10px"><input type="text" placeholder="Adicionar tópico do edital" data-tadd="${i}" style="flex:1" aria-label="Novo tópico de ${esc(m.n)}"><button data-tbtn="${i}">Adicionar</button></div></div></details>`}).join('')||'<p class="empty">Monte seu plano primeiro para ver os tópicos.</p>'}
 $('edL').addEventListener('change',e=>{const x=e.target;if(x.dataset.tj===undefined)return;const m=mats()[+x.dataset.mi];const ed=edOf(m.n),tn=ed.l[+x.dataset.tj];if(x.checked)ed.d[tn]=1;else delete ed.d[tn];edOpen=m.n;save();renderEdital();renderProgStrip()});
 $('edL').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
@@ -1568,7 +2183,7 @@ function tick(){if(!T)return;const sg=T.segs[T.i];const left=T.paused?T.left:(T.
     const n=T.segs[T.i];T.end=Date.now()+n.sec*1000;toast(n.t==='p'?'Hora da pausa: 5 minutos':'Pausa acabou, bora voltar!');return tick()}
   $('fcT').textContent=mmss(left);$('fcMini').textContent=(sg.t==='p'?'Pausa ':'')+mmss(left);
   $('fcPh').textContent=sg.t==='p'?'Pausa':'Foco';$('fcPh').className='fc-ph'+(sg.t==='p'?' p':'');
-  $('fcN').textContent=T.k?T.nome:'Cronômetro livre';$('fcVid').href=ytFor(T.nome,'',cat());$('fcVid').textContent='▶ Videoaulas grátis de '+T.nome+' ↗';
+  $('fcN').textContent=T.k?T.nome:'Cronômetro livre';$('fcVid').href=ytFor(T.nome,'',cat());$('fcVid').textContent='▶ Videoaulas grátis de '+T.nome+' ↗';{const al=T.k?aulasDaMateria(T.nome,cat()):[],nx=al.find(a=>!aulaDone(a.id))||al[0],fa=$('fcAula');if(nx){fa.style.display='';fa.href='#aula-'+nx.id;fa.textContent='📖 Ler a aula: '+nx.t}else fa.style.display='none'}
   $('fcBar').style.width=(100-left/sg.sec*100)+'%';
   $('fcSeq').innerHTML=T.segs.map((s,i)=>s.t==='s'?`<i class="${i<T.i?'d':i===T.i?'c':''}"></i>`:'').join('');
   $('fcP').textContent=T.paused?'Continuar':'Pausar';$('fcSkip').style.display=sg.t==='p'?'':'none';
@@ -1890,9 +2505,9 @@ $('editW').onclick=()=>openWiz(3);
 
 /* ===== animação de entrada ===== */
 const RV=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');RV.unobserve(e.target)}},{threshold:.12});
-function revealScan(){document.querySelectorAll('.door,.step,.ft,.gocard,.cc,.res a,#enemA .panel').forEach(el=>{if(!el.classList.contains('rv')){el.classList.add('rv')}if(!el.classList.contains('in'))RV.observe(el)})}
+function revealScan(){document.querySelectorAll('.door,.step,.ft,.gocard,.cc,.res a,#enemA .panel,.acard,.apromo').forEach(el=>{if(!el.classList.contains('rv')){el.classList.add('rv')}if(!el.classList.contains('in'))RV.observe(el)})}
 
-all();route();revealScan();addEventListener('load',()=>{const v=location.hash.slice(1);if(PAGES.includes(v)||v.startsWith('c-')||v.startsWith('teste-'))setTimeout(()=>scrollTo(0,0),0)});addEventListener('hashchange',()=>setTimeout(revealScan,30));
+all();route();revealScan();addEventListener('load',()=>{const v=location.hash.slice(1);if(PAGES.includes(v)||v.startsWith('c-')||v.startsWith('teste-')||v.startsWith('aula-'))setTimeout(()=>scrollTo(0,0),0)});addEventListener('hashchange',()=>setTimeout(revealScan,30));
 }
 </script>
 </body>
