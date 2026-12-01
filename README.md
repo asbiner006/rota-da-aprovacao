@@ -2,10 +2,13 @@
 
 **Acesse:** https://asbiner006.github.io/rota-da-aprovacao/
 
-Plano de estudos gratuito para concursos públicos e ENEM, em todo o Brasil. A pessoa escolhe o concurso, informa quanto tempo livre tem em cada dia e recebe a semana de estudos pronta, com revisões programadas e controle de questões e simulados.
+Plataforma de estudo gratuita para **concursos públicos, ENEM e cursos de Pacote Office**, em todo o Brasil. Só indica conteúdo grátis disponível na internet. A pessoa escolhe o concurso, informa quanto tempo livre tem em cada dia e recebe a semana de estudos pronta, com revisões programadas e controle de questões e simulados.
 
 ## Funcionalidades
 
+- **Cursos grátis de Pacote Office:** Excel do zero, Excel intermediário, Word e PowerPoint, com módulos, videoaulas grátis por tópico, teste com correção e plano de estudo.
+- **Arquivos para praticar** (pasta `exercicios/`): 4 planilhas de Excel com instruções, exercício e gabarito, além de exercícios de Word e PowerPoint. Para gerar de novo: `python3 ferramentas/gen_exercicios.py`.
+- **Página do ENEM:** as 4 áreas e a redação, com provas oficiais do Inep, matriz de referência e o app MEC Enem.
 - **Cole seu edital:** cole o conteúdo programático de qualquer edital e o site separa as matérias e os tópicos e monta o plano.
 - **Todo o Brasil:** escolha o estado e veja concursos típicos (PM, Polícia Civil, TJ, prefeituras e professor da rede estadual) dos 27 estados.
 - **ENEM:** as 4 áreas e a redação, com tópicos, dicas de TRI e simulados.

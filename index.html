@@ -361,6 +361,21 @@ body.menu .scrim{opacity:1;pointer-events:auto}body.menu .drawer{transform:none}
 .flash .fb{margin:0;padding-top:10px;border-top:1px solid rgba(255,255,255,.18);font-size:16.5px;color:var(--hi)}
 tr.me td{background:var(--soft)}
 #gRank table{margin-top:6px}
+
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+@media(max-width:820px){.doors{grid-template-columns:minmax(0,1fr)}}
+.door{display:grid;gap:8px;padding:24px;border-radius:18px;text-decoration:none;color:#fff;background:linear-gradient(160deg,#162a86,#0d1847);box-shadow:var(--sh);min-height:170px;transition:transform .15s}
+.door:nth-child(2){background:linear-gradient(160deg,#0c8599,#0b4f63)}.door:nth-child(3){background:linear-gradient(160deg,#2b8a3e,#155724)}
+.door:hover{transform:translateY(-3px)}
+.door b{font:700 26px Sora,sans-serif}.door span{color:rgba(255,255,255,.85);font-size:15px}.door em{font-style:normal;font-weight:700;color:var(--hi);margin-top:auto}
+.dr-sep{display:block;padding:14px 18px 4px;font-size:12.5px;font-weight:700;color:var(--mut)}
+.qopts{display:grid;gap:10px}
+.qopts button{text-align:left;height:auto;min-height:54px;padding:12px 16px;font-weight:500;font-size:16px;border-radius:12px;background:var(--card)}
+.qopts button:hover:not(:disabled){border-color:var(--blue)}
+.qopts button:disabled{opacity:1;cursor:default}
+.qopts button.right{border:2px solid #22a06b;background:light-dark(#e9f8f0,#123a29)}
+.qopts button.wrong{border:2px solid #c92a2a;background:light-dark(#fdecec,#3a1515)}
+#teste .crumb a{color:var(--blue)}
 button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 footer{background:#0b1240;color:#c7cdf0}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
@@ -438,7 +453,7 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
 <body>
 <header class="site"><div class="wrap">
   <a class="logo" href="#inicio"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="4" width="22" height="24" rx="4" fill="#fff"/><rect x="7" y="10" width="14" height="4" rx="2" fill="#ffe14d"/><rect x="7" y="17" width="10" height="3" rx="1.5" fill="#2340c8" opacity=".5"/><path d="M19 22l3 3 6-8" stroke="#ffe14d" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Rota da Aprovação</a>
-  <div class="links"><a href="#inicio" data-nav="inicio">Início</a><a href="#concursos" data-nav="concursos">Concursos</a><a href="#mapa" data-nav="mapa">Mapa de estudo</a><a href="#simulados" data-nav="simulados">Simulados grátis</a><a href="#app" data-nav="app">Meu plano</a><a class="cta" href="#montar">Montar meu plano</a></div>
+  <div class="links"><a href="#inicio" data-nav="inicio">Início</a><a href="#concursos" data-nav="concursos">Concursos</a><a href="#enem" data-nav="enem">ENEM</a><a href="#cursos" data-nav="cursos">Cursos grátis</a><a href="#app" data-nav="app">Meu plano</a><a class="cta" href="#montar">Montar meu plano</a></div>
   <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></button>
 </div></header>
 <div class="scrim" id="scrim"></div>
@@ -446,20 +461,23 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
   <div class="dr-h"><span class="logo" style="color:var(--ink)">Menu</span><button class="wz-x" id="menuX" aria-label="Fechar menu">✕</button></div>
   <a href="#inicio" data-nav="inicio">Início</a>
   <a href="#concursos" data-nav="concursos">Concursos</a>
+  <a href="#enem" data-nav="enem">ENEM</a>
+  <a href="#cursos" data-nav="cursos">Cursos grátis (Office)</a>
+  <a href="#app" data-nav="app">Meu plano</a>
+  <span class="dr-sep">Ferramentas</span>
+  <a href="#colar" data-nav="colar">Cole seu edital</a>
   <a href="#mapa" data-nav="mapa">Mapa de estudo</a>
   <a href="#simulados" data-nav="simulados">Simulados grátis</a>
-  <a href="#app" data-nav="app">Meu plano</a>
   <a href="#rapido" data-nav="rapido">Modo ônibus (5 min)</a>
   <a href="#grupo" data-nav="grupo">Grupo de estudo</a>
-  <a href="#colar" data-nav="colar">Cole seu edital</a>
   <a href="#montar" class="cta dr-cta">Montar meu plano</a>
   <p class="note" style="padding:0 18px">Criado por Abner Campos · <a href="https://www.linkedin.com/in/abner-campos-1310b02a5" target="_blank" rel="noopener">LinkedIn</a></p>
 </nav>
 
 <section class="hero pg-on" id="inicio" data-page="inicio"><div class="wrap">
   <div>
-    <h1>Seu plano de estudos para concurso ou ENEM, montado no seu tempo livre</h1>
-    <p class="lead">Escolha o concurso do seu estado, o ENEM, ou cole o seu edital. Diga quantas horas você tem em cada dia e receba a semana pronta, que se ajusta quando a vida aperta. Grátis e sem cadastro.</p>
+    <h1>Estude grátis para concurso, ENEM ou cursos de Office, no seu tempo livre</h1>
+    <p class="lead">Escolha o que quer estudar, diga quantas horas você tem em cada dia e receba a semana pronta, com videoaulas, exercícios, testes e simulados. Só conteúdo gratuito, sem cadastro.</p>
     <div class="row"><a class="cta" href="#montar">Montar meu plano</a><a class="ghost" href="#concursos">Ver concursos</a></div>
     <div class="stats" id="stats"></div>
   </div>
@@ -483,10 +501,18 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
 </div></section>
 
 <div class="trust pg-on" data-page="inicio"><div class="wrap"><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#22a06b" opacity=".15"/><path d="M5 9.3l2.6 2.5L13 6.5" stroke="#22a06b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>100% gratuito</span><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#22a06b" opacity=".15"/><path d="M5 9.3l2.6 2.5L13 6.5" stroke="#22a06b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Sem cadastro</span><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#22a06b" opacity=".15"/><path d="M5 9.3l2.6 2.5L13 6.5" stroke="#22a06b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Funciona no celular e no PC</span><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#22a06b" opacity=".15"/><path d="M5 9.3l2.6 2.5L13 6.5" stroke="#22a06b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Seus dados ficam no seu aparelho</span></div></div>
+<section class="band pg-on" id="caminhos" data-page="inicio" style="padding-bottom:0"><div class="wrap">
+  <h2 class="sec-h">O que você quer estudar?</h2><p class="sub">Três caminhos, todos com conteúdo 100% grátis da internet.</p>
+  <div class="doors">
+    <a href="#concursos" class="door"><b>Concursos</b><span>Nacionais e do seu estado, ou cole o edital de qualquer concurso.</span><em>Ver concursos →</em></a>
+    <a href="#enem" class="door"><b>ENEM</b><span>As 4 áreas e a redação, com provas oficiais do Inep e videoaulas.</span><em>Estudar para o ENEM →</em></a>
+    <a href="#cursos" class="door"><b>Cursos grátis</b><span>Excel, Word e PowerPoint com exercícios, testes e certificado grátis.</span><em>Ver cursos →</em></a>
+  </div>
+</div></section>
 <section class="band how pg-on" id="como-funciona" data-page="inicio"><div class="wrap">
   <h2>Como funciona</h2><p class="sub">Três passos e sua semana está organizada.</p>
   <div class="steps">
-    <div class="step"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#2340c8"/><circle cx="20" cy="20" r="9" stroke="#fff" stroke-width="3" fill="none"/><path d="M27 27l7 7" stroke="#ffe14d" stroke-width="4" stroke-linecap="round"/></svg><h3>Escolha o concurso</h3><p>Já vem com as matérias e o peso de cada uma, com base no último edital. Dá para editar tudo.</p></div>
+    <div class="step"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#2340c8"/><circle cx="20" cy="20" r="9" stroke="#fff" stroke-width="3" fill="none"/><path d="M27 27l7 7" stroke="#ffe14d" stroke-width="4" stroke-linecap="round"/></svg><h3>Escolha o que estudar</h3><p>Concurso, ENEM ou curso grátis: já vem com as matérias ou módulos e o peso de cada um. Dá para editar tudo.</p></div>
     <div class="step"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#2340c8"/><circle cx="22" cy="22" r="12" stroke="#fff" stroke-width="3" fill="none"/><path d="M22 15v8l5 3" stroke="#ffe14d" stroke-width="3" stroke-linecap="round" fill="none"/></svg><h3>Diga seu tempo livre</h3><p>Coloque os minutos de cada dia e o quanto você já sabe de cada matéria. O que pesa mais e você sabe menos ganha mais tempo.</p></div>
     <div class="step"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#2340c8"/><path d="M13 23l6 6 12-14" stroke="#ffe14d" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Estude e marque</h3><p>Cada bloco concluído agenda revisões em 1, 7 e 30 dias. Lance suas questões e veja onde precisa melhorar.</p></div>
   </div>
@@ -547,6 +573,32 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
   <div class="res" id="sFix"></div>
   <p class="note" style="margin-top:14px">Dica: faça o simulado no mesmo horário e com o mesmo tempo da prova real, sem consulta. Depois lance a nota em “Meu plano → Revisões e questões” para acompanhar sua evolução.</p>
 </div></section>
+<section class="band" id="enem" data-page="enem"><div class="wrap">
+  <h2 class="sec-h">ENEM grátis</h2>
+  <p class="sub">180 questões em dois domingos: 45 de cada área e uma redação. Monte um plano no seu tempo livre e use só materiais gratuitos, começando pelos oficiais.</p>
+  <div class="row" style="margin:16px 0 6px"><button class="pri" data-enemgo="1">Montar meu plano para o ENEM</button><a class="more" href="#c-enem" style="padding:0 16px">O que estudar em cada matéria</a></div>
+  <p class="note" id="enemS"></p>
+  <h3 class="sec-h" style="font-size:22px;margin-top:26px">As quatro áreas</h3>
+  <div class="grid2" id="enemA" style="margin-top:12px"></div>
+  <h3 class="sec-h" style="font-size:22px;margin-top:30px">Conteúdo grátis</h3>
+  <div class="res" id="enemR"></div>
+  <div class="grid2" style="margin-top:26px">
+    <div class="panel"><h3>Como a nota funciona (TRI)</h3><p class="sub">A nota de cada área usa a TRI: acertar as questões fáceis pesa muito, e errar fácil e acertar difícil parece chute. Faça primeiro as que você sabe e não deixe nada em branco, porque errar não desconta.</p></div>
+    <div class="panel"><h3>Redação nota alta</h3><p class="sub">Treine uma redação por semana. O texto é dissertativo-argumentativo e é avaliado em 5 competências. Sempre feche com uma proposta de intervenção completa: quem faz, o que faz, como faz, para quê e um detalhe.</p></div>
+  </div>
+</div></section>
+<section class="band" id="cursos" data-page="cursos"><div class="wrap">
+  <h2 class="sec-h">Cursos grátis de Pacote Office</h2>
+  <p class="sub">Aprenda Excel, Word e PowerPoint do zero, no seu ritmo. Cada curso tem módulos com videoaulas grátis, arquivos para praticar, teste com correção e plano de estudo. Tudo gratuito.</p>
+  <div class="cards" id="cursosL" style="margin-top:20px"></div>
+  <h3 class="sec-h" style="font-size:22px;margin-top:30px">Arquivos para praticar</h3>
+  <p class="note">Baixe e abra no Excel, Word ou PowerPoint, no LibreOffice ou no Microsoft 365 grátis no navegador. Cada arquivo de Excel tem as abas Instruções, Exercício e Gabarito.</p>
+  <div class="res" id="cursosA"></div>
+  <h3 class="sec-h" style="font-size:22px;margin-top:30px">Cursos grátis com certificado na internet</h3>
+  <p class="note">Indicamos só opções gratuitas. Algumas pedem cadastro, e as ofertas podem mudar: confira no site de cada uma.</p>
+  <div class="res" id="cursosF"></div>
+</div></section>
+<section class="band" id="teste" data-page="teste"></section>
 <section class="band" id="rapido" data-page="rapido"><div class="wrap">
   <h2 class="sec-h">Modo ônibus: estude em 5 minutos</h2>
   <p class="sub">Para o trajeto, a fila ou a pausa do trabalho. Revise cartões, ouça os tópicos do dia ou faça as revisões rápidas.</p>
@@ -657,7 +709,7 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
 </main>
 <footer class="band"><div class="wrap">
   <div><a class="logo" href="#inicio" style="font-size:17px;margin-bottom:8px">Rota da Aprovação</a><p>Plano de estudos gratuito para concurso e ENEM, para quem precisa organizar o pouco tempo que tem.</p><p style="margin-top:14px">Criado por <b style="color:#fff">Abner Campos</b></p><a class="li" href="https://www.linkedin.com/in/abner-campos-1310b02a5" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 14.5c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Fale comigo no LinkedIn</a><p style="margin-top:12px"><a href="https://github.com/asbiner006/rota-da-aprovacao/issues/new" target="_blank" rel="noopener">Mandar uma sugestão ou avisar de um erro</a></p><p><a href="https://github.com/asbiner006/rota-da-aprovacao" target="_blank" rel="noopener">Código aberto no GitHub</a></p></div>
-  <div><h4>No site</h4><p><a href="#como-funciona">Como funciona</a></p><p><a href="#concursos">Concursos</a></p><p><a href="#colar">Cole seu edital</a></p><p><a href="#mapa">Mapa de estudo</a></p><p><a href="#simulados">Simulados grátis</a></p><p><a href="#rapido">Modo ônibus</a></p><p><a href="#grupo">Grupo de estudo</a></p><p><a href="#app">Meu plano</a></p></div>
+  <div><h4>No site</h4><p><a href="#enem">ENEM</a></p><p><a href="#cursos">Cursos grátis</a></p><p><a href="#como-funciona">Como funciona</a></p><p><a href="#concursos">Concursos</a></p><p><a href="#colar">Cole seu edital</a></p><p><a href="#mapa">Mapa de estudo</a></p><p><a href="#simulados">Simulados grátis</a></p><p><a href="#rapido">Modo ônibus</a></p><p><a href="#grupo">Grupo de estudo</a></p><p><a href="#app">Meu plano</a></p></div>
   <div><h4>Acompanhe os concursos</h4><p><a href="https://blog.grancursosonline.com.br/concursos-2027/">Gran: concursos 2027</a></p><p><a href="https://www.estrategiaconcursos.com.br/blog/concursos-2027/">Estratégia: concursos 2027</a></p><p><a href="https://www.gov.br/servidor/pt-br/assuntos/concursos">Portal de concursos do governo</a></p></div>
 </div>
 <div class="legal">Projeto independente, sem vínculo com bancas, Inep ou órgãos públicos. Matérias e pesos são uma referência baseada em editais anteriores; sempre confira o edital oficial. © 2026 Abner Campos.</div>
@@ -713,8 +765,111 @@ function genState(u){const N=ufName(u),d=prep(u),dN=d+' '+N,base={uf:u,gen:1,y:0
  return L.filter(x=>!(u==='CE'&&/^(pm|pc|tj|pref)-/.test(x.id))).map(x=>({...base,...x}))}
 function ensureState(u){if(!u||!ufName(u)||CAT.some(c=>c.gen&&c.uf===u))return;CAT.splice(CAT.findIndex(c=>c.id==='base'),0,...genState(u))}
 const ufOpts=sel=>`<option value="">Escolha…</option>`+UFS.map(([s,n])=>`<option value="${s}" ${sel===s?'selected':''}>${n}</option>`).join('');
+/* ===== cursos grátis (Pacote Office) ===== */
+const EXB='https://asbiner006.github.io/rota-da-aprovacao/exercicios/';
+const FREE={
+ bradesco:['Fundação Bradesco – Escola Virtual','https://www.ev.org.br','Excel na Prática (16 h) e trilha de Word, Excel e PowerPoint, com certificado grátis'],
+ evg:['Escola Virtual de Governo (Enap)','https://www.escolavirtual.gov.br','Introdução ao Excel (25 h) e Excel Avançado (30 h), com certificado grátis'],
+ senai:['SENAI Play','https://play.senai.br','Pacote Office na Prática e Informática Básica na Prática'],
+ mstrain:['Centro de treinamento da Microsoft','https://support.microsoft.com/pt-br/training','Vídeos curtos e oficiais de Word, Excel e PowerPoint'],
+ m365:['Microsoft 365 na web','https://www.microsoft.com/pt-br/microsoft-365/free-office-online-for-the-web','Word, Excel e PowerPoint grátis no navegador, só com conta Microsoft'],
+ libre:['LibreOffice','https://pt-br.libreoffice.org','Pacote de escritório grátis para instalar no computador']
+};
+const FILES={
+ x1:['Excel 01 · Primeiros passos','excel-01-primeiros-passos.xlsx','Lista de compras: SOMA, MÉDIA, MÁXIMO, MÍNIMO e moeda'],
+ x2:['Excel 02 · Funções essenciais','excel-02-funcoes-essenciais.xlsx','Boletim da turma: SE, PROCV, CONT.SE, SOMASE e formatação condicional'],
+ x3:['Excel 03 · Orçamento pessoal','excel-03-orcamento-pessoal.xlsx','Controle do mês: lista suspensa, SOMASE, porcentagem e gráfico de pizza'],
+ x4:['Excel 04 · Tabela dinâmica','excel-04-tabela-dinamica.xlsx','240 vendas para resumir com tabela dinâmica, segmentação e gráfico'],
+ w1:['Word 01 · Formatação','word-01-formatacao.docx','Estilos, sumário automático, parágrafos, tabela e PDF'],
+ w1g:['Word 01 · Gabarito','word-01-gabarito.docx','O mesmo texto já formatado, para comparar'],
+ p1:['PowerPoint 01 · Apresentação','powerpoint-01-apresentacao.pptx','Tema, ícones, transições, animações e modo apresentador']
+};
+const CURSOS=[
+ {id:'xlb',n:'Excel do zero',c:'Excel básico para o trabalho e para a vida',e:'Iniciante',yt:'Excel',free:['bradesco','evg','mstrain','m365','libre'],files:['x1','x3'],
+  q:'6 módulos · cerca de 12 horas',m:[['Primeiros passos no Excel',3],['Formatação de planilhas',3],['Fórmulas e operações',5],['Organizar dados',3],['Gráficos',3],['Impressão e arquivos',2]],
+  tp:{'Primeiros passos no Excel':['Conhecer a tela: faixa de opções, barra de fórmulas e guias','Células, linhas, colunas e intervalos','Digitar, editar e apagar dados','Selecionar, copiar, colar e mover','Criar, renomear e organizar planilhas (abas)','Salvar e abrir pastas de trabalho'],
+   'Formatação de planilhas':['Fonte, cores e bordas','Formatos de número: moeda, porcentagem e data','Alinhamento, quebra de texto e mesclar','Largura de coluna e altura de linha','Formatação condicional básica','Estilos de célula e formatar como tabela'],
+   'Fórmulas e operações':['Toda fórmula começa com =','Operadores: + − * / e ^','Referência relativa e absoluta ($)','SOMA, MÉDIA, MÁXIMO e MÍNIMO','Autopreenchimento e alça de preenchimento','Erros comuns: #NOME?, #DIV/0! e #REF!'],
+   'Organizar dados':['Classificar de A a Z e por valor','Filtro e filtro por cor','Congelar painéis','Localizar e substituir','Remover duplicatas'],
+   'Gráficos':['Escolher o gráfico certo: colunas, linhas ou pizza','Criar um gráfico a partir da tabela','Título, legenda e rótulos de dados','Mudar cores e estilo do gráfico'],
+   'Impressão e arquivos':['Configurar página e orientação','Área de impressão e ajustar a uma página','Salvar em PDF','Salvar na nuvem e compartilhar']}},
+ {id:'xli',n:'Excel intermediário',c:'Funções, tabela dinâmica e planilhas que trabalham por você',e:'Intermediário',yt:'Excel',free:['evg','bradesco','mstrain','m365'],files:['x2','x3','x4'],
+  q:'6 módulos · cerca de 16 horas',m:[['Funções lógicas',5],['Funções de contagem e soma',5],['Funções de procura',5],['Texto e datas',3],['Tabelas e tabela dinâmica',5],['Validação e proteção',2]],
+  tp:{'Funções lógicas':['SE com duas respostas','E e OU dentro do SE','SE aninhado (várias faixas)','SEERRO para esconder erros','SES (versões novas do Excel)'],
+   'Funções de contagem e soma':['CONT.VALORES, CONT.NÚM e CONTAR.VAZIO','CONT.SE e CONT.SES','SOMASE e SOMASES','MÉDIASE','Usar critérios com texto, números e datas'],
+   'Funções de procura':['PROCV com correspondência exata','PROCV com faixas (aproximada)','PROCX (versões novas do Excel)','ÍNDICE e CORRESP','Travar a tabela de busca com $'],
+   'Texto e datas':['CONCAT e o operador &','ESQUERDA, DIREITA e EXT.TEXTO','ARRUMAR, MAIÚSCULA e PRI.MAIÚSCULA','HOJE e AGORA','DATADIF e DIATRABALHOTOTAL','Texto para colunas e Preenchimento Relâmpago'],
+   'Tabelas e tabela dinâmica':['Formatar como tabela e por que isso ajuda','Criar uma tabela dinâmica','Linhas, colunas, valores e filtros','Segmentação de dados','Gráfico dinâmico','Atualizar a tabela dinâmica'],
+   'Validação e proteção':['Lista suspensa com validação de dados','Limitar valores e datas','Proteger planilha e células','Comentários e anotações']}},
+ {id:'wd',n:'Word na prática',c:'Documentos, currículos e trabalhos bem formatados',e:'Iniciante',yt:'Word',free:['bradesco','senai','mstrain','m365','libre'],files:['w1','w1g'],
+  q:'6 módulos · cerca de 10 horas',m:[['Primeiros passos no Word',2],['Formatação de texto',5],['Estilos e sumário',4],['Listas, tabelas e imagens',4],['Páginas e layout',4],['Revisão e entrega',3]],
+  tp:{'Primeiros passos no Word':['Conhecer a tela e a faixa de opções','Criar, salvar e abrir documentos','Selecionar texto com mouse e teclado','Desfazer, refazer e atalhos básicos'],
+   'Formatação de texto':['Fonte, tamanho, negrito, itálico e sublinhado','Alinhamento e justificar','Espaçamento entre linhas e parágrafos','Recuos e régua','Pincel de formatação'],
+   'Estilos e sumário':['Estilos de título (Título 1, Título 2)','Painel de navegação','Sumário automático','Atualizar o sumário'],
+   'Listas, tabelas e imagens':['Listas com marcadores e numeradas','Inserir e formatar tabelas','Inserir imagens e ajustar o texto em volta','Formas, ícones e caixas de texto'],
+   'Páginas e layout':['Margens, orientação e tamanho do papel','Quebra de página e quebra de seção','Cabeçalho e rodapé','Numeração de páginas','Colunas'],
+   'Revisão e entrega':['Ortografia e gramática','Comentários e controle de alterações','Salvar em PDF','Noções de ABNT para trabalhos','Montar um currículo simples']}},
+ {id:'ppt',n:'PowerPoint sem medo',c:'Apresentações claras para escola, trabalho e entrevistas',e:'Iniciante',yt:'PowerPoint',free:['bradesco','senai','mstrain','m365','libre'],files:['p1'],
+  q:'6 módulos · cerca de 8 horas',m:[['Primeiros passos no PowerPoint',2],['Texto e design',4],['Imagens, ícones e gráficos',4],['Animações e transições',3],['Apresentar com segurança',4],['Boas práticas de apresentação',4]],
+  tp:{'Primeiros passos no PowerPoint':['Conhecer a tela e os modos de exibição','Criar slides e escolher layouts','Aplicar temas e variações','Salvar e abrir apresentações'],
+   'Texto e design':['Caixas de texto e tópicos','Fontes e cores legíveis','Designer (sugestões de layout)','Slide mestre básico'],
+   'Imagens, ícones e gráficos':['Inserir e cortar imagens','Ícones e formas','SmartArt','Gráficos e tabelas no slide'],
+   'Animações e transições':['Transições entre slides','Animações de entrada','Ordem e tempo das animações','Quando não animar'],
+   'Apresentar com segurança':['Modo de apresentação e modo do apresentador','Anotações do apresentador','Ensaiar intervalos','Exportar em PDF e vídeo'],
+   'Boas práticas de apresentação':['Uma ideia por slide','Pouco texto e letra grande','Contraste e acessibilidade','Contar uma história do começo ao fim']}}
+];
+CAT.splice(CAT.findIndex(c=>c.id==='base'),0,...CURSOS.map(c=>({...c,uf:'BR',tipo:'curso',b:'—',s:'Grátis · no seu ritmo',y:0,ap:1})));
+
+const QUIZ={
+ xlb:[
+  {q:'Como toda fórmula do Excel precisa começar?',o:['Com o sinal de igual (=)','Com a palavra FÓRMULA','Com parênteses','Com o nome da célula'],a:0,e:'Sem o = no começo, o Excel entende o que você digitou como texto, e não como cálculo.',m:2},
+  {q:'Na planilha, a célula B3 fica em qual lugar?',o:['Coluna B, linha 3','Linha B, coluna 3','Na terceira planilha','Na coluna 3 da planilha B'],a:0,e:'O endereço da célula é sempre letra da coluna + número da linha.',m:0},
+  {q:'Qual fórmula soma os valores de A1 até A10?',o:['=SOMA(A1:A10)','=SOMA(A1;A10)','=A1+A10','=TOTAL(A1-A10)'],a:0,e:'Os dois-pontos indicam o intervalo inteiro, de A1 até A10. =SOMA(A1;A10) somaria só as duas células.',m:2},
+  {q:'Para que serve o $ em =B2*$E$1?',o:['Trava a célula E1 quando você arrasta a fórmula','Transforma o resultado em dinheiro','Deixa a fórmula mais rápida','Esconde a célula E1'],a:0,e:'É a referência absoluta: ao arrastar, B2 vira B3, B4…, mas $E$1 continua igual.',m:2},
+  {q:'O que significa o erro #DIV/0!?',o:['A fórmula está dividindo por zero ou por uma célula vazia','A coluna está estreita demais','O nome da função está errado','A planilha está protegida'],a:0,e:'Aparece quando o divisor é zero ou está vazio. Uma coluna estreita mostra ####, e um nome errado mostra #NOME?.',m:2},
+  {q:'Você quer ver só as vendas da região Nordeste numa lista grande. O que usar?',o:['Filtro','Mesclar células','Congelar painéis','Quebrar texto'],a:0,e:'O filtro (Dados > Filtro) esconde as linhas que não interessam, sem apagar nada.',m:3},
+  {q:'Para o cabeçalho ficar sempre visível ao rolar a planilha, você usa:',o:['Congelar painéis','Proteger planilha','Classificar','Formatação condicional'],a:0,e:'Exibir > Congelar Painéis mantém a linha ou coluna fixa enquanto você rola.',m:3},
+  {q:'Qual gráfico é o melhor para mostrar a evolução das vendas mês a mês?',o:['Gráfico de linhas','Gráfico de pizza','Gráfico de rosca','Mapa'],a:0,e:'Linhas mostram tendência ao longo do tempo. Pizza serve para mostrar partes de um total.',m:4},
+  {q:'Para pintar de vermelho automaticamente as notas menores que 7, você usa:',o:['Formatação condicional','Validação de dados','Pincel de formatação','Estilos de célula'],a:0,e:'A formatação condicional muda a aparência da célula de acordo com o valor dela.',m:1},
+  {q:'Como mandar uma planilha para alguém que não tem Excel ver sem mexer?',o:['Salvar ou exportar em PDF','Salvar como .xlsx','Copiar a planilha para outra aba','Ocultar as colunas'],a:0,e:'O PDF abre em qualquer celular ou computador e mantém a aparência da planilha.',m:5}],
+ xli:[
+  {q:'O que a fórmula =SE(B2>=7;"Aprovado";"Recuperação") faz quando B2 é 6,5?',o:['Mostra "Recuperação"','Mostra "Aprovado"','Dá erro','Mostra 6,5'],a:0,e:'6,5 não é maior ou igual a 7, então o SE devolve a segunda resposta.',m:0},
+  {q:'Qual função conta quantas células da coluna G têm a palavra "Aprovado"?',o:['=CONT.SE(G:G;"Aprovado")','=SOMASE(G:G;"Aprovado")','=CONT.VALORES(G:G)','=PROCV("Aprovado";G:G;1)'],a:0,e:'CONT.SE conta as células que atendem a um critério. SOMASE soma valores de outra coluna.',m:1},
+  {q:'Você quer somar as despesas só da categoria "Alimentação". Qual função usar?',o:['SOMASE','CONT.SE','MÉDIA','SE'],a:0,e:'=SOMASE(categorias;"Alimentação";valores) soma só as linhas daquela categoria.',m:1},
+  {q:'Em =PROCV(A2;$E$2:$F$50;2;FALSO), o que significa o número 2?',o:['Devolver o valor da 2ª coluna da tabela de busca','Procurar na linha 2','Arredondar para 2 casas','Procurar 2 vezes'],a:0,e:'É o número da coluna, contando a partir da primeira coluna do intervalo da busca.',m:2},
+  {q:'O PROCV com FALSO no último argumento faz que tipo de busca?',o:['Exata','Aproximada','Pela última linha','Só em números'],a:0,e:'FALSO (ou 0) procura o valor exato. VERDADEIRO serve para faixas, como tabelas de conceito.',m:2},
+  {q:'Qual a vantagem do PROCX em relação ao PROCV?',o:['Busca em qualquer direção, sem contar colunas','Funciona em qualquer versão antiga do Excel','É mais curto de escrever sempre','Não precisa da tabela de busca'],a:0,e:'O PROCX busca à esquerda ou à direita e você indica direto a coluna do resultado. Ele só existe nas versões mais novas.',m:2},
+  {q:'Para juntar nome (A2) e sobrenome (B2) com um espaço no meio, use:',o:['=A2&" "&B2','=A2+B2','=SOMA(A2;B2)','=A2;B2'],a:0,e:'O & junta textos. O " " coloca o espaço entre as duas partes. CONCAT também funciona.',m:3},
+  {q:'O que é preciso para criar uma tabela dinâmica que funcione bem?',o:['Dados em lista, com cabeçalho em cada coluna e sem linhas em branco','Células mescladas no cabeçalho','Um gráfico já pronto','Planilha protegida'],a:0,e:'A tabela dinâmica lê uma lista organizada. Mesclas e linhas vazias atrapalham.',m:4},
+  {q:'Você mudou valores na base e a tabela dinâmica não mudou. O que fazer?',o:['Clicar com o botão direito na tabela dinâmica e escolher Atualizar','Apagar e refazer tudo','Salvar e fechar o arquivo','Aumentar a largura das colunas'],a:0,e:'A tabela dinâmica não atualiza sozinha: use Atualizar (ou Dados > Atualizar Tudo).',m:4},
+  {q:'Como criar uma lista suspensa (setinha para escolher) numa célula?',o:['Dados > Validação de Dados > Lista','Inserir > Lista','Página Inicial > Marcadores','Fórmulas > Lista'],a:0,e:'Na Validação de Dados, escolha Lista e informe as opções separadas por ponto e vírgula, ou um intervalo.',m:5}],
+ wd:[
+  {q:'Para o Word montar o sumário automático, os títulos precisam:',o:['Estar com estilos de título (Título 1, Título 2…)','Estar em negrito e maiúsculo','Estar sublinhados','Ter números na frente'],a:0,e:'O sumário automático lê os estilos de título, e não a aparência do texto.',m:2},
+  {q:'Onde se configura o espaçamento de 1,5 entre linhas?',o:['Página Inicial > Parágrafo','Inserir > Tabela','Revisão > Ortografia','Exibir > Régua'],a:0,e:'No grupo Parágrafo ficam o espaçamento entre linhas, os recuos e o alinhamento.',m:1},
+  {q:'O que faz o Pincel de Formatação?',o:['Copia a formatação de um trecho para outro','Desenha à mão livre','Apaga a formatação do documento','Muda a cor da página'],a:0,e:'Selecione o trecho formatado, clique no pincel e depois no texto que deve ficar igual.',m:1},
+  {q:'Para começar um capítulo sempre numa página nova, o certo é usar:',o:['Quebra de página','Vários Enter até a próxima página','Espaços até o fim da linha','Uma tabela vazia'],a:0,e:'A quebra de página (Ctrl + Enter) não desmancha quando você muda o texto de cima.',m:4},
+  {q:'Onde se coloca o número das páginas?',o:['Inserir > Número de Página','Layout > Margens','Referências > Notas','Página Inicial > Estilos'],a:0,e:'O número fica no cabeçalho ou no rodapé e o Word conta as páginas sozinho.',m:4},
+  {q:'Para o colega ver o que você mudou num texto e aceitar ou recusar, use:',o:['Controlar Alterações','Pincel de Formatação','Salvar como PDF','Mesclar células'],a:0,e:'Em Revisão > Controlar Alterações, cada mudança fica marcada até alguém aceitar ou recusar.',m:5},
+  {q:'Qual formato é o melhor para mandar um currículo e não desconfigurar?',o:['PDF','.docx','.txt','.html'],a:0,e:'O PDF abre igual em qualquer aparelho. O .docx pode mudar a aparência em outro computador.',m:5},
+  {q:'Como fazer o texto contornar uma imagem?',o:['Clicar na imagem e mudar as Opções de Layout (Quadrado, por exemplo)','Colocar a imagem numa tabela','Diminuir a fonte do texto','Usar quebra de página'],a:0,e:'As Opções de Layout definem como o texto fica em volta da imagem.',m:3},
+  {q:'Qual atalho desfaz a última coisa que você fez?',o:['Ctrl + Z','Ctrl + Y','Ctrl + P','Ctrl + A'],a:0,e:'Ctrl + Z desfaz e Ctrl + Y refaz. Funciona no Word, no Excel e no PowerPoint.',m:0},
+  {q:'Para um trabalho no padrão ABNT, a margem superior e a esquerda são de:',o:['3 cm','1 cm','5 cm','2 cm em todas'],a:0,e:'Na ABNT, superior e esquerda têm 3 cm, e inferior e direita têm 2 cm.',m:5}],
+ ppt:[
+  {q:'Qual é a regra de ouro para um slide fácil de ler?',o:['Uma ideia por slide, com pouco texto','Colocar todo o texto que você vai falar','Usar muitas cores e fontes diferentes','Animar cada palavra'],a:0,e:'O slide apoia a sua fala. Texto demais faz o público ler e parar de ouvir você.',m:5},
+  {q:'Onde ficam as anotações que só quem apresenta enxerga?',o:['No painel de Anotações, visto no modo do apresentador','No rodapé do slide','Numa caixa de texto escondida','No título do slide'],a:0,e:'No Modo do Apresentador, você vê as anotações e o próximo slide, e o público vê só o slide atual.',m:4},
+  {q:'Qual é a diferença entre transição e animação?',o:['Transição é entre slides; animação é nos objetos dentro do slide','São a mesma coisa','Animação é só para imagens','Transição só funciona em PDF'],a:0,e:'Transições mudam de um slide para o outro. Animações fazem textos e imagens entrarem ou saírem.',m:3},
+  {q:'Para mudar o visual da apresentação inteira de uma vez, use:',o:['Design > Temas','Inserir > Formas','Animações > Surgir','Revisão > Comentários'],a:0,e:'O tema muda cores, fontes e fundos de todos os slides juntos.',m:0},
+  {q:'Qual tecla começa a apresentação do primeiro slide?',o:['F5','F1','Esc','Ctrl + S'],a:0,e:'F5 começa do início. Shift + F5 começa do slide atual. Esc encerra.',m:4},
+  {q:'Para transformar uma lista de etapas num diagrama bonito, use:',o:['SmartArt','Tabela','Caixa de texto','Hiperlink'],a:0,e:'O SmartArt transforma tópicos em ciclos, processos e organogramas.',m:2},
+  {q:'Para o texto ser lido no fundo da sala, é melhor:',o:['Letra grande e bom contraste entre texto e fundo','Letra pequena para caber mais','Texto amarelo no fundo branco','Fonte cursiva'],a:0,e:'Contraste alto e fonte de pelo menos 24 pt ajudam todo mundo, inclusive quem tem baixa visão.',m:1},
+  {q:'O que o Designer do PowerPoint faz?',o:['Sugere layouts prontos para o conteúdo do slide','Corrige a ortografia','Grava a sua voz','Converte em vídeo'],a:0,e:'Ao inserir imagens ou tópicos, o Designer sugere composições. Ele aparece nas versões mais novas.',m:1},
+  {q:'Como mandar a apresentação para quem não tem PowerPoint?',o:['Exportar em PDF','Salvar como .pptx','Imprimir a tela','Compactar em .zip'],a:0,e:'O PDF abre em qualquer aparelho. Dá para exportar em vídeo também.',m:4},
+  {q:'Animar todos os itens de todos os slides costuma:',o:['Cansar e distrair o público','Deixar a apresentação mais profissional','Ser obrigatório em apresentações de trabalho','Melhorar a leitura'],a:0,e:'Use animação só para revelar algo no momento certo. Em excesso, ela tira a atenção da mensagem.',m:3}]
+};
+
 function filtCat(f){return CAT.filter(c=>{if(c.uf!=='BR'&&c.uf!==S.uf&&!c.mine)return false;
-  if(f==='todos')return true;if(f==='enem')return c.tipo==='enem';if(f==='BR')return c.uf==='BR'&&c.tipo!=='enem'&&!c.mine;if(f==='UF')return c.uf===S.uf;if(f==='mine')return !!c.mine;return true})}
+  if(f==='curso')return c.tipo==='curso';if(f==='enem')return c.tipo==='enem';if(c.tipo==='curso'||c.tipo==='enem')return f==='todos-all';
+  if(f==='todos')return true;if(f==='BR')return c.uf==='BR'&&!c.mine;if(f==='UF')return c.uf===S.uf;if(f==='mine')return !!c.mine;return true})}
 
 const COR=['#2340c8','#e2a400','#22a06b','#d9480f','#7048e8','#0c8599','#c2255c','#5c940d','#495057','#1971c2','#f08c00','#2b8a3e','#862e9c'];
 const DN=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],ORD=[1,2,3,4,5,6,0];
@@ -861,8 +1016,8 @@ function renderProg(){
   $('qs').innerHTML=ks.length?ks.map(k=>{const p=q[k].t?Math.round(q[k].a/q[k].t*100):0;return `<div class="q"><span>${esc(k)}</span><div class="bar"><i style="width:${p}%"></i></div><span class="n">${p}% <span class="note">(${q[k].a}/${q[k].t})</span></span></div>`}).join(''):'<p class="empty">Lance as questões que você resolveu para ver sua taxa de acerto por matéria.</p>';
 }
 
-function renderStats(){const g=gerar();$('stats').innerHTML=`<div><b>${CAT.filter(c=>!c.gen&&!c.mine&&c.id!=='base'&&c.id!=='meu').length}</b><span>concursos e ENEM com matérias prontas</span></div><div><b>${g.total}</b><span>blocos na sua semana</span></div><div><b>27</b><span>estados com concursos típicos</span></div>`}
-function all(){renderSims();renderEdital();renderSimSug();renderPts();fcQ=null;renderRapido();renderGrupo();preSim();renderStats();renderCount();renderPlano();renderCards();renderAjustes();renderProg()}
+function renderStats(){const g=gerar();$('stats').innerHTML=`<div><b>${CAT.filter(c=>!c.gen&&!c.mine&&c.id!=='base'&&c.id!=='meu').length}</b><span>concursos, ENEM e cursos prontos para estudar</span></div><div><b>${g.total}</b><span>blocos na sua semana</span></div><div><b>27</b><span>estados com concursos típicos</span></div>`}
+function all(){renderCursos();renderEnemPage();renderSims();renderEdital();renderSimSug();renderPts();fcQ=null;renderRapido();renderGrupo();preSim();renderStats();renderCount();renderPlano();renderCards();renderAjustes();renderProg()}
 function tab(v){document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.dataset.v===v));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===v))}
 document.querySelector('.tabs').addEventListener('click',e=>{const t=e.target.dataset.t;if(t)tab(t)});
 
@@ -965,7 +1120,7 @@ $('trail').innerHTML=STOPS.map(([t,w,p,ic],i)=>`<div class="stop${i===STOPS.leng
 $('rot').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rSel=b.dataset.r;renderRot()});
 $('rGo').onclick=()=>{const r=ROT.find(x=>x.id===rSel);clearOv();S.dias=r.dias.slice();S.bloco=r.bloco;save();all();tab('plano');toast('Rotina aplicada ao seu plano');location.hash='#app'};
 let fil='todos';
-function renderFil(id,cur,attr,selId){$(id).innerHTML=[['todos','Todos'],['BR','Nacionais'],['enem','ENEM'],['UF',S.uf?ufName(S.uf):'Meu estado']].map(([k,t])=>`<button data-${attr}="${k}" class="${cur===k?'on':''}">${esc(t)}</button>`).join('')+(S.custom&&S.custom.length?`<button data-${attr}="mine" class="${cur==='mine'?'on':''}">Meus editais</button>`:'')+`<label class="ufsel">Estado <select id="${selId}" aria-label="Escolha seu estado">${ufOpts(S.uf)}</select></label>`}
+function renderFil(id,cur,attr,selId,wiz){$(id).innerHTML=(wiz?[['todos','Concursos'],['enem','ENEM'],['curso','Cursos grátis'],['UF',S.uf?ufName(S.uf):'Meu estado']]:[['todos','Todos'],['BR','Nacionais'],['UF',S.uf?ufName(S.uf):'Meu estado']]).map(([k,t])=>`<button data-${attr}="${k}" class="${cur===k?'on':''}">${esc(t)}</button>`).join('')+(S.custom&&S.custom.length?`<button data-${attr}="mine" class="${cur==='mine'?'on':''}">Meus editais</button>`:'')+`<label class="ufsel">Estado <select id="${selId}" aria-label="Escolha seu estado">${ufOpts(S.uf)}</select></label>`}
 function setUF(u){S.uf=u;ensureState(u);save()}
 $('fil').addEventListener('click',e=>{const f=e.target.dataset.f;if(!f)return;fil=f;renderCards()});
 $('fil').addEventListener('change',e=>{if(e.target.id!=='ufS')return;setUF(e.target.value);fil=e.target.value?'UF':'todos';renderCards();renderWizIfOpen()});
@@ -1037,11 +1192,12 @@ const QB=[
 ];
 function renderDet(id){
   const c=CAT.find(x=>x.id===id);if(!c)return false;
+  if(c.tipo==='curso')return renderDetCurso(c);
   const ord=c.m.slice().sort((a,b)=>b[1]-a[1]);
   const bn=BANCA.find(([r])=>r.test(c.b));
   const f1=ord.slice(0,3).map(x=>x[0]),f2=ord.slice(3).map(x=>x[0]);
   $('detalhe').innerHTML=`<div class="band dh"><div class="wrap">
-   <div class="crumb"><a href="#concursos">Concursos</a> / ${esc(c.n)}</div>
+   <div class="crumb"><a href="${c.tipo==='enem'?'#enem':'#concursos'}">${c.tipo==='enem'?'ENEM':'Concursos'}</a> / ${esc(c.n)}</div>
    <h1>${esc(c.n)}: o que estudar para ${esc(c.c)}</h1>
    <p>${c.m.length} matérias com base no último edital (${esc(c.b.replace(/[()]/g,''))}), em ordem de prioridade: comece pelas de cima.${c.q?' Prova: '+esc(c.q)+'.':''}</p>
    <div class="row"><span class="chip y">${esc(c.s)}</span><span class="chip">${esc(c.e)}</span></div>
@@ -1065,18 +1221,92 @@ function renderDet(id){
   </div></div>`;
   return true;
 }
-const PAGES=['inicio','concursos','mapa','simulados','app','rapido','grupo'],INNER={'como-funciona':'inicio','atalhos':'inicio'};
-const PT={inicio:'Rota da Aprovação – plano de estudos grátis para concurso',concursos:'Concursos · Rota da Aprovação',mapa:'Mapa de estudo · Rota da Aprovação',simulados:'Simulados grátis · Rota da Aprovação',app:'Meu plano · Rota da Aprovação',rapido:'Modo ônibus · Rota da Aprovação',grupo:'Grupo de estudo · Rota da Aprovação'};
+const PAGES=['inicio','concursos','enem','cursos','mapa','simulados','app','rapido','grupo'],INNER={'como-funciona':'inicio','atalhos':'inicio','caminhos':'inicio'};
+const PT={inicio:'Rota da Aprovação – plano de estudos grátis para concurso',concursos:'Concursos · Rota da Aprovação',mapa:'Mapa de estudo · Rota da Aprovação',simulados:'Simulados grátis · Rota da Aprovação',app:'Meu plano · Rota da Aprovação',rapido:'Modo ônibus · Rota da Aprovação',enem:'ENEM grátis · Rota da Aprovação',cursos:'Cursos grátis de Pacote Office · Rota da Aprovação',teste:'Teste · Rota da Aprovação',grupo:'Grupo de estudo · Rota da Aprovação'};
 let curPage='inicio';
 function setPage(p,anchor){curPage=p;document.querySelectorAll('[data-page]').forEach(s=>s.classList.toggle('pg-on',s.dataset.page===p));
   document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('cur',a.dataset.nav===p));
   if(PT[p]&&!T)document.title=PT[p];closeMenu();
   const el=anchor&&document.getElementById(anchor);if(el)el.scrollIntoView();else scrollTo(0,0)}
+
+/* ===== páginas de cursos, ENEM e teste ===== */
+const fileLink=k=>{const [n,f,d]=FILES[k];return `<a class="lk" href="${EXB+f}" target="_blank" rel="noopener"><b>${esc(n)} ↓</b><span>${esc(d)}</span></a>`};
+const freeLink=k=>{const [n,u,d]=FREE[k];return `<a class="lk" href="${u}" target="_blank" rel="noopener"><b>${esc(n)} ↗</b><span>${esc(d)}</span></a>`};
+const quizBest=id=>S.quiz&&S.quiz[id]?S.quiz[id].best:null;
+function renderDetCurso(c){
+  const qb=quizBest(c.id);
+  $('detalhe').innerHTML=`<div class="band dh"><div class="wrap">
+   <div class="crumb"><a href="#cursos">Cursos grátis</a> / ${esc(c.n)}</div>
+   <h1>Curso grátis: ${esc(c.n)}</h1><p>${esc(c.c)}. ${esc(c.q)}. Estude pelos módulos abaixo, com videoaulas grátis em cada tópico, pratique com os arquivos e faça o teste no fim.</p>
+   <div class="row"><span class="chip y">100% grátis</span><span class="chip">${esc(c.e)}</span></div>
+  </div></div>
+  <div class="band"><div class="wrap dgrid">
+   <div class="panel"><h3>Módulos do curso</h3>
+    ${c.m.map(([n],i)=>`<details class="ed" ${i===0?'open':''}><summary style="--c:${COR[i%COR.length]}"><b>${i+1}. ${esc(n)}</b><span class="n">${c.tp[n].length} tópicos</span></summary><div class="edb">
+     ${c.tp[n].map(t=>`<div class="tp"><span></span><label>${esc(t)}</label><a href="${ytFor(n,t,c)}" target="_blank" rel="noopener">▶ vídeo</a></div>`).join('')}</div></details>`).join('')}
+   </div>
+   <div style="display:grid;gap:24px">
+    <div class="panel"><h3>Teste seus conhecimentos</h3><p class="sub" style="margin:0 0 10px">${QUIZ[c.id].length} perguntas com explicação. Faça antes para descobrir por onde começar, e depois para ver o quanto aprendeu.${qb!==null?` Sua melhor nota: <b>${qb}%</b>.`:''}</p><a class="cta" href="#teste-${c.id}" style="display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;text-decoration:none;font-weight:700">Fazer o teste</a></div>
+    <div class="panel"><h3>Pratique com arquivos</h3><p class="note" style="margin:-4px 0 6px">Baixe, faça o exercício e confira no gabarito. Abre no Excel, Word ou PowerPoint, no LibreOffice ou no Microsoft 365 grátis.</p>${c.files.map(fileLink).join('')}</div>
+    <div class="panel"><h3>Cursos grátis com certificado</h3>${c.free.map(freeLink).join('')}</div>
+    <button class="pri" data-c="${c.id}" id="detGo">Montar meu plano para este curso</button>
+   </div>
+  </div></div>`;return true}
+function renderCursos(){
+  $('cursosL').innerHTML=CAT.filter(c=>c.tipo==='curso').map(c=>{const qb=quizBest(c.id);return `<div class="cc${c.id===S.cid?' sel':''}">
+    <div class="row"><span class="st g"><i></i>100% grátis</span>${c.id===S.cid?'<span class="badge">Estudando</span>':''}</div>
+    <h3>${esc(c.n)}</h3><div class="meta"><b style="color:var(--ink)">${esc(c.c)}</b><br>${esc(c.e)} · ${esc(c.q)}${qb!==null?` · teste: ${qb}%`:''}</div>
+    <div class="tags">${c.m.slice(0,3).map(x=>`<span>${esc(x[0])}</span>`).join('')}</div>
+    <div class="row btns"><a class="more" href="#c-${c.id}">Ver o curso</a><a class="more" href="#teste-${c.id}">Fazer o teste</a></div>
+    <button class="pri" data-cc="${c.id}">${c.id===S.cid?'Ver meu plano':'Estudar este curso'}</button></div>`}).join('');
+  $('cursosF').innerHTML=Object.keys(FREE).map(k=>{const [n,u,d]=FREE[k];return `<a href="${u}" target="_blank" rel="noopener"><b>${esc(n)} ↗</b><span>${esc(d)}</span></a>`}).join('');
+  $('cursosA').innerHTML=Object.keys(FILES).map(k=>{const [n,f,d]=FILES[k];return `<a href="${EXB+f}" target="_blank" rel="noopener"><b>${esc(n)} ↓</b><span>${esc(d)}</span></a>`}).join('')}
+$('enem').addEventListener('click',e=>{if(e.target.dataset.enemgo)openWiz(1,'enem')});
+$('cursosL').addEventListener('click',e=>{const id=e.target.dataset.cc;if(!id)return;if(id===S.cid){tab('plano');location.hash='#app';return}openWiz(1,id)});
+/* teste */
+let QZ=null;
+function startQuiz(id){const qs=QUIZ[id];if(!qs)return false;
+  QZ={id,i:0,ans:[],ord:qs.map(q=>q.o.map((_,k)=>k).sort(()=>Math.random()-.5))};renderQuiz();return true}
+function renderQuiz(){const c=CAT.find(x=>x.id===QZ.id),qs=QUIZ[QZ.id],n=qs.length;
+  if(QZ.i>=n){const ok=QZ.ans.filter(Boolean).length,pct=Math.round(ok/n*100);S.quiz=S.quiz||{};const pr=S.quiz[QZ.id];S.quiz[QZ.id]={best:Math.max(pct,pr?pr.best:0),last:pct,d:iso(new Date())};save();
+    const bym=c.m.map(([mn],mi)=>{const its=qs.map((q,k)=>[q,QZ.ans[k]]).filter(([q])=>q.m===mi);return{mn,t:its.length,ok:its.filter(x=>x[1]).length}});
+    const msg=pct>=80?'Muito bom! Você já domina boa parte do curso: foque nos módulos em que errou.':pct>=50?'Você tem uma base. Estude os módulos em que errou e refaça o teste depois.':'Sem problema: o curso começa do zero. Siga os módulos na ordem.';
+    $('teste').innerHTML=`<div class="wrap"><div class="crumb"><a href="#c-${c.id}">${esc(c.n)}</a> / Teste</div><h2 class="sec-h">Resultado: ${ok} de ${n} (${pct}%)</h2><p class="callout">${msg}</p>
+     <div class="panel" style="margin-top:16px"><h3>Por módulo</h3>${bym.map(x=>`<div class="q"><span class="n">${esc(x.mn)}</span><div class="bar"><i style="width:${x.t?x.ok/x.t*100:0}%"></i></div><span class="n">${x.t?`${x.ok}/${x.t}`:'sem pergunta'}</span></div>`).join('')}</div>
+     <div class="row" style="margin-top:16px"><button class="pri" data-qapply="1">Montar meu plano com este resultado</button><button data-qagain="1">Refazer o teste</button><a class="more" href="#c-${c.id}" style="padding:0 16px">Voltar ao curso</a></div>
+     <p class="note" style="margin-top:10px">Ao montar o plano, os módulos em que você errou ganham mais tempo.</p></div>`;return}
+  const q=qs[QZ.i],ord=QZ.ord[QZ.i],done=QZ.ans[QZ.i]!==undefined;
+  $('teste').innerHTML=`<div class="wrap" style="max-width:760px"><div class="crumb"><a href="#c-${c.id}">${esc(c.n)}</a> / Teste</div>
+   <div class="row" style="justify-content:space-between"><span class="note">Pergunta ${QZ.i+1} de ${n} · ${esc(c.m[q.m][0])}</span><span class="note">${QZ.ans.filter(Boolean).length} acertos</span></div>
+   <div class="bar" style="margin:8px 0 18px"><i style="width:${QZ.i/n*100}%"></i></div>
+   <h2 style="font-size:clamp(20px,3vw,26px);margin-bottom:16px">${esc(q.q)}</h2>
+   <div class="qopts">${ord.map(k=>`<button data-qo="${k}" class="${done?(k===q.a?'right':(QZ.pick===k?'wrong':'')):''}" ${done?'disabled':''}>${esc(q.o[k])}</button>`).join('')}</div>
+   ${done?`<p class="callout" style="margin-top:14px"><b>${QZ.ans[QZ.i]?'Acertou!':'Não foi dessa vez.'}</b> ${esc(q.e)}</p><button class="pri" data-qn="1" style="margin-top:12px;width:100%">${QZ.i+1<n?'Próxima pergunta':'Ver resultado'}</button>`:''}
+  </div>`}
+$('teste').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!QZ)return;const d=b.dataset;
+  if(d.qo!==undefined&&QZ.ans[QZ.i]===undefined){const q=QUIZ[QZ.id][QZ.i];QZ.pick=+d.qo;QZ.ans[QZ.i]=+d.qo===q.a;renderQuiz()}
+  else if(d.qn){QZ.i++;QZ.pick=null;renderQuiz();scrollTo(0,0)}
+  else if(d.qagain){startQuiz(QZ.id);scrollTo(0,0)}
+  else if(d.qapply){const c=CAT.find(x=>x.id===QZ.id),qs=QUIZ[QZ.id];S.cid=c.id;mats();clearOv();
+    mats().forEach(m=>{const mi=c.m.findIndex(x=>x[0]===m.n);const its=qs.map((q,k)=>[q,QZ.ans[k]]).filter(([q])=>q.m===mi);if(its.length){const r=its.filter(x=>x[1]).length/its.length;m.nivel=r>=1?4:r>0?2:0}});
+    save();openWiz(2)}});
+/* ENEM */
+function renderEnemPage(){const c=CAT.find(x=>x.id==='enem');$('enemS').textContent=c.s+'.';const L=simLinks('ENEM','','');
+  $('enemR').innerHTML=[
+   ['Provas e gabaritos oficiais (Inep)','https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos','Todas as provas desde 1998, por ano e cor de caderno, com gabarito'],
+   ['Matriz de referência do Enem','https://download.inep.gov.br/download/enem/matriz_referencia.pdf','O documento oficial que diz o que cai em cada área'],
+   ['MEC Enem (app grátis do MEC)','https://www.gov.br/mec/pt-br/assuntos/noticias/2026/outubro/mec-enem-mais-de-1-milhao-de-estudantes-cadastrados-na-plataforma','Simulados, questões e correção de redação, com conta gov.br']
+  ].map(([n,u,d])=>`<a href="${u}" target="_blank" rel="noopener"><b>${esc(n)} ↗</b><span>${esc(d)}</span></a>`).join('')+L.slice(1,4).map(([n,u,d])=>`<a href="${u}" target="_blank" rel="noopener"><b>${esc(n)} ↗</b><span>${esc(d)}</span></a>`).join('');
+  $('enemA').innerHTML=[['Linguagens e Redação',['Português e Interpretação de Textos','Literatura','Língua Estrangeira (Inglês ou Espanhol)','Artes e Educação Física','Redação'],'1º dia'],
+   ['Ciências Humanas',['História','Geografia','Filosofia e Sociologia'],'1º dia'],['Ciências da Natureza',['Biologia','Química','Física'],'2º dia'],['Matemática',['Matemática'],'2º dia']]
+   .map(([a,ms,d],i)=>`<div class="panel"><span class="note">${d} · 45 questões${a.includes('Redação')?' + redação':''}</span><h3 style="margin-top:4px">${a}</h3>${ms.map(m=>`<a class="lk" href="${ytFor(m,'',c)}" target="_blank" rel="noopener"><b>${esc(m)}</b><span>▶ videoaulas grátis ↗</span></a>`).join('')}</div>`).join('')}
+
 function route(){const v=location.hash.slice(1);
   if(v==='montar'){if(!document.body.classList.contains('wiz'))openWiz(0);return}
   if(v==='colar'){if(!document.body.classList.contains('wiz'))openWiz(0,null,true);else{wEd=true;wStep=0;renderWiz()}return}
   if(v.startsWith('amigo-')){addFriend(v.slice(6));try{history.replaceState(null,'',location.pathname+location.search+'#grupo')}catch(e){}setPage('grupo');return}
   if(v.startsWith('c-')&&renderDet(v.slice(2))){setPage('detalhe');return}
+  if(v.startsWith('teste-')&&startQuiz(v.slice(6))){setPage('teste');return}
   if(PAGES.includes(v)){setPage(v);return}
   if(INNER[v]){setPage(INNER[v],v);return}
   setPage('inicio')}
@@ -1171,12 +1401,12 @@ const ENEM_TIPS={
  'Química':'Estequiometria, soluções, orgânica e química ambiental. Treine questões com tabelas e cálculos simples.',
  'Física':'Energia, eletricidade, ondas e mecânica aplicadas a situações do cotidiano, como contas de luz e veículos.'};
 const topicsFor=(n,c)=>{if(c&&c.tipo==='enem'&&ENEM_TOP[n])return ENEM_TOP[n].slice();if(c&&c.tp&&c.tp[n])return c.tp[n].slice();const f=TOP.find(([r])=>r.test(n));return f?f[1].slice():[]};
-const ytFor=(m,t,c)=>'https://www.youtube.com/results?search_query='+encodeURIComponent(['aula',t||'',m,'para concurso',(c&&c.b&&c.b!=='—')?c.b.replace(/\(.*\)|…/g,'').split(/[ ,]/)[0]:''].join(' ').replace(/\s+/g,' ').trim());
+const ytFor=(m,t,c)=>'https://www.youtube.com/results?search_query='+encodeURIComponent((c&&c.tipo==='curso'?['aula grátis',c.yt||'',t||m]:c&&c.tipo==='enem'?['aula',t||'',m,'enem']:['aula',t||'',m,'para concurso',(c&&c.b&&c.b!=='—')?c.b.replace(/\(.*\)|…/g,'').split(/[ ,]/)[0]:'']).join(' ').replace(/\s+/g,' ').trim());
 function edOf(mn){S.top=S.top||{};const k=S.cid+'|'+mn;if(!S.top[k])S.top[k]={l:topicsFor(mn,cat()),d:{}};return S.top[k]}
 function edPct(){let t=0,d=0;for(const m of mats()){const e=edOf(m.n);t+=e.l.length;d+=e.l.filter(x=>e.d[x]).length}return[d,t]}
 let edOpen=null;
 function renderEdital(){const c=cat(),ms=mats(),[d,t]=edPct();
-  $('edT').textContent='Edital em tópicos — '+c.n;
+  $('edT').textContent=(c.tipo==='curso'?'Conteúdo do curso — ':'Edital em tópicos — ')+c.n;
   $('edSum').innerHTML=`<div class="pc"><b class="k">${t?Math.round(d/t*100):0}%</b><span>do edital estudado · ${d} de ${t} tópicos</span><div class="bar" style="margin-top:8px;height:6px"><i style="width:${t?d/t*100:0}%"></i></div></div>
    <div class="pc callout" style="border:0"><b>Como usar:</b> estude o tópico no bloco do dia, marque aqui e use <b>▶ vídeo</b> quando quiser uma explicação. Comece pelos tópicos das matérias de maior peso.</div>`;
   $('edL').innerHTML=ms.map((m,i)=>{const e=edOf(m.n),dn=e.l.filter(x=>e.d[x]).length,p=e.l.length?dn/e.l.length*100:0,op=edOpen===null?i===0:edOpen===m.n;
@@ -1190,7 +1420,8 @@ $('edL').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(b.dataset.tbtn!==undefined){const i=+b.dataset.tbtn,inp=$('edL').querySelector(`input[data-tadd="${i}"]`),v=inp.value.trim();if(!v)return;const m=mats()[i],ed=edOf(m.n);if(!ed.l.includes(v))ed.l.push(v);edOpen=m.n;save();renderEdital()}});
 $('edL').addEventListener('keydown',e=>{if(e.target.dataset.tadd!==undefined&&e.key==='Enter'){e.preventDefault();$('edL').querySelector(`button[data-tbtn="${e.target.dataset.tadd}"]`).click()}});
 $('edL').addEventListener('toggle',e=>{if(e.target.open)edOpen=e.target.dataset.mn},true);
-function renderSimSug(){const c=cat(),g=c.c.split(/[–(]/)[0].trim(),bn=(c.b.match(/cebraspe|cesgranrio|fgv|fcc|funece|idecan/i)||[''])[0];
+function renderSimSug(){if(cat().tipo==='curso'){const c=cat(),qb=quizBest(c.id);$('simSug').innerHTML=`<h3>Teste e exercícios do curso</h3><p class="callout" style="margin:6px 0 0">Faça o teste de ${esc(c.n)} ao terminar cada parte do curso${qb!==null?` (sua melhor nota: <b>${qb}%</b>)`:''}. Ele mostra em quais módulos você precisa de mais tempo.</p><div class="row" style="margin-top:10px"><a class="cta" href="#teste-${c.id}" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;text-decoration:none;font-weight:700">Fazer o teste</a></div><div class="sgrid">${c.files.map(k=>{const [n,f,d]=FILES[k];return `<a href="${EXB+f}" target="_blank" rel="noopener"><b>${esc(n)} ↓</b><span>${esc(d)}</span></a>`}).join('')}</div>`;return}
+  const c=cat(),g=c.c.split(/[–(]/)[0].trim(),bn=(c.b.match(/cebraspe|cesgranrio|fgv|fcc|funece|idecan/i)||[''])[0];
   let wk=null;if(S.prova){wk=Math.ceil((new Date(S.prova+'T12:00')-new Date())/6048e5)}
   const ritmo=wk===null?'Faça <b>1 simulado por mês</b>. Quando a data da prova estiver perto, passe para 1 por semana.':wk<=0?'A prova já passou ou é esta semana: revise seus resumos e descanse.':wk<=6?`Faltam cerca de <b>${wk} semanas</b>: é reta final. Faça <b>1 simulado por semana</b>, no mesmo horário da prova.`:`Faltam cerca de <b>${wk} semanas</b>. Faça <b>1 simulado a cada 3 ou 4 semanas</b> e, nas últimas 6 semanas, 1 por semana.`;
   const L=c.id==='meu'?[]:simLinks(c.n,g,bn).slice(0,4);
@@ -1199,7 +1430,8 @@ function renderSimSug(){const c=cat(),g=c.c.split(/[–(]/)[0].trim(),bn=(c.b.ma
   <p class="note" style="margin-top:10px">Depois de fazer, lance a nota logo abaixo em “Meus simulados”.</p>`}
 
 /* ===== onde ganhar pontos ===== */
-function renderPts(){const c=cat(),ms=mats(),q=(S.quest&&S.quest[S.cid])||{},cnt=n=>{const x=c.m.find(y=>y[0]===n);return x&&!c.ap?x[1]:null};
+function renderPts(){if(cat().tipo==='curso'){$('pts').innerHTML='<h3>Onde ganhar pontos</h3><p class="note">Para cursos, quem mostra onde melhorar é o teste do curso: ele dá o resultado por módulo.</p>';return}
+  const c=cat(),ms=mats(),q=(S.quest&&S.quest[S.cid])||{},cnt=n=>{const x=c.m.find(y=>y[0]===n);return x&&!c.ap?x[1]:null};
   const exact=!c.ap&&ms.every(m=>cnt(m.n)!==null);
   const rows=ms.map(m=>{const w=exact?cnt(m.n):m.peso,d=q[m.n],acc=d&&d.t?d.a/d.t:null;return{n:m.n,w,acc,t:d?d.t:0,gain:acc===null?null:w*Math.max(0,.8-acc)}});
   const withD=rows.filter(r=>r.acc!==null).sort((a,b)=>b.gain-a.gain),noD=rows.filter(r=>r.acc===null);
@@ -1466,6 +1698,7 @@ const fmtH=m=>m?(m>=60?(m/60).toLocaleString('pt-BR',{maximumFractionDigits:1})+
 function openWiz(step,cid,ed){wEd=!!ed;wEdRes=null;
   wSnap=JSON.stringify(S);wPrev=(location.hash==='#montar'||location.hash==='#colar')?'#'+curPage:location.hash;if(!wPrev||wPrev==='#')wPrev='#inicio';
   if(cid){S.cid=cid;mats()}
+  {const t=cat().tipo;wFil=t==='curso'?'curso':t==='enem'?'enem':'todos'}
   wStep=step||0;wMove=null;document.body.classList.add('wiz');renderWiz();
   setTimeout(()=>{const f=$('wzB').querySelector('button,input,select');f&&f.focus()},50);
 }
@@ -1479,13 +1712,13 @@ function wizBody(){
   const c=cat(),ms=mats();
   if(wStep===0&&wEd)return edBody();
   if(wStep===0){
-    return `<p class="sub" style="margin:0 0 14px">Para qual concurso você vai estudar? Se o seu não está aqui, escolha <b>Base comum</b> ou <b>Meu concurso</b>.</p>
+    return `<p class="sub" style="margin:0 0 14px">O que você vai estudar? Escolha um concurso, o ENEM ou um curso grátis. Se o seu concurso não está aqui, cole o edital ou escolha <b>Base comum</b>.</p>
     <div class="fil" id="wzF"></div>
     <button class="pick-ed" data-wed="1"><b>Meu concurso não está aqui: colar o edital</b><span>Cole o conteúdo programático e o site separa as matérias e os tópicos.</span></button>
     <div class="pick">${filtCat(wFil).map(x=>`<button data-wc="${x.id}" class="${x.id===S.cid?'on':''}" aria-pressed="${x.id===S.cid}"><b>${esc(x.n)}</b><span>${esc(x.c)}</span><span>${esc(x.s)}</span></button>`).join('')}</div>`;
   }
   if(wStep===1){
-    return `<p class="sub" style="margin:0 0 6px"><b>${esc(c.n)}</b>: estas são as matérias que caem, da que mais pesa para a que menos pesa. Diga o quanto você já sabe de cada uma: quem pesa mais e você sabe menos ganha mais tempo.</p>
+    return `<p class="sub" style="margin:0 0 6px"><b>${esc(c.n)}</b>: ${c.tipo==='curso'?'estes são os módulos do curso. Diga o quanto você já sabe de cada um (ou faça o <a href="#teste-'+c.id+'">teste</a> antes): o que você sabe menos ganha mais tempo.':'estas são as matérias que caem, da que mais pesa para a que menos pesa. Diga o quanto você já sabe de cada uma: quem pesa mais e você sabe menos ganha mais tempo.'}</p>
     ${ms.map((m,i)=>`<div class="mrow"><div class="nm"><b>${esc(m.n)}</b><span class="pesos">Peso: ${[1,2,3,4,5].map(p=>`<button data-mi="${i}" data-wpeso="${p}" class="${m.peso===p?'on':''}" aria-label="Peso ${p}">${p}</button>`).join('')}</span></div><div class="row" style="gap:6px"><div class="seg" role="group" aria-label="Quanto sei de ${esc(m.n)}">${NIV.map(([t,v])=>`<button data-mi="${i}" data-nv="${v}" class="${m.nivel===v?'on':''}" aria-pressed="${m.nivel===v}">${t}</button>`).join('')}</div><button class="rm" data-rm="${i}" aria-label="Tirar ${esc(m.n)} do plano">Tirar</button></div></div>`).join('')}
     <div class="row" style="margin-top:14px"><input type="text" id="wzNewM" placeholder="Adicionar outra matéria do edital" style="flex:1" aria-label="Nova matéria"><button id="wzAddM">Adicionar</button></div>`;
   }
@@ -1524,7 +1757,7 @@ function moveBlk(i,j,k,at){const L=curLay();if(!L[i]||L[i][j]===undefined)return
 function nextMat(){const g=gerar(),ms=mats();let best=0,bv=-1;ms.forEach((m,i)=>{const p=Math.max(1,m.peso*(6-m.nivel)),v=p/(g.cota[i]+1);if(v>bv){bv=v;best=i}});return ms.length?best:-1}
 function renderWiz(){
   $('wzS').innerHTML=WS.map((t,i)=>`<div class="${i===wStep?'on':i<wStep?'ok':''}">${i<wStep?'✓ ':''}${t}</div>`).join('');
-  $('wzB').innerHTML=wizBody();$('wzB').scrollTop=0;if(wStep===0&&!wEd)renderFil('wzF',wFil,'wf','wzUf');
+  $('wzB').innerHTML=wizBody();$('wzB').scrollTop=0;if(wStep===0&&!wEd)renderFil('wzF',wFil,'wf','wzUf',1);
   $('wzBack').style.visibility=wStep?'visible':'hidden';
   $('wzNext').textContent=wStep===3?'Salvar meu plano':'Próximo';
   const bl=S.dias.reduce((a,b)=>a+Math.floor((+b||0)/S.bloco),0);
