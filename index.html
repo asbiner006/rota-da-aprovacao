@@ -666,6 +666,59 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
 .bal{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 
 .atb{padding:0 max(5vw,16px)}
+
+/* vídeos */
+.vtop{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.vtop{grid-template-columns:minmax(0,1fr)}}
+.vside{display:grid;gap:20px}
+.vframe{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vempty{aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,#1a1f4d,#3a1212);color:#fff;display:grid;place-content:center;justify-items:center;text-align:center;padding:20px;gap:6px}
+.vempty>span{width:64px;height:64px;border-radius:18px;background:#e03131;display:grid;place-items:center;font-size:26px}
+.vempty ol{text-align:left;margin:8px 0 0;padding-left:20px;color:#dfe3ff;font-size:14.5px;line-height:1.6;max-width:440px}
+@media(max-width:560px){.vempty{aspect-ratio:auto;min-height:220px}}
+.vurl{margin-top:12px;gap:8px}.vurl input{flex:1;min-width:200px}
+.vsv{display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}.vsv:last-child{border:0}
+.vsv button:first-child{flex:1;display:flex;gap:10px;align-items:center;text-align:left;height:auto;min-height:48px;background:none;border:0;padding:4px}
+.vsv i{font-style:normal;width:32px;height:32px;border-radius:9px;background:#e03131;color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
+.vsv b{display:block;font-size:14.5px}.vsv small{color:var(--mut)}.vsv.cur{background:var(--soft);border-radius:10px}
+.vdel{width:36px;height:36px;min-height:36px;padding:0}
+.vtl{display:grid;gap:12px}
+.vt{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);display:grid;gap:10px}
+.vth{display:flex;gap:12px;align-items:center}.vth b{display:block}.vth span:not(.vn){font-size:13.5px;color:var(--mut)}
+.vn{width:32px;height:32px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-weight:800;flex:none}
+.vch{display:flex;gap:8px;flex-wrap:wrap}.vchb{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:#fff0f0;color:#a61e1e;text-decoration:none;font-weight:700;font-size:14px;border:1px solid #ffc9c9}
+:root[data-theme=dark] .vchb{background:#3a1515;color:#ffc9c9;border-color:#5c2020}
+.vchb i{font-style:normal;font-size:11px}
+.vta{display:flex;gap:8px;flex-wrap:wrap}.vta a,.vta button{font-size:13.5px;min-height:36px;height:36px;display:inline-flex;align-items:center;padding:0 12px;border-radius:9px;text-decoration:none;border:1px solid var(--line);background:var(--card);font-weight:600}
+/* professor */
+.pfw{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.6fr);gap:20px;align-items:start}
+@media(max-width:900px){.pfw{grid-template-columns:minmax(0,1fr)}}
+.pfset{display:grid;gap:12px}.pfset label{display:grid;gap:4px;font-weight:600;font-size:14px}.pfset h4{margin:6px 0 0}
+.pfon{font-size:12px}
+.pfq{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pfq button{height:auto;min-height:44px;font-size:14px;border-radius:10px;padding:8px}
+.pfup{display:flex!important;align-items:center;justify-content:center;min-height:44px;border:1px dashed var(--line);border-radius:10px;cursor:pointer;font-weight:700}
+.pfup:hover{border-color:var(--blue)}
+.pfcur a{font-size:14px;font-weight:600}
+.pfmain{display:flex;flex-direction:column;min-height:560px;padding:0;overflow:hidden}
+.pfhead{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}.pfhead button{height:36px;min-height:36px;font-size:14px}
+.pfchat{flex:1;overflow:auto;padding:16px;display:grid;gap:14px;align-content:start;max-height:62vh;min-height:360px;background:var(--soft)}
+.pfm{display:flex;gap:10px;align-items:flex-start}.pfm.user{justify-content:flex-end}
+.pfav{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#5b3fd6,#2340c8);display:grid;place-items:center;flex:none}
+.pfb{max-width:min(620px,88%);padding:10px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);line-height:1.6;font-size:15.5px}
+.pfm.user .pfb{background:var(--blue);color:#fff;border-color:var(--blue);border-bottom-right-radius:4px}.pfm.assistant .pfb{border-top-left-radius:4px}
+.pfb p{margin:0 0 8px}.pfb p:last-child{margin:0}.pfb ul{margin:4px 0 8px;padding-left:20px}.pfb li{margin:2px 0}.pfb li.n{list-style:none;margin-left:-20px}
+.pfa{display:flex;gap:6px;margin-top:8px}.pfa button{height:30px;min-height:30px;font-size:12.5px;padding:0 10px;border-radius:8px}
+.pfempty{text-align:center;padding:40px 20px;color:var(--mut);display:grid;gap:6px;justify-items:center}.pfempty span{font-size:42px}.pfempty b{color:var(--ink);font-size:18px}
+.pfdots{display:inline-flex;gap:4px}.pfdots i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:pfd 1s infinite}.pfdots i:nth-child(2){animation-delay:.15s}.pfdots i:nth-child(3){animation-delay:.3s}
+@keyframes pfd{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.pfoff{margin:12px 16px 0;padding:12px 14px;border-radius:12px;background:light-dark(#fff9e0,#2d2608);border:1px solid #f2d36b;font-size:14.5px}.pfoff p{margin:4px 0 0}
+.pfin{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line);align-items:flex-end}
+.pfin textarea{flex:1;min-height:46px;max-height:140px;resize:vertical;border-radius:12px;padding:12px}
+.pfin button{min-height:46px}#pfMic{width:46px;padding:0;font-size:18px}#pfMic.on{background:#e03131;color:#fff;border-color:#e03131}
+.pfdisc{padding:0 16px 12px;margin:0}
+.pfgo{width:100%;justify-content:center;margin-bottom:8px}
+.ppf{display:flex;gap:12px;align-items:center;padding:16px;border-radius:16px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#5b3fd6,#2340c8)}.ppf>span{font-size:30px}.ppf b{display:block;font-size:17px}.ppf small{color:#dcd8ff}
+.drawer .nb{font-style:normal;margin-left:auto;font-size:10.5px;font-weight:800;background:#ffe14d;color:#1a1600;border-radius:99px;padding:1px 7px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -683,7 +736,7 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
   <div class="dr-h"><a class="logo sb-logo" href="#inicio"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="4" width="22" height="24" rx="4" fill="#fff"/><rect x="7" y="10" width="14" height="4" rx="2" fill="#ffe14d"/><rect x="7" y="17" width="10" height="3" rx="1.5" fill="#2340c8" opacity=".5"/><path d="M19 22l3 3 6-8" stroke="#ffe14d" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rota da Aprovação</span></a><button class="wz-x" id="menuX" aria-label="Fechar menu">✕</button></div>
   <a href="#montar" class="cta dr-cta">+ Montar meu plano</a>
   <span class="dr-sep">Estudar</span>
-  <a href="#inicio" data-nav="inicio"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Painel</span></a><a href="#aulas" data-nav="aulas"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/></svg><span>Aulas</span></a><a href="#app" data-nav="app"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Meu plano</span></a>
+  <a href="#inicio" data-nav="inicio"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Painel</span></a><a href="#aulas" data-nav="aulas"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/></svg><span>Aulas</span></a><a href="#videos" data-nav="videos"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg><span>Vídeos</span></a><a href="#professor" data-nav="professor"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg><span>Professor virtual</span><em class="nb">novo</em></a><a href="#app" data-nav="app"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Meu plano</span></a>
   <span class="dr-sep">Conteúdos</span>
   <a href="#concursos" data-nav="concursos"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><span>Concursos</span></a><a href="#enem" data-nav="enem"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><span>ENEM</span></a><a href="#cursos" data-nav="cursos"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg><span>Pacote Office</span></a>
   <span class="dr-sep">Praticar</span>
@@ -946,13 +999,50 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
 </div></div>
 </div>
 </div></section>
+<div class="phead" data-page="videos" style="--p1:#c92a2a;--p2:#7a1212"><div class="wrap"><span class="phk">Assistir</span><h1>Vídeos grátis</h1><p>Escolha a matéria, abra o vídeo num canal gratuito e cole o link aqui para assistir com suas anotações do lado.</p></div></div>
+<section class="band" id="videos" data-page="videos"><div class="wrap">
+ <div class="vtop">
+  <div class="panel vpl"><div id="vidPlayer"><div class="vempty"><span>▶</span><b>Assista aqui, sem sair do site</b><ol><li>Escolha a matéria e o tópico lá embaixo.</li><li>Toque num canal: o YouTube abre com a busca do tema.</li><li>Copie o link do vídeo e cole aqui. Ele toca nesta tela e fica salvo na sua lista.</li></ol></div></div>
+   <div class="row vurl"><input type="url" id="vidU" placeholder="Cole aqui o link de um vídeo do YouTube" aria-label="Link do vídeo"><button class="pri" id="vidGo">Assistir aqui</button></div></div>
+  <div class="vside"><div class="panel" id="vidNoteBox" style="display:none"><h3>Minhas anotações</h3><textarea id="vidNote" rows="6" placeholder="Anote o que aprendeu neste vídeo…"></textarea><p class="note" style="margin:6px 0 0">Salvo automaticamente neste aparelho.</p></div>
+   <div class="panel"><h3>Minha lista</h3><div id="vidSaved"></div></div></div>
+ </div>
+ <h2 class="psec">Vídeos por matéria</h2><div id="vidTabs"></div><div id="vidL"></div>
+ <p class="note" style="margin-top:14px">Os botões dos canais abrem a busca daquele tópico no YouTube, para você sempre achar vídeos atuais. Os canais são gratuitos e não têm ligação com o Rota da Aprovação.</p>
+</div></section>
+<div class="phead" data-page="professor" style="--p1:#5b3fd6;--p2:#22137a"><div class="wrap"><span class="phk">Tire suas dúvidas</span><h1>Professor virtual</h1><p>Escolha um assunto e pergunte o que quiser: ele explica, dá exemplos, faz perguntas para você treinar e corrige na hora. Dá para falar pelo microfone, ouvir a resposta e mandar foto de uma questão.</p></div></div>
+<section class="band" id="professor" data-page="professor"><div class="wrap pfw">
+ <aside class="panel pfset">
+  <div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">Assunto</h3><span class="chip pfon" id="pfOnBadge"></span></div>
+  <label>Aula do site<select id="pfAula"></select></label>
+  <label>Ou digite qualquer assunto<input type="text" id="pfTop" placeholder="Ex.: regra de três, Revolução Francesa, PROCV"></label>
+  <label>Seu nível<select id="pfLv"><option value="iniciante: explique do zero, sem termos difíceis">Iniciante</option><option value="intermediário: já viu o assunto e quer firmar" selected>Intermediário</option><option value="avançado: quer aprofundar e treinar questões difíceis">Avançado</option></select></label>
+  <div id="pfCur" class="pfcur"></div>
+  <div id="pfImgW" style="display:none"><label class="pfup">📷 Mandar foto de questão ou página<input type="file" id="pfImg" accept="image/*" hidden></label><div id="pfImgN" class="note"></div></div>
+  <h4>Peça ao professor</h4>
+  <div class="pfq">
+   <button data-pfq="Me explique {t} do zero, passo a passo.">Explique do zero</button>
+   <button data-pfq="Explique {t} com um exemplo do dia a dia.">Dê um exemplo</button>
+   <button data-pfq="Faça 3 perguntas de múltipla escolha sobre {t}, uma de cada vez. Mande só a primeira, com alternativas A, B, C e D, e espere a minha resposta.">Me faça perguntas</button>
+   <button data-pfq="Resuma {t} em 5 tópicos curtos para eu revisar.">Resumo rápido</button>
+   <button data-pfq="Qual é a pegadinha de prova mais comum sobre {t}? Explique como evitar.">Pegadinhas</button>
+   <button data-pfq="Me dê um macete para memorizar {t}.">Macete</button>
+  </div>
+ </aside>
+ <div class="panel pfmain"><div class="pfhead"><b>🎓 Conversa</b><button id="pfNew">Nova conversa</button></div>
+  <div id="pfChat" class="pfchat" aria-live="polite"></div>
+  <div id="pfOff" class="pfoff" style="display:none"><b>O professor virtual funciona na versão do site aberta no Claude.</b><p>Ele usa o Claude para responder em tempo real. Neste endereço (GitHub Pages) a conexão não existe, então as perguntas não são enviadas. Enquanto isso, use as aulas escritas, os vídeos e as questões de cada aula.</p></div>
+  <div class="pfin"><button id="pfMic" aria-label="Falar a pergunta" style="display:none">🎤</button><textarea id="pfIn" rows="1" placeholder="Pergunte qualquer coisa sobre o assunto…" aria-label="Sua pergunta"></textarea><button class="pri" id="pfSend">Enviar</button></div>
+  <p class="note pfdisc">As respostas são geradas por inteligência artificial (Claude) e podem ter erros. Confira leis, datas e números na fonte oficial.</p>
+ </div>
+</div></section>
 </main>
 <section class="band endcta" data-page="sobre"><div class="wrap">
   <div><h2>Seu plano grátis em 2 minutos</h2><p>Escolha o que estudar, diga seu tempo livre e comece hoje, com 25 minutos.</p></div>
   <a class="bigcta" href="#montar">Montar meu plano agora <i>→</i></a>
 </div></section>
 <nav class="tabbar" id="tabbar" aria-label="Navegação rápida">
- <a href="#inicio" data-nav="inicio"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Painel</span></a><a href="#aulas" data-nav="aulas"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/></svg><span>Aulas</span></a><a href="#app" data-nav="app"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Plano</span></a><a href="#rapido" data-nav="rapido"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>Revisar</span></a><button id="tbMenu" aria-label="Abrir menu"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>
+ <a href="#inicio" data-nav="inicio"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Painel</span></a><a href="#aulas" data-nav="aulas"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/></svg><span>Aulas</span></a><a href="#app" data-nav="app"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Plano</span></a><a href="#professor" data-nav="professor"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg><span>Professor</span></a><button id="tbMenu" aria-label="Abrir menu"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>
 </nav>
 <footer class="band" data-foot="1"><div class="wrap">
   <div><a class="logo" href="#inicio" style="font-size:17px;margin-bottom:8px">Rota da Aprovação</a><p>Estudo gratuito para concurso, ENEM e cursos de Office, para quem precisa organizar o pouco tempo que tem.</p><p style="margin-top:14px">Criado por <b style="color:#fff">Abner Campos</b></p><a class="li" href="https://www.linkedin.com/in/abner-campos-1310b02a5" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 14.5c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Fale comigo no LinkedIn</a><p style="margin-top:12px"><a href="https://github.com/asbiner006/rota-da-aprovacao/issues/new" target="_blank" rel="noopener">Mandar uma sugestão ou avisar de um erro</a></p><p><a href="https://github.com/asbiner006/rota-da-aprovacao" target="_blank" rel="noopener">Código aberto no GitHub</a></p></div>
@@ -1469,8 +1559,8 @@ function renderDet(id){
   </div></div>`;
   return true;
 }
-const PAGES=['inicio','sobre','concursos','enem','cursos','aulas','mapa','simulados','app','rapido','grupo'],INNER={'como-funciona':'sobre','atalhos':'sobre','caminhos':'sobre','recursos':'sobre'};
-const PT={inicio:'Painel · Rota da Aprovação',sobre:'Rota da Aprovação – estude grátis para concurso, ENEM e Office',concursos:'Concursos · Rota da Aprovação',mapa:'Mapa de estudo · Rota da Aprovação',simulados:'Simulados grátis · Rota da Aprovação',app:'Meu plano · Rota da Aprovação',rapido:'Modo ônibus · Rota da Aprovação',enem:'ENEM grátis · Rota da Aprovação',cursos:'Cursos grátis de Pacote Office · Rota da Aprovação',teste:'Teste · Rota da Aprovação',aulas:'Aulas grátis · Rota da Aprovação',grupo:'Grupo de estudo · Rota da Aprovação'};
+const PAGES=['inicio','sobre','videos','professor','concursos','enem','cursos','aulas','mapa','simulados','app','rapido','grupo'],INNER={'como-funciona':'sobre','atalhos':'sobre','caminhos':'sobre','recursos':'sobre'};
+const PT={inicio:'Painel · Rota da Aprovação',sobre:'Rota da Aprovação – estude grátis para concurso, ENEM e Office',concursos:'Concursos · Rota da Aprovação',mapa:'Mapa de estudo · Rota da Aprovação',simulados:'Simulados grátis · Rota da Aprovação',app:'Meu plano · Rota da Aprovação',rapido:'Modo ônibus · Rota da Aprovação',enem:'ENEM grátis · Rota da Aprovação',cursos:'Cursos grátis de Pacote Office · Rota da Aprovação',teste:'Teste · Rota da Aprovação',videos:'Vídeos grátis · Rota da Aprovação',professor:'Professor virtual · Rota da Aprovação',aulas:'Aulas grátis · Rota da Aprovação',grupo:'Grupo de estudo · Rota da Aprovação'};
 let curPage='inicio';
 function setPage(p,anchor){curPage=p;document.body.dataset.pg=p;if(p==='inicio')renderPainel();document.querySelectorAll('[data-page]').forEach(s=>s.classList.toggle('pg-on',s.dataset.page===p));
   const np=({aula:'aulas',teste:'cursos',detalhe:(location.hash.startsWith('#c-')&&CAT.find(x=>x.id===location.hash.slice(3))?.tipo==='curso')?'cursos':(location.hash==='#c-enem'?'enem':'concursos')})[p]||p;
@@ -2915,14 +3005,14 @@ function renderAula(id){const a=AULAS.find(x=>x.id===id);if(!a)return false;if(S
     <section class="panel pg"><h3>${L.pg}</h3><p>${mdA(a.pg)}</p></section>
     <section class="panel avid" id="ax-v"><h3>▶ Assistir e aprofundar</h3><p class="note" style="margin:-4px 0 12px">Vídeos grátis sobre <b>${esc(a.t)}</b> em canais conhecidos. ${matchMedia('(min-width:1000px)').matches?'Use “Abrir ao lado” para ver o vídeo e ler a aula ao mesmo tempo.':'Abre no YouTube; depois é só voltar para cá.'}</p>
      <div class="vgrid">${chFor(a).map(k=>`<div class="vcard"><span class="vplay" aria-hidden="true">▶</span><div><b>${esc(CH[k][0])}</b><span>${esc(CH[k][1])}</span></div><div class="vbtn"><a href="${YT(vidQ(a,k))}" target="_blank" rel="noopener">Assistir</a><button data-aside="${esc(YT(vidQ(a,k)))}">Abrir ao lado</button></div></div>`).join('')}</div>
-     <h4 class="rdh">Para ler e praticar</h4>${readFor(a).map(([n,d,u])=>`<a class="lk" href="${u}" target="_blank" rel="noopener"><b>${esc(n)} ↗</b><span>${esc(d)}</span></a>`).join('')}</section>
+     <p class="note" style="margin:10px 0 0">Achou um vídeo bom? <a href="#videos">Cole o link na aba Vídeos</a> para assistir com anotações.</p><h4 class="rdh">Para ler e praticar</h4>${readFor(a).map(([n,d,u])=>`<a class="lk" href="${u}" target="_blank" rel="noopener"><b>${esc(n)} ↗</b><span>${esc(d)}</span></a>`).join('')}</section>
     <section class="panel" id="ax-q"><h3>Fixe o conteúdo${ok?` <span class="note">· ${hit} de ${ok} certas</span>`:''}</h3>${a.q.map((q,qi)=>{const ans=AQ.ans[qi];return `<div class="aq"><p class="aqq"><b>${qi+1}.</b> ${esc(q[0])}</p><div class="qopts">${AQ.ord[qi].map(k=>`<button data-aq="${qi}|${k}" class="${ans!==undefined?(k===0?'right':(ans===k?'wrong':'')):''}" ${ans!==undefined?'disabled':''}>${esc(q[1][k])}</button>`).join('')}</div>${ans!==undefined?`<p class="callout" style="margin-top:10px"><b>${ans===0?'Acertou!':'Não foi dessa vez.'}</b> ${esc(q[2])}</p>`:''}</div>`}).join('')}
-     ${of&&c&&QUIZ[c.id]?`<a class="more" href="#teste-${c.id}" style="margin-top:12px">Fazer o teste completo do curso (${QUIZ[c.id].length} perguntas)</a>`:''}</section>
+     <a class="more" href="#professor-${a.id}" style="margin-top:12px">🎓 Ficou com dúvida? Pergunte ao professor virtual</a>${of&&c&&QUIZ[c.id]?`<a class="more" href="#teste-${c.id}" style="margin-top:12px">Fazer o teste completo do curso (${QUIZ[c.id].length} perguntas)</a>`:''}</section>
     <div class="row anav">${pv?`<a class="more" href="#aula-${pv.id}">← ${esc(pv.t)}</a>`:'<span></span>'}<button class="pri" data-adone="1">${aulaDone(a.id)?'✓ Aula estudada':'Marcar como estudada'}</button>${nx?`<a class="more" href="#aula-${nx.id}">${esc(nx.t)} →</a>`:'<span></span>'}</div>
    </article>
    <aside class="aside" style="display:grid;gap:24px;align-content:start">
     <div class="panel"><h3>Mais recursos</h3>
-     <button data-acards="1" style="width:100%;margin-bottom:8px">🃏 Virar cartões de revisão</button>
+     <a class="abtn pfgo" href="#professor-${a.id}">🎓 Perguntar ao professor</a><button data-acards="1" style="width:100%;margin-bottom:8px">🃏 Virar cartões de revisão</button>
      ${of&&c?`<a class="lk" href="#c-${c.id}"><b>Página do curso</b><span>Módulos e certificado ↗</span></a>`:a.g==='enem'?`<a class="lk" href="#enem"><b>Página do ENEM</b><span>Provas e plano</span></a>`:`<a class="lk" href="#simulados"><b>Simulados grátis</b><span>Treine com provas</span></a>`}
      <a class="lk" href="#montar"><b>Montar meu plano</b><span>Encaixar no seu tempo</span></a></div>
     <div class="panel"><h3>${of?'Módulos de ':'Aulas de '}${esc(a.s)}</h3>${ls.map((x,j)=>`<a class="alist${x.id===id?' cur':''}${aulaDone(x.id)?' ok':''}" href="#aula-${x.id}"><span>${aulaDone(x.id)?'✓':j+1}</span>${esc(x.t)}</a>`).join('')}</div>
@@ -2981,6 +3071,7 @@ function renderPainel(){const el=$('painel');if(!el)return;
    <div class="pcol">
     <div class="panel"><h3>Meta da semana</h3>${hasPlan()&&plan?`<div class="pmeta"><b>${Math.round(wmin/plan*100)}%</b><span>${wmin} de ${plan} min planejados</span></div><div class="bar"><i style="width:${Math.min(100,wmin/plan*100)}%"></i></div>`:'<p class="note" style="margin:0">Monte seu plano para acompanhar sua meta de estudo.</p>'}</div>
     <div class="panel"><h3>Revisar hoje</h3><p class="note" style="margin:0 0 10px">${revs||cards?`${revs} ${revs===1?'revisão':'revisões'} e ${cards} ${cards===1?'cartão':'cartões'} para hoje.`:'Nada pendente. As revisões aparecem 1, 7 e 30 dias depois de cada bloco estudado.'}</p><a class="more" href="#rapido" style="width:100%">⚡ Revisão rápida (5 min)</a></div>
+    <a class="ppf" href="#professor"><span>🎓</span><div><b>Professor virtual</b><small>Tire dúvidas de qualquer assunto e treine com perguntas</small></div></a>
     <div class="panel"><h3>Praticar</h3><a class="lk" href="#simulados"><b>Simulados grátis</b><span>Provas anteriores</span></a><a class="lk" href="#teste-xlb"><b>Teste de Excel</b><span>10 perguntas</span></a><a class="lk" href="#grupo"><b>Grupo de estudo</b><span>Ranking com amigos</span></a></div>
    </div>
   </div>
@@ -3005,6 +3096,80 @@ $('sbtn').onclick=()=>{document.body.classList.toggle('srch');if(document.body.c
 $('tbMenu').onclick=()=>openMenu();
 function renderHStreak(){const [st]=streak(minByDay());$('hstreak').innerHTML=`${flame}<b>${st}</b>`}
 
+/* ===== vídeos ===== */
+const ytId=u=>{u=(u||'').trim();let m=u.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/))([\w-]{11})/);if(m)return{v:m[1]};m=u.match(/[?&]list=([\w-]+)/);if(m)return{l:m[1]};if(/^[\w-]{11}$/.test(u))return{v:u};return null};
+const ytEmbed=o=>o.v?`https://www.youtube-nocookie.com/embed/${o.v}?rel=0&modestbranding=1`:`https://www.youtube-nocookie.com/embed/videoseries?list=${o.l}`;
+const ytWatch=o=>o.v?`https://www.youtube.com/watch?v=${o.v}`:`https://www.youtube.com/playlist?list=${o.l}`;
+let vidG='enem',vidM='',vidCur=null;
+function renderVideos(){if(!$('vidL'))return;S.vids=S.vids||[];
+  const ms=aulaMs(vidG);if(!ms.includes(vidM))vidM=ms[0];
+  $('vidTabs').innerHTML=`<div class="agt">${AGRP.map(([g,n])=>`<button class="${vidG===g?'on':''}" data-vg="${g}">${n}<span>${aulaMs(g).length} ${g==='office'?'cursos':'matérias'}</span></button>`).join('')}</div>
+   <div class="fil">${ms.map(m=>`<button class="${vidM===m?'on':''}" data-vm="${esc(m)}">${esc(m)}</button>`).join('')}</div>`;
+  const ls=AULAS.filter(a=>a.g===vidG&&a.s===vidM);
+  $('vidL').innerHTML=`<div class="vtl">${ls.map((a,i)=>`<div class="vt"><div class="vth"><span class="vn">${i+1}</span><div><b>${esc(a.t)}</b><span>${esc(a.s)} · aula escrita de ${aulaMin(a)} min</span></div></div>
+    <div class="vch">${chFor(a).map(k=>`<a href="${YT(vidQ(a,k))}" target="_blank" rel="noopener" class="vchb"><i>▶</i>${esc(CH[k][0])}</a>`).join('')}</div>
+    <div class="vta"><a href="#aula-${a.id}">📖 Ler a aula</a><a href="#professor-${a.id}">🎓 Perguntar ao professor</a><button data-vpaste="${a.id}">Colar link e assistir aqui</button></div></div>`).join('')}</div>`;
+  drawVidList()}
+function drawVidList(){const l=S.vids||[];$('vidSaved').innerHTML=l.length?l.map((x,i)=>`<div class="vsv${vidCur&&vidCur.k===x.k?' cur':''}"><button data-vplay="${i}"><i>▶</i><span><b>${esc(x.t)}</b><small>${esc(x.s||'')}</small></span></button><button class="vdel" data-vdel="${i}" aria-label="Tirar da lista">✕</button></div>`).join(''):'<p class="note" style="margin:0">Os vídeos que você assistir aqui ficam salvos nesta lista, com suas anotações.</p>'}
+function playVid(o,t,s){const k=o.v||o.l;S.vids=S.vids||[];let x=S.vids.find(z=>z.k===k);if(!x){x={k,o,t:t||'Vídeo do YouTube',s:s||'',n:'',d:iso(new Date())};S.vids.unshift(x);S.vids=S.vids.slice(0,40)}else{if(t&&x.t==='Vídeo do YouTube')x.t=t}
+  save();vidCur=x;$('vidPlayer').innerHTML=`<div class="vframe"><iframe src="${ytEmbed(o)}" title="${esc(x.t)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+   <div class="row" style="justify-content:space-between;margin-top:8px"><b>${esc(x.t)}</b><a class="note" href="${ytWatch(o)}" target="_blank" rel="noopener">Não carregou? Abrir no YouTube ↗</a></div>`;
+  $('vidNote').value=x.n||'';$('vidNoteBox').style.display='';drawVidList();$('vidPlayer').scrollIntoView({behavior:'smooth',block:'start'})}
+$('videos').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.vg){vidG=d.vg;vidM='';renderVideos()}else if(d.vm){vidM=d.vm;renderVideos()}
+  else if(d.vpaste){const a=AULAS.find(x=>x.id===d.vpaste);$('vidU').dataset.t=a.t;$('vidU').dataset.s=a.s;$('vidU').placeholder='Cole o link do vídeo sobre “'+a.t+'”';$('vidU').focus();$('vidU').scrollIntoView({behavior:'smooth',block:'center'});toast('Abra um canal, copie o link do vídeo e cole aqui')}
+  else if(d.vplay){const x=S.vids[+d.vplay];playVid(x.o,x.t,x.s)}
+  else if(d.vdel){S.vids.splice(+d.vdel,1);save();drawVidList()}
+  else if(b.id==='vidGo'){const o=ytId($('vidU').value);if(!o){toast('Link do YouTube não reconhecido');return}playVid(o,$('vidU').dataset.t,$('vidU').dataset.s);$('vidU').value='';delete $('vidU').dataset.t;delete $('vidU').dataset.s;$('vidU').placeholder='Cole aqui o link de um vídeo do YouTube'}});
+$('vidU').addEventListener('keydown',e=>{if(e.key==='Enter')$('vidGo').click()});
+$('vidNote').addEventListener('input',()=>{if(vidCur){vidCur.n=$('vidNote').value;save()}});
+
+/* ===== professor virtual ===== */
+let PF={msgs:[],aula:'',img:null,busy:false,ctl:null},pfS=null,pfT=null,pfD=null,pfCaps=null;
+const pfMd=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split(/\n/).map(l=>/^\s*[-•]\s+/.test(l)?`<li>${l.replace(/^\s*[-•]\s+/,'')}</li>`:/^\s*\d+[.)]\s+/.test(l)?`<li class="n">${l}</li>`:l.trim()?`<p>${l}</p>`:'').join('').replace(/(<li>.*?<\/li>)+/g,m=>`<ul>${m}</ul>`);
+async function pfInit(){if(pfCaps)return pfCaps;pfCaps=new Promise(async r=>{if(!(window.claude&&window.claude.use)){r(false);return}try{pfS=await window.claude.use('sample');pfT=await window.claude.use('tts');pfD=await window.claude.use('dictation');let img=false;try{img=pfS&&(await pfS.limits()).images}catch(e){}PF.canImg=!!img;r(!!pfS)}catch(e){r(false)}});return pfCaps}
+function pfCtx(){const a=AULAS.find(x=>x.id===PF.aula),lv=$('pfLv').value,top=$('pfTop').value.trim();
+  let c=`Você é o Professor da Rota da Aprovação, um professor particular brasileiro, paciente e muito didático. O aluno estuda sozinho, pelo celular ou computador, para ${a?(a.g==='enem'?'o ENEM':a.g==='office'?'aprender Pacote Office':'concursos públicos'):'concursos, ENEM ou Pacote Office'}.
+Regras: responda em português do Brasil, com linguagem simples e frases curtas. Explique passo a passo, use exemplos do dia a dia brasileiro e, quando for útil, um macete para memorizar. Seja breve: no máximo cerca de 220 palavras, a não ser que o aluno peça mais. Quando fizer sentido, termine com UMA pergunta curta para checar se ele entendeu. Se o aluno responder uma pergunta sua, diga se acertou e explique o porquê com gentileza. Em leis, datas e números, só afirme o que tiver certeza; se não tiver, diga e recomende conferir a fonte oficial. Formato: texto simples; pode usar **negrito** e listas começando com "- ". Não use tabelas nem títulos com #. Não invente que você é humano.
+Nível do aluno: ${lv}.`;
+  if(a)c+=`\nAssunto escolhido: "${a.t}" (${a.s}). Material da aula do site para você se basear:\nResumo: ${a.r.join(' ').replace(/\*\*/g,'')}\nPontos-chave: ${a.k.join(' | ').replace(/\*\*/g,'')}\nExemplo: ${a.ex}\nPegadinha comum: ${a.pg}`;
+  else if(top)c+=`\nAssunto escolhido pelo aluno: "${top}".`;
+  if(PF.img)c+='\nO aluno enviou uma foto (página de livro, caderno ou questão). Leia a imagem com atenção e use o que está nela.';
+  return c}
+function pfRender(){const box=$('pfChat');if(!box)return;
+  box.innerHTML=PF.msgs.length?PF.msgs.map((m,i)=>`<div class="pfm ${m.role}">${m.role==='assistant'?'<span class="pfav">🎓</span>':''}<div class="pfb">${m.role==='assistant'?(m.content?pfMd(m.content):'<span class="pfdots"><i></i><i></i><i></i></span>'):`<p>${esc(m.show||m.content)}</p>`}${m.role==='assistant'&&m.content&&!m.live?`<div class="pfa"><button data-pfsay="${i}">🔊 Ouvir</button><button data-pfcopy="${i}">Copiar</button></div>`:''}</div></div>`).join(''):`<div class="pfempty"><span>🎓</span><b>Olá! Eu sou seu professor virtual.</b><p>Escolha um assunto ao lado (ou digite qualquer um) e toque num dos botões. Também dá para mandar a foto de uma questão ou de uma página do livro.</p></div>`;
+  box.scrollTop=box.scrollHeight}
+async function pfAsk(text,show){text=(text||'').trim();if(!text||PF.busy)return;
+  if(!await pfInit()){$('pfOff').style.display='';return}
+  const a=AULAS.find(x=>x.id===PF.aula);if(!a&&!$('pfTop').value.trim()&&!PF.msgs.length&&!PF.img&&text.length<4){toast('Escolha ou digite um assunto');return}
+  PF.msgs.push({role:'user',content:text,show});const ans={role:'assistant',content:'',live:1};PF.msgs.push(ans);PF.busy=true;pfRender();pfBusy();
+  const hist=PF.msgs.slice(0,-1).slice(-12).map(m=>({role:m.role,content:m.content}));
+  if(hist[0].role!=='user')hist.shift();
+  hist[0]={role:'user',content:pfCtx()+'\n\n---\nMensagem do aluno: '+hist[0].content};
+  PF.ctl=new AbortController();
+  try{const opts={signal:PF.ctl.signal,cache:false,modelTier:'default',onText:({text})=>{ans.content=text==='Thinking...'?'':text;pfRender()}};if(PF.img&&PF.canImg)opts.images=[PF.img];
+    const r=await pfS(hist,opts);ans.content=r.text||ans.content;
+  }catch(e){ans.content=e&&e.code==='rate_limited'?'Muitas perguntas seguidas. Espere um minutinho e tente de novo.':e&&e.code==='not_granted'?'O professor precisa da sua permissão para usar o Claude. Toque em enviar de novo e aceite o pedido.':e&&e.name==='AbortError'?(ans.content||'Resposta interrompida.'):(e&&e.text)||'Não consegui responder agora. Tente de novo em instantes.'}
+  delete ans.live;PF.busy=false;PF.ctl=null;pfRender();pfBusy()}
+function pfBusy(){$('pfSend').textContent=PF.busy?'■ Parar':'Enviar';document.querySelectorAll('[data-pfq]').forEach(b=>b.disabled=PF.busy)}
+function renderProfessor(id){if(!$('pfAula'))return;if(id!==undefined&&AULAS.some(a=>a.id===id)&&PF.aula!==id){PF.aula=id;PF.msgs=[]}
+  $('pfAula').innerHTML='<option value="">— Escolher uma aula do site —</option>'+AGRP.map(([g,n])=>`<optgroup label="${n}">${aulaMs(g).map(m=>AULAS.filter(a=>a.g===g&&a.s===m).map(a=>`<option value="${a.id}" ${a.id===PF.aula?'selected':''}>${esc(m)} · ${esc(a.t)}</option>`).join('')).join('')}</optgroup>`).join('');
+  const a=AULAS.find(x=>x.id===PF.aula);$('pfCur').innerHTML=a?`<a href="#aula-${a.id}">📖 Abrir a aula “${esc(a.t)}”</a>`:'';
+  pfRender();pfInit().then(ok=>{$('pfOff').style.display=ok?'none':'';$('pfImgW').style.display=ok&&PF.canImg?'':'none';$('pfMic').style.display=ok&&pfD?'':'none';if(!ok)$('pfOnBadge').textContent='Disponível na versão do site dentro do Claude';else $('pfOnBadge').textContent='● Online'})}
+$('professor').addEventListener('change',e=>{if(e.target.id==='pfAula'){PF.aula=e.target.value;PF.msgs=[];if(PF.aula)$('pfTop').value='';renderProfessor()}
+  if(e.target.id==='pfImg'){const f=e.target.files[0];if(!f)return;if(f.size>8e6){toast('Foto muito grande (máximo 8 MB)');return}PF.img=f;$('pfImgN').innerHTML=`📷 ${esc(f.name)} <button data-pfimgx="1" aria-label="Tirar foto">✕</button>`}});
+$('professor').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.pfq){const a=AULAS.find(x=>x.id===PF.aula);if(!a&&!$('pfTop').value.trim()&&!PF.img){toast('Escolha uma aula ou digite um assunto');$('pfTop').focus();return}const t=a?a.t:($('pfTop').value.trim()||'o assunto da foto');pfAsk(d.pfq.replace('{t}',t),b.textContent.trim()+(a||$('pfTop').value.trim()?': '+t:''))}
+  else if(b.id==='pfSend'){if(PF.busy&&PF.ctl){PF.ctl.abort();return}const v=$('pfIn').value;$('pfIn').value='';pfAsk(v)}
+  else if(d.pfimgx){PF.img=null;$('pfImg').value='';$('pfImgN').textContent=''}
+  else if(b.id==='pfNew'){if(PF.ctl)PF.ctl.abort();PF.msgs=[];pfRender()}
+  else if(d.pfcopy){navigator.clipboard&&navigator.clipboard.writeText(PF.msgs[+d.pfcopy].content).then(()=>toast('Resposta copiada'))}
+  else if(d.pfsay){const t=PF.msgs[+d.pfsay].content.replace(/\*\*/g,'').slice(0,2000);if(pfT){pfT.speak(t,{language:'pt-BR'}).catch(()=>{})}else if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';speechSynthesis.cancel();speechSynthesis.speak(u)}}
+  else if(b.id==='pfMic'){if(!pfD)return;if(b.classList.contains('on')){pfD.stop().catch(()=>{});return}
+    const base=$('pfIn').value;let fin='';pfD.onPartial(({text})=>{$('pfIn').value=(base+' '+fin+' '+text).trim()});pfD.onFinal(({text})=>{fin=(fin+' '+text).trim();$('pfIn').value=(base+' '+fin).trim()});pfD.onState(({state})=>{b.classList.toggle('on',state==='listening');b.textContent=state==='listening'?'■':'🎤'});
+    pfD.start().catch(err=>{if(err&&err.code==='not_granted')b.style.display='none'})}});
+$('pfIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('pfSend').click()}});
+
 function route(){const v=location.hash.slice(1);
   if(v==='montar'){if(!document.body.classList.contains('wiz'))openWiz(0);return}
   if(v==='colar'){if(!document.body.classList.contains('wiz'))openWiz(0,null,true);else{wEd=true;wStep=0;renderWiz()}return}
@@ -3013,6 +3178,8 @@ function route(){const v=location.hash.slice(1);
   if(v.startsWith('teste-')&&startQuiz(v.slice(6))){setPage('teste');return}
   if(v.startsWith('aula-')&&renderAula(v.slice(5))){setPage('aula');document.title=AULAS.find(x=>x.id===v.slice(5)).t+' · Aulas · Rota da Aprovação';return}
   if(v==='aulas')renderAulas();
+  if(v==='videos')renderVideos();
+  if(v.startsWith('professor')){renderProfessor(v.slice(10)||undefined);setPage('professor');return}
   if(v==='aulas-enem'||v==='aulas-office'||v==='aulas-concurso'){aulaG=v.slice(6);aulaF='';renderAulas();setPage('aulas');return}
   if(PAGES.includes(v)){setPage(v);return}
   if(INNER[v]){setPage(INNER[v],v);return}
