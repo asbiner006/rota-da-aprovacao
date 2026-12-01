@@ -138,7 +138,7 @@ a{color:inherit}
 .tabs button.on{color:var(--ink);border-color:var(--hi)}
 .pane{display:none;padding:clamp(16px,3vw,28px)}.pane.on{display:block}
 
-#detalhe{display:none}body.det #detalhe{display:block}body.det .hero,body.det .trust,body.det #como-funciona,body.det #concursos,body.det #app,body.det #simulados,body.det #mapa{display:none}
+[data-page]{display:none}[data-page].pg-on{display:block}
 .crumb{font-size:14px;color:var(--mut);margin-bottom:14px}.crumb a{color:var(--blue);font-weight:600}
 :root[data-theme=dark] .crumb a{color:var(--hi)}
 .dh{background:radial-gradient(1000px 400px at 85% 0%,#2440b8 0,transparent 60%),linear-gradient(170deg,#0d1847,#162a86);color:#fff}
@@ -290,6 +290,25 @@ body.wiz #wiz{display:flex}
 .fc-mini{display:none;position:fixed;z-index:45;right:16px;bottom:16px;min-height:52px;padding:0 18px;border-radius:99px;background:var(--navy);color:#fff;border:0;font:700 18px Sora,sans-serif;box-shadow:0 12px 30px rgba(0,0,30,.4);font-variant-numeric:tabular-nums}
 body.timing.fmin .fc{display:none}body.timing.fmin .fc-mini{display:block}
 @media(max-width:600px){.fc{right:12px;left:12px;bottom:12px;width:auto}}
+
+.burger{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;border:1px solid rgba(255,255,255,.25);background:transparent;border-radius:10px;margin-left:4px;flex:none}
+.burger:hover{background:rgba(255,255,255,.08)}
+.links a.cur{color:#fff;box-shadow:inset 0 -3px 0 var(--hi);border-radius:8px 8px 0 0}
+@media(max-width:1180px){.links a[data-nav]{display:none}}
+@media(max-width:520px){.links a.cta{display:none}}
+.scrim{position:fixed;inset:0;background:rgba(8,12,40,.5);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(320px,86vw);background:var(--bg);z-index:61;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;gap:2px;padding-bottom:20px;box-shadow:-20px 0 50px rgba(0,0,30,.25);overflow:auto}
+body.menu .scrim{opacity:1;pointer-events:auto}body.menu .drawer{transform:none}
+.dr-h{display:flex;justify-content:space-between;align-items:center;padding:14px 10px 10px 18px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.drawer a[data-nav]{display:flex;align-items:center;min-height:52px;padding:0 18px;text-decoration:none;font-weight:600;font-size:17px;border-left:4px solid transparent}
+.drawer a[data-nav]:hover{background:var(--soft)}
+.drawer a.cur{border-color:var(--hi);background:var(--soft)}
+.dr-cta{margin:14px 18px 12px;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;text-decoration:none;font-weight:700}
+.go-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:20px}
+.gocard{display:grid;gap:6px;padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);text-decoration:none;transition:transform .15s,border-color .15s}
+.gocard:hover{transform:translateY(-2px);border-color:var(--blue)}
+.gocard b{font:600 18px Sora,sans-serif}.gocard span{color:var(--mut);font-size:14.5px}
+.gocard.hl{background:var(--hi);border-color:var(--hi);color:var(--hiInk)}.gocard.hl span{color:#3d3500}
 footer{background:#0b1240;color:#c7cdf0}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
 footer a{color:#fff}
@@ -366,10 +385,22 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
 <body>
 <header class="site"><div class="wrap">
   <a class="logo" href="#inicio"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="4" width="22" height="24" rx="4" fill="#fff"/><rect x="7" y="10" width="14" height="4" rx="2" fill="#ffe14d"/><rect x="7" y="17" width="10" height="3" rx="1.5" fill="#2340c8" opacity=".5"/><path d="M19 22l3 3 6-8" stroke="#ffe14d" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Rota da Aprovação</a>
-  <div class="links"><a class="hide-md" href="#como-funciona">Como funciona</a><a href="#concursos">Concursos</a><a href="#mapa">Mapa de estudo</a><a href="#simulados">Simulados grátis</a><a class="hide-md" href="#app">Meu plano</a><a class="cta" href="#montar">Montar meu plano</a></div>
+  <div class="links"><a href="#inicio" data-nav="inicio">Início</a><a href="#concursos" data-nav="concursos">Concursos</a><a href="#mapa" data-nav="mapa">Mapa de estudo</a><a href="#simulados" data-nav="simulados">Simulados grátis</a><a href="#app" data-nav="app">Meu plano</a><a class="cta" href="#montar">Montar meu plano</a></div>
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></button>
 </div></header>
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="menu" aria-label="Menu">
+  <div class="dr-h"><span class="logo" style="color:var(--ink)">Menu</span><button class="wz-x" id="menuX" aria-label="Fechar menu">✕</button></div>
+  <a href="#inicio" data-nav="inicio">Início</a>
+  <a href="#concursos" data-nav="concursos">Concursos</a>
+  <a href="#mapa" data-nav="mapa">Mapa de estudo</a>
+  <a href="#simulados" data-nav="simulados">Simulados grátis</a>
+  <a href="#app" data-nav="app">Meu plano</a>
+  <a href="#montar" class="cta dr-cta">Montar meu plano</a>
+  <p class="note" style="padding:0 18px">Criado por Abner Campos · <a href="https://www.linkedin.com/in/abner-campos-1310b02a5" target="_blank" rel="noopener">LinkedIn</a></p>
+</nav>
 
-<section class="hero" id="inicio"><div class="wrap">
+<section class="hero pg-on" id="inicio" data-page="inicio"><div class="wrap">
   <div>
     <h1>Seu plano de estudos para concurso, montado no seu tempo livre</h1>
     <p class="lead">Escolha o concurso, diga quantas horas você tem em cada dia e receba a semana pronta, com revisões programadas e controle das questões. Grátis e sem cadastro.</p>
@@ -395,8 +426,8 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
 </svg><div class="count" id="count"></div></div>
 </div></section>
 
-<div class="trust"><div class="wrap"><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#22a06b" opacity=".15"/><path d="M5 9.3l2.6 2.5L13 6.5" stroke="#22a06b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>100% gratuito</span><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#22a06b" opacity=".15"/><path d="M5 9.3l2.6 2.5L13 6.5" stroke="#22a06b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Sem cadastro</span><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#22a06b" opacity=".15"/><path d="M5 9.3l2.6 2.5L13 6.5" stroke="#22a06b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Funciona no celular e no PC</span><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#22a06b" opacity=".15"/><path d="M5 9.3l2.6 2.5L13 6.5" stroke="#22a06b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Seus dados ficam no seu aparelho</span></div></div>
-<section class="band how" id="como-funciona"><div class="wrap">
+<div class="trust pg-on" data-page="inicio"><div class="wrap"><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#22a06b" opacity=".15"/><path d="M5 9.3l2.6 2.5L13 6.5" stroke="#22a06b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>100% gratuito</span><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#22a06b" opacity=".15"/><path d="M5 9.3l2.6 2.5L13 6.5" stroke="#22a06b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Sem cadastro</span><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#22a06b" opacity=".15"/><path d="M5 9.3l2.6 2.5L13 6.5" stroke="#22a06b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Funciona no celular e no PC</span><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#22a06b" opacity=".15"/><path d="M5 9.3l2.6 2.5L13 6.5" stroke="#22a06b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Seus dados ficam no seu aparelho</span></div></div>
+<section class="band how pg-on" id="como-funciona" data-page="inicio"><div class="wrap">
   <h2>Como funciona</h2><p class="sub">Três passos e sua semana está organizada.</p>
   <div class="steps">
     <div class="step"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#2340c8"/><circle cx="20" cy="20" r="9" stroke="#fff" stroke-width="3" fill="none"/><path d="M27 27l7 7" stroke="#ffe14d" stroke-width="4" stroke-linecap="round"/></svg><h3>Escolha o concurso</h3><p>Já vem com as matérias e o peso de cada uma, com base no último edital. Dá para editar tudo.</p></div>
@@ -404,9 +435,19 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
     <div class="step"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#2340c8"/><path d="M13 23l6 6 12-14" stroke="#ffe14d" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Estude e marque</h3><p>Cada bloco concluído agenda revisões em 1, 7 e 30 dias. Lance suas questões e veja onde precisa melhorar.</p></div>
   </div>
 </div></section>
+<section class="band alt pg-on" id="atalhos" data-page="inicio"><div class="wrap">
+  <h2 class="sec-h">Por onde começar</h2><p class="sub">Cada parte do site tem a sua página. Use os atalhos ou o menu ☰ no canto.</p>
+  <div class="go-grid">
+    <a href="#montar" class="gocard hl"><b>Montar meu plano</b><span>Passo a passo: concurso, matérias, tempo e sua semana.</span></a>
+    <a href="#concursos" class="gocard"><b>Concursos</b><span>Nacionais e do Ceará, com o que estudar em cada um.</span></a>
+    <a href="#mapa" class="gocard"><b>Mapa de estudo</b><span>Modelos de rotina e o caminho até a prova.</span></a>
+    <a href="#simulados" class="gocard"><b>Simulados grátis</b><span>Busca de simulados e provas anteriores.</span></a>
+    <a href="#app" class="gocard"><b>Meu plano</b><span>Sua semana, cronômetro, revisões e questões.</span></a>
+  </div>
+</div></section>
 <main>
-<section id="detalhe"></section>
-<section class="band alt" id="concursos"><div class="wrap">
+<section id="detalhe" data-page="detalhe"></section>
+<section class="band alt" id="concursos" data-page="concursos"><div class="wrap">
   <div class="top"><div><h2 class="sec-h">Concursos para mirar</h2><p class="sub">Matérias com base no último edital de cada um. Quando sair o edital novo, ajuste em “Meu tempo e matérias”.</p></div></div>
   <div class="fil" id="fil"><button data-f="todos" class="on">Todos</button><button data-f="BR">Nacionais</button><button data-f="CE">Ceará</button></div>
   <div class="cards" id="cards"></div>
@@ -416,7 +457,7 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
     <a href="https://folha.qconcursos.com/n/concursos-2027">Folha Dirigida</a> ·
     <a href="https://www.gov.br/servidor/pt-br/assuntos/concursos">Portal de concursos do governo federal</a></p>
 </div></section>
-<section class="band" id="mapa"><div class="wrap">
+<section class="band" id="mapa" data-page="mapa"><div class="wrap">
   <h2 class="sec-h">Mapa de estudo para qualquer rotina</h2>
   <p class="sub">Escolha a rotina mais parecida com a sua. O mapa mostra como fica a semana e o caminho até a prova; se gostar, aplique no seu plano com um clique.</p>
   <div class="rot" id="rot"></div>
@@ -432,7 +473,7 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
     <div><b>Ajuste a cada duas semanas</b>Lance seus acertos e baixe o nível das matérias que estão abaixo de 70%.</div>
   </div>
 </div></section>
-<section class="band" id="simulados"><div class="wrap">
+<section class="band" id="simulados" data-page="simulados"><div class="wrap">
   <h2 class="sec-h">Simulados grátis</h2>
   <p class="sub" style="margin-bottom:20px">Digite o concurso e a gente abre as buscas certas. Os resultados abrem em outra aba, direto nos sites que oferecem simulado gratuito.</p>
   <form class="sbox" id="sForm">
@@ -446,7 +487,7 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
   <div class="res" id="sFix"></div>
   <p class="note" style="margin-top:14px">Dica: faça o simulado no mesmo horário e com o mesmo tempo da prova real, sem consulta. Depois lance a nota em “Meu plano → Revisões e questões” para acompanhar sua evolução.</p>
 </div></section>
-<section class="band" id="app"><div class="wrap">
+<section class="band" id="app" data-page="app"><div class="wrap">
 <h2 class="sec-h">Meu plano</h2><p class="sub" style="margin-bottom:20px">Tudo fica salvo neste navegador.</p>
 <div class="appbox">
 <div class="tabs" role="tablist"><button data-t="plano" class="on">Minha semana</button><button data-t="ajustes">Meu tempo e matérias</button><button data-t="progresso">Revisões e questões</button></div>
@@ -691,7 +732,7 @@ $('week').addEventListener('change',e=>{const x=e.target;if(!x.dataset.k)return;
   if(x.checked){markDone(k,m,+S.bloco);toast('Bloco concluído! Revisões agendadas.')}else unmark(k)});
 $('week').addEventListener('click',e=>{const b=e.target.closest('.go');if(!b)return;e.preventDefault();startTimer(b.dataset.go,+b.dataset.m,b.dataset.n,+S.bloco)});
 $('prevW').onclick=()=>{wOff--;renderPlano()};$('nextW').onclick=()=>{wOff++;renderPlano()};
-$('cards').addEventListener('click',e=>{const id=e.target.dataset.c;if(!id)return;if(id===S.cid&&e.target.textContent.includes('Ver meu plano')){tab('plano');$('app').scrollIntoView();return}openWiz(1,id)});
+$('cards').addEventListener('click',e=>{const id=e.target.dataset.c;if(!id)return;if(id===S.cid&&e.target.textContent.includes('Ver meu plano')){tab('plano');location.hash='#app';return}openWiz(1,id)});
 $('days').addEventListener('input',e=>{const d=e.target.dataset.d;if(d==null)return;clearOv();S.dias[d]=Math.max(0,+e.target.value||0);save();renderCount();renderStats();renderPlano();const g=gerar();$('tot').textContent=`${(S.dias.reduce((a,b)=>a+(+b||0),0)/60).toLocaleString('pt-BR',{maximumFractionDigits:1})} h por semana = ${g.total} blocos.`});
 $('days').addEventListener('change',()=>renderAjustes());
 $('bloco').onchange=e=>{clearOv();S.bloco=+e.target.value;save();all()};
@@ -780,7 +821,7 @@ function renderRot(){
 }
 $('trail').innerHTML=STOPS.map(([t,w,p,ic],i)=>`<div class="stop${i===STOPS.length-1?' end':''}"><span class="pin"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">${ic}</svg></span><small>${w}</small><h4>${t}</h4><p>${p}</p></div>`).join('');
 $('rot').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rSel=b.dataset.r;renderRot()});
-$('rGo').onclick=()=>{const r=ROT.find(x=>x.id===rSel);clearOv();S.dias=r.dias.slice();S.bloco=r.bloco;save();all();tab('plano');toast('Rotina aplicada ao seu plano');document.getElementById('app').scrollIntoView()};
+$('rGo').onclick=()=>{const r=ROT.find(x=>x.id===rSel);clearOv();S.dias=r.dias.slice();S.bloco=r.bloco;save();all();tab('plano');toast('Rotina aplicada ao seu plano');location.hash='#app'};
 let fil='todos';
 $('fil').addEventListener('click',e=>{const f=e.target.dataset.f;if(!f)return;fil=f;document.querySelectorAll('#fil button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));renderCards()});
 renderRot();
@@ -872,10 +913,25 @@ function renderDet(id){
   </div></div>`;
   return true;
 }
+const PAGES=['inicio','concursos','mapa','simulados','app'],INNER={'como-funciona':'inicio','atalhos':'inicio'};
+const PT={inicio:'Rota da Aprovação – plano de estudos grátis para concurso',concursos:'Concursos · Rota da Aprovação',mapa:'Mapa de estudo · Rota da Aprovação',simulados:'Simulados grátis · Rota da Aprovação',app:'Meu plano · Rota da Aprovação'};
+let curPage='inicio';
+function setPage(p,anchor){curPage=p;document.querySelectorAll('[data-page]').forEach(s=>s.classList.toggle('pg-on',s.dataset.page===p));
+  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('cur',a.dataset.nav===p));
+  if(PT[p]&&!T)document.title=PT[p];closeMenu();
+  const el=anchor&&document.getElementById(anchor);if(el)el.scrollIntoView();else scrollTo(0,0)}
 function route(){const v=location.hash.slice(1);
   if(v==='montar'){if(!document.body.classList.contains('wiz'))openWiz(0);return}
-  if(v.startsWith('c-')&&renderDet(v.slice(2))){document.body.classList.add('det');scrollTo(0,0)}
-  else{const was=document.body.classList.contains('det');document.body.classList.remove('det');if(was&&v){const el=document.getElementById(v);el&&el.scrollIntoView()}}}
+  if(v.startsWith('c-')&&renderDet(v.slice(2))){setPage('detalhe');return}
+  if(PAGES.includes(v)){setPage(v);return}
+  if(INNER[v]){setPage(INNER[v],v);return}
+  setPage('inicio')}
+function openMenu(){document.body.classList.add('menu');$('burger').setAttribute('aria-expanded','true');setTimeout(()=>{const a=$('menu').querySelector('a.cur')||$('menu').querySelector('a');a&&a.focus()},60)}
+function closeMenu(){if(!document.body.classList.contains('menu'))return;document.body.classList.remove('menu');$('burger').setAttribute('aria-expanded','false')}
+$('burger').onclick=()=>document.body.classList.contains('menu')?closeMenu():openMenu();
+$('menuX').onclick=closeMenu;$('scrim').onclick=closeMenu;
+$('menu').addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 addEventListener('hashchange',route);
 $('detalhe').addEventListener('click',e=>{const id=e.target.dataset.c;if(!id)return;openWiz(1,id)});
 /* ===== cronômetro e sequência ===== */
@@ -939,10 +995,10 @@ $('freeT').onclick=()=>startTimer(null,-1,'',25);
 const WS=['Concurso','O que estudar','Seu tempo','Sua semana'];
 const NIV=[['Nunca estudei',0],['Sei pouco',1],['Sei o básico',3],['Domino',5]];
 const MINS=[0,30,60,90,120,180,240];
-let wStep=0,wSnap=null,wFil='todos',wMove=null,wDrag=null;
+let wPrev='#inicio',wStep=0,wSnap=null,wFil='todos',wMove=null,wDrag=null;
 const fmtH=m=>m?(m>=60?(m/60).toLocaleString('pt-BR',{maximumFractionDigits:1})+'h':m+' min'):'Livre';
 function openWiz(step,cid){
-  wSnap=JSON.stringify(S);
+  wSnap=JSON.stringify(S);wPrev=location.hash==='#montar'?'#'+curPage:location.hash;if(!wPrev||wPrev==='#')wPrev='#inicio';
   if(cid){S.cid=cid;mats()}
   wStep=step||0;wMove=null;document.body.classList.add('wiz');renderWiz();
   setTimeout(()=>{const f=$('wzB').querySelector('button,input,select');f&&f.focus()},50);
@@ -950,8 +1006,8 @@ function openWiz(step,cid){
 function closeWiz(saveIt){
   if(!saveIt&&wSnap){S=JSON.parse(wSnap)}
   wSnap=null;document.body.classList.remove('wiz');save();all();
-  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
-  if(saveIt){document.body.classList.remove('det');tab('plano');toast('Seu plano está pronto!');setTimeout(()=>$('app').scrollIntoView(),30)}
+  if(saveIt){tab('plano');toast('Seu plano está pronto!');if(location.hash==='#app')setPage('app');else location.hash='#app'}
+  else if(location.hash==='#montar'){try{history.replaceState(null,'',location.pathname+location.search+(wPrev==='#inicio'?'':wPrev))}catch(e){}}
 }
 function wizBody(){
   const c=cat(),ms=mats();
