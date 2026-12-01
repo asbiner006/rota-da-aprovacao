@@ -378,6 +378,38 @@ tr.me td{background:var(--soft)}
 #teste .crumb a{color:var(--blue)}
 
 /* ===== aulas ===== */
+.abtn{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 20px;border-radius:12px;background:#ffe14d;color:#1a1600!important;font-weight:800;text-decoration:none!important;box-shadow:0 10px 24px -10px rgba(255,200,0,.6)}.abtn:hover{transform:translateY(-1px)}
+.agt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.agt button{height:auto;min-height:64px;display:grid;gap:2px;place-items:center;border-radius:14px;font-size:16px;font-weight:800;background:var(--card)}
+.agt button span{font-size:12.5px;font-weight:600;color:var(--mut)}
+.agt button.on{background:linear-gradient(120deg,#5b3fd6,#2340c8);color:#fff;border-color:transparent}.agt button.on span{color:#dcd8ff}
+.ahd-enem{background:linear-gradient(120deg,#0c8599,#0b4f63)!important}.ahd-office{background:linear-gradient(120deg,#2b8a3e,#155d27)!important}
+.rdbar{position:fixed;top:0;left:0;right:0;height:4px;z-index:80;background:transparent}.rdbar i{display:block;height:100%;width:0;background:#ffe14d;transition:width .1s}
+.atb{position:sticky;top:64px;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 6px 16px -12px rgba(0,0,40,.3)}
+.atb .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.atoc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.atoc a{white-space:nowrap;text-decoration:none;font-size:14px;font-weight:600;padding:7px 12px;border-radius:99px;background:var(--soft)}
+.atoc a:hover{background:var(--hi);color:var(--hiInk)}
+.atools{display:flex;gap:6px}.atools button{height:36px;min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}.atools button.on{background:var(--ink);color:var(--bg)}
+@media(max-width:700px){.atb{position:static;box-shadow:none}.atools{width:100%}.atools button{flex:1;padding:0 6px}}
+.aw .aula .panel p,.aw .kl{font-size:calc(16.5px*var(--afs,1))}.aw .aqq,.aw .qopts button{font-size:calc(16px*var(--afs,1))}
+.aw.foc{grid-template-columns:minmax(0,1fr);max-width:760px;margin:0 auto}.aw.foc .aside{display:none!important}
+.aula .panel{scroll-margin-top:130px}
+ol.kl{padding-left:24px}ol.kl li::marker{font-weight:800;color:#2b8a3e}
+.vgrid{display:grid;gap:10px}.vcard{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.vplay{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#e03131;color:#fff;font-size:16px}
+.vcard b{display:block}.vcard div>span{font-size:13.5px;color:var(--mut)}
+.vbtn{display:flex;gap:6px}.vbtn a,.vbtn button{height:38px;min-height:38px;display:inline-flex;align-items:center;padding:0 12px;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:var(--card)}
+.vbtn a{background:#e03131;color:#fff;border-color:#e03131}
+@media(max-width:999px){.vbtn button{display:none}}
+@media(max-width:520px){.vcard{grid-template-columns:auto 1fr}.vbtn{grid-column:1/-1}.vbtn a{flex:1;justify-content:center}}
+.rdh{margin:18px 0 4px;font-size:16px}
+.afl{margin-top:10px;border-top:1px dashed var(--line);padding-top:6px}
+.abig{display:grid;gap:2px;padding:12px 14px;margin:4px 0 10px;border-radius:12px;text-decoration:none;background:linear-gradient(120deg,#ebfbee,#d3f9d8);border:1px solid #b2f2bb;color:#14391d}
+:root[data-theme=dark] .abig{background:#12301b;border-color:#235a32;color:#d3f9d8}
+.abig span{font-size:13.5px;opacity:.8}
+.elk{align-items:center}.elk .tpa a{font-size:13px;min-height:34px;display:inline-flex;align-items:center;padding:0 10px;border-radius:8px;text-decoration:none;border:1px solid var(--line);font-weight:600;color:var(--blue)}
+.elk .tpa a.al{color:#5b3fd6;border-color:#cfc6f5}.elk .tpa a.al.ok{color:#22a06b;border-color:#b7e4cd}
+
 .apromo{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:28px 30px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#5b3fd6,#2340c8 70%);box-shadow:0 18px 40px -18px rgba(60,40,200,.6)}
 .apromo h2{color:#fff;margin:6px 0}.apromo p{color:#e4e2ff;margin:0 0 12px;max-width:560px}
 .apromo .phk{display:inline-block;background:#ffe14d;color:#1a1600;border-radius:99px;padding:3px 12px;font-size:12px;font-weight:800}
@@ -610,7 +642,7 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
 </div>
 </div></section>
 <section class="band pg-on" data-page="inicio" style="padding-top:0"><div class="wrap"><a class="apromo rv" href="#aulas">
- <div><span class="phk">Novo</span><h2>Aulas no próprio site</h2><p>Resumo, exemplo, pegadinha de prova e questões com correção. Sem sair daqui e sem cadastro.</p>
+ <div><span class="phk">Novo</span><h2>Aulas no próprio site</h2><p>Para concurso, ENEM e Pacote Office: resumo, exemplo, questões com correção e vídeos grátis selecionados. Sem sair daqui e sem cadastro.</p>
  <div class="apm" id="apm"></div></div><em>Começar a estudar <i>→</i></em></a></div></section>
 <section class="band how pg-on" id="como-funciona" data-page="inicio"><div class="wrap">
   <h2>Como funciona</h2><p class="sub">Três passos e sua semana está organizada.</p>
@@ -640,7 +672,7 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
 <main>
 <section id="detalhe" data-page="detalhe"></section>
 <section id="aula" data-page="aula"></section>
-<div class="phead" data-page="aulas" style="--p1:#5b3fd6;--p2:#1f2a8a"><div class="wrap"><span class="phk">Estude aqui mesmo</span><h1>Aulas grátis no site</h1><p>Resumo, pontos-chave, exemplo, pegadinha de prova e questões com correção. Leia no celular, ouça no ônibus e marque o que já estudou.</p></div></div>
+<div class="phead" data-page="aulas" style="--p1:#5b3fd6;--p2:#1f2a8a"><div class="wrap"><span class="phk">Estude aqui mesmo</span><h1>Aulas grátis no site</h1><p>Concursos, ENEM e Pacote Office. Cada aula tem resumo, exemplo, pegadinha, questões com correção e vídeos grátis para assistir ao lado. Leia no celular, ouça no ônibus e marque o que já estudou.</p></div></div>
 <section class="band" id="aulas" data-page="aulas"><div class="wrap"><div id="aulasTop"></div><div id="aulasL"></div>
 <p class="note" style="margin-top:8px">Aulas escritas para o Rota da Aprovação com base na Constituição, nas leis citadas e na norma culta. Sempre confira o conteúdo do seu edital e a lei atualizada no site do Planalto.</p></div></section>
 <div class="phead" data-page="concursos" style="--p1:#162a86;--p2:#0d1847"><div class="wrap"><span class="phk">Concursos públicos</span><h1>Concursos para mirar</h1><p>Matérias com base no último edital de cada um. Quando sair o edital novo, ajuste em “Meu tempo e matérias”.</p></div></div>
@@ -691,7 +723,7 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
 <section class="band" id="enem" data-page="enem"><div class="wrap">
   
   
-  <div class="row" style="margin:16px 0 6px"><button class="pri" data-enemgo="1">Montar meu plano para o ENEM</button><a class="more" href="#c-enem" style="padding:0 16px">O que estudar em cada matéria</a></div>
+  <div class="row" style="margin:16px 0 6px"><button class="pri" data-enemgo="1">Montar meu plano para o ENEM</button><a class="more" href="#aulas-enem" style="padding:0 16px">📖 Estudar pelas aulas do site</a><a class="more" href="#c-enem" style="padding:0 16px">O que estudar em cada matéria</a></div>
   <p class="note" id="enemS"></p>
   <h3 class="sec-h" style="font-size:22px;margin-top:26px">As quatro áreas</h3>
   <div class="grid2" id="enemA" style="margin-top:12px"></div>
@@ -1361,12 +1393,12 @@ function renderDetCurso(c){
   const qb=quizBest(c.id);
   $('detalhe').innerHTML=`<div class="band dh"><div class="wrap">
    <div class="crumb"><a href="#cursos">Cursos grátis</a> / ${esc(c.n)}</div>
-   <h1>Curso grátis: ${esc(c.n)}</h1><p>${esc(c.c)}. ${esc(c.q)}. Estude pelos módulos abaixo, com videoaulas grátis em cada tópico, pratique com os arquivos e faça o teste no fim.</p>
+   <h1>Curso grátis: ${esc(c.n)}</h1><p>${esc(c.c)}. ${esc(c.q)}. Cada módulo tem aula escrita aqui no site, vídeos grátis, arquivos para praticar e teste no fim.</p>${ALM[c.m[0][0]]?`<a class="abtn" href="#aula-${(c.m.map(x=>ALM[x[0]]).find(x=>x&&!aulaDone(x.id))||ALM[c.m[0][0]]).id}" style="margin:4px 0 14px">📖 ${c.m.some(x=>ALM[x[0]]&&aulaDone(ALM[x[0]].id))?'Continuar o curso':'Começar a aula 1'}</a>`:''}
    <div class="row"><span class="chip y">100% grátis</span><span class="chip">${esc(c.e)}</span></div>
   </div></div>
   <div class="band"><div class="wrap dgrid">
    <div class="panel"><h3>Módulos do curso</h3>
-    ${c.m.map(([n],i)=>`<details class="ed" ${i===0?'open':''}><summary style="--c:${COR[i%COR.length]}"><b>${i+1}. ${esc(n)}</b><span class="n">${c.tp[n].length} tópicos</span></summary><div class="edb">
+    ${c.m.map(([n],i)=>`<details class="ed" ${i===0?'open':''}><summary style="--c:${COR[i%COR.length]}"><b>${i+1}. ${esc(n)}</b><span class="n">${ALM[n]&&aulaDone(ALM[n].id)?'✓ estudado · ':''}${c.tp[n].length} tópicos</span></summary><div class="edb">${ALM[n]?`<a class="abig" href="#aula-${ALM[n].id}"><b>📖 Ler a aula deste módulo</b><span>Passo a passo, prática e vídeos · ${aulaMin(ALM[n])} min</span></a>`:''}
      ${c.tp[n].map(t=>`<div class="tp"><span></span><label>${esc(t)}</label><a href="${ytFor(n,t,c)}" target="_blank" rel="noopener">▶ vídeo</a></div>`).join('')}</div></details>`).join('')}
    </div>
    <div style="display:grid;gap:24px">
@@ -1423,7 +1455,7 @@ function renderEnemPage(){const c=CAT.find(x=>x.id==='enem');$('enemS').textCont
   ].map(([n,u,d])=>`<a href="${u}" target="_blank" rel="noopener"><b>${esc(n)} ↗</b><span>${esc(d)}</span></a>`).join('')+L.slice(1,4).map(([n,u,d])=>`<a href="${u}" target="_blank" rel="noopener"><b>${esc(n)} ↗</b><span>${esc(d)}</span></a>`).join('');
   $('enemA').innerHTML=[['Linguagens e Redação',['Português e Interpretação de Textos','Literatura','Língua Estrangeira (Inglês ou Espanhol)','Artes e Educação Física','Redação'],'1º dia'],
    ['Ciências Humanas',['História','Geografia','Filosofia e Sociologia'],'1º dia'],['Ciências da Natureza',['Biologia','Química','Física'],'2º dia'],['Matemática',['Matemática'],'2º dia']]
-   .map(([a,ms,d],i)=>`<div class="panel"><span class="note">${d} · 45 questões${a.includes('Redação')?' + redação':''}</span><h3 style="margin-top:4px">${a}</h3>${ms.map(m=>`<a class="lk" href="${ytFor(m,'',c)}" target="_blank" rel="noopener"><b>${esc(m)}</b><span>▶ videoaulas grátis ↗</span></a>`).join('')}</div>`).join('')}
+   .map(([a,ms,d],i)=>`<div class="panel"><span class="note">${d} · 45 questões${a.includes('Redação')?' + redação':''}</span><h3 style="margin-top:4px">${a}</h3>${ms.map(m=>{const al=aulasDaMateria(m,c),dn=al.filter(x=>aulaDone(x.id)).length;return `<div class="lk elk"><b>${esc(m)}</b><span class="tpa">${al.length?`<a class="al${dn===al.length?' ok':''}" href="#aula-${al.find(x=>!aulaDone(x.id))?.id||al[0].id}">📖 ${al.length} aulas${dn?` · ${dn} ✓`:''}</a>`:''}<a href="${ytFor(m,'',c)}" target="_blank" rel="noopener">▶ vídeos</a></span></div>`}).join('')}</div>`).join('')}
 
 const AULAS=[];
 AULAS.push(
@@ -1938,65 +1970,888 @@ q:[['Quem julga as contas anuais do Presidente da República?',['O Congresso Nac
 ['O Judiciário, ao controlar atos administrativos, examina:',['A legalidade','A conveniência','A oportunidade','O mérito'],'O mérito administrativo não é revisto pelo Judiciário, só a legalidade em sentido amplo.']]}
 );
 
+AULAS.push(...[
+{s:'Matemática',t:'Razão, proporção e porcentagem',
+r:['É o assunto que mais cai em Matemática no ENEM, quase sempre dentro de uma situação do dia a dia: receita, mapa, conta de luz, desconto. **Razão** compara duas grandezas por divisão; **proporção** é a igualdade entre duas razões; **porcentagem** é uma razão com denominador 100.'],
+k:['Escala de mapa é uma razão: 1:50.000 significa que 1 cm no mapa vale 50.000 cm (500 m) no real.','Grandezas diretamente proporcionais: dobra uma, dobra a outra. Inversamente: dobra uma, a outra cai pela metade.','Aumento de x%: multiplique por (1 + x/100). Desconto de x%: por (1 − x/100).','Aumentos seguidos se multiplicam: +10% e +20% = 1,1 × 1,2 = 1,32 → +32%.','Densidade, velocidade e consumo (km/L) também são razões.'],
+ex:'Um suco usa 2 copos de polpa para 5 de água. Para 15 copos de água: 2/5 = x/15 → x = 6 copos de polpa.',
+pg:'"O preço caiu 20% e depois subiu 20%" não volta ao valor inicial: 0,8 × 1,2 = 0,96, ou seja, ficou 4% mais barato.',
+q:[['Num mapa de escala 1:200.000, duas cidades estão a 3 cm. A distância real é:',['6 km','600 m','60 km','0,6 km'],'3 × 200.000 = 600.000 cm = 6.000 m = 6 km.'],
+['Uma conta de R$ 150 terá aumento de 12%. O novo valor é:',['R$ 168','R$ 162','R$ 180','R$ 151,20'],'150 × 1,12 = 168.']]},
+{s:'Matemática',t:'Grandezas e unidades de medida',
+r:['O ENEM cobra conversões entre unidades de comprimento, área, volume, massa e tempo, quase sempre misturadas num problema prático. Errar a conversão é a causa mais comum de erro nessas questões.'],
+k:['Comprimento: km, hm, dam, m, dm, cm, mm. Cada degrau vale ×10.','Área: cada degrau vale ×100 (1 m² = 10.000 cm²).','Volume: cada degrau vale ×1.000 (1 m³ = 1.000 L; 1 dm³ = 1 L; 1 cm³ = 1 mL).','Tempo não é decimal: 1,5 h = 1 h 30 min, e não 1 h 50 min.','Notação científica: 3,2 × 10⁵ = 320.000.'],
+ex:'Uma caixa-d\'água de 2 m × 1,5 m × 1 m tem volume de 3 m³ = 3.000 litros.',
+pg:'Converter área como se fosse comprimento: 1 m² não é 100 cm², é 10.000 cm² (100 × 100).',
+q:[['Quantos litros cabem num aquário de 50 cm × 30 cm × 40 cm?',['60 L','600 L','6 L','6.000 L'],'50 × 30 × 40 = 60.000 cm³ = 60.000 mL = 60 L.'],
+['2,25 horas correspondem a:',['2 h 15 min','2 h 25 min','2 h 2,5 min','2 h 20 min'],'0,25 h = 0,25 × 60 = 15 min.']]},
+{s:'Matemática',t:'Leitura de gráficos e tabelas',
+r:['Muitas questões do ENEM se resolvem só lendo bem o gráfico, sem conta difícil. Antes de calcular, leia o título, os eixos, a unidade e a legenda.'],
+k:['Gráfico de linhas mostra evolução no tempo; de colunas compara categorias; de setores (pizza) mostra partes de um todo.','Confira se o eixo começa no zero: um eixo cortado exagera diferenças.','Variação absoluta é a diferença; variação percentual é a diferença dividida pelo valor inicial.','Maior crescimento = trecho mais inclinado da linha.','Em tabelas de dupla entrada, cruze linha e coluna com cuidado.'],
+ex:'Vendas de 200 (jan) para 260 (fev): variação absoluta de 60 e percentual de 60/200 = 30%.',
+pg:'A questão pergunta "em qual período o aumento foi maior" e o maior valor do gráfico está em outro mês. Aumento é a diferença entre meses, não o valor mais alto.',
+q:[['Uma cidade tinha 40 mil habitantes e passou a 50 mil. O crescimento percentual foi de:',['25%','20%','10%','50%'],'(50 − 40) ÷ 40 = 0,25 = 25%.'],
+['Para mostrar como o orçamento familiar se divide entre gastos, o gráfico mais adequado é o de:',['Setores','Linhas','Dispersão','Histograma'],'Setores mostram partes de um todo.']]},
+{s:'Matemática',t:'Estatística: média, moda e mediana',
+r:['São as **medidas de tendência central**. A **média** soma tudo e divide pela quantidade. A **moda** é o valor que mais se repete. A **mediana** é o valor do meio quando os dados estão em ordem.'],
+k:['Média ponderada: multiplique cada valor pelo seu peso e divida pela soma dos pesos.','Mediana com número par de dados: média dos dois do meio.','A média é afetada por valores extremos; a mediana, não.','Pode haver mais de uma moda (bimodal) ou nenhuma.','Desvio padrão mede o quanto os dados se espalham em torno da média: quanto menor, mais regular.'],
+ex:'Notas 4, 6, 6, 8, 10: média = 34/5 = 6,8; moda = 6; mediana = 6.',
+pg:'Sempre coloque os dados em ordem antes de achar a mediana. O ENEM costuma apresentar os dados fora de ordem justamente para isso.',
+q:[['Qual a mediana de 7, 3, 9, 5, 11, 1?',['6','5','7','9'],'Em ordem: 1, 3, 5, 7, 9, 11. Os do meio são 5 e 7: (5 + 7) ÷ 2 = 6.'],
+['Para escolher o atleta mais regular, entre vários com a mesma média, deve-se olhar o menor:',['Desvio padrão','Valor máximo','Moda','Número de provas'],'Menor desvio padrão significa resultados mais próximos da média.']]},
+{s:'Matemática',t:'Probabilidade e análise combinatória',
+r:['**Combinatória** conta possibilidades; **probabilidade** divide casos favoráveis pelos possíveis. No ENEM, as questões vêm contextualizadas: senhas, placas, sorteios, cardápios.'],
+k:['Princípio multiplicativo: etapas independentes se multiplicam (3 camisas × 2 calças = 6 combinações).','Se a ordem importa (senha, pódio), é arranjo; se não importa (grupo), é combinação.','Probabilidade = favoráveis ÷ possíveis, entre 0 e 1.','"E" (eventos independentes): multiplica. "Ou" (excludentes): soma.','"Pelo menos um": 1 − P(nenhum).'],
+ex:'Senha de 4 dígitos (0 a 9) com repetição: 10 × 10 × 10 × 10 = 10.000 senhas.',
+pg:'Em sorteio sem reposição, o total diminui a cada retirada. Não use a mesma fração duas vezes.',
+q:[['Uma lanchonete tem 4 sanduíches, 3 sucos e 2 sobremesas. Quantos combos diferentes com um de cada?',['24','9','12','36'],'4 × 3 × 2 = 24.'],
+['Ao sortear um número de 1 a 20, qual a probabilidade de sair múltiplo de 5?',['1/5','1/4','1/20','1/2'],'São 4 múltiplos (5, 10, 15, 20): 4/20 = 1/5.']]},
+{s:'Matemática',t:'Funções do 1º e 2º grau',
+r:['Uma **função do 1º grau** (f(x) = ax + b) tem gráfico de reta: cresce de forma constante. Aparece em tarifas (taxa fixa + valor por unidade). A **do 2º grau** (f(x) = ax² + bx + c) tem gráfico de parábola e aparece em lucro máximo, área máxima e lançamentos.'],
+k:['No 1º grau, b é o valor inicial (taxa fixa) e a é a taxa de variação.','a > 0: reta crescente; a < 0: decrescente.','Na parábola, a > 0 abre para cima (tem mínimo); a < 0 abre para baixo (tem máximo).','Vértice: xv = −b/2a; yv = −Δ/4a. É onde está o máximo ou o mínimo.','Raízes: onde o gráfico corta o eixo x.'],
+ex:'Táxi com bandeirada de R$ 5 e R$ 2,50 por km: f(x) = 2,5x + 5. Uma corrida de 8 km custa 2,5 × 8 + 5 = R$ 25.',
+pg:'Quando a questão pede "o lucro máximo", ela quer o yv; quando pede "quantas unidades vender para lucro máximo", quer o xv.',
+q:[['Um plano de celular cobra R$ 30 fixos mais R$ 0,50 por minuto. Com 100 minutos, a conta é:',['R$ 80','R$ 50','R$ 130','R$ 35'],'30 + 0,5 × 100 = 80.'],
+['O lucro de uma loja é L(x) = −x² + 40x. O número de peças para lucro máximo é:',['20','40','400','10'],'xv = −b/2a = −40/(−2) = 20.']]},
+{s:'Matemática',t:'Funções exponencial e logarítmica',
+r:['A **função exponencial** (f(x) = a·bˣ) descreve crescimento ou queda que se multiplica: bactérias, juros compostos, meia-vida de remédios e materiais radioativos. O **logaritmo** é a operação inversa: descobre o expoente.'],
+k:['log_b(a) = x significa bˣ = a. Ex.: log₂ 8 = 3, porque 2³ = 8.','Crescimento que dobra a cada período: N = N₀ · 2ᵗ.','Meia-vida: a quantidade cai pela metade a cada período: N = N₀ · (1/2)ᵗ.','Propriedades: log(a·b) = log a + log b; log(aⁿ) = n·log a.','Escalas logarítmicas: pH, decibéis e escala Richter.'],
+ex:'Uma cultura com 500 bactérias dobra a cada hora. Em 4 horas: 500 × 2⁴ = 8.000 bactérias.',
+pg:'Na escala Richter, um ponto a mais não é "um pouco mais forte": representa cerca de 10 vezes mais amplitude.',
+q:[['Um remédio tem meia-vida de 6 horas. De 400 mg, quanto resta após 18 horas?',['50 mg','100 mg','133 mg','200 mg'],'18 h = 3 meias-vidas: 400 → 200 → 100 → 50.'],
+['Quanto vale log₃ 81?',['4','3','27','9'],'3⁴ = 81.']]},
+{s:'Matemática',t:'Geometria plana: áreas e perímetros',
+r:['**Perímetro** é a medida do contorno (soma dos lados); **área** é a medida da superfície. No ENEM aparecem em reformas, terrenos, pisos e cercas.'],
+k:['Retângulo: A = b × h. Quadrado: A = l².','Triângulo: A = (b × h) ÷ 2.','Trapézio: A = (B + b) × h ÷ 2.','Círculo: A = π r²; comprimento da circunferência: C = 2π r.','Teorema de Pitágoras no triângulo retângulo: a² = b² + c².','Se as medidas dobram, a área quadruplica (fator ao quadrado).'],
+ex:'Para cercar um terreno de 20 m × 15 m com 3 voltas de arame: perímetro = 70 m; arame = 210 m.',
+pg:'Ampliar uma figura em 3 vezes multiplica a área por 9, não por 3. O ENEM adora essa relação em plantas e mapas.',
+q:[['Quantos pisos de 50 cm × 50 cm cobrem uma sala de 4 m × 3 m?',['48','24','12','96'],'Área da sala = 12 m²; cada piso = 0,25 m²; 12 ÷ 0,25 = 48.'],
+['A área de um círculo de raio 10 m (π = 3) é:',['300 m²','60 m²','30 m²','600 m²'],'A = 3 × 10² = 300.']]},
+{s:'Matemática',t:'Geometria espacial: volumes',
+r:['Volume é o espaço ocupado por um sólido. No ENEM aparece em caixas, reservatórios, embalagens e piscinas, quase sempre com conversão para litros.'],
+k:['Prisma e cilindro: V = área da base × altura (cilindro: π r² h).','Pirâmide e cone: V = (área da base × altura) ÷ 3.','Esfera: V = (4/3) π r³.','Paralelepípedo: V = comprimento × largura × altura.','1 m³ = 1.000 L e 1 dm³ = 1 L.','Planificação: saber qual figura plana forma cada sólido.'],
+ex:'Uma lata cilíndrica de raio 5 cm e altura 12 cm (π = 3): V = 3 × 25 × 12 = 900 cm³ = 0,9 L.',
+pg:'Se o raio de um cilindro dobra, o volume quadruplica (raio ao quadrado). Se a altura dobra, o volume só dobra.',
+q:[['Uma piscina de 10 m × 5 m × 1,2 m tem capacidade de:',['60.000 L','6.000 L','600 L','60 L'],'V = 60 m³ = 60.000 L.'],
+['O volume de um cone é ___ do volume de um cilindro de mesma base e altura.',['1/3','1/2','2/3','o dobro'],'V cone = (base × altura) ÷ 3.']]},
+{s:'Matemática',t:'Trigonometria básica',
+r:['A trigonometria relaciona ângulos e lados do triângulo retângulo. Serve para calcular alturas e distâncias que não dá para medir diretamente: rampas, prédios, árvores.'],
+k:['Seno = cateto oposto ÷ hipotenusa.','Cosseno = cateto adjacente ÷ hipotenusa.','Tangente = cateto oposto ÷ cateto adjacente.','Ângulos notáveis: sen 30° = 1/2; cos 60° = 1/2; sen 45° = cos 45° = √2/2; tg 45° = 1; sen 60° = cos 30° = √3/2.','Funções seno e cosseno modelam fenômenos periódicos: marés, ciclos de temperatura.'],
+ex:'Uma rampa de 10 m forma 30° com o chão. Altura = 10 × sen 30° = 10 × 1/2 = 5 m.',
+pg:'Identifique o ângulo de referência antes de escolher seno ou cosseno. O cateto oposto muda conforme o ângulo escolhido.',
+q:[['Uma escada de 6 m apoiada na parede forma 60° com o chão. A que altura ela toca a parede? (sen 60° ≈ 0,87)',['5,2 m','3 m','6,9 m','4,2 m'],'Altura = 6 × sen 60° ≈ 6 × 0,87 ≈ 5,2 m.'],
+['A tangente de 45° vale:',['1','1/2','√2/2','0'],'Os catetos são iguais no triângulo de 45°, então tg 45° = 1.']]},
+{s:'Matemática',t:'Progressões',
+r:['**Progressão aritmética (PA)**: soma sempre a mesma razão (2, 5, 8...). **Progressão geométrica (PG)**: multiplica sempre pela mesma razão (3, 6, 12...). No ENEM: economias mensais, crescimento de produção, empilhamento de objetos.'],
+k:['Termo geral da PA: aₙ = a₁ + (n − 1)·r.','Soma da PA: Sₙ = (a₁ + aₙ)·n ÷ 2.','Termo geral da PG: aₙ = a₁·qⁿ⁻¹.','Soma da PG finita: Sₙ = a₁(qⁿ − 1) ÷ (q − 1).','PA cresce de forma linear; PG, de forma exponencial.'],
+ex:'Guardar R$ 10 no 1º mês e R$ 5 a mais a cada mês: no 12º mês, a₁₂ = 10 + 11 × 5 = R$ 65. Total do ano: (10 + 65) × 12 ÷ 2 = R$ 450.',
+pg:'Contar errado o número de termos. Do 1º ao 12º mês há 12 termos e 11 "saltos" de razão.',
+q:[['Numa PA, a₁ = 3 e r = 4. Quanto vale a₁₀?',['39','43','40','36'],'a₁₀ = 3 + 9 × 4 = 39.'],
+['Uma PG começa em 2 e tem razão 3. O 4º termo é:',['54','18','24','162'],'2 × 3³ = 54.']]},
+{s:'Matemática',t:'Matemática financeira básica',
+r:['Trata de juros, descontos, parcelamentos e inflação. **Juros simples** incidem sempre sobre o valor inicial; **juros compostos** incidem sobre o valor acumulado (juros sobre juros).'],
+k:['Juros simples: J = C · i · t; montante M = C + J.','Juros compostos: M = C · (1 + i)ᵗ.','A taxa e o tempo precisam estar na mesma unidade (ao mês com meses).','Comparar "à vista com desconto" e "parcelado sem juros" é uma questão clássica.','Lucro = venda − custo; margem de lucro = lucro ÷ custo (ou ÷ venda, conforme a questão).'],
+ex:'R$ 1.000 a 2% ao mês por 3 meses. Simples: 1.000 + 60 = R$ 1.060. Compostos: 1.000 × 1,02³ ≈ R$ 1.061,21.',
+pg:'"12% ao ano" não é "1% ao mês" em juros compostos. Em juros simples, a divisão é válida.',
+q:[['Qual o montante de R$ 2.000 a juros simples de 5% ao mês por 4 meses?',['R$ 2.400','R$ 2.431','R$ 2.100','R$ 2.500'],'J = 2.000 × 0,05 × 4 = 400 → M = 2.400.'],
+['Nos juros compostos, os juros de cada período são calculados sobre:',['O montante acumulado','Sempre o capital inicial','Metade do capital','O valor da parcela'],'É o efeito "juros sobre juros".']]}
+].map(a=>({g:'enem',...a})));
+
+AULAS.push(...[
+{s:'Redação',t:'As 5 competências da redação',
+r:['A redação do ENEM vale de 0 a 1.000 pontos, divididos em **5 competências de até 200 pontos cada**. Dois corretores avaliam o texto; se as notas forem muito diferentes, entra um terceiro.'],
+k:['C1: domínio da norma culta (ortografia, concordância, pontuação).','C2: compreender a proposta e aplicar conceitos de várias áreas, no tipo dissertativo-argumentativo.','C3: selecionar, organizar e interpretar informações e argumentos em defesa de um ponto de vista.','C4: coesão, ou seja, uso de conectivos e retomadas para ligar as partes do texto.','C5: proposta de intervenção para o problema, respeitando os direitos humanos.','Nota zero: fuga total ao tema, texto que não é dissertativo-argumentativo, até 7 linhas, parte desconectada do tema ou folha em branco.'],
+ex:'Um texto bem escrito, mas que só fala de "educação em geral" quando o tema é "evasão escolar de meninas", perde nota na C2 por tangenciar o tema.',
+pg:'Copiar trechos dos textos motivadores não conta como linhas escritas por você e não gera nota. Use-os só como ponto de partida.',
+q:[['Quantas competências são avaliadas na redação do ENEM?',['5','4','3','10'],'São 5, de até 200 pontos cada.'],
+['A proposta de intervenção é avaliada na competência:',['5','1','3','4'],'A C5 avalia a proposta para o problema discutido.']]},
+{s:'Redação',t:'Estrutura do texto dissertativo-argumentativo',
+r:['O modelo mais seguro tem **4 parágrafos**: introdução, dois de desenvolvimento e conclusão. Entre 25 e 30 linhas é o tamanho ideal.'],
+k:['Introdução: contextualize o tema (repertório) e apresente a tese, com os dois argumentos que virão.','Desenvolvimento 1 e 2: um argumento por parágrafo, com tópico frasal, explicação e repertório que comprova.','Conclusão: retome a tese e apresente a proposta de intervenção completa.','Use a terceira pessoa e linguagem formal; evite "eu acho".','Não dê título, salvo se a prova pedir (no ENEM é opcional e não pontua).'],
+ex:'Tese: "A persistência do problema decorre da falta de políticas públicas e da desinformação da população." Cada causa vira um parágrafo de desenvolvimento.',
+pg:'Redação em forma de lista, poema ou narração é considerada fora do tipo textual e zera.',
+q:[['Na estrutura clássica, a tese deve aparecer:',['Na introdução','Só na conclusão','No segundo desenvolvimento','No título'],'A introdução apresenta o tema e o ponto de vista que será defendido.'],
+['Uma redação narrativa, contando uma história, no ENEM:',['Recebe nota zero','Ganha ponto extra','É aceita se tiver conclusão','Perde só na C4'],'O tipo exigido é dissertativo-argumentativo.']]},
+{s:'Redação',t:'Repertório sociocultural',
+r:['Repertório é a informação de fora dos textos motivadores que você usa para fundamentar o argumento: dados, leis, fatos históricos, obras, filósofos, filmes. Ele é avaliado principalmente na C2 e na C3.'],
+k:['Repertório **legitimado**: de fonte reconhecida (Constituição, IBGE, um pensador conhecido).','Repertório **pertinente**: tem relação com o tema.','Repertório **produtivo**: você explica como ele se liga ao seu argumento.','Bons coringas: Constituição de 1988 (art. 5º e art. 6º), ECA, Estatuto do Idoso, dados do IBGE, Zygmunt Bauman (modernidade líquida), Paulo Freire (educação), Durkheim (fato social).','Não invente dados ou citações.'],
+ex:'"Segundo o art. 6º da Constituição Federal, a educação é um direito social. Na prática, porém, a evasão escolar mostra que essa garantia ainda não se concretiza para todos."',
+pg:'Citar um autor e não explicar a relação com o tema ("como disse Bauman...") é repertório improdutivo e rende pouco.',
+q:[['Um repertório é produtivo quando:',['É explicado e ligado ao argumento','É uma citação longa','Vem de um texto motivador','Está no título'],'O avaliador quer ver o repertório servindo ao argumento.'],
+['Qual destas é uma fonte legitimada?',['Dados do IBGE','Um comentário em rede social','Um boato','Uma opinião pessoal sem fonte'],'Órgãos oficiais e obras reconhecidas legitimam o argumento.']]},
+{s:'Redação',t:'Coesão e conectivos',
+r:['A coesão (C4) mostra como as ideias se ligam. O corretor procura conectivos **entre parágrafos** e **dentro deles**, além de retomadas sem repetição de palavras.'],
+k:['Para iniciar: "Em primeiro lugar", "Inicialmente", "Sob esse viés".','Para adicionar: "Além disso", "Ademais", "Outrossim".','Para opor: "No entanto", "Contudo", "Por outro lado".','Para concluir: "Portanto", "Dessa forma", "Logo".','Retome termos com sinônimos e pronomes: "a evasão escolar" → "esse problema" → "tal cenário".','Varie os conectivos: repetir o mesmo várias vezes pesa contra.'],
+ex:'"Ademais, a falta de transporte agrava a situação. Esse obstáculo é ainda maior nas zonas rurais, onde..."',
+pg:'Usar conectivo com sentido errado ("Portanto" no início do desenvolvimento, sem concluir nada) prejudica a coesão.',
+q:[['Qual conectivo indica oposição?',['Contudo','Ademais','Portanto','Inicialmente'],'"Contudo" equivale a "mas", "porém".'],
+['Para retomar "a violência contra a mulher" sem repetir, pode-se usar:',['"Essa problemática"','"Ela mesma, a violência contra a mulher"','"Isso aí"','Repetir a expressão inteira sempre'],'Expressões nominais retomam o termo de forma coesa e formal.']]},
+{s:'Redação',t:'Proposta de intervenção completa',
+r:['A proposta de intervenção vale até 200 pontos (C5). Para nota máxima, ela precisa ter **5 elementos** e estar ligada ao problema discutido.'],
+k:['Agente: quem vai fazer (Ministério da Educação, escolas, mídia, ONGs, família).','Ação: o que vai ser feito.','Meio ou modo: como será feito ("por meio de campanhas", "mediante parcerias").','Finalidade: para quê ("a fim de reduzir...").','Detalhamento: mais informação sobre qualquer um dos elementos (explicar o agente, a ação, o meio...).','Deve respeitar os direitos humanos: propostas violentas ou discriminatórias não pontuam.'],
+ex:'"Cabe ao Ministério da Educação (agente) criar programas de busca ativa de estudantes (ação), por meio de parcerias com as secretarias municipais (meio), a fim de reduzir a evasão escolar (finalidade). Esses programas devem incluir visitas às famílias (detalhamento)."',
+pg:'"O governo deve fazer algo para melhorar" é vago: falta ação concreta, meio e finalidade. Escreva cada elemento de forma explícita.',
+q:[['Quantos elementos a proposta precisa para nota máxima na C5?',['5','3','2','4'],'Agente, ação, meio, finalidade e detalhamento.'],
+['"A fim de garantir o acesso à saúde" representa qual elemento?',['Finalidade','Agente','Meio','Ação'],'Indica o objetivo da proposta.']]},
+{s:'Redação',t:'Temas de redações anteriores',
+r:['Os temas do ENEM tratam de **problemas sociais brasileiros** e pedem uma solução. Conhecer os temas anteriores ajuda a entender o padrão e treinar repertório.'],
+k:['2016: caminhos para combater a intolerância religiosa no Brasil.','2017: desafios para a formação educacional de surdos no Brasil.','2018: manipulação do comportamento do usuário pelo controle de dados na internet.','2019: democratização do acesso ao cinema no Brasil.','2020: o estigma associado às doenças mentais na sociedade brasileira.','2021: invisibilidade e registro civil: garantia de acesso à cidadania no Brasil.','2022: desafios para a valorização de comunidades e povos tradicionais no Brasil.','2023: desafios para o enfrentamento da invisibilidade do trabalho de cuidado realizado pela mulher no Brasil.','2024: desafios para a valorização da herança africana no Brasil.'],
+ex:'Treino eficiente: escolha um tema antigo por semana, escreva em até 1 hora e compare com redações nota mil divulgadas pelo Inep.',
+pg:'Decorar uma redação pronta e encaixar em qualquer tema leva a tangenciar o tema. Prepare repertórios, não textos inteiros.',
+q:[['Os temas da redação do ENEM costumam abordar:',['Problemas sociais do Brasil','Temas literários livres','Biografias','Assuntos sem relação com o país'],'O padrão é um problema social brasileiro com proposta de solução.'],
+['Qual é uma boa forma de treinar?',['Escrever sobre temas antigos e comparar com redações nota mil','Decorar uma redação pronta','Treinar só a introdução','Ler apenas os temas, sem escrever'],'Escrever com tempo marcado e comparar é o treino mais eficaz.']]},
+
+{s:'Português e Interpretação de Textos',t:'Interpretação de textos',
+r:['A prova de Linguagens é, em grande parte, interpretação. A resposta certa está apoiada no texto. Leia primeiro o comando da questão para saber o que procurar.'],
+k:['Identifique o tema, o objetivo do texto e o público.','Pressupostos e subentendidos: informações que o texto sugere sem dizer diretamente.','Alternativas que extrapolam, generalizam ("sempre", "todos") ou contradizem o texto estão erradas.','Em textos argumentativos, separe a tese dos argumentos.','Fonte e data do texto ajudam a entender o contexto.'],
+ex:'Num anúncio de vacinação com a frase "Proteja quem você ama", o objetivo é persuadir, apelando à emoção.',
+pg:'A alternativa traz uma informação verdadeira no mundo real, mas que o texto não diz. No ENEM ela está errada.',
+q:[['Ao ler a questão, o primeiro passo recomendado é:',['Ler o comando para saber o que procurar','Marcar a alternativa mais longa','Ler só a fonte','Ignorar o título'],'O comando direciona a leitura do texto.'],
+['Alternativas com "sempre", "nunca" e "todos" costumam:',['Extrapolar o texto','Ser sempre corretas','Resumir a tese','Indicar a fonte'],'Generalizações tendem a ir além do que o texto afirma.']]},
+{s:'Português e Interpretação de Textos',t:'Gêneros textuais',
+r:['Gênero é a forma concreta que o texto assume conforme sua função social: notícia, crônica, anúncio, bula, carta, verbete, artigo de opinião, charge. O ENEM pergunta a função do gênero e suas marcas.'],
+k:['Notícia: informa um fato recente, de forma objetiva (o quê, quem, quando, onde, como, por quê).','Crônica: texto curto sobre o cotidiano, com tom leve, reflexivo ou humorístico.','Artigo de opinião: defende ponto de vista, assinado pelo autor.','Editorial: opinião do próprio jornal, sem assinatura individual.','Anúncio e propaganda: persuadem, com verbos no imperativo e apelos.','Textos instrucionais: receita, manual, bula.'],
+ex:'Um texto que conta, com humor, uma ida à feira e termina com uma reflexão sobre a vida na cidade é uma crônica.',
+pg:'Notícia e reportagem não são iguais: a reportagem aprofunda o tema, com entrevistas e dados, e pode ser mais longa e analítica.',
+q:[['O texto que expressa a opinião do próprio jornal, sem autor individual, é o:',['Editorial','Artigo de opinião','Notícia','Crônica'],'O editorial representa a posição do veículo.'],
+['O gênero que usa imperativo para convencer o leitor a comprar algo é o:',['Anúncio publicitário','Verbete','Notícia','Relatório'],'Anúncios persuadem com apelos e imperativos.']]},
+{s:'Português e Interpretação de Textos',t:'Variação linguística',
+r:['A língua muda conforme a região, a época, o grupo social e a situação. O ENEM cobra muito esse tema e reforça uma ideia: **não existe forma "errada" de falar, existe forma adequada ou inadequada à situação**. Julgar alguém pela fala é preconceito linguístico.'],
+k:['Variação geográfica (diatópica): sotaques e vocabulário regionais (macaxeira, aipim, mandioca).','Histórica (diacrônica): mudanças ao longo do tempo (vossa mercê → você).','Social (diastrática): grupos sociais, profissões, gírias, jargões.','Situacional (diafásica): formal ou informal, conforme o contexto.','A norma-padrão é uma das variedades, usada em situações formais.'],
+ex:'Um poema escrito com "nóis vai" pode usar a variedade popular de propósito, para dar voz a um personagem e valorizar sua cultura.',
+pg:'Alternativas que chamam a variedade popular de "errada" ou "inferior" geralmente estão incorretas no ENEM.',
+q:[['O uso de "aipim", "macaxeira" e "mandioca" para o mesmo alimento é variação:',['Geográfica','Histórica','Situacional','Gramatical'],'As palavras mudam conforme a região.'],
+['Preconceito linguístico é:',['Discriminar alguém pela forma como fala','Usar a norma-padrão em texto formal','Estudar gramática','Usar gírias entre amigos'],'Julgar alguém pela variedade que usa é preconceito.']]},
+{s:'Português e Interpretação de Textos',t:'Funções da linguagem',
+r:['Cada texto destaca um elemento da comunicação (emissor, receptor, mensagem, código, canal ou referente). Daí vêm as **6 funções da linguagem**, de Roman Jakobson.'],
+k:['Referencial (denotativa): foco na informação (notícia, texto científico).','Emotiva (expressiva): foco no emissor, com 1ª pessoa e emoção (diário, desabafo).','Conativa (apelativa): foco no receptor, com imperativo e vocativo (propaganda).','Fática: foco no canal, para testar ou manter o contato ("Alô?", "Tá me ouvindo?").','Metalinguística: o código explicando o código (dicionário, poema sobre poesia).','Poética: foco na mensagem, na forma e na sonoridade (poemas, slogans criativos).'],
+ex:'"Beba água! Seu corpo agradece." → função conativa, pois tenta convencer o leitor.',
+pg:'Um texto pode ter várias funções; a questão pede a **predominante**. Um verbete de dicionário é metalinguístico, mesmo informando.',
+q:[['Um verbete de dicionário que explica o significado de "palavra" tem função:',['Metalinguística','Fática','Emotiva','Poética'],'Usa a língua para falar da própria língua.'],
+['"Alô, alô, está me ouvindo?" exemplifica a função:',['Fática','Referencial','Conativa','Poética'],'Testa o canal de comunicação.']]},
+{s:'Português e Interpretação de Textos',t:'Figuras de linguagem',
+r:['São recursos que dão expressividade ao texto, mudando o sentido literal das palavras, a construção da frase ou o som. Aparecem em poemas, letras de música, propagandas e crônicas.'],
+k:['Metáfora: comparação sem conectivo ("Meu coração é um balão").','Comparação: com conectivo ("forte como um touro").','Metonímia: troca de um termo por outro relacionado ("Li Machado de Assis" = a obra).','Hipérbole: exagero ("Chorei rios de lágrimas").','Ironia: diz o contrário do que pensa, com intenção crítica.','Antítese: ideias opostas ("o riso e o choro"); paradoxo: ideias opostas que parecem impossíveis juntas ("É dor que desatina sem doer").','Personificação: dar ações humanas a seres não humanos ("O vento cantava").'],
+ex:'"Ele bebeu dois copos" é metonímia: ele bebeu o conteúdo, não o copo.',
+pg:'Antítese e paradoxo confundem. Na antítese, os opostos aparecem lado a lado; no paradoxo, eles se unem numa afirmação aparentemente impossível.',
+q:[['"Já te disse um milhão de vezes" é exemplo de:',['Hipérbole','Metonímia','Antítese','Ironia'],'É um exagero intencional.'],
+['"A cidade dormia tranquila" contém:',['Personificação','Comparação','Hipérbole','Paradoxo'],'A cidade recebe uma ação humana, dormir.']]},
+{s:'Português e Interpretação de Textos',t:'Gramática aplicada ao texto',
+r:['O ENEM não cobra regras soltas: pergunta **qual o efeito de sentido** de uma escolha gramatical no texto, como um conectivo, um tempo verbal ou um pronome.'],
+k:['Conectivos estabelecem relações: causa, oposição, concessão, conclusão.','Pronomes retomam e evitam repetição; observe a quem se referem.','Pontuação muda sentido: aspas indicam citação, ironia ou palavra estrangeira.','Tempo verbal: o presente pode dar ideia de atualidade ou verdade geral.','Diminutivos podem indicar carinho ou desprezo, conforme o contexto.'],
+ex:'Em "Embora tenha chovido, o show aconteceu", o "embora" indica concessão: a chuva não impediu o show.',
+pg:'A banca pergunta "a palavra X retoma qual termo". Volte ao texto e teste a substituição.',
+q:[['Em "Estudou muito, por isso passou", o conectivo indica:',['Conclusão/consequência','Oposição','Concessão','Condição'],'A aprovação é consequência do estudo.'],
+['As aspas em "Que \'ótima\' ideia", ditas após um erro, indicam:',['Ironia','Citação literal','Palavra estrangeira','Título de obra'],'O sentido é o contrário do literal.']]},
+{s:'Português e Interpretação de Textos',t:'Textos multimodais: charges, tirinhas e anúncios',
+r:['Textos multimodais combinam palavra e imagem. Para entendê-los, leia os dois juntos: a imagem pode completar, reforçar ou contradizer o texto verbal.'],
+k:['Charge: crítica de um fato atual, com humor; depende do contexto da época.','Tirinha: sequência curta de quadros, geralmente com quebra de expectativa no final.','Cartum: crítica mais universal, sem depender de um fato específico.','Anúncio: imagem e slogan trabalham juntos para persuadir.','Observe expressões faciais, cores, tamanho das letras e onomatopeias.'],
+ex:'Numa tirinha, o personagem diz "Que dia lindo!" e no último quadro aparece uma tempestade: o humor vem da quebra de expectativa.',
+pg:'Analisar só a fala e ignorar a imagem leva à alternativa errada. No ENEM, a imagem quase sempre muda o sentido.',
+q:[['A charge geralmente faz:',['Crítica a um fato atual com humor','Uma narrativa longa','Um relato científico','Uma instrução'],'É ligada a acontecimentos de sua época.'],
+['O humor das tirinhas costuma vir de:',['Quebra de expectativa','Linguagem técnica','Ausência de imagens','Textos longos'],'O último quadro surpreende o leitor.']]},
+
+{s:'Literatura',t:'Escolas literárias brasileiras',
+r:['As escolas literárias são períodos com características comuns de estilo e de visão de mundo. O ENEM pede que você reconheça as marcas de cada uma num trecho.'],
+k:['Quinhentismo (1500): textos de informação sobre o Brasil (Carta de Caminha).','Barroco (séc. XVII): conflitos, antíteses, religiosidade (Gregório de Matos, Padre Vieira).','Arcadismo (séc. XVIII): vida simples no campo, natureza idealizada (Cláudio Manuel da Costa, Tomás Antônio Gonzaga).','Romantismo (séc. XIX): emoção, nacionalismo, indianismo, amor idealizado (José de Alencar, Gonçalves Dias, Castro Alves).','Realismo e Naturalismo: crítica social, análise psicológica (Machado de Assis, Aluísio Azevedo).','Parnasianismo: arte pela arte, rigor formal (Olavo Bilac). Simbolismo: musicalidade e mistério (Cruz e Sousa).'],
+ex:'Um trecho com índio herói, natureza exuberante e exaltação da pátria é típico do Romantismo indianista (Iracema, de Alencar).',
+pg:'Machado de Assis começou no Romantismo, mas suas obras mais cobradas (Memórias Póstumas de Brás Cubas, Dom Casmurro) são do Realismo.',
+q:[['O indianismo é característica do:',['Romantismo','Barroco','Realismo','Parnasianismo'],'O índio virou símbolo da identidade nacional romântica.'],
+['A "arte pela arte", com rigor de métrica e rima, marca o:',['Parnasianismo','Arcadismo','Modernismo','Quinhentismo'],'Os parnasianos valorizavam a forma perfeita.']]},
+{s:'Literatura',t:'Modernismo',
+r:['O Modernismo começa no Brasil com a **Semana de Arte Moderna de 1922**, em São Paulo. Rompe com a arte acadêmica e busca uma linguagem brasileira, livre e coloquial.'],
+k:['1ª fase (1922-1930), heroica: ruptura, humor, verso livre, nacionalismo crítico (Mário de Andrade, Oswald de Andrade).','2ª fase (1930-1945): romance regionalista e social (Graciliano Ramos, Rachel de Queiroz, Jorge Amado) e poesia reflexiva (Drummond, Cecília Meireles, Vinicius).','3ª fase (1945 em diante): experimentação da linguagem (Guimarães Rosa, Clarice Lispector, João Cabral).','Movimento antropofágico: "devorar" a cultura estrangeira e transformá-la em algo brasileiro.','Rachel de Queiroz, cearense, escreveu "O Quinze", sobre a seca de 1915.'],
+ex:'"Vidas Secas", de Graciliano Ramos, retrata a família de retirantes no sertão: é o romance de 30, com denúncia social.',
+pg:'"Macunaíma" (Mário de Andrade) é da 1ª fase, não da 2ª, apesar do tema brasileiro.',
+q:[['O marco inicial do Modernismo no Brasil foi:',['A Semana de Arte Moderna de 1922','A Independência','A abolição da escravatura','A publicação de Iracema'],'A Semana de 1922 em São Paulo.'],
+['"O Quinze", sobre a seca no Ceará, é de:',['Rachel de Queiroz','Clarice Lispector','Olavo Bilac','José de Alencar'],'Romance de 1930, da 2ª fase modernista.']]},
+{s:'Literatura',t:'Literatura contemporânea',
+r:['A literatura das últimas décadas é diversa: dá voz a periferias, mulheres, populações negras e indígenas, mistura gêneros e dialoga com a internet e a música.'],
+k:['Literatura marginal e periférica (Ferréz, Sérgio Vaz).','Escrevivência, conceito de Conceição Evaristo: escrita a partir da vivência da mulher negra.','Literatura indígena (Daniel Munduruku, Ailton Krenak).','Carolina Maria de Jesus, "Quarto de Despejo": diário da vida na favela.','Poesia falada, slams e saraus.','Microcontos e diálogo com outras linguagens.'],
+ex:'Num trecho de Conceição Evaristo, a memória pessoal se mistura à história coletiva das mulheres negras: é a escrevivência.',
+pg:'Linguagem coloquial não torna o texto "menos literário". O ENEM valoriza a diversidade de vozes.',
+q:[['O termo "escrevivência" está ligado a:',['Conceição Evaristo','Olavo Bilac','Padre Vieira','Machado de Assis'],'Conceito criado pela autora.'],
+['"Quarto de Despejo" é obra de:',['Carolina Maria de Jesus','Clarice Lispector','Cecília Meireles','Rachel de Queiroz'],'Diário publicado em 1960.']]},
+{s:'Literatura',t:'Análise de poemas',
+r:['Para analisar um poema, observe o **eu lírico** (a voz do poema, que não é necessariamente o autor), o tema, as imagens e a forma.'],
+k:['Verso é cada linha; estrofe é o grupo de versos.','Métrica: número de sílabas poéticas (contadas até a última tônica).','Rima: repetição de sons no fim dos versos. Verso livre: sem métrica fixa; verso branco: sem rima.','Soneto: 14 versos (2 quartetos e 2 tercetos).','Recursos sonoros: aliteração (repetição de consoantes) e assonância (de vogais).'],
+ex:'Em "Vozes veladas, veludosas vozes", de Cruz e Sousa, a repetição do som "v" é uma aliteração que cria musicalidade.',
+pg:'O eu lírico não é o autor. Um poema de amor escrito por um homem pode ter um eu lírico feminino.',
+q:[['O soneto tem:',['14 versos','12 versos','10 versos','16 versos'],'Dois quartetos e dois tercetos.'],
+['A repetição de sons consonantais num verso chama-se:',['Aliteração','Assonância','Rima rica','Antítese'],'Assonância é a repetição de vogais.']]},
+{s:'Literatura',t:'Literatura e contexto histórico',
+r:['A literatura reflete e critica sua época. O ENEM pergunta como um texto dialoga com o momento histórico em que foi escrito.'],
+k:['Romantismo e Independência: construção da identidade nacional.','Castro Alves e a abolição: poesia social contra a escravidão ("Navio Negreiro").','Realismo e Segunda Revolução Industrial: crítica à burguesia e às instituições.','Modernismo de 30 e a Era Vargas: denúncia da seca, da pobreza e do coronelismo.','Poesia e música na ditadura militar: crítica com metáforas para driblar a censura.'],
+ex:'"O Navio Negreiro" (1869) denuncia o tráfico de escravizados num período de luta abolicionista.',
+pg:'Ler o trecho só pelo tema geral pode enganar. Observe a data e a fonte que o ENEM informa abaixo do texto.',
+q:[['Castro Alves ficou conhecido como:',['Poeta dos escravos','Poeta parnasiano','Fundador do Modernismo','Autor indianista'],'Sua poesia social denunciou a escravidão.'],
+['O romance regionalista de 1930 denunciava principalmente:',['Seca, miséria e coronelismo','A vida na corte','O amor idealizado','A arte pela arte'],'A 2ª fase modernista tem forte crítica social.']]},
+
+{s:'Língua Estrangeira (Inglês ou Espanhol)',t:'Interpretação de textos',
+r:['A prova de língua estrangeira tem 5 questões e cobra **leitura**, não gramática. Você escolhe inglês ou espanhol na inscrição. As perguntas e alternativas vêm em português.'],
+k:['Leia o enunciado em português primeiro: ele diz o que procurar.','Use o título, a fonte, as imagens e os números como pistas.','Palavras cognatas (parecidas com o português) ajudam: "information", "importante".','Você não precisa entender todas as palavras, só a ideia geral e o trecho que a questão pede.','Identifique o gênero: notícia, anúncio, poema, tirinha.'],
+ex:'Num cartaz com "Save water: turn off the tap", o verbo "save" e a imagem de torneira bastam para entender o apelo à economia de água.',
+pg:'Falsos cognatos enganam: em inglês, "pretend" é fingir e "actually" é na verdade; em espanhol, "exquisito" é delicioso e "embarazada" é grávida.',
+q:[['Na prova de língua estrangeira do ENEM, as questões e alternativas aparecem em:',['Português','Inglês ou espanhol','Inglês apenas','Espanhol apenas'],'Só os textos estão na língua estrangeira.'],
+['Em inglês, "actually" significa:',['Na verdade','Atualmente','Ativamente','Rapidamente'],'É um falso cognato; "atualmente" é "currently" ou "nowadays".']]},
+{s:'Língua Estrangeira (Inglês ou Espanhol)',t:'Vocabulário em contexto',
+r:['O ENEM pergunta o sentido de palavras e expressões **dentro do texto**. O contexto da frase ajuda a descobrir o significado mesmo sem saber a palavra.'],
+k:['Observe as palavras ao redor e o tema do parágrafo.','Prefixos e sufixos dão pistas: "un-" (não), "-less" (sem), "-ful" (cheio de).','Em espanhol, cuidado com heterossemânticos: "rato" (momento), "polvo" (poeira), "oficina" (escritório).','Expressões idiomáticas não se traduzem palavra por palavra ("It\'s raining cats and dogs" = chovendo muito).','Conectivos: "however"/"sin embargo" (no entanto); "because"/"porque" (porque).'],
+ex:'"The project was useless": "use" (uso) + "less" (sem) = inútil.',
+pg:'Em espanhol, "exquisito" não é "esquisito", e sim delicioso. A banca usa esses pares nas alternativas.',
+q:[['Em espanhol, "oficina" significa:',['Escritório','Oficina mecânica','Fábrica','Loja'],'É um heterossemântico.'],
+['Em inglês, "careless" significa:',['Descuidado','Cuidadoso','Carinhoso','Caro'],'"Care" (cuidado) + "less" (sem).']]},
+{s:'Língua Estrangeira (Inglês ou Espanhol)',t:'Gêneros textuais em língua estrangeira',
+r:['Os textos são autênticos: letras de música, poemas, notícias, campanhas, tirinhas, verbetes e postagens. Reconhecer o gênero ajuda a entender o objetivo.'],
+k:['Campanha e anúncio: objetivo de persuadir; procure verbos no imperativo.','Notícia: informa um fato; título resume o principal.','Poema e letra de música: sentido figurado e crítica social.','Tirinha: humor e quebra de expectativa no final.','Biografia e verbete: informação objetiva.'],
+ex:'Uma campanha com "Don\'t text and drive" pede que o leitor não use o celular ao dirigir.',
+pg:'Em poemas e músicas, a resposta raramente é literal. Pense no tema e na crítica.',
+q:[['Um texto com "Join us! Donate now!" tem como objetivo principal:',['Persuadir o leitor','Narrar uma história','Descrever um lugar','Definir um termo'],'O imperativo convida à ação.'],
+['Para entender uma tirinha em língua estrangeira, é importante:',['Relacionar texto e imagem','Traduzir palavra por palavra','Ignorar o último quadro','Ler só o título'],'O humor depende da combinação de linguagens.']]},
+
+{s:'Artes e Educação Física',t:'Movimentos artísticos',
+r:['O ENEM cobra a relação entre movimentos artísticos e seu contexto, quase sempre com imagens de obras.'],
+k:['Renascimento (séc. XV-XVI): perspectiva, proporção, humanismo (Leonardo da Vinci, Michelangelo).','Barroco: dramaticidade, contraste de luz e sombra, religiosidade (no Brasil, Aleijadinho).','Impressionismo (séc. XIX): luz, cor, pinceladas soltas, pintura ao ar livre (Monet).','Expressionismo: emoções intensas, distorção (Munch, "O Grito").','Cubismo: formas geométricas e vários pontos de vista ao mesmo tempo (Picasso).','Surrealismo: sonhos e inconsciente (Salvador Dalí).','Arte contemporânea: instalações, performance, arte conceitual, a ideia vale mais que o objeto.'],
+ex:'Uma pintura com rostos e objetos decompostos em planos geométricos, vistos de vários ângulos ao mesmo tempo, é cubista.',
+pg:'Arte contemporânea muitas vezes pede a participação do público. Alternativas que dizem que ela "não é arte" estão erradas.',
+q:[['O movimento que representa objetos em formas geométricas e múltiplos ângulos é o:',['Cubismo','Impressionismo','Barroco','Renascimento'],'Picasso e Braque são os principais nomes.'],
+['Aleijadinho é um nome importante do:',['Barroco brasileiro','Modernismo','Impressionismo','Surrealismo'],'Esculturas em Minas Gerais no séc. XVIII.']]},
+{s:'Artes e Educação Física',t:'Arte brasileira e cultura popular',
+r:['A arte brasileira mistura matrizes indígenas, africanas e europeias. O ENEM valoriza a cultura popular e o patrimônio imaterial.'],
+k:['Semana de 1922: Tarsila do Amaral ("Abaporu"), Anita Malfatti, Di Cavalcanti.','Candido Portinari: pintura social ("Os Retirantes").','Patrimônio imaterial: samba de roda, frevo, capoeira, ofício das baianas de acarajé, literatura de cordel.','Xilogravura e cordel: muito presentes no Nordeste (J. Borges).','Arte indígena: grafismos, cerâmica marajoara.'],
+ex:'O cordel, vendido em feiras do Nordeste, une poesia popular rimada e capas de xilogravura.',
+pg:'Cultura popular não é "menor" que a erudita. O ENEM costuma destacar o valor cultural e identitário dessas manifestações.',
+q:[['"Abaporu" é obra de:',['Tarsila do Amaral','Candido Portinari','Anita Malfatti','Aleijadinho'],'Pintura de 1928 que inspirou o Movimento Antropofágico.'],
+['A literatura de cordel está ligada principalmente à cultura:',['Nordestina','Gaúcha','Europeia','Indígena amazônica'],'Tradição forte no Nordeste, com xilogravuras nas capas.']]},
+{s:'Artes e Educação Física',t:'Música, dança e teatro',
+r:['O ENEM aborda essas linguagens como expressões culturais e sociais, com foco em gêneros brasileiros e na função social da arte.'],
+k:['Samba: origem afro-brasileira, no Rio de Janeiro do início do séc. XX.','Bossa Nova (anos 1950-60): João Gilberto, Tom Jobim.','Tropicália (1967-68): mistura de rock, música popular e crítica, durante a ditadura (Caetano, Gil).','Baião: Luiz Gonzaga, sanfona, triângulo e zabumba.','Teatro do Oprimido (Augusto Boal): teatro como ferramenta de transformação social.','Danças populares: frevo, maracatu, bumba meu boi, quadrilha.'],
+ex:'Músicas da Tropicália usavam metáforas para criticar a ditadura e escapar da censura.',
+pg:'Tropicália e Bossa Nova são de épocas próximas, mas diferentes: a Tropicália é mais experimental e politizada.',
+q:[['O baião ficou famoso com:',['Luiz Gonzaga','Tom Jobim','Caetano Veloso','Cartola'],'O "Rei do Baião".'],
+['O Teatro do Oprimido foi criado por:',['Augusto Boal','Nelson Rodrigues','Ariano Suassuna','Gil Vicente'],'Teatro como instrumento de mudança social.']]},
+{s:'Artes e Educação Física',t:'Corpo, saúde e práticas corporais',
+r:['Em Educação Física, o ENEM cobra a relação entre atividade física, saúde, padrões de beleza e qualidade de vida, mais do que regras de esportes.'],
+k:['Atividade física regular previne doenças como hipertensão, diabetes e obesidade.','Exercício aeróbico (corrida, caminhada) melhora o condicionamento; anaeróbico (musculação) ganha força.','Padrões de beleza da mídia podem levar a práticas prejudiciais à saúde.','Ginástica laboral: pausas no trabalho para prevenir lesões.','Práticas corporais incluem dança, lutas, jogos e brincadeiras, não só esporte.'],
+ex:'Uma campanha que associa corpo saudável a um único padrão estético é criticada pelo ENEM por desconsiderar a diversidade de corpos.',
+pg:'Saúde não é só ausência de doença: envolve bem-estar físico, mental e social, segundo a OMS.',
+q:[['A ginástica laboral tem como objetivo:',['Prevenir lesões e melhorar o bem-estar no trabalho','Formar atletas','Substituir o descanso','Aumentar a jornada'],'São exercícios curtos no ambiente de trabalho.'],
+['Segundo a OMS, saúde é:',['Bem-estar físico, mental e social','Apenas ausência de doença','Ter o corpo do padrão da mídia','Praticar esporte competitivo'],'Conceito amplo de saúde.']]},
+{s:'Artes e Educação Física',t:'Esporte e sociedade',
+r:['O esporte reflete a sociedade: pode incluir ou excluir, gerar identidade nacional e também reproduzir preconceitos. O ENEM cobra essa visão crítica.'],
+k:['Esporte de rendimento (competição) é diferente do esporte de participação (lazer) e do educacional.','Mídia e esporte: espetacularização e mercantilização.','Inclusão: paradesporto (Paralimpíadas) e acesso ao esporte nas periferias.','Racismo e machismo no esporte: tema recorrente.','Capoeira: luta, dança e patrimônio cultural afro-brasileiro.'],
+ex:'Um texto sobre a pouca visibilidade do futebol feminino na mídia discute desigualdade de gênero no esporte.',
+pg:'Esporte educacional não tem foco em vencer, e sim na formação e participação de todos.',
+q:[['A capoeira é reconhecida como:',['Patrimônio cultural afro-brasileiro','Esporte olímpico tradicional','Dança europeia','Ginástica laboral'],'Reconhecida pelo Iphan e pela Unesco.'],
+['O esporte que visa ao lazer e à participação de todos, sem foco na vitória, é o de:',['Participação','Rendimento','Alto nível','Profissional'],'Foco no prazer e na socialização.']]}
+].map(a=>({g:'enem',...a})));
+
+AULAS.push(...[
+{s:'História',t:'Brasil Colônia',
+r:['Vai de 1500 a 1822. Portugal explorou o território com base no **latifúndio, na monocultura de exportação e no trabalho escravizado**, primeiro de indígenas e depois de africanos.'],
+k:['Capitanias hereditárias (1534) e Governo-Geral (1549, Tomé de Sousa) organizaram a ocupação.','Ciclo do açúcar no Nordeste (séc. XVI-XVII), com engenhos e mão de obra escravizada.','Invasões holandesas em Pernambuco (1630-1654).','Ciclo do ouro em Minas Gerais (séc. XVIII), deslocando o eixo econômico para o Sudeste.','Jesuítas catequizaram indígenas e fundaram colégios.','Revoltas: Inconfidência Mineira (1789) e Conjuração Baiana (1798), esta com participação popular e de negros.'],
+ex:'A economia açucareira concentrou riqueza nos senhores de engenho e dependia do tráfico atlântico de africanos escravizados.',
+pg:'A Conjuração Baiana (dos Alfaiates) teve caráter mais popular e defendia o fim da escravidão; a Inconfidência Mineira foi liderada pela elite e não propôs a abolição.',
+q:[['A base da economia colonial açucareira era:',['Latifúndio, monocultura e trabalho escravizado','Pequenas propriedades e trabalho assalariado','Indústria têxtil','Mineração de ferro'],'Tripé da economia colonial.'],
+['A revolta colonial com maior participação popular e de pessoas negras foi a:',['Conjuração Baiana','Inconfidência Mineira','Revolta de Beckman','Guerra dos Emboabas'],'Também chamada Revolta dos Alfaiates (1798).']]},
+{s:'História',t:'Brasil Império',
+r:['Começa com a Independência (1822) e termina com a Proclamação da República (1889). Divide-se em Primeiro Reinado, Período Regencial e Segundo Reinado.'],
+k:['Primeiro Reinado (1822-1831), D. Pedro I: Constituição de 1824, com Poder Moderador e voto censitário (por renda).','Período Regencial (1831-1840): revoltas como Cabanagem (PA), Balaiada (MA), Sabinada (BA) e Farroupilha (RS).','Segundo Reinado (1840-1889), D. Pedro II: café no Vale do Paraíba e no Oeste Paulista.','Leis abolicionistas graduais: Eusébio de Queirós (1850, fim do tráfico), Ventre Livre (1871), Sexagenários (1885), Lei Áurea (1888).','Lei de Terras (1850) dificultou o acesso à terra para pobres e libertos.','Guerra do Paraguai (1864-1870).'],
+ex:'A Lei de Terras, do mesmo ano do fim do tráfico, fez da terra uma mercadoria e impediu que ex-escravizados se tornassem proprietários.',
+pg:'A Lei Áurea aboliu a escravidão sem indenização ou integração dos libertos. O ENEM cobra as consequências sociais desse processo.',
+q:[['O Poder Moderador, exercido pelo imperador, foi criado pela Constituição de:',['1824','1891','1934','1988'],'Primeira Constituição do Brasil, outorgada por D. Pedro I.'],
+['A lei que proibiu o tráfico de africanos escravizados para o Brasil em 1850 foi a:',['Lei Eusébio de Queirós','Lei do Ventre Livre','Lei Áurea','Lei dos Sexagenários'],'Lei Eusébio de Queirós.']]},
+{s:'História',t:'República Velha e Era Vargas',
+r:['A **República Velha** (1889-1930) foi dominada pelas oligarquias agrárias. A **Era Vargas** (1930-1945) trouxe industrialização, centralização e leis trabalhistas, com fases autoritárias.'],
+k:['Política do café com leite: alternância entre SP e MG na Presidência.','Coronelismo e voto de cabresto (voto aberto).','Revoltas: Canudos (1896-97), Revolta da Vacina (1904), Contestado e Cangaço.','Revolução de 1930 leva Getúlio Vargas ao poder.','Estado Novo (1937-1945): ditadura, censura (DIP), CLT (1943), Petrobras viria depois (1953, no 2º governo).','Voto feminino conquistado em 1932.'],
+ex:'Na Revolta da Vacina, a população do Rio reagiu à vacinação obrigatória, num contexto de reformas urbanas que expulsavam os pobres do centro.',
+pg:'A CLT é de 1943, durante o Estado Novo, uma ditadura. O ENEM cobra essa contradição: direitos trabalhistas e autoritarismo ao mesmo tempo.',
+q:[['O voto feminino foi conquistado no Brasil em:',['1932','1889','1946','1988'],'Código Eleitoral de 1932, na Era Vargas.'],
+['O sistema em que os coronéis controlavam o voto da população é chamado de:',['Coronelismo','Populismo','Tenentismo','Federalismo'],'Típico da República Velha.']]},
+{s:'História',t:'Ditadura militar e redemocratização',
+r:['A ditadura militar durou de **1964 a 1985**. Houve censura, perseguição política, tortura e cassação de direitos, junto com o "milagre econômico" e o aumento da dívida externa.'],
+k:['Golpe de 1964 derruba João Goulart.','AI-5 (1968): fechou o Congresso, suspendeu o habeas corpus para crimes políticos, endureceu a censura.','Milagre econômico (1968-1973): crescimento com concentração de renda.','Lei da Anistia (1979) e abertura "lenta, gradual e segura".','Diretas Já (1984): campanha por eleições diretas.','Constituição de 1988, a "Constituição Cidadã".'],
+ex:'Músicas como "Cálice", de Chico Buarque e Gilberto Gil, usavam duplo sentido ("cale-se") para driblar a censura.',
+pg:'A emenda das Diretas Já (Dante de Oliveira) foi rejeitada; Tancredo Neves foi eleito de forma indireta em 1985. A primeira eleição direta para presidente após a ditadura foi em 1989.',
+q:[['O Ato Institucional que endureceu a ditadura em 1968 foi o:',['AI-5','AI-1','AI-2','AI-3'],'O mais repressivo dos atos institucionais.'],
+['A Constituição de 1988 ficou conhecida como:',['Constituição Cidadã','Constituição Polaca','Carta Outorgada','Constituição Imperial'],'Ampliou direitos sociais e individuais.']]},
+{s:'História',t:'Escravidão e resistência',
+r:['O Brasil foi o maior destino do tráfico atlântico e o último país das Américas a abolir a escravidão (1888). Os escravizados resistiram de muitas formas.'],
+k:['Quilombos: comunidades de fugitivos; o maior foi Palmares, liderado por Zumbi (morto em 20 de novembro de 1695, hoje Dia da Consciência Negra).','Resistência cotidiana: fugas, sabotagem, preservação de religiões e culturas.','Revolta dos Malês (1835, Salvador): levante de escravizados muçulmanos.','Abolicionismo: Luiz Gama, André Rebouças, José do Patrocínio.','Ceará aboliu a escravidão em 1884, antes da Lei Áurea; o jangadeiro Dragão do Mar recusou-se a transportar escravizados.','Consequências: exclusão social dos libertos e racismo estrutural.'],
+ex:'Comunidades quilombolas existem até hoje e têm direito à titulação de suas terras pela Constituição de 1988.',
+pg:'A abolição não foi só uma "concessão" da princesa Isabel: foi resultado de lutas, fugas em massa e pressão abolicionista.',
+q:[['O maior quilombo do Brasil Colônia foi:',['Palmares','Canudos','Contestado','Caldeirão'],'Em Alagoas, liderado por Zumbi.'],
+['O primeiro estado a abolir a escravidão, em 1884, foi o:',['Ceará','São Paulo','Bahia','Rio de Janeiro'],'Quatro anos antes da Lei Áurea.']]},
+{s:'História',t:'Idade Moderna e revoluções',
+r:['Entre os séculos XV e XVIII, a Europa passou por grandes navegações, absolutismo, Reforma Protestante e Iluminismo. No fim do período, as revoluções mudaram a política e a economia.'],
+k:['Grandes Navegações: busca de rotas para o Oriente; colonização da América.','Absolutismo: poder concentrado no rei (Luís XIV: "O Estado sou eu").','Iluminismo: razão, liberdade, separação de poderes (Montesquieu), contrato social (Rousseau).','Revolução Inglesa (séc. XVII): limita o poder do rei.','Revolução Francesa (1789): fim do Antigo Regime; "Liberdade, Igualdade, Fraternidade"; Declaração dos Direitos do Homem.','Revolução Industrial (Inglaterra, séc. XVIII): máquinas, fábricas, êxodo rural e surgimento do proletariado.'],
+ex:'A Independência dos EUA (1776) foi inspirada nas ideias iluministas e serviu de exemplo para movimentos na América Latina.',
+pg:'Montesquieu propôs a separação dos três poderes; Rousseau, a soberania popular e o contrato social. As bancas trocam os autores.',
+q:[['A separação dos poderes em Executivo, Legislativo e Judiciário foi proposta por:',['Montesquieu','Rousseau','Maquiavel','Hobbes'],'Na obra "O Espírito das Leis".'],
+['A Revolução Industrial começou no século XVIII na:',['Inglaterra','França','Alemanha','Itália'],'Com o carvão, o ferro e a máquina a vapor.']]},
+{s:'História',t:'Guerras mundiais e Guerra Fria',
+r:['O século XX teve duas guerras mundiais e depois a Guerra Fria, a disputa entre **EUA (capitalismo)** e **URSS (socialismo)** sem confronto direto entre as duas potências.'],
+k:['1ª Guerra (1914-1918): imperialismo, nacionalismo e alianças; termina com o Tratado de Versalhes.','Crise de 1929 e ascensão do nazifascismo.','2ª Guerra (1939-1945): Holocausto, bombas atômicas em Hiroshima e Nagasaki; criação da ONU (1945).','Guerra Fria (1947-1991): corrida armamentista e espacial, Muro de Berlim (1961-1989), guerras da Coreia e do Vietnã.','Fim da URSS em 1991.'],
+ex:'O Plano Marshall (EUA) financiou a reconstrução da Europa Ocidental para conter a influência soviética.',
+pg:'Na Guerra Fria, EUA e URSS não se enfrentaram diretamente: os conflitos aconteciam em outros países, apoiando lados opostos.',
+q:[['A Organização das Nações Unidas (ONU) foi criada em:',['1945','1918','1929','1961'],'Logo após a 2ª Guerra Mundial.'],
+['O Muro de Berlim caiu em:',['1989','1961','1991','1945'],'Símbolo do fim da Guerra Fria.']]},
+{s:'História',t:'Cidadania e direitos',
+r:['Cidadania é o conjunto de direitos e deveres. O sociólogo T. H. Marshall dividiu os direitos em **civis, políticos e sociais**. No Brasil, a Constituição de 1988 ampliou muito essas garantias.'],
+k:['Direitos civis: liberdade, propriedade, igualdade perante a lei.','Direitos políticos: votar e ser votado.','Direitos sociais: educação, saúde, trabalho, previdência.','José Murilo de Carvalho: no Brasil, os direitos sociais vieram antes dos políticos (na Era Vargas), ao contrário da Inglaterra.','Declaração Universal dos Direitos Humanos (ONU, 1948).','Movimentos sociais ampliam direitos: feminista, negro, LGBTQIA+, indígena, sem-terra.'],
+ex:'A Lei Maria da Penha (2006) é exemplo de ampliação de direitos a partir da luta de movimentos de mulheres.',
+pg:'Cidadania não é só votar. O ENEM trata cidadania como acesso real a direitos civis, políticos e sociais.',
+q:[['Educação e saúde são exemplos de direitos:',['Sociais','Políticos','Civis','Militares'],'Garantidos pelo art. 6º da Constituição.'],
+['A Declaração Universal dos Direitos Humanos foi adotada pela ONU em:',['1948','1789','1988','1918'],'Após os horrores da 2ª Guerra.']]},
+
+{s:'Geografia',t:'Cartografia e escalas',
+r:['Cartografia é a ciência dos mapas. O ENEM cobra escala, coordenadas geográficas, fusos horários e projeções.'],
+k:['Escala numérica 1:100.000: 1 cm no mapa = 100.000 cm (1 km) no real.','Escala maior (ex.: 1:1.000) = mais detalhe, área menor. Escala menor (1:1.000.000) = menos detalhe, área maior.','Latitude: distância da Linha do Equador (norte/sul). Longitude: distância do Meridiano de Greenwich (leste/oeste).','Fusos: 15° de longitude = 1 hora. Para leste, as horas aumentam.','Projeção de Mercator mantém os ângulos, mas aumenta as áreas perto dos polos; a de Peters mantém as áreas e distorce as formas.'],
+ex:'Se são 12h em Brasília (−3 h) e Londres está em 0 h, lá são 15h, porque Londres fica a leste.',
+pg:'"Escala grande" é a que tem denominador pequeno. A palavra engana: 1:500 é escala maior do que 1:50.000.',
+q:[['Um mapa com escala 1:50.000 mostra mais detalhes que um mapa com escala:',['1:1.000.000','1:10.000','1:5.000','1:1.000'],'Quanto maior o denominador, menor a escala e menos detalhe.'],
+['Cada fuso horário corresponde a:',['15° de longitude','15° de latitude','1° de longitude','30° de longitude'],'360° ÷ 24 h = 15° por hora.']]},
+{s:'Geografia',t:'Clima e vegetação',
+r:['Clima é o comportamento típico da atmosfera ao longo do tempo; tempo é a condição do momento. O clima influencia diretamente a vegetação e os biomas.'],
+k:['Fatores do clima: latitude, altitude, maritimidade, massas de ar, relevo e correntes marinhas.','Climas do Brasil: equatorial (Amazônia), tropical, semiárido (sertão nordestino), subtropical (Sul), tropical de altitude.','Biomas: Amazônia, Cerrado, Caatinga, Mata Atlântica, Pantanal e Pampa.','Caatinga: exclusiva do Brasil, adaptada à seca (plantas caducifólias, cactáceas).','Mata Atlântica: o bioma mais devastado.','Cerrado: "berço das águas", com nascentes de grandes rios; muito ameaçado pela expansão agrícola.'],
+ex:'A seca no sertão é agravada pela distribuição irregular das chuvas e pela alta evaporação, típicas do clima semiárido.',
+pg:'"Está chovendo hoje" fala de tempo, não de clima. O ENEM testa essa diferença.',
+q:[['O bioma exclusivamente brasileiro, adaptado ao semiárido, é a:',['Caatinga','Mata Atlântica','Amazônia','Pampa'],'Presente principalmente no Nordeste.'],
+['A afirmação "o inverno de Curitiba é frio" se refere a:',['Clima','Tempo','Relevo','Vegetação'],'Descreve o comportamento habitual da atmosfera.']]},
+{s:'Geografia',t:'Relevo, solos e hidrografia',
+r:['O relevo é moldado por agentes internos (tectonismo, vulcanismo) e externos (chuva, vento, rios). Os solos e os rios dependem do relevo e do clima.'],
+k:['Agentes internos criam formas; agentes externos (intemperismo e erosão) desgastam.','Relevo brasileiro: planaltos, planícies e depressões (classificação de Jurandyr Ross).','Erosão do solo aumenta com desmatamento; pode causar voçorocas e assoreamento dos rios.','Bacias hidrográficas: Amazônica (maior do mundo), do São Francisco ("rio da integração nacional"), do Paraná (maior potencial hidrelétrico usado).','Aquíferos: Guarani e Alter do Chão, grandes reservas subterrâneas.'],
+ex:'Desmatar as margens de um rio (mata ciliar) aumenta a erosão, leva sedimentos para o leito e causa assoreamento.',
+pg:'O Brasil não tem vulcões ativos nem grandes cordilheiras porque está no centro da placa Sul-Americana, longe das bordas.',
+q:[['A retirada da mata ciliar pode causar:',['Assoreamento dos rios','Aumento da profundidade do rio','Vulcanismo','Fim da erosão'],'Sem a vegetação, os sedimentos chegam ao rio.'],
+['O rio conhecido como "rio da integração nacional" é o:',['São Francisco','Amazonas','Paraná','Tocantins'],'Liga o Sudeste ao Nordeste.']]},
+{s:'Geografia',t:'Questões ambientais',
+r:['O ENEM cobra muito a relação entre sociedade e natureza: mudanças climáticas, desmatamento, poluição, consumo e desenvolvimento sustentável.'],
+k:['Efeito estufa é natural; o aquecimento global é a intensificação dele pela emissão de gases (CO₂, metano).','Acordo de Paris (2015): metas para limitar o aquecimento.','Ilhas de calor: áreas urbanas mais quentes por causa do asfalto e da falta de verde.','Inversão térmica: no inverno, ar frio fica preso perto do solo e concentra a poluição.','Desenvolvimento sustentável: atender às necessidades atuais sem comprometer as futuras gerações.','Chuva ácida: gases de enxofre e nitrogênio reagem com a água da chuva.'],
+ex:'Telhados verdes e mais árvores nas cidades reduzem as ilhas de calor.',
+pg:'Efeito estufa não é o mesmo que buraco na camada de ozônio. O buraco é causado por CFCs e deixa passar mais radiação ultravioleta.',
+q:[['O fenômeno em que o centro urbano é mais quente que a periferia é a:',['Ilha de calor','Inversão térmica','Chuva ácida','El Niño'],'Causada por concreto, asfalto e pouca vegetação.'],
+['A destruição da camada de ozônio está ligada principalmente aos:',['CFCs','Gases do efeito estufa em geral','Metais pesados','Agrotóxicos'],'Clorofluorcarbonetos de aerossóis e refrigeração antigos.']]},
+{s:'Geografia',t:'Urbanização',
+r:['O Brasil se urbanizou rapidamente a partir dos anos 1950, com o êxodo rural. Hoje mais de 80% da população vive em cidades, e o crescimento desordenado gerou problemas.'],
+k:['Êxodo rural: saída do campo pela mecanização e concentração de terras.','Metropolização e conurbação (cidades que se juntam).','Segregação socioespacial: ricos em áreas valorizadas, pobres em periferias e favelas.','Gentrificação: valorização de um bairro que expulsa os moradores mais pobres.','Problemas: mobilidade, moradia, saneamento, enchentes e violência.','Estatuto da Cidade (2001): função social da propriedade urbana.'],
+ex:'A reforma de um centro histórico que encarece aluguéis e afasta moradores antigos é um caso de gentrificação.',
+pg:'Urbanização não significa necessariamente desenvolvimento: no Brasil ela ocorreu sem infraestrutura suficiente.',
+q:[['O processo em que cidades vizinhas crescem até se unirem é a:',['Conurbação','Gentrificação','Desmetropolização','Êxodo urbano'],'Ex.: São Paulo e cidades do ABC.'],
+['A expulsão de moradores pobres por causa da valorização do bairro é chamada de:',['Gentrificação','Favelização','Conurbação','Êxodo rural'],'O custo de vida sobe e eles saem.']]},
+{s:'Geografia',t:'Agropecuária e espaço rural',
+r:['O campo brasileiro tem, de um lado, o **agronegócio** exportador e mecanizado; de outro, a **agricultura familiar**, responsável por grande parte dos alimentos consumidos no país.'],
+k:['Agronegócio: soja, milho, carne, cana; grandes propriedades, tecnologia, exportação.','Agricultura familiar: pequenas propriedades, mão de obra da família, produção de alimentos para o mercado interno.','Concentração fundiária: poucas pessoas detêm muitas terras; gera conflitos agrários.','Revolução Verde: sementes melhoradas, adubos e agrotóxicos; aumentou a produção, com impactos ambientais.','Expansão da fronteira agrícola sobre o Cerrado e a Amazônia.'],
+ex:'A soja avança sobre o Cerrado e o sul da Amazônia, o que aumenta a produção, mas também o desmatamento.',
+pg:'Produzir muito para exportação não garante segurança alimentar: o ENEM costuma relacionar fome e concentração de terra.',
+q:[['A maior parte dos alimentos do dia a dia vem, em grande parte, da:',['Agricultura familiar','Monocultura de exportação','Pecuária extensiva apenas','Importação'],'Feijão, mandioca, hortaliças e leite.'],
+['A Revolução Verde se caracteriza pelo uso de:',['Sementes melhoradas, fertilizantes e agrotóxicos','Apenas técnicas indígenas','Agricultura orgânica','Trabalho manual sem máquinas'],'Modernizou a agricultura a partir dos anos 1960.']]},
+{s:'Geografia',t:'Globalização e geopolítica',
+r:['Globalização é a integração econômica, cultural e tecnológica do mundo, acelerada pela internet e pelos transportes. Ela aproxima países, mas também aumenta desigualdades.'],
+k:['Empresas transnacionais espalham a produção por vários países em busca de custos menores.','Blocos econômicos: Mercosul, União Europeia, Nafta (hoje USMCA), Brics.','Divisão internacional do trabalho: países que exportam produtos primários e países que exportam tecnologia.','Fluxos de informação e capital são muito mais livres que os de pessoas.','Conflitos atuais: disputas territoriais, recursos naturais, refugiados.'],
+ex:'Um celular pode ser projetado nos EUA, ter peças da Coreia e da China e ser montado no Vietnã: produção globalizada.',
+pg:'Globalização não é igual para todos. Os fluxos de dinheiro circulam livres, mas os imigrantes enfrentam fronteiras e restrições.',
+q:[['O Brasil faz parte de qual bloco econômico regional?',['Mercosul','União Europeia','Asean','USMCA'],'Com Argentina, Paraguai e Uruguai, entre outros.'],
+['Empresas que produzem em vários países são chamadas de:',['Transnacionais','Estatais','Cooperativas','Microempresas'],'Também chamadas multinacionais.']]},
+{s:'Geografia',t:'Demografia e migrações',
+r:['Demografia estuda a população: crescimento, distribuição e estrutura etária. O Brasil passa pela **transição demográfica**: menos nascimentos e mais idosos.'],
+k:['Crescimento vegetativo = natalidade − mortalidade.','Pirâmide etária: base larga (muitos jovens) em países em desenvolvimento; base estreita e topo largo em países envelhecidos.','Envelhecimento da população pressiona a previdência e a saúde.','Bônus demográfico: muitas pessoas em idade de trabalhar.','Migrações: nordestinos para o Sudeste no séc. XX; hoje, migração de retorno e chegada de venezuelanos e haitianos.','Refugiados: fogem de guerras e perseguições, com proteção internacional.'],
+ex:'A pirâmide etária brasileira está ficando com a base mais estreita e o topo mais largo, sinal de envelhecimento.',
+pg:'País populoso não é o mesmo que país povoado. O Brasil é populoso (muitos habitantes), mas pouco povoado (baixa densidade).',
+q:[['Crescimento vegetativo é a diferença entre:',['Natalidade e mortalidade','Imigração e emigração','População urbana e rural','Homens e mulheres'],'Não considera migrações.'],
+['Uma pirâmide etária com base estreita e topo largo indica:',['População envelhecida','Alta natalidade','Muitos jovens','Alta mortalidade infantil'],'Típico de países que envelhecem.']]},
+
+{s:'Filosofia e Sociologia',t:'Filosofia antiga: Sócrates, Platão e Aristóteles',
+r:['A filosofia nasce na Grécia, por volta do século VI a.C., quando o pensamento racional começa a substituir as explicações míticas.'],
+k:['Pré-socráticos: buscavam o princípio (arché) da natureza: água (Tales), fogo (Heráclito), átomo (Demócrito).','Sócrates: "Só sei que nada sei"; método da maiêutica (perguntas para "dar à luz" ideias).','Platão: mundo das ideias (perfeito) e mundo sensível (cópia); Mito da Caverna.','Aristóteles: lógica, ética da virtude (justo meio), "o homem é um animal político".','Sofistas: ensinavam retórica e defendiam que a verdade é relativa.'],
+ex:'No Mito da Caverna, os prisioneiros só veem sombras e acham que são a realidade. A filosofia seria sair da caverna e enxergar a verdade.',
+pg:'"O homem é um animal político" é de Aristóteles, não de Platão. E a maiêutica é o método de Sócrates.',
+q:[['O Mito da Caverna é de:',['Platão','Aristóteles','Sócrates','Heráclito'],'Está na obra "A República".'],
+['A ética do "justo meio" (virtude entre dois extremos) é de:',['Aristóteles','Platão','Descartes','Kant'],'A coragem fica entre a covardia e a imprudência.']]},
+{s:'Filosofia e Sociologia',t:'Filosofia moderna e Iluminismo',
+r:['A filosofia moderna (séc. XVII-XVIII) põe a razão e o sujeito no centro. O debate principal é sobre a origem do conhecimento: a razão ou a experiência?'],
+k:['Racionalismo: Descartes, "Penso, logo existo"; dúvida metódica.','Empirismo: Locke e Hume; o conhecimento vem da experiência (a mente nasce como uma "tábula rasa").','Kant: une razão e experiência; ética do dever (imperativo categórico).','Contratualistas: Hobbes (Estado forte para evitar a "guerra de todos contra todos"), Locke (direitos naturais: vida, liberdade e propriedade), Rousseau (soberania popular; "o homem nasce bom, a sociedade o corrompe").','Iluminismo: razão, liberdade, crítica à Igreja e ao absolutismo.'],
+ex:'Para Hobbes, sem um Estado forte, a vida seria "solitária, pobre, sórdida, brutal e curta".',
+pg:'"O homem é o lobo do homem" é a frase associada a Hobbes. Rousseau tinha visão oposta: o homem nasce bom.',
+q:[['"Penso, logo existo" é de:',['Descartes','Locke','Hume','Rousseau'],'Base do racionalismo moderno.'],
+['Para os empiristas, o conhecimento vem principalmente:',['Da experiência','Das ideias inatas','Da fé','Da tradição'],'A mente começa como uma tábula rasa.']]},
+{s:'Filosofia e Sociologia',t:'Ética e política',
+r:['Ética reflete sobre o certo e o errado e sobre como agir. Política trata da organização do poder e da vida em comum.'],
+k:['Maquiavel: separa política de moral; o governante deve manter o poder ("é melhor ser temido que amado", se não puder ser os dois).','Kant: agir de forma que sua ação possa virar lei universal.','Utilitarismo (Bentham, Mill): a ação certa é a que gera mais felicidade para o maior número.','Hannah Arendt: "banalidade do mal": pessoas comuns cometendo atrocidades por obediência, sem pensar.','Democracia: direta (Atenas) e representativa (atual).'],
+ex:'Para o utilitarismo, uma política pública é justa se beneficia o maior número de pessoas.',
+pg:'"Os fins justificam os meios" não é frase literal de Maquiavel, mas resume uma interpretação comum de sua obra "O Príncipe".',
+q:[['A expressão "banalidade do mal" é de:',['Hannah Arendt','Maquiavel','Platão','Kant'],'Escrita a partir do julgamento de Eichmann.'],
+['A corrente que defende a maior felicidade para o maior número é o:',['Utilitarismo','Racionalismo','Existencialismo','Ceticismo'],'Bentham e Stuart Mill.']]},
+{s:'Filosofia e Sociologia',t:'Clássicos da sociologia: Durkheim, Weber e Marx',
+r:['Os três fundadores da sociologia explicam a sociedade de jeitos diferentes. O ENEM cobra os conceitos principais de cada um.'],
+k:['Durkheim: fato social (exterior, coercitivo e geral); solidariedade mecânica e orgânica; anomia.','Weber: ação social (o sentido que o indivíduo dá à ação); tipos de dominação (tradicional, carismática, legal-racional); burocracia.','Marx: luta de classes; burguesia e proletariado; mais-valia; alienação do trabalhador.','Os três tratam do impacto da industrialização e do capitalismo.'],
+ex:'Para Durkheim, a moda é um fato social: existe fora de nós e exerce pressão para seguirmos o padrão.',
+pg:'Ação social é conceito de Weber; fato social é de Durkheim. São parecidos no nome e muito cobrados juntos.',
+q:[['O conceito de mais-valia é de:',['Karl Marx','Émile Durkheim','Max Weber','Auguste Comte'],'Trabalho não pago apropriado pelo capitalista.'],
+['Para Weber, a dominação baseada em leis e regras impessoais é a:',['Legal-racional','Carismática','Tradicional','Mecânica'],'Típica do Estado moderno e da burocracia.']]},
+{s:'Filosofia e Sociologia',t:'Cultura, ideologia e indústria cultural',
+r:['Cultura é tudo o que o ser humano cria e transmite: costumes, crenças, arte, técnicas. Ideologia é um conjunto de ideias que pode ocultar relações de poder.'],
+k:['Etnocentrismo: julgar outras culturas a partir da própria, como se ela fosse superior.','Relativismo cultural: compreender cada cultura em seu contexto.','Indústria cultural (Adorno e Horkheimer, Escola de Frankfurt): a cultura vira mercadoria padronizada que promove o consumo e o conformismo.','Ideologia, para Marx: ideias da classe dominante apresentadas como verdades universais.','Cultura de massa e meios de comunicação.'],
+ex:'Músicas feitas sob fórmula para fazer sucesso rápido e vender, todas parecidas, são exemplo de indústria cultural.',
+pg:'Etnocentrismo não é só racismo: é qualquer julgamento de outra cultura a partir dos valores da sua.',
+q:[['O conceito de indústria cultural foi criado por:',['Adorno e Horkheimer','Durkheim e Weber','Platão e Aristóteles','Locke e Hume'],'Pensadores da Escola de Frankfurt.'],
+['Considerar a própria cultura superior às demais é:',['Etnocentrismo','Relativismo','Aculturação','Multiculturalismo'],'Visão que julga o outro pelos próprios valores.']]},
+{s:'Filosofia e Sociologia',t:'Movimentos sociais e cidadania',
+r:['Movimentos sociais são ações coletivas organizadas para conquistar ou defender direitos. Muitos direitos atuais nasceram dessas lutas.'],
+k:['Movimento operário: jornada de trabalho e direitos trabalhistas.','Movimento feminista: voto, igualdade salarial, combate à violência.','Movimento negro: combate ao racismo, cotas, Lei 10.639/2003 (ensino de história afro-brasileira).','Movimentos do campo: MST e luta pela reforma agrária.','Movimento indígena: demarcação de terras.','Novos movimentos sociais: ambientalismo, LGBTQIA+, juventude.'],
+ex:'As cotas raciais em universidades públicas resultaram de reivindicações históricas do movimento negro.',
+pg:'Movimentos sociais não são partidos políticos: buscam pressionar o Estado e a sociedade, não necessariamente ocupar cargos.',
+q:[['A Lei 10.639/2003 tornou obrigatório nas escolas o ensino de:',['História e cultura afro-brasileira','Educação física','Língua estrangeira','Filosofia antiga'],'Resultado da luta do movimento negro.'],
+['O MST luta principalmente por:',['Reforma agrária','Fim do voto obrigatório','Privatizações','Redução de impostos'],'Movimento dos Trabalhadores Rurais Sem Terra.']]},
+{s:'Filosofia e Sociologia',t:'Trabalho e sociedade',
+r:['O trabalho organiza a vida social. O ENEM cobra as formas de organização da produção e as mudanças recentes, como a uberização.'],
+k:['Taylorismo: tarefas divididas e cronometradas.','Fordismo: linha de montagem e produção em massa (Henry Ford).','Toyotismo: produção flexível, just in time, trabalhador multifuncional.','Alienação (Marx): o trabalhador não se reconhece no que produz.','Precarização e uberização: trabalho por aplicativo, sem vínculos e direitos.','Desemprego estrutural causado pela automação.'],
+ex:'Um entregador de aplicativo que define o próprio horário, mas não tem salário fixo nem direitos trabalhistas, ilustra a uberização.',
+pg:'Fordismo produz em massa e estoca; toyotismo produz sob demanda, sem estoques. As bancas confundem os dois.',
+q:[['A produção "just in time", sem estoques, é característica do:',['Toyotismo','Fordismo','Taylorismo','Artesanato'],'Produz conforme a demanda.'],
+['A linha de montagem para produção em massa é marca do:',['Fordismo','Toyotismo','Feudalismo','Mercantilismo'],'Implantada por Henry Ford.']]}
+].map(a=>({g:'enem',...a})));
+
+AULAS.push(...[
+{s:'Biologia',t:'Ecologia',
+r:['É o tema de Biologia que mais cai no ENEM. Estuda as relações dos seres vivos entre si e com o ambiente, quase sempre ligado a problemas ambientais.'],
+k:['Cadeia alimentar: produtores → consumidores primários → secundários; decompositores reciclam a matéria.','A energia diminui a cada nível trófico (cerca de 10% passa adiante); a matéria circula.','Relações: mutualismo (+/+), comensalismo (+/0), parasitismo (+/−), predação (+/−), competição (−/−).','Ciclos biogeoquímicos: carbono, nitrogênio (bactérias fixadoras), água.','Bioacumulação: substâncias tóxicas (mercúrio, DDT) se acumulam e aumentam nos níveis tróficos mais altos.','Eutrofização: excesso de nutrientes (esgoto, fertilizantes) causa proliferação de algas e morte de peixes por falta de oxigênio.'],
+ex:'Mercúrio do garimpo contamina a água; pequenos peixes acumulam pouco, mas os grandes peixes e as pessoas que os comem acumulam muito mais.',
+pg:'Na eutrofização, os peixes morrem por falta de oxigênio causada pela decomposição das algas, e não por envenenamento direto pelos nutrientes.',
+q:[['O acúmulo crescente de mercúrio ao longo da cadeia alimentar é chamado de:',['Bioacumulação (magnificação trófica)','Eutrofização','Mutualismo','Sucessão ecológica'],'A concentração aumenta a cada nível trófico.'],
+['A relação entre abelhas e flores, em que as duas se beneficiam, é:',['Mutualismo','Parasitismo','Predação','Competição'],'A abelha ganha néctar e a planta é polinizada.']]},
+{s:'Biologia',t:'Citologia',
+r:['Citologia estuda a célula, a unidade básica da vida. Células **procariontes** (bactérias) não têm núcleo organizado; **eucariontes** (animais, plantas, fungos) têm.'],
+k:['Membrana plasmática: controla o que entra e sai (permeabilidade seletiva).','Mitocôndria: respiração celular, produz energia (ATP).','Cloroplasto: fotossíntese (só em células vegetais e algas).','Ribossomo: produz proteínas.','Núcleo: guarda o DNA.','Célula vegetal tem parede celular, cloroplastos e vacúolo grande; célula animal não.','Osmose: passagem de água do meio menos concentrado para o mais concentrado.'],
+ex:'Salgar a carne desidrata as bactérias por osmose: a água sai delas para o meio salgado, e por isso o sal conserva alimentos.',
+pg:'Plantas também fazem respiração celular (têm mitocôndrias), não só fotossíntese.',
+q:[['A organela responsável pela respiração celular é a:',['Mitocôndria','Cloroplasto','Ribossomo','Lisossomo'],'Produz ATP a partir da glicose.'],
+['Por que o sal conserva alimentos?',['Desidrata os micro-organismos por osmose','Mata por radiação','Aumenta a temperatura','Produz oxigênio'],'A água sai das células para o meio mais concentrado.']]},
+{s:'Biologia',t:'Genética',
+r:['Genética estuda a herança das características. Os **genes** são trechos de DNA; cada característica depende de alelos herdados do pai e da mãe.'],
+k:['Alelo dominante (A) aparece mesmo com uma cópia; recessivo (a) só aparece em dose dupla (aa).','1ª Lei de Mendel: cruzamento Aa × Aa gera 1 AA : 2 Aa : 1 aa (3 com a característica dominante para 1 recessiva).','Grupos sanguíneos ABO: A e B são codominantes; O é recessivo. Doador universal: O−; receptor universal: AB+.','Herança ligada ao X: daltonismo e hemofilia são mais comuns em homens.','DNA → RNA → proteína (transcrição e tradução).'],
+ex:'Pais Aa e Aa (ambos com olhos castanhos, dominante) têm 25% de chance de ter filho aa (olhos claros, recessivo).',
+pg:'Probabilidade não é garantia: ter três filhos aa não muda a chance de 25% do quarto filho.',
+q:[['No cruzamento Aa × Aa, a proporção de descendentes aa é:',['1/4','1/2','3/4','0'],'Um em cada quatro.'],
+['O tipo sanguíneo considerado doador universal é:',['O negativo','AB positivo','A positivo','B negativo'],'Não tem antígenos A, B nem Rh.']]},
+{s:'Biologia',t:'Evolução',
+r:['Evolução é a mudança das espécies ao longo do tempo. A teoria aceita hoje é a **seleção natural** de Darwin, somada à genética (teoria sintética).'],
+k:['Lamarck: uso e desuso e herança de caracteres adquiridos (teoria superada).','Darwin: variações existem; os mais adaptados sobrevivem e se reproduzem mais; as características passam aos descendentes.','Mutações e recombinação genética geram variabilidade.','Resistência de bactérias a antibióticos e de insetos a inseticidas é seleção natural em ação.','Especiação: isolamento geográfico pode formar novas espécies.'],
+ex:'O uso exagerado de antibióticos elimina as bactérias sensíveis; as resistentes sobrevivem e se multiplicam.',
+pg:'O antibiótico não "cria" bactérias resistentes. Ele seleciona as que já tinham a resistência. Essa é a diferença entre Darwin e Lamarck que o ENEM cobra.',
+q:[['O aparecimento de bactérias resistentes a antibióticos é explicado por:',['Seleção natural','Uso e desuso','Geração espontânea','Herança de caracteres adquiridos'],'O antibiótico seleciona variantes já existentes.'],
+['A ideia de que a girafa esticou o pescoço e passou isso aos filhos é de:',['Lamarck','Darwin','Mendel','Pasteur'],'Herança de caracteres adquiridos, hoje rejeitada.']]},
+{s:'Biologia',t:'Fisiologia humana',
+r:['Estuda o funcionamento dos sistemas do corpo. O ENEM cobra a relação entre os sistemas e a saúde.'],
+k:['Digestório: digestão química e mecânica; absorção no intestino delgado.','Respiratório: trocas gasosas nos alvéolos (entra O₂, sai CO₂).','Circulatório: coração com 4 cavidades; artérias levam sangue do coração; veias trazem ao coração.','Excretor: rins filtram o sangue e produzem a urina.','Nervoso e endócrino: controle do corpo; insulina (pâncreas) reduz a glicose no sangue.','Imunológico: vacina é imunização ativa (o corpo produz anticorpos); soro é passiva (recebe anticorpos prontos).'],
+ex:'Em caso de picada de cobra, aplica-se soro, porque é preciso anticorpo pronto e rápido. A vacina demoraria.',
+pg:'Vacina previne (memória imunológica); soro trata na hora. Essa diferença cai muito.',
+q:[['Após uma picada de cobra, o tratamento indicado é:',['Soro antiofídico','Vacina','Antibiótico','Insulina'],'O soro traz anticorpos prontos.'],
+['O hormônio que reduz a taxa de glicose no sangue é a:',['Insulina','Adrenalina','Glucagon','Tiroxina'],'Produzida pelo pâncreas.']]},
+{s:'Biologia',t:'Saúde e doenças',
+r:['O ENEM cobra doenças comuns no Brasil, suas formas de transmissão e prevenção, com foco em saneamento e saúde pública.'],
+k:['Viroses: gripe, covid-19, dengue, zika, chikungunya, sarampo, HIV. Antibiótico não trata vírus.','Dengue, zika e chikungunya: transmitidas pelo mosquito Aedes aegypti; prevenção é eliminar água parada.','Bacterioses: tuberculose, leptospirose (urina de rato, enchentes), cólera.','Protozooses: malária (mosquito Anopheles), doença de Chagas (barbeiro), leishmaniose.','Verminoses: esquistossomose (caramujo, água contaminada), ascaridíase; prevenção com saneamento básico.'],
+ex:'Depois de enchentes, cresce o número de casos de leptospirose, porque a água se mistura com a urina de ratos.',
+pg:'Antibiótico não serve contra vírus. Tomar antibiótico para gripe é ineficaz e favorece bactérias resistentes.',
+q:[['A dengue é transmitida por:',['Mosquito Aedes aegypti','Barbeiro','Caramujo','Rato'],'Também transmite zika e chikungunya.'],
+['A medida mais eficaz contra verminoses e esquistossomose é:',['Saneamento básico','Uso de antibiótico','Vacinação contra gripe','Uso de repelente'],'Água tratada e esgoto evitam a contaminação.']]},
+{s:'Biologia',t:'Botânica e zoologia básicas',
+r:['Botânica estuda as plantas e zoologia, os animais. O ENEM cobra adaptações ao ambiente e a importância ecológica dos grupos.'],
+k:['Grupos de plantas: briófitas (musgos, sem vasos), pteridófitas (samambaias, com vasos, sem sementes), gimnospermas (pinheiros, sementes sem fruto), angiospermas (com flores e frutos).','Fotossíntese: gás carbônico + água + luz → glicose + oxigênio.','Adaptações à seca: folhas reduzidas ou em espinhos, raízes profundas, caule que armazena água (cactos).','Animais: invertebrados (insetos, moluscos) e vertebrados (peixes, anfíbios, répteis, aves, mamíferos).','Anfíbios dependem da água para reproduzir e respiram também pela pele: são bioindicadores de poluição.'],
+ex:'O mandacaru, da Caatinga, tem espinhos no lugar de folhas para perder menos água.',
+pg:'A fotossíntese produz oxigênio, mas a planta também respira e consome oxigênio o tempo todo.',
+q:[['O grupo de plantas que tem flores e frutos é o das:',['Angiospermas','Gimnospermas','Briófitas','Pteridófitas'],'É o grupo mais diversificado.'],
+['Espinhos no lugar de folhas, nos cactos, servem principalmente para:',['Reduzir a perda de água','Fazer mais fotossíntese','Atrair polinizadores','Absorver nutrientes'],'Adaptação a ambientes secos.']]},
+{s:'Biologia',t:'Biotecnologia',
+r:['Biotecnologia usa seres vivos ou suas partes para produzir algo útil: alimentos, remédios, vacinas, combustíveis.'],
+k:['Transgênicos (OGM): recebem gene de outra espécie (milho resistente a pragas).','Clonagem: cópia genética de um organismo (ovelha Dolly, 1996).','Células-tronco: podem se transformar em vários tipos de célula.','Insulina produzida por bactérias geneticamente modificadas.','Fermentação: pão, iogurte, cerveja e etanol.','Teste de DNA para paternidade e investigação criminal.'],
+ex:'Bactérias recebem o gene humano da insulina e passam a produzi-la em grande quantidade para pessoas com diabetes.',
+pg:'Transgênico e clone não são a mesma coisa. Transgênico recebe gene de outra espécie; clone é cópia genética idêntica.',
+q:[['Um organismo que recebeu um gene de outra espécie é chamado de:',['Transgênico','Clone','Híbrido natural','Mutante espontâneo'],'Organismo geneticamente modificado.'],
+['A produção de pão e iogurte usa o processo de:',['Fermentação','Fotossíntese','Clonagem','Osmose'],'Realizada por fungos e bactérias.']]},
+
+{s:'Química',t:'Propriedades da matéria e separação de misturas',
+r:['A matéria pode estar em estado sólido, líquido ou gasoso. Misturas podem ser separadas por métodos físicos, escolhidos de acordo com as propriedades dos componentes.'],
+k:['Mudanças de estado: fusão, solidificação, vaporização, condensação e sublimação.','Mistura homogênea: uma fase (água e sal). Heterogênea: mais de uma fase (água e óleo).','Filtração: sólido de líquido (café no filtro).','Decantação: líquidos que não se misturam ou sólido que assenta (água e óleo; tratamento de água).','Destilação simples: separa sólido dissolvido de líquido; fracionada: líquidos com pontos de ebulição diferentes (petróleo).','Densidade = massa ÷ volume.'],
+ex:'No tratamento de água: floculação, decantação, filtração e cloração, nessa ordem.',
+pg:'Sublimação é passar do sólido direto para o gasoso, como a naftalina e o gelo-seco. Não confunda com evaporação.',
+q:[['O método usado para separar os componentes do petróleo é a:',['Destilação fracionada','Filtração','Decantação','Catação'],'Separa por diferentes pontos de ebulição.'],
+['A naftalina "sumindo" no armário é exemplo de:',['Sublimação','Fusão','Condensação','Solidificação'],'Passa do sólido ao gasoso.']]},
+{s:'Química',t:'Estequiometria',
+r:['Estequiometria calcula as quantidades de reagentes e produtos numa reação química, usando a proporção dos coeficientes da equação balanceada.'],
+k:['1 mol = 6,02 × 10²³ partículas (constante de Avogadro).','Massa molar: massa de 1 mol (H₂O = 18 g/mol).','Volume molar de gás nas CNTP: 22,4 L.','Lei de Lavoisier: na reação, a massa total se conserva.','Sempre balanceie a equação antes de calcular.','Use regra de três entre o que é dado e o que é pedido.'],
+ex:'2 H₂ + O₂ → 2 H₂O. 4 g de H₂ (2 mol) formam 36 g de água (2 mol × 18 g).',
+pg:'Esquecer de balancear a equação é o erro mais comum. A proporção vem dos coeficientes.',
+q:[['Qual é a massa molar da água (H = 1, O = 16)?',['18 g/mol','17 g/mol','16 g/mol','34 g/mol'],'2 × 1 + 16 = 18.'],
+['A Lei de Lavoisier afirma que, numa reação em sistema fechado:',['A massa se conserva','A massa aumenta','O volume sempre se conserva','A energia desaparece'],'"Nada se perde, tudo se transforma."']]},
+{s:'Química',t:'Soluções e concentração',
+r:['Solução é uma mistura homogênea de soluto (o que se dissolve) e solvente (o que dissolve, geralmente a água). O ENEM cobra cálculos de concentração em rótulos, soros e medicamentos.'],
+k:['Concentração comum: C = massa do soluto (g) ÷ volume da solução (L).','Concentração em mol/L: n ÷ V.','Diluição: acrescentar solvente; a quantidade de soluto não muda: C₁ · V₁ = C₂ · V₂.','Porcentagem em massa e ppm (partes por milhão) em água potável e poluentes.','Solubilidade depende da temperatura.'],
+ex:'Um soro com 9 g de sal em 1 L tem concentração de 9 g/L (0,9%, o soro fisiológico).',
+pg:'Ao diluir, a concentração cai, mas a massa de soluto continua a mesma. Só aumenta o volume.',
+q:[['Dissolvendo 20 g de açúcar em água até completar 500 mL, a concentração é:',['40 g/L','10 g/L','20 g/L','4 g/L'],'20 g ÷ 0,5 L = 40 g/L.'],
+['Ao acrescentar água a uma solução, a massa de soluto:',['Permanece a mesma','Aumenta','Diminui','Zera'],'Só a concentração diminui.']]},
+{s:'Química',t:'Química orgânica: funções',
+r:['Química orgânica estuda os compostos de carbono: combustíveis, plásticos, remédios e alimentos. O ENEM pede que você reconheça as funções orgânicas pela estrutura.'],
+k:['Hidrocarbonetos: só C e H (petróleo, gás de cozinha).','Álcool: grupo −OH ligado a carbono (etanol).','Ácido carboxílico: −COOH (ácido acético, do vinagre).','Éster: aromas de frutas, gorduras e biodiesel.','Amina e amida: contêm nitrogênio (proteínas têm ligação amida).','Polímeros: plásticos (polietileno, PET) formados por muitas unidades repetidas.'],
+ex:'O vinagre tem ácido acético (CH₃COOH): o grupo COOH indica ácido carboxílico.',
+pg:'O grupo −OH ligado a anel aromático é fenol, não álcool.',
+q:[['O etanol pertence à função:',['Álcool','Éter','Cetona','Ácido carboxílico'],'Tem o grupo −OH ligado a carbono saturado.'],
+['Os aromas artificiais de frutas costumam ser:',['Ésteres','Aminas','Hidrocarbonetos','Fenóis'],'Ésteres têm cheiros agradáveis.']]},
+{s:'Química',t:'Reações químicas',
+r:['Reação química transforma substâncias em outras. Sinais de reação: mudança de cor, liberação de gás, formação de sólido (precipitado), mudança de temperatura.'],
+k:['Combustão: combustível + oxigênio → CO₂ + água + energia.','Neutralização: ácido + base → sal + água.','pH: abaixo de 7 é ácido, 7 é neutro, acima de 7 é básico.','Oxidação: perda de elétrons (ferrugem é a oxidação do ferro).','Reações de decomposição, síntese, simples troca e dupla troca.'],
+ex:'Para aliviar a azia (excesso de ácido no estômago), usa-se um antiácido básico, como o bicarbonato de sódio: neutralização.',
+pg:'Combustão incompleta (com pouco oxigênio) produz monóxido de carbono (CO), gás muito tóxico.',
+q:[['Uma solução com pH 3 é:',['Ácida','Básica','Neutra','Salina neutra'],'Abaixo de 7 é ácido.'],
+['Ácido + base formando sal e água é uma reação de:',['Neutralização','Combustão','Oxidação','Decomposição'],'Os íons H⁺ e OH⁻ formam água.']]},
+{s:'Química',t:'Eletroquímica',
+r:['Eletroquímica estuda a relação entre reações químicas e corrente elétrica. **Pilhas** transformam reação química em eletricidade; **eletrólise** usa eletricidade para provocar reação.'],
+k:['Oxidação: perde elétrons. Redução: ganha elétrons.','Na pilha, o ânodo (−) oxida e o cátodo (+) reduz; os elétrons vão do ânodo para o cátodo.','Eletrólise: usada para produzir alumínio, cloro e para galvanizar (revestir metais).','Metal de sacrifício: um metal mais reativo protege outro da corrosão (zinco no ferro).','Pilhas e baterias usadas devem ter descarte correto por causa de metais pesados.'],
+ex:'Cascos de navios recebem placas de zinco: o zinco oxida no lugar do ferro e protege o casco.',
+pg:'Na pilha o ânodo é negativo; na eletrólise, o ânodo é positivo. Os sinais se invertem.',
+q:[['Na pilha, a oxidação ocorre no:',['Ânodo','Cátodo','Fio externo','Eletrólito apenas'],'O ânodo perde elétrons.'],
+['O uso de zinco para proteger o ferro de navios é chamado de:',['Metal de sacrifício','Eletrólise','Galvanoplastia de ouro','Destilação'],'O zinco oxida primeiro.']]},
+{s:'Química',t:'Química ambiental',
+r:['O ENEM cobra muito a química no meio ambiente: poluição do ar e da água, chuva ácida, efeito estufa e reciclagem.'],
+k:['Chuva ácida: óxidos de enxofre (SO₂) e de nitrogênio reagem com a água; corrói monumentos e prejudica lagos e florestas.','Efeito estufa: CO₂, metano (CH₄) e outros gases retêm calor.','Camada de ozônio: destruída por CFCs.','Biocombustíveis (etanol, biodiesel): renováveis, emitem CO₂ que a planta reabsorveu ao crescer.','Metais pesados (mercúrio, chumbo, cádmio): bioacumulam e são tóxicos.','Reciclagem e logística reversa reduzem a extração de recursos.'],
+ex:'Estátuas de mármore (carbonato de cálcio) se desgastam com a chuva ácida, que reage com o carbonato.',
+pg:'O etanol também emite CO₂ ao queimar. A vantagem é que a cana absorveu esse CO₂ enquanto crescia, por isso o balanço é menor.',
+q:[['A chuva ácida é causada principalmente por óxidos de:',['Enxofre e nitrogênio','Ferro e alumínio','Sódio e potássio','Hélio e neônio'],'SO₂ e NOₓ, vindos de combustíveis fósseis e indústrias.'],
+['Uma vantagem ambiental do etanol em relação à gasolina é:',['Ser renovável e ter menor balanço de CO₂','Não emitir nenhum gás','Não precisar de terra para produzir','Ser feito do petróleo'],'A cana reabsorve o CO₂ ao crescer.']]},
+{s:'Química',t:'Termoquímica e cinética',
+r:['**Termoquímica** estuda o calor das reações; **cinética**, a velocidade delas.'],
+k:['Reação exotérmica libera calor (combustão; ΔH negativo).','Reação endotérmica absorve calor (cozinhar um ovo, fotossíntese; ΔH positivo).','Fatores que aceleram reações: maior temperatura, maior concentração, maior superfície de contato e catalisador.','Catalisador acelera a reação sem ser consumido (enzimas são catalisadores biológicos).','Geladeira conserva alimentos porque diminui a velocidade das reações.'],
+ex:'Um comprimido efervescente dissolve mais rápido em água quente e triturado: temperatura e superfície de contato maiores.',
+pg:'O catalisador não altera o calor (ΔH) da reação, só diminui a energia de ativação.',
+q:[['A combustão da madeira é uma reação:',['Exotérmica','Endotérmica','Que não envolve energia','Nuclear'],'Libera calor e luz.'],
+['Triturar um comprimido antes de dissolvê-lo acelera a reação porque aumenta:',['A superfície de contato','A massa','O ΔH','O pH'],'Mais área exposta ao reagente.']]},
+
+{s:'Física',t:'Cinemática',
+r:['Cinemática descreve o movimento sem se preocupar com as causas: posição, velocidade e aceleração.'],
+k:['Velocidade média: v = Δs ÷ Δt.','Converter: km/h ÷ 3,6 = m/s; m/s × 3,6 = km/h.','Movimento uniforme (MU): velocidade constante; s = s₀ + v·t.','Movimento uniformemente variado (MUV): aceleração constante; v = v₀ + a·t; s = s₀ + v₀t + at²/2.','Queda livre: aceleração da gravidade g ≈ 10 m/s², sem resistência do ar.'],
+ex:'Um carro percorre 180 km em 2 h: velocidade média de 90 km/h = 25 m/s.',
+pg:'A velocidade média não é a média das velocidades. Divida a distância total pelo tempo total, incluindo as paradas.',
+q:[['72 km/h equivalem a:',['20 m/s','72 m/s','7,2 m/s','259 m/s'],'72 ÷ 3,6 = 20.'],
+['Um ciclista faz 30 km em 1,5 h. A velocidade média é:',['20 km/h','45 km/h','30 km/h','15 km/h'],'30 ÷ 1,5 = 20.']]},
+{s:'Física',t:'Dinâmica e leis de Newton',
+r:['Dinâmica estuda as causas do movimento, ou seja, as forças. Tudo se resume às **três leis de Newton**.'],
+k:['1ª lei (inércia): um corpo mantém repouso ou movimento retilíneo uniforme se nenhuma força resultante agir.','2ª lei: F = m · a (força resultante = massa × aceleração).','3ª lei (ação e reação): forças em pares, de mesma intensidade e sentidos opostos, em corpos diferentes.','Peso: P = m · g. Massa não muda; peso muda com a gravidade.','Atrito se opõe ao movimento.'],
+ex:'O cinto de segurança existe por causa da inércia: numa freada brusca, o corpo tende a continuar em movimento.',
+pg:'Ação e reação nunca se anulam, porque atuam em corpos diferentes.',
+q:[['O uso do cinto de segurança se explica pela:',['Lei da inércia','Lei da ação e reação','Lei da gravitação','Lei de Ohm'],'O corpo tende a manter o movimento.'],
+['Uma força de 20 N aplicada a um corpo de 4 kg produz aceleração de:',['5 m/s²','80 m/s²','0,2 m/s²','24 m/s²'],'a = F ÷ m = 20 ÷ 4.']]},
+{s:'Física',t:'Energia e trabalho',
+r:['Energia é a capacidade de realizar trabalho. Ela não se cria nem se destrói: se transforma (princípio da conservação).'],
+k:['Energia cinética: Ec = m·v²/2 (movimento).','Energia potencial gravitacional: Ep = m·g·h (altura).','Potência = energia ÷ tempo (watt). Consumo elétrico: kWh = potência (kW) × horas.','Usinas: hidrelétrica (potencial da água), eólica (vento), solar, termelétrica (queima de combustível), nuclear.','Rendimento: nenhuma máquina aproveita 100% da energia; parte vira calor.'],
+ex:'Um chuveiro de 5.000 W ligado 1 h por dia, em 30 dias, consome 5 kW × 30 h = 150 kWh.',
+pg:'Dobrar a velocidade quadruplica a energia cinética (velocidade ao quadrado). Por isso acidentes em alta velocidade são muito mais graves.',
+q:[['Um aparelho de 2.000 W ligado por 3 horas consome:',['6 kWh','600 kWh','0,6 kWh','6.000 kWh'],'2 kW × 3 h = 6 kWh.'],
+['Na usina hidrelétrica, a energia usada inicialmente é a:',['Potencial gravitacional da água','Química do carvão','Nuclear','Solar direta'],'A água desce e gira as turbinas.']]},
+{s:'Física',t:'Calorimetria e termodinâmica',
+r:['Calor é energia em trânsito entre corpos de temperaturas diferentes, sempre do mais quente para o mais frio.'],
+k:['Q = m·c·ΔT (calor sensível, muda a temperatura).','Q = m·L (calor latente, muda o estado).','Propagação: condução (sólidos), convecção (líquidos e gases, correntes) e irradiação (ondas, sem precisar de meio).','Calor específico alto (água): esquenta e esfria devagar; por isso o litoral tem temperatura mais estável.','Máquinas térmicas transformam calor em trabalho, sempre com perdas.'],
+ex:'O congelador fica no alto da geladeira porque o ar frio desce e o quente sobe: convecção.',
+pg:'Calor e temperatura são diferentes. Temperatura mede a agitação das partículas; calor é a energia transferida.',
+q:[['A energia do Sol chega à Terra por:',['Irradiação','Condução','Convecção','Evaporação'],'Atravessa o vácuo como onda eletromagnética.'],
+['O congelador fica na parte de cima da geladeira por causa da:',['Convecção','Condução','Irradiação','Dilatação'],'O ar frio desce e circula.']]},
+{s:'Física',t:'Ondulatória e som',
+r:['Onda é uma perturbação que transporta energia sem transportar matéria. O som é uma onda mecânica: precisa de meio para se propagar.'],
+k:['v = λ · f (velocidade = comprimento de onda × frequência).','Som não se propaga no vácuo; a luz, sim.','Altura do som: frequência (agudo = alta; grave = baixa).','Intensidade: volume, medido em decibéis.','Timbre: diferencia instrumentos tocando a mesma nota.','Eco e reverberação: reflexão do som. Efeito Doppler: o som da sirene muda ao se aproximar e se afastar.'],
+ex:'A sirene da ambulância parece mais aguda quando ela se aproxima e mais grave quando se afasta: efeito Doppler.',
+pg:'"Som alto" no dia a dia significa volume (intensidade), mas na Física "alto" quer dizer agudo (frequência).',
+q:[['A qualidade que diferencia um violão de um piano tocando a mesma nota é o:',['Timbre','Volume','Altura','Comprimento'],'Depende da forma da onda.'],
+['O som não se propaga:',['No vácuo','Na água','No ar','Nos sólidos'],'É onda mecânica, precisa de meio.']]},
+{s:'Física',t:'Óptica',
+r:['Óptica estuda a luz e seus fenômenos: reflexão, refração e formação de imagens em espelhos e lentes.'],
+k:['Reflexão: a luz volta ao bater numa superfície (espelhos).','Refração: a luz muda de velocidade e direção ao mudar de meio (canudo "quebrado" no copo d\'água).','Espelho côncavo concentra luz (faróis, maquiagem); convexo amplia o campo de visão (retrovisor, saída de garagem).','Miopia: imagem antes da retina, corrige com lente divergente. Hipermetropia: depois da retina, lente convergente.','Cor de um objeto: é a cor da luz que ele reflete.','Arco-íris: dispersão da luz branca nas gotas de chuva.'],
+ex:'Uma camiseta vermelha reflete o vermelho e absorve as outras cores. Sob luz azul, ela parece preta.',
+pg:'Míope enxerga mal de longe e usa lente divergente. A banca troca miopia e hipermetropia nas alternativas.',
+q:[['Espelhos convexos são usados em retrovisores porque:',['Ampliam o campo de visão','Aumentam o tamanho da imagem','Concentram a luz','Formam imagem invertida'],'Imagem menor, mas com área maior.'],
+['A miopia é corrigida com lentes:',['Divergentes','Convergentes','Planas','Espelhadas'],'A imagem se forma antes da retina.']]},
+{s:'Física',t:'Eletricidade e circuitos',
+r:['Eletricidade é muito cobrada no ENEM em situações de casa: chuveiro, lâmpadas, consumo e segurança.'],
+k:['Lei de Ohm: U = R · i (tensão = resistência × corrente).','Potência: P = U · i.','Associação em série: a corrente é a mesma; se uma lâmpada queima, todas apagam.','Em paralelo: a tensão é a mesma; as tomadas de casa são em paralelo.','Chuveiro: posição "inverno" tem resistência menor, corrente maior e mais potência.','Disjuntor e fusível protegem contra excesso de corrente.'],
+ex:'Um chuveiro de 4.400 W em 220 V puxa corrente de 4.400 ÷ 220 = 20 A.',
+pg:'No chuveiro, a posição mais quente tem MENOR resistência (P = U²/R, com U fixo). Muita gente acha que é o contrário.',
+q:[['Os aparelhos de uma casa são ligados em:',['Paralelo','Série','Série e paralelo alternados','Nenhuma associação'],'Assim todos recebem a mesma tensão e funcionam de forma independente.'],
+['Um aparelho de 1.100 W ligado em 110 V consome corrente de:',['10 A','1.210 A','0,1 A','100 A'],'i = P ÷ U = 1.100 ÷ 110.']]},
+{s:'Física',t:'Eletromagnetismo',
+r:['Eletricidade e magnetismo estão ligados: corrente elétrica cria campo magnético, e campo magnético variável gera corrente elétrica (indução).'],
+k:['Ímãs têm polos norte e sul; polos iguais se repelem, opostos se atraem.','A bússola aponta para o norte geográfico porque a Terra funciona como um grande ímã.','Corrente em um fio cria campo magnético (experiência de Oersted): base dos eletroímãs.','Indução eletromagnética (Faraday): mover um ímã perto de uma bobina gera corrente. Base dos geradores das usinas.','Transformadores mudam a tensão e só funcionam com corrente alternada.'],
+ex:'Nas usinas, turbinas giram ímãs dentro de bobinas: a variação do campo magnético gera corrente elétrica.',
+pg:'Transformador não funciona com corrente contínua (pilha). Ele precisa de variação do campo magnético.',
+q:[['O funcionamento dos geradores das usinas se baseia na:',['Indução eletromagnética','Lei da inércia','Refração','Efeito Doppler'],'Campo magnético variável gera corrente.'],
+['Polos magnéticos iguais:',['Se repelem','Se atraem','Não interagem','Se neutralizam'],'Norte com norte se repelem.']]}
+].map(a=>({g:'enem',...a})));
+
+AULAS.push(...[
+{s:'Excel do zero',t:'Primeiros passos no Excel',
+r:['O Excel organiza dados em **células**, formadas pelo cruzamento de colunas (letras) e linhas (números). A célula A1 é a da coluna A com a linha 1. Um arquivo do Excel é uma **pasta de trabalho**, que pode ter várias **planilhas** (as abas embaixo).'],
+k:['Faixa de opções (no alto): guias Página Inicial, Inserir, Fórmulas, Dados... Cada guia agrupa comandos.','Caixa de nome (à esquerda da barra de fórmulas): mostra a célula selecionada.','Barra de fórmulas: mostra o conteúdo real da célula (útil para ver fórmulas).','Digite e aperte Enter para confirmar (desce) ou Tab (vai para a direita). Esc cancela.','F2 edita a célula sem apagar o conteúdo.','Clique com o botão direito na aba para renomear, mudar a cor, inserir ou excluir planilhas.','Ctrl + B salva no Excel em português (Ctrl + S no Excel em inglês). Salve sempre.'],
+ex:'Abra um arquivo novo. Em A1 digite "Produto", em B1 "Preço". Preencha 5 linhas com itens do mercado. Renomeie a aba para "Compras" e salve como "minhas-compras.xlsx".',
+pg:'Digitar o número com "R$" ou com ponto de milhar à mão faz o Excel tratar como texto. Digite só o número (12,50) e formate depois como moeda.',
+q:[['A célula que fica na coluna C e na linha 4 é chamada de:',['C4','4C','C:4','L4C3'],'Primeiro a letra da coluna, depois o número da linha.'],
+['Qual tecla edita a célula sem apagar o que já está escrito?',['F2','F5','Delete','Esc'],'F2 entra no modo de edição.']]},
+{s:'Excel do zero',t:'Formatação de planilhas',
+r:['Formatar deixa a planilha fácil de ler e evita erros. A maioria dos comandos está na guia **Página Inicial**: fonte, alinhamento, número e estilos.'],
+k:['Negrito no cabeçalho e cor de preenchimento suave ajudam a separar títulos de dados.','Bordas: selecione o intervalo → Página Inicial → Bordas → Todas as bordas.','Formato de número: Moeda (R$), Porcentagem (%), Data. O valor não muda, só a aparência.','Quebrar texto automaticamente: o texto longo ocupa mais linhas dentro da célula.','Dê dois cliques na divisa entre as letras das colunas para ajustar a largura automaticamente.','Formatação condicional: Página Inicial → Formatação Condicional → Realçar regras (ex.: valores maiores que 100 em vermelho).','Formatar como Tabela aplica cores alternadas e filtros com um clique.'],
+ex:'Na sua lista de compras, deixe a linha 1 em negrito com fundo azul claro, aplique bordas, formate a coluna B como Moeda e destaque em vermelho os preços acima de R$ 20.',
+pg:'"######" na célula não é erro: a coluna está estreita demais para o número. Aumente a largura.',
+q:[['O que significa "######" numa célula com número?',['A coluna está estreita demais','A fórmula está errada','O arquivo está corrompido','O número é negativo'],'Basta alargar a coluna.'],
+['Para pintar automaticamente valores acima de 100, usa-se:',['Formatação condicional','Mesclar células','Quebrar texto','Validação de dados'],'Ela muda o formato conforme o valor.']]},
+{s:'Excel do zero',t:'Fórmulas e operações',
+r:['Fórmula é o que faz o Excel calcular por você. **Toda fórmula começa com =**. Use referências de células (A2, B2) em vez de digitar os números: assim, se o valor mudar, o resultado muda sozinho.'],
+k:['Operadores: + soma, − subtração, * multiplicação, / divisão, ^ potência.','=SOMA(B2:B10) soma o intervalo de B2 a B10. O ":" significa "até".','=MÉDIA(), =MÁXIMO() e =MÍNIMO() funcionam do mesmo jeito.','AutoSoma (Σ, na Página Inicial) cria a SOMA automaticamente.','Alça de preenchimento: o quadradinho no canto da célula. Arraste para copiar a fórmula para as linhas de baixo.','Referência relativa (A2) muda ao copiar; absoluta ($A$2) fica fixa. Aperte F4 para colocar os $.','Erros: #NOME? (função escrita errada), #DIV/0! (divisão por zero), #REF! (célula apagada).'],
+ex:'Coloque quantidades na coluna C. Em D2 digite =B2*C2 (preço × quantidade) e arraste até a última linha. Na última linha da coluna D use =SOMA(D2:D6) para o total.',
+pg:'Esquecer o = faz o Excel mostrar o texto "B2*C2" em vez de calcular. E esquecer o $ ao copiar uma fórmula que usa uma taxa fixa faz a referência "andar".',
+q:[['Toda fórmula no Excel começa com:',['=','+','#','@'],'O sinal de igual avisa que é um cálculo.'],
+['O erro #DIV/0! indica:',['Divisão por zero','Função com nome errado','Referência apagada','Coluna estreita'],'Confira se o divisor está vazio ou é zero.']]},
+{s:'Excel do zero',t:'Organizar dados',
+r:['Com muitos dados, é preciso ordenar, filtrar e localizar informações rápido. Esses comandos ficam na guia **Dados** e em **Página Inicial → Classificar e Filtrar**.'],
+k:['Classificar: selecione uma célula da coluna → Dados → A→Z (crescente) ou Z→A (decrescente).','Classificação personalizada: ordene por mais de um critério (ex.: setor e depois nome).','Filtro: Dados → Filtro. Aparecem setas no cabeçalho para escolher o que mostrar.','Congelar painéis: Exibir → Congelar Linha Superior; o cabeçalho fica fixo ao rolar.','Localizar e substituir: Ctrl + L (Excel em português) ou Ctrl + F; substituir: Ctrl + U ou Ctrl + H, conforme o idioma.','Remover duplicatas: Dados → Remover Duplicatas.'],
+ex:'Monte uma lista com 15 nomes, setor e salário. Congele a primeira linha, ordene por salário do maior para o menor e filtre só um setor.',
+pg:'Selecionar só uma coluna e classificar "bagunça" os dados: os nomes trocam de linha e ficam com salários de outras pessoas. Deixe o Excel expandir a seleção.',
+q:[['Para manter o cabeçalho visível ao rolar a planilha, usa-se:',['Congelar painéis','Filtro','Mesclar','Ocultar linha'],'Fica em Exibir → Congelar Painéis.'],
+['Para mostrar só os registros de um setor, sem apagar os outros, usa-se:',['Filtro','Remover duplicatas','Excluir linhas','Classificar'],'O filtro esconde temporariamente.']]},
+{s:'Excel do zero',t:'Gráficos',
+r:['Gráficos transformam números em imagem e ajudam a mostrar tendências e comparações. Primeiro escolha o tipo certo para a mensagem.'],
+k:['Colunas ou barras: comparar categorias (vendas por loja).','Linhas: evolução no tempo (vendas por mês).','Pizza: partes de um todo, com poucas categorias (até 5 ou 6).','Para criar: selecione os dados com os títulos → Inserir → Gráficos Recomendados.','Com o gráfico selecionado, o botão "+" adiciona título, rótulos de dados e legenda.','Guia Design do Gráfico: muda estilo e cores e alterna linhas e colunas.'],
+ex:'Com os gastos do mês por categoria (mercado, transporte, lazer), crie um gráfico de pizza com rótulos em porcentagem e outro de colunas comparando os valores.',
+pg:'Gráfico de pizza com 12 fatias fica ilegível. Para muitas categorias, use barras.',
+q:[['Para mostrar a evolução das vendas ao longo dos meses, o melhor gráfico é o de:',['Linhas','Pizza','Rosca','Radar'],'Linhas mostram tendência no tempo.'],
+['Antes de inserir o gráfico, é preciso:',['Selecionar os dados com os títulos','Salvar em PDF','Congelar painéis','Mesclar as células'],'O Excel usa a seleção para montar o gráfico.']]},
+{s:'Excel do zero',t:'Impressão e arquivos',
+r:['Imprimir planilhas exige ajustes: sem eles, a tabela sai cortada em várias folhas. Use a **visualização de impressão** antes (Ctrl + P).'],
+k:['Layout da Página → Orientação: retrato ou paisagem (melhor para tabelas largas).','Área de impressão: selecione o trecho → Layout da Página → Área de Impressão → Definir.','Ajustar a uma página: em Ctrl + P, escolha "Ajustar planilha em uma página" ou "Ajustar todas as colunas em uma página".','Imprimir títulos: repete o cabeçalho em todas as páginas (Layout da Página → Imprimir Títulos).','Salvar como PDF: Arquivo → Salvar Como → tipo PDF, ou Exportar.','Salvar no OneDrive permite abrir no celular e compartilhar um link.'],
+ex:'Configure sua planilha de gastos em paisagem, ajuste todas as colunas a uma página, repita a linha 1 em todas as folhas e salve em PDF.',
+pg:'Mandar a planilha original por e-mail para quem só precisa ver o resultado expõe fórmulas e dados extras. Envie em PDF.',
+q:[['Para que o cabeçalho apareça em todas as páginas impressas, usa-se:',['Imprimir Títulos','Congelar Painéis','Mesclar e centralizar','Formatação condicional'],'Fica em Layout da Página.'],
+['Para enviar uma planilha só para leitura, sem fórmulas editáveis, o melhor é salvar em:',['PDF','.xlsx','.csv','.txt'],'O PDF mantém a aparência e não deixa editar fácil.']]},
+
+{s:'Excel intermediário',t:'Funções lógicas',
+r:['A função **SE** faz o Excel tomar decisões: testa uma condição e devolve um resultado se for verdadeira e outro se for falsa.'],
+k:['=SE(teste; se_verdadeiro; se_falso). Ex.: =SE(B2>=7;"Aprovado";"Reprovado").','Operadores de comparação: =, >, <, >=, <=, <> (diferente).','Texto vai entre aspas; números, não.','E: todas as condições precisam ser verdadeiras: =SE(E(B2>=7;C2>=75);"Aprovado";"Reprovado").','OU: basta uma ser verdadeira.','SE aninhado: um SE dentro do outro, para várias faixas.','SES (Excel 2019 e 365): várias condições sem aninhar. SEERRO: troca um erro por outro valor.'],
+ex:'Classifique metas: =SE(C2>=1000;"Bateu a meta";SE(C2>=800;"Quase lá";"Abaixo")).',
+pg:'Esquecer as aspas no texto ("Aprovado") gera o erro #NOME?. E no Excel em português, os argumentos são separados por ponto e vírgula (;), não vírgula.',
+q:[['O que retorna =SE(5>3;"Sim";"Não")?',['Sim','Não','VERDADEIRO','#NOME?'],'5 é maior que 3, então volta o valor se verdadeiro.'],
+['Para exigir que duas condições sejam verdadeiras ao mesmo tempo, usa-se dentro do SE a função:',['E','OU','NÃO','SEERRO'],'E exige todas as condições.']]},
+{s:'Excel intermediário',t:'Funções de contagem e soma',
+r:['Estas funções respondem perguntas como "quantas vendas o João fez?" e "quanto vendemos no Ceará?" sem filtrar nada à mão.'],
+k:['=CONT.VALORES(A:A): conta células não vazias.','=CONT.NÚM(B:B): conta só números.','=CONTAR.VAZIO(): conta vazias.','=CONT.SE(intervalo; critério): ex.: =CONT.SE(A:A;"João").','=SOMASE(intervalo_critério; critério; intervalo_soma): ex.: =SOMASE(B:B;"CE";C:C).','Versões com várias condições: CONT.SES e SOMASES (a ordem dos argumentos muda: o intervalo da soma vem primeiro).','Critérios com operador vão entre aspas: ">1000".'],
+ex:'Numa tabela de vendas com Vendedor (A), Estado (B) e Valor (C): =CONT.SE(A:A;"Ana") conta as vendas de Ana; =SOMASES(C:C;A:A;"Ana";B:B;"CE") soma as vendas de Ana no Ceará.',
+pg:'No SOMASES, o intervalo a somar é o primeiro argumento; no SOMASE, é o último. Essa troca causa muitos erros.',
+q:[['Qual função conta quantas vezes "Fortaleza" aparece na coluna A?',['=CONT.SE(A:A;"Fortaleza")','=SOMA(A:A)','=CONT.NÚM(A:A)','=MÉDIA(A:A)'],'CONT.SE conta pelo critério.'],
+['No SOMASES, o primeiro argumento é:',['O intervalo que será somado','O critério','O intervalo do critério','Sempre a coluna A'],'Diferente do SOMASE.']]},
+{s:'Excel intermediário',t:'Funções de procura',
+r:['Funções de procura buscam um valor numa tabela e trazem uma informação da mesma linha, como o preço de um código de produto.'],
+k:['=PROCV(valor_procurado; tabela; nº_coluna; 0): o 0 (ou FALSO) busca o valor exato.','O PROCV só procura na primeira coluna da tabela e traz dados à direita.','Com 1 (ou VERDADEIRO), faz busca aproximada, útil para faixas (tabela de descontos), com a primeira coluna em ordem crescente.','=PROCX(valor; coluna_busca; coluna_retorno) (Excel 365/2021): procura em qualquer direção.','ÍNDICE + CORRESP: alternativa flexível ao PROCV.','Trave a tabela com $ (F4) antes de arrastar a fórmula.'],
+ex:'Numa aba Produtos (código em A, nome em B, preço em C): =PROCV(A2;Produtos!$A$2:$C$50;3;0) traz o preço do código digitado em A2.',
+pg:'Esquecer o 0 no fim do PROCV faz uma busca aproximada e pode trazer o preço errado sem aparecer erro.',
+q:[['No PROCV, o último argumento 0 significa:',['Correspondência exata','Correspondência aproximada','Procurar da direita para a esquerda','Ignorar maiúsculas'],'0 ou FALSO busca o valor exato.'],
+['Uma limitação do PROCV é que ele:',['Só procura na primeira coluna da tabela','Não aceita números','Não funciona em outra aba','Só retorna texto'],'O PROCX resolve essa limitação.']]},
+{s:'Excel intermediário',t:'Texto e datas',
+r:['Muitos dados chegam bagunçados: nomes em maiúsculas, espaços sobrando, datas em texto. Estas funções limpam e combinam informações.'],
+k:['Juntar textos: =A2&" "&B2 ou =CONCAT(A2;" ";B2).','=ESQUERDA(A2;3), =DIREITA(A2;4) e =EXT.TEXTO(A2;início;quantidade) pegam partes do texto.','=ARRUMAR(A2) tira espaços extras; =MAIÚSCULA(), =MINÚSCULA() e =PRI.MAIÚSCULA() mudam a caixa.','=HOJE() mostra a data atual; =AGORA(), data e hora.','Subtrair datas dá o número de dias; =DATADIF(início;fim;"y") calcula idade em anos.','=DIATRABALHOTOTAL(início;fim) conta dias úteis.','Dados → Texto para Colunas separa "Nome;Sobrenome" em colunas; Ctrl + E (Preenchimento Relâmpago) adivinha o padrão.'],
+ex:'Com a data de nascimento em B2, a idade é =DATADIF(B2;HOJE();"y"). Com nome em A2 e sobrenome em B2, o nome completo é =A2&" "&B2.',
+pg:'Datas digitadas como texto ("12.03.2026") não permitem cálculos. Use o formato de data do sistema (12/03/2026).',
+q:[['Qual função remove espaços extras de um texto?',['ARRUMAR','CONCAT','EXT.TEXTO','HOJE'],'Deixa só um espaço entre as palavras.'],
+['O operador que junta textos no Excel é:',['&','+','#','%'],'Ex.: =A2&" "&B2.']]},
+{s:'Excel intermediário',t:'Tabelas e tabela dinâmica',
+r:['A **tabela dinâmica** resume milhares de linhas em segundos: total por mês, por vendedor, por região, sem nenhuma fórmula.'],
+k:['Antes, formate os dados como Tabela (Ctrl + Alt + T ou Página Inicial → Formatar como Tabela): ela cresce sozinha e facilita tudo.','Os dados precisam ter cabeçalho em todas as colunas e nenhuma linha totalmente em branco.','Inserir → Tabela Dinâmica → escolha uma nova planilha.','Arraste os campos: Linhas (categorias), Colunas, Valores (o que somar ou contar) e Filtros.','Em Valores, clique e escolha "Configurações do campo" para trocar soma por contagem ou média.','Segmentação de dados: botões para filtrar com clique.','Mudou os dados? Clique com o botão direito → Atualizar.'],
+ex:'Com uma tabela de vendas (data, vendedor, produto, valor), crie uma tabela dinâmica com Vendedor em Linhas e Valor em Valores. Depois, coloque Produto em Colunas.',
+pg:'A tabela dinâmica não atualiza sozinha. Se alterar os dados de origem, clique em Atualizar.',
+q:[['Depois de mudar os dados de origem, para a tabela dinâmica refletir a mudança é preciso:',['Atualizar','Recriar o arquivo','Salvar em PDF','Mesclar as células'],'Botão direito → Atualizar.'],
+['Para filtrar uma tabela dinâmica com botões clicáveis, usa-se:',['Segmentação de dados','Formatação condicional','Validação de dados','Congelar painéis'],'Fica em Inserir → Segmentação de Dados.']]},
+{s:'Excel intermediário',t:'Validação e proteção',
+r:['Planilhas usadas por várias pessoas precisam de regras para evitar dados errados e de proteção para que ninguém apague fórmulas sem querer.'],
+k:['Lista suspensa: Dados → Validação de Dados → Permitir: Lista → digite as opções separadas por ponto e vírgula ou selecione um intervalo.','Limitar valores: permitir só números inteiros entre 0 e 100, ou datas dentro de um período.','Mensagem de entrada e alerta de erro explicam o que digitar.','Proteger: primeiro desbloqueie as células que podem ser editadas (Formatar Células → Proteção → desmarque Bloqueadas). Depois, Revisão → Proteger Planilha.','Comentários (Revisão → Novo Comentário) explicam campos para outras pessoas.'],
+ex:'Numa planilha de pedidos, crie uma lista suspensa de status (Pendente; Enviado; Entregue), permita só quantidades de 1 a 99 e proteja as colunas com fórmulas.',
+pg:'Proteger a planilha sem desbloquear antes as células de digitação trava tudo, inclusive os campos que as pessoas precisam preencher.',
+q:[['Para criar uma lista suspensa numa célula, usa-se:',['Validação de dados','Formatação condicional','Tabela dinâmica','Classificar'],'Dados → Validação de Dados → Lista.'],
+['Antes de proteger a planilha, as células que podem ser editadas devem ser:',['Desbloqueadas','Mescladas','Ocultadas','Excluídas'],'Por padrão, todas as células vêm bloqueadas.']]},
+
+{s:'Word na prática',t:'Primeiros passos no Word',
+r:['O Word é o editor de textos do Microsoft 365. Com ele você faz currículos, trabalhos, ofícios e cartas. A tela tem a **faixa de opções** no alto, a área do documento no meio e a **barra de status** embaixo (mostra páginas e palavras).'],
+k:['Arquivo → Novo para começar em branco ou a partir de um modelo pronto (currículo, carta).','Salvar: Ctrl + B no Word em português (Ctrl + S no Word em inglês). O formato padrão é .docx.','Selecionar: duplo clique seleciona a palavra; três cliques, o parágrafo; Ctrl + T (ou Ctrl + A no inglês) seleciona tudo.','Shift + setas seleciona letra por letra; Ctrl + Shift + setas, palavra por palavra.','Ctrl + Z desfaz; Ctrl + R (ou Ctrl + Y) refaz.','Zoom na barra de status, no canto inferior direito.'],
+ex:'Crie um documento, escreva um parágrafo sobre você, selecione uma palavra com duplo clique, desfaça um erro com Ctrl + Z e salve como "meu-texto.docx".',
+pg:'Usar Enter várias vezes para pular de página atrapalha quando o texto muda. Use quebra de página (Ctrl + Enter).',
+q:[['Qual atalho desfaz a última ação?',['Ctrl + Z','Ctrl + X','Ctrl + V','Ctrl + Enter'],'Funciona em quase todos os programas.'],
+['Três cliques sobre um texto selecionam:',['O parágrafo','A palavra','A letra','O documento inteiro'],'Dois cliques selecionam a palavra.']]},
+{s:'Word na prática',t:'Formatação de texto',
+r:['Formatar é deixar o texto legível e com cara profissional. Os comandos ficam na guia **Página Inicial**, nos grupos Fonte e Parágrafo.'],
+k:['Fonte e tamanho: para trabalhos, Arial ou Times New Roman 12 são o padrão.','No Word em português: Ctrl + N negrito, Ctrl + I itálico, Ctrl + S sublinhado.','Alinhamento: Ctrl + Q esquerda, Ctrl + E centralizado, Ctrl + G direita, Ctrl + J justificado.','Espaçamento entre linhas: botão de espaçamento no grupo Parágrafo (1,5 é comum em trabalhos).','Recuo da primeira linha: pela régua (Exibir → Régua) ou em Parágrafo → Especial → Primeira linha.','Pincel de formatação: copia a formatação de um trecho e aplica em outro.'],
+ex:'Formate um texto de 3 parágrafos em Arial 12, justificado, espaçamento 1,5 e recuo de 1,25 cm na primeira linha. Use o pincel para copiar a formatação de um título para outro.',
+pg:'Usar a barra de espaço para "empurrar" o texto deixa tudo desalinhado. Use recuo, tabulação (Tab) ou alinhamento.',
+q:[['No Word em português, qual atalho deixa o texto em negrito?',['Ctrl + N','Ctrl + B','Ctrl + G','Ctrl + E'],'N de negrito. Ctrl + B é salvar no Word em português.'],
+['A ferramenta que copia a formatação de um trecho para outro é o:',['Pincel de formatação','Localizar e substituir','Controle de alterações','Painel de navegação'],'Ícone de pincel na Página Inicial.']]},
+{s:'Word na prática',t:'Estilos e sumário',
+r:['Estilos aplicam vários formatos de uma vez e dão estrutura ao documento. Com eles, o Word cria o **sumário automático** e o **painel de navegação**.'],
+k:['Página Inicial → Estilos: Normal (texto), Título 1 (capítulos), Título 2 (seções).','Clique com o botão direito num estilo → Modificar, para mudar fonte e tamanho de todos os títulos de uma vez.','Exibir → Painel de Navegação: mostra os títulos e permite pular entre eles ou reorganizar seções arrastando.','Referências → Sumário → escolha um modelo automático.','Depois de editar o texto, clique no sumário → Atualizar Sumário → Atualizar o índice inteiro.'],
+ex:'Num trabalho com Introdução, Desenvolvimento e Conclusão, aplique Título 1 nos três, Título 2 em duas subseções e insira o sumário automático na segunda página.',
+pg:'Deixar os títulos só em negrito e fonte maior, sem aplicar o estilo Título, faz o sumário automático ficar vazio.',
+q:[['Para o sumário automático encontrar os títulos, eles precisam usar:',['Estilos de título','Fonte maior','Negrito','Sublinhado'],'O sumário lê os estilos.'],
+['Depois de mudar o texto, as páginas do sumário corrigem com:',['Atualizar Sumário','Ctrl + Z','Salvar como PDF','Inserir quebra de página'],'Clique no sumário → Atualizar.']]},
+{s:'Word na prática',t:'Listas, tabelas e imagens',
+r:['Listas organizam itens, tabelas organizam dados e imagens deixam o documento mais claro. Tudo fica nas guias **Página Inicial** e **Inserir**.'],
+k:['Listas: botões de marcadores (•) e de numeração (1, 2, 3) na Página Inicial. Tab cria um subnível; Shift + Tab volta.','Tabela: Inserir → Tabela → arraste para escolher linhas e colunas.','Ao clicar na tabela, aparecem as guias Design da Tabela e Layout (inserir linha, mesclar células, alinhar).','Tab na última célula cria uma nova linha.','Imagem: Inserir → Imagens. Em Layout da imagem, escolha "Quadrado" ou "Alinhado com o texto" para controlar como o texto contorna.','Ícones, formas e caixas de texto também ficam em Inserir.'],
+ex:'Monte uma tabela de 3 colunas (Atividade, Data, Responsável) com 5 linhas, aplique um estilo de tabela e insira uma imagem com o texto em volta no layout Quadrado.',
+pg:'Imagem que "pula" pelo documento quando você digita está com layout Na frente do texto. Use "Alinhado com o texto" ou "Quadrado".',
+q:[['Na última célula de uma tabela, a tecla Tab:',['Cria uma nova linha','Apaga a tabela','Mescla as células','Sai do documento'],'É o jeito rápido de aumentar a tabela.'],
+['Para o texto contornar uma imagem, ajusta-se o:',['Layout (quebra de texto) da imagem','Espaçamento entre linhas','Estilo Título 1','Sumário'],'Opções como Quadrado e Comprimido.']]},
+{s:'Word na prática',t:'Páginas e layout',
+r:['Na guia **Layout** você define o formato da página: margens, orientação, tamanho e colunas. Em **Inserir** ficam cabeçalho, rodapé e número de página.'],
+k:['Margens: Layout → Margens. Trabalhos ABNT: 3 cm em cima e à esquerda, 2 cm embaixo e à direita.','Orientação: retrato ou paisagem.','Quebra de página (Ctrl + Enter): começa uma página nova.','Quebra de seção: permite formatos diferentes no mesmo documento (uma página em paisagem, numeração começando depois da capa).','Cabeçalho e rodapé: Inserir → Cabeçalho/Rodapé; dois cliques no topo ou no fim da página também abrem.','Número de página: Inserir → Número de Página.','Colunas: Layout → Colunas, como em jornal.'],
+ex:'Em um trabalho com capa, insira uma quebra de seção após a capa e comece a numeração das páginas na página 2, desmarcando "Vincular ao anterior" no rodapé.',
+pg:'Para tirar o número da capa sem bagunçar o resto, use "Primeira página diferente" ou quebra de seção. Apagar o número só na capa apaga em todas.',
+q:[['Para ter uma página em paisagem no meio de um documento em retrato, usa-se:',['Quebra de seção','Quebra de linha','Recuo','Pincel de formatação'],'Cada seção pode ter orientação própria.'],
+['O atalho para inserir uma quebra de página é:',['Ctrl + Enter','Shift + Enter','Alt + Enter','Ctrl + Tab'],'Começa uma nova página.']]},
+{s:'Word na prática',t:'Revisão e entrega',
+r:['Antes de entregar, revise a ortografia, colete sugestões de outras pessoas e salve no formato certo. Esses recursos ficam na guia **Revisão** e em **Arquivo**.'],
+k:['Ortografia e gramática: F7 ou Revisão → Editor. Sublinhado vermelho é ortografia; azul é gramática.','Comentários: Revisão → Novo Comentário, para dar ou receber sugestões.','Controlar alterações: tudo o que for mudado fica marcado, e você aceita ou rejeita depois.','Salvar em PDF: Arquivo → Salvar Como → PDF. Ideal para currículos e envio por e-mail.','ABNT básica: Arial ou Times 12, espaçamento 1,5, texto justificado, margens 3/2 cm, citações longas com recuo de 4 cm e fonte menor.','Currículo: nome em destaque, contato, objetivo, experiência, formação e cursos; no máximo 1 ou 2 páginas.'],
+ex:'Monte seu currículo a partir de um modelo do Word, revise com F7, peça para alguém comentar com o controle de alterações ligado e salve a versão final em PDF.',
+pg:'Enviar o currículo em .docx pode desconfigurar no computador da empresa. Mande em PDF.',
+q:[['Qual tecla abre a verificação de ortografia e gramática?',['F7','F5','F2','F12'],'Também em Revisão → Editor.'],
+['O melhor formato para enviar um currículo por e-mail é:',['PDF','.docx','.txt','.odt'],'Mantém a formatação em qualquer computador.']]},
+
+{s:'PowerPoint sem medo',t:'Primeiros passos no PowerPoint',
+r:['O PowerPoint cria apresentações em **slides**. À esquerda ficam as miniaturas dos slides; no centro, o slide em edição; embaixo, as anotações.'],
+k:['Novo slide: Página Inicial → Novo Slide (Ctrl + M). A setinha escolhe o layout (Título, Título e Conteúdo, Duas Partes...).','Layout define onde ficam título, texto e imagens.','Temas: guia Design → escolha um tema e uma variação de cores.','Modos de exibição (guia Exibir): Normal (edição), Classificação de Slides (reorganizar), Modo de Leitura.','Arraste as miniaturas para mudar a ordem dos slides.','Salve como .pptx; para enviar, considere também PDF.'],
+ex:'Crie uma apresentação de 4 slides sobre você: capa, quem sou, o que gosto de fazer e objetivos. Aplique um tema e troque a ordem de dois slides.',
+pg:'Começar cada slide de uma caixa de texto solta, sem usar layouts, dificulta manter tudo alinhado. Use os layouts prontos.',
+q:[['O atalho para inserir um novo slide é:',['Ctrl + M','Ctrl + N','Ctrl + S','F5'],'Funciona no PowerPoint em português e inglês.'],
+['Para reorganizar muitos slides de uma vez, o melhor modo é o:',['Classificação de Slides','Modo de Leitura','Anotações','Apresentação'],'Mostra todos em miniatura.']]},
+{s:'PowerPoint sem medo',t:'Texto e design',
+r:['Um bom slide tem pouco texto, letra grande e contraste. O PowerPoint ajuda com temas, o **Designer** e o **slide mestre**.'],
+k:['Use tópicos curtos, não parágrafos.','Tamanho mínimo: 24 pt para texto e 36 pt para títulos.','Contraste: texto escuro em fundo claro ou o contrário.','Designer (Página Inicial → Designer ou Design → Ideias de Design) sugere layouts prontos a partir do seu conteúdo.','Slide mestre (Exibir → Slide Mestre): mude a fonte, a cor ou o logotipo uma vez, e todos os slides acompanham.','Limite-se a duas fontes e poucas cores.'],
+ex:'Pegue um slide cheio de texto e reescreva em 3 tópicos de no máximo 6 palavras. Depois use o Designer para escolher um layout.',
+pg:'Ler o slide para a plateia é o erro mais comum. O slide apoia sua fala; o detalhe fica nas anotações.',
+q:[['Para colocar o logotipo da empresa em todos os slides de uma vez, use o:',['Slide mestre','Designer','Modo de leitura','Transição'],'O mestre define o padrão de todos os slides.'],
+['Qual prática deixa o slide mais legível?',['Poucos tópicos e letra grande','Parágrafos longos','Muitas fontes diferentes','Texto claro em fundo claro'],'Menos texto, mais clareza.']]},
+{s:'PowerPoint sem medo',t:'Imagens, ícones e gráficos',
+r:['Imagens e gráficos comunicam mais rápido que texto. Tudo fica na guia **Inserir**.'],
+k:['Imagens: Inserir → Imagens (do computador, banco de imagens ou online).','Cortar: selecione a imagem → Formato da Imagem → Cortar. Dá para cortar em formas (círculo).','Ícones: Inserir → Ícones; mude a cor como se fosse texto.','SmartArt: transforma uma lista em diagrama (processo, ciclo, hierarquia).','Gráfico: Inserir → Gráfico; os dados são editados numa minijanela do Excel.','Alinhar: selecione os objetos → Formato → Alinhar, para deixar tudo organizado.'],
+ex:'Transforme uma lista de 4 etapas de um processo em SmartArt de "Processo" e adicione um gráfico de colunas com 3 valores.',
+pg:'Imagem esticada (distorcida) passa amadorismo. Redimensione puxando pelos cantos, que mantêm a proporção.',
+q:[['O recurso que transforma uma lista em diagrama é o:',['SmartArt','Slide mestre','Transição','Designer de anotações'],'Fica em Inserir → SmartArt.'],
+['Para redimensionar uma imagem sem distorcer, puxe pelos:',['Cantos','Meios das laterais','Centro','Títulos'],'Os cantos mantêm a proporção.']]},
+{s:'PowerPoint sem medo',t:'Animações e transições',
+r:['**Transição** é o efeito na passagem de um slide para outro. **Animação** é o efeito em um objeto dentro do slide. Os dois, com moderação, ajudam a guiar a atenção.'],
+k:['Transições: guia Transições → escolha o efeito → "Aplicar a Todos" para padronizar.','Animações: selecione o objeto → guia Animações → Entrada, Ênfase ou Saída.','Painel de Animação mostra a ordem e permite ajustar o tempo.','Iniciar: "Ao clicar", "Com o anterior" ou "Após o anterior".','Animar tópicos um por um evita que a plateia leia tudo antes de você falar.','Prefira efeitos discretos (Esmaecer, Surgir).'],
+ex:'Num slide com 3 tópicos, aplique a animação Esmaecer para que apareçam um por clique e use a transição Esmaecer em todos os slides.',
+pg:'Muitos efeitos diferentes distraem e atrasam a apresentação. Use um tipo de transição e animações simples.',
+q:[['O efeito aplicado a um texto dentro do slide chama-se:',['Animação','Transição','Tema','Layout'],'Transição é a passagem entre slides.'],
+['Para padronizar a mesma transição em todos os slides, usa-se:',['Aplicar a Todos','Slide mestre','Designer','Classificação de slides'],'Botão na guia Transições.']]},
+{s:'PowerPoint sem medo',t:'Apresentar com segurança',
+r:['Apresentar bem depende de ensaio e de conhecer as ferramentas do modo de apresentação.'],
+k:['F5 começa do primeiro slide; Shift + F5, do slide atual; Esc encerra.','Modo do apresentador: você vê as anotações, o próximo slide e o cronômetro, enquanto o público vê só o slide.','Anotações: escreva abaixo do slide o que quer falar.','Teclas: setas ou espaço avançam; digitar o número do slide + Enter vai direto a ele.','Apresentação → Ensaiar Intervalos mede quanto tempo você leva em cada slide.','Arquivo → Exportar: salvar como PDF ou criar um vídeo.'],
+ex:'Escreva anotações em todos os slides da sua apresentação, ensaie com "Ensaiar Intervalos" e veja quanto tempo levou no total.',
+pg:'Levar a apresentação só no pendrive e em .pptx é arriscado: a fonte ou o vídeo podem não abrir em outro computador. Leve também em PDF.',
+q:[['Qual tecla inicia a apresentação a partir do slide atual?',['Shift + F5','F5','Esc','Ctrl + M'],'F5 começa do primeiro.'],
+['O modo que mostra as anotações só para quem apresenta é o:',['Modo do apresentador','Classificação de slides','Slide mestre','Modo de leitura'],'O público vê só o slide.']]},
+{s:'PowerPoint sem medo',t:'Boas práticas de apresentação',
+r:['Uma boa apresentação é uma história clara: começo, meio e fim. O slide ajuda, mas quem comunica é você.'],
+k:['Uma ideia por slide.','Regra prática: até 6 linhas por slide e poucas palavras por linha.','Letra grande e alto contraste (pense em quem senta no fundo da sala).','Acessibilidade: texto alternativo nas imagens (botão direito → Editar Texto Alt) e não depender só de cor para passar a mensagem.','Estrutura: problema → solução → resultado → próximo passo.','Termine com um resumo e um slide de contato ou de perguntas.'],
+ex:'Planeje uma apresentação de 5 minutos para uma entrevista de emprego: 1 slide de capa, 1 de quem você é, 2 de experiências e 1 de por que você quer a vaga.',
+pg:'Colocar todo o texto no slide "para não esquecer" deixa a plateia lendo em vez de ouvir. Use as anotações para isso.',
+q:[['Uma boa prática de apresentação é:',['Uma ideia por slide','Ler todo o texto do slide','Usar várias fontes por slide','Colocar parágrafos longos'],'Facilita o foco e a memorização.'],
+['O texto alternativo nas imagens serve para:',['Acessibilidade de pessoas com deficiência visual','Aumentar o tamanho da imagem','Criar animações','Trocar o tema'],'Leitores de tela leem a descrição.']]}
+].map(a=>({g:'office',...a})));
+
 /* ===== aulas no site ===== */
 const slugA=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-AULAS.forEach(a=>a.id=slugA(a.t));
-const AL={};AULAS.forEach(a=>AL[a.t]=a);
-const AULA_M=[...new Set(AULAS.map(a=>a.s))];
-const aulaFor=t=>AL[t]||null;
+AULAS.forEach(a=>{a.g=a.g||'concurso';a.id=a.g==='concurso'?slugA(a.t):slugA(a.s+' '+a.t)});
+const AL={},AK={},ALM={};AULAS.forEach(a=>{AK[a.s+'|'+a.t]=a;if(a.g==='concurso')AL[a.t]=a;if(a.g==='office')ALM[a.t]=a});
+const AGRP=[['concurso','Concursos'],['enem','ENEM'],['office','Pacote Office']];
+const aulaMs=g=>[...new Set(AULAS.filter(a=>a.g===g).map(a=>a.s))];
+const AULA_M=aulaMs('concurso');
+const aulaFor=(t,m)=>(m&&AK[m+'|'+t])||AL[t]||null;
 const aulaDone=id=>!!(S.aulas&&S.aulas[id]);
 const mdA=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
-const aulasDaMateria=(n,c)=>topicsFor(n,c).map(aulaFor).filter(Boolean);
-const aulaBtn=t=>{const a=aulaFor(t);return a?`<a class="al${aulaDone(a.id)?' ok':''}" href="#aula-${a.id}" aria-label="Aula sobre ${esc(t)}">📖 Aula</a>`:''};
-let aulaF='';
-function renderAulas(){const el=$('aulasL');if(!el)return;const tot=AULAS.length,dn=AULAS.filter(a=>aulaDone(a.id)).length;
-  $('aulasTop').innerHTML=`<div class="fil">${['',...AULA_M].map(m=>`<button class="${aulaF===m?'on':''}" data-af="${esc(m)}">${m?esc(m):'Todas'}</button>`).join('')}</div>
-   <div class="row" style="gap:12px;margin-bottom:16px"><input type="search" id="aulaQ" placeholder="Buscar aula: crase, porcentagem, licitação…" style="flex:1;min-width:220px" aria-label="Buscar aula"><span class="note">${dn} de ${tot} aulas estudadas</span></div>`;
+const aulasDaMateria=(n,c)=>{if(c&&c.tipo==='curso')return ALM[n]?[ALM[n]]:[];if(c&&c.tipo==='enem')return AULAS.filter(a=>a.g==='enem'&&a.s===n);return topicsFor(n,c).map(t=>aulaFor(t)).filter(Boolean)};
+const aulaBtn=(t,m)=>{const a=aulaFor(t,m)||(m&&ALM[m]);return a?`<a class="al${aulaDone(a.id)?' ok':''}" href="#aula-${a.id}" aria-label="Aula sobre ${esc(t)}">📖 Aula</a>`:''};
+/* vídeos e leituras externas */
+const YT=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const CH={ferretto:['Professor Ferretto','Matemática do básico ao ENEM'],khan:['Khan Academy em português','Vídeos curtos com exercícios'],ceg:['Curso Enem Gratuito','Aulas de todas as matérias do ENEM'],noslen:['Professor Noslen','Português, literatura e redação'],desc:['Descomplica','Aulas objetivas do ensino médio'],mesalva:['Me Salva!','Aulas curtas e diretas'],jubilut:['Paulo Jubilut','Biologia para ENEM e vestibular'],fisicatotal:['Física Total','Física com o professor Ivys Urquiza'],hashtag:['Hashtag Treinamentos','Excel, Word e PowerPoint na prática'],karine:['Karine Lago','Pacote Office passo a passo'],jhonny:['Jhonny Lopes','Excel do básico ao avançado'],gran:['Gran Concursos','Aulas grátis para concurso'],estrategia:['Estratégia Concursos','Aulas e revisões grátis']};
+const chFor=a=>{if(a.g==='office')return /Excel/.test(a.s)?['hashtag','jhonny','karine']:['karine','hashtag'];
+  if(a.g==='concurso')return ['gran','estrategia'];
+  return ({'Matemática':['ferretto','khan','ceg'],'Redação':['noslen','ceg','desc'],'Biologia':['jubilut','ceg','desc'],'Física':['fisicatotal','ceg','mesalva'],'Química':['ceg','desc','mesalva'],'História':['desc','ceg','mesalva'],'Geografia':['desc','ceg','mesalva'],'Filosofia e Sociologia':['desc','ceg','mesalva']})[a.s]||['noslen','desc','ceg']};
+const vidQ=(a,k)=>a.g==='office'?`${CH[k][0]} ${a.s.split(' ')[0]} ${a.t}`:a.g==='enem'?`${CH[k][0]} ${a.t} ${a.s} enem`:`${CH[k][0]} ${a.t} ${a.s}`;
+const readFor=a=>{const L=[];
+  if(a.g==='enem'){if(/Matemática|Física|Química|Biologia/.test(a.s))L.push(['Khan Academy','Explicações e exercícios com correção','https://pt.khanacademy.org/search?page_search_query='+encodeURIComponent(a.t)]);
+    L.push(['Toda Matéria','Resumos de todas as matérias','https://www.todamateria.com.br/?s='+encodeURIComponent(a.t)]);
+    L.push(['Provas anteriores do Inep','Questões oficiais com gabarito','https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos'])}
+  else if(a.g==='office'){L.push(['Suporte da Microsoft','Passo a passo oficial, em português','https://support.microsoft.com/pt-br/search/results?query='+encodeURIComponent(a.s.split(' ')[0]+' '+a.t)]);
+    const c=CURSOS.find(x=>x.n===a.s);if(c)c.free.slice(0,2).forEach(k=>{const [n,u,d]=FREE[k];L.push([n,d,u])})}
+  else{QB.slice(0,2).concat([QB[3]]).forEach(([n,u,d])=>L.push([n,d,u]))}
+  return L};
+const popSide=u=>{const w=Math.round(screen.availWidth/2),h=screen.availHeight;const p=window.open(u,'rotaVideo',`width=${w},height=${h},left=${screen.availWidth-w},top=0`);if(!p)window.open(u,'_blank','noopener')};
+let aulaF='',aulaG='concurso';
+function renderAulas(){const el=$('aulasL');if(!el)return;const ms=aulaMs(aulaG);if(aulaF&&!ms.includes(aulaF))aulaF='';
+  const tot=AULAS.length,dn=AULAS.filter(a=>aulaDone(a.id)).length;
+  $('aulasTop').innerHTML=`<div class="agt" role="tablist">${AGRP.map(([g,n])=>`<button role="tab" aria-selected="${aulaG===g}" class="${aulaG===g?'on':''}" data-ag="${g}">${n}<span>${AULAS.filter(a=>a.g===g).length} aulas</span></button>`).join('')}</div>
+   <div class="fil">${['',...ms].map(m=>`<button class="${aulaF===m?'on':''}" data-af="${esc(m)}">${m?esc(m):'Todas'}</button>`).join('')}</div>
+   <div class="row" style="gap:12px;margin-bottom:16px"><input type="search" id="aulaQ" placeholder="Buscar aula: crase, porcentagem, PROCV, redação…" style="flex:1;min-width:220px" aria-label="Buscar aula"><span class="note">${dn} de ${tot} aulas estudadas</span></div>`;
   drawAulas()}
-function drawAulas(){const q=($('aulaQ')&&$('aulaQ').value||'').trim().toLowerCase(),nq=slugA(q);
-  const ms=aulaF?[aulaF]:AULA_M;
-  $('aulasL').innerHTML=ms.map(m=>{const ls=AULAS.filter(a=>a.s===m&&(!q||slugA(a.t+' '+a.r.join(' ')+' '+a.k.join(' ')).includes(nq)));if(!ls.length)return'';
-   const dn=AULAS.filter(a=>a.s===m&&aulaDone(a.id)).length,all=AULAS.filter(a=>a.s===m).length;
-   return `<div class="am"><div class="row" style="justify-content:space-between;align-items:end"><h2>${esc(m)}</h2><span class="note">${dn}/${all} estudadas</span></div><div class="bar" style="margin:6px 0 14px"><i style="width:${dn/all*100}%"></i></div>
-    <div class="acards">${ls.map((a,i)=>`<a class="acard${aulaDone(a.id)?' ok':''}" href="#aula-${a.id}"><span class="an">${aulaDone(a.id)?'✓':AULAS.filter(x=>x.s===m).indexOf(a)+1}</span><b>${esc(a.t)}</b><span>${esc(a.r[0].replace(/\*\*/g,'').slice(0,96))}…</span></a>`).join('')}</div></div>`}).join('')||'<p class="empty">Nenhuma aula com esse termo. Tente outra palavra.</p>'}
+function drawAulas(){const q=($('aulaQ')&&$('aulaQ').value||'').trim(),nq=slugA(q);
+  const pool=q?AULAS:AULAS.filter(a=>a.g===aulaG),ms=q?[...new Set(pool.map(a=>a.s))]:(aulaF?[aulaF]:aulaMs(aulaG));
+  $('aulasL').innerHTML=ms.map(m=>{const all=AULAS.filter(a=>a.s===m),ls=all.filter(a=>!q||slugA(a.t+' '+a.s+' '+a.r.join(' ')+' '+a.k.join(' ')).includes(nq));if(!ls.length)return'';
+   const dn=all.filter(a=>aulaDone(a.id)).length;
+   return `<div class="am"><div class="row" style="justify-content:space-between;align-items:end"><h2>${esc(m)}</h2><span class="note">${dn}/${all.length} estudadas</span></div><div class="bar" style="margin:6px 0 14px"><i style="width:${dn/all.length*100}%"></i></div>
+    <div class="acards">${ls.map(a=>`<a class="acard${aulaDone(a.id)?' ok':''}" href="#aula-${a.id}"><span class="an">${aulaDone(a.id)?'✓':all.indexOf(a)+1}</span><b>${esc(a.t)}</b><span>${esc(a.r[0].replace(/\*\*/g,'').slice(0,96))}…</span></a>`).join('')}</div></div>`}).join('')||'<p class="empty">Nenhuma aula com esse termo. Tente outra palavra.</p>'}
 let AQ=null;
+const aulaMin=a=>Math.max(3,Math.round([...a.r,...a.k,a.ex,a.pg].join(' ').split(/\s+/).length/170)+2);
 function renderAula(id){const a=AULAS.find(x=>x.id===id);if(!a)return false;
-  const ls=AULAS.filter(x=>x.s===a.s),i=ls.indexOf(a),pv=ls[i-1],nx=ls[i+1];
+  const ls=AULAS.filter(x=>x.s===a.s),i=ls.indexOf(a),pv=ls[i-1],nx=ls[i+1],of=a.g==='office',c=of?CURSOS.find(x=>x.n===a.s):null;
   if(!AQ||AQ.id!==id)AQ={id,ans:{},ord:a.q.map(q=>q[1].map((_,k)=>k).sort(()=>Math.random()-.5))};
-  const yt='https://www.youtube.com/results?search_query='+encodeURIComponent('aula '+a.t+' '+a.s+' para concurso');
-  $('aula').innerHTML=`<div class="band dh ahd"><div class="wrap"><div class="crumb"><a href="#aulas">Aulas</a> / ${esc(a.s)}</div>
+  const L={k:of?'Passo a passo':'Pontos-chave',ex:of?'Pratique agora':'Exemplo',pg:of?'⚠ Erro comum':'⚠ Pegadinha de prova'};
+  const back=a.g==='enem'?['#aulas-enem','Aulas do ENEM']:of?['#aulas-office','Aulas de Office']:['#aulas','Aulas'];
+  const ok=Object.keys(AQ.ans).length,hit=Object.values(AQ.ans).filter(v=>v===0).length;
+  $('aula').innerHTML=`<div class="rdbar" id="rdbar"><i></i></div>
+  <div class="band dh ahd ahd-${a.g}"><div class="wrap"><div class="crumb"><a href="${back[0]}">${back[1]}</a> / ${esc(a.s)}</div>
    <span class="phk">${esc(a.s)} · aula ${i+1} de ${ls.length}</span><h1>${esc(a.t)}</h1>
-   <div class="row" style="gap:10px;margin-top:6px"><span class="chip y">Leitura de 5 a 8 min</span><span class="chip">${a.q.length} questões com correção</span>${aulaDone(a.id)?'<span class="chip ok">✓ Estudada</span>':''}</div></div></div>
-  <div class="band"><div class="wrap dgrid">
+   <div class="row" style="gap:10px;margin-top:6px"><span class="chip y">⏱ ${aulaMin(a)} min de leitura</span><span class="chip">${a.q.length} questões com correção</span>${aulaDone(a.id)?'<span class="chip ok">✓ Estudada</span>':''}</div></div></div>
+  <div class="atb"><div class="wrap"><nav class="atoc" aria-label="Partes da aula"><a href="#ax-r">Resumo</a><a href="#ax-k">${L.k}</a><a href="#ax-ex">${of?'Prática':'Exemplo'}</a><a href="#ax-v">▶ Assistir</a><a href="#ax-q">Questões</a></nav>
+   <div class="atools"><button data-afs="-1" aria-label="Diminuir letra">A−</button><button data-afs="1" aria-label="Aumentar letra">A+</button><button data-afoc="1" aria-pressed="${!!S.afoc}" class="${S.afoc?'on':''}">${S.afoc?'✓ Modo leitura':'Modo leitura'}</button><button data-aouvir="1">🔊 Ouvir</button></div></div></div>
+  <div class="band"><div class="wrap dgrid aw${S.afoc?' foc':''}" style="--afs:${[0.94,1,1.1,1.22][S.afs??1]}">
    <article class="aula">
-    <div class="panel"><h3>Resumo</h3>${a.r.map(p=>`<p>${mdA(p)}</p>`).join('')}</div>
-    <div class="panel"><h3>Pontos-chave</h3><ul class="kl">${a.k.map(x=>`<li>${mdA(x)}</li>`).join('')}</ul></div>
-    <div class="panel ex"><h3>Exemplo</h3><p>${mdA(a.ex)}</p></div>
-    <div class="panel pg"><h3>⚠ Pegadinha de prova</h3><p>${mdA(a.pg)}</p></div>
-    <div class="panel"><h3>Fixe o conteúdo</h3>${a.q.map((q,qi)=>{const ans=AQ.ans[qi];return `<div class="aq"><p class="aqq"><b>${qi+1}.</b> ${esc(q[0])}</p><div class="qopts">${AQ.ord[qi].map(k=>`<button data-aq="${qi}|${k}" class="${ans!==undefined?(k===0?'right':(ans===k?'wrong':'')):''}" ${ans!==undefined?'disabled':''}>${esc(q[1][k])}</button>`).join('')}</div>${ans!==undefined?`<p class="callout" style="margin-top:10px"><b>${ans===0?'Acertou!':'Não foi dessa vez.'}</b> ${esc(q[2])}</p>`:''}</div>`}).join('')}</div>
+    <section class="panel" id="ax-r"><h3>Resumo</h3>${a.r.map(p=>`<p>${mdA(p)}</p>`).join('')}</section>
+    <section class="panel" id="ax-k"><h3>${L.k}</h3>${of?`<ol class="kl">${a.k.map(x=>`<li>${mdA(x)}</li>`).join('')}</ol>`:`<ul class="kl">${a.k.map(x=>`<li>${mdA(x)}</li>`).join('')}</ul>`}</section>
+    <section class="panel ex" id="ax-ex"><h3>${L.ex}</h3><p>${mdA(a.ex)}</p>${of&&c?`<div class="afl">${c.files.map(fileLink).join('')}</div>`:''}</section>
+    <section class="panel pg"><h3>${L.pg}</h3><p>${mdA(a.pg)}</p></section>
+    <section class="panel avid" id="ax-v"><h3>▶ Assistir e aprofundar</h3><p class="note" style="margin:-4px 0 12px">Vídeos grátis sobre <b>${esc(a.t)}</b> em canais conhecidos. ${matchMedia('(min-width:1000px)').matches?'Use “Abrir ao lado” para ver o vídeo e ler a aula ao mesmo tempo.':'Abre no YouTube; depois é só voltar para cá.'}</p>
+     <div class="vgrid">${chFor(a).map(k=>`<div class="vcard"><span class="vplay" aria-hidden="true">▶</span><div><b>${esc(CH[k][0])}</b><span>${esc(CH[k][1])}</span></div><div class="vbtn"><a href="${YT(vidQ(a,k))}" target="_blank" rel="noopener">Assistir</a><button data-aside="${esc(YT(vidQ(a,k)))}">Abrir ao lado</button></div></div>`).join('')}</div>
+     <h4 class="rdh">Para ler e praticar</h4>${readFor(a).map(([n,d,u])=>`<a class="lk" href="${u}" target="_blank" rel="noopener"><b>${esc(n)} ↗</b><span>${esc(d)}</span></a>`).join('')}</section>
+    <section class="panel" id="ax-q"><h3>Fixe o conteúdo${ok?` <span class="note">· ${hit} de ${ok} certas</span>`:''}</h3>${a.q.map((q,qi)=>{const ans=AQ.ans[qi];return `<div class="aq"><p class="aqq"><b>${qi+1}.</b> ${esc(q[0])}</p><div class="qopts">${AQ.ord[qi].map(k=>`<button data-aq="${qi}|${k}" class="${ans!==undefined?(k===0?'right':(ans===k?'wrong':'')):''}" ${ans!==undefined?'disabled':''}>${esc(q[1][k])}</button>`).join('')}</div>${ans!==undefined?`<p class="callout" style="margin-top:10px"><b>${ans===0?'Acertou!':'Não foi dessa vez.'}</b> ${esc(q[2])}</p>`:''}</div>`}).join('')}
+     ${of&&c&&QUIZ[c.id]?`<a class="more" href="#teste-${c.id}" style="margin-top:12px">Fazer o teste completo do curso (${QUIZ[c.id].length} perguntas)</a>`:''}</section>
     <div class="row anav">${pv?`<a class="more" href="#aula-${pv.id}">← ${esc(pv.t)}</a>`:'<span></span>'}<button class="pri" data-adone="1">${aulaDone(a.id)?'✓ Aula estudada':'Marcar como estudada'}</button>${nx?`<a class="more" href="#aula-${nx.id}">${esc(nx.t)} →</a>`:'<span></span>'}</div>
    </article>
-   <aside style="display:grid;gap:24px">
+   <aside class="aside" style="display:grid;gap:24px;align-content:start">
     <div class="panel"><h3>Mais recursos</h3>
-     <button data-aouvir="1" style="width:100%;margin-bottom:8px">🔊 Ouvir esta aula</button>
      <button data-acards="1" style="width:100%;margin-bottom:8px">🃏 Virar cartões de revisão</button>
-     <a class="lk" href="${yt}" target="_blank" rel="noopener"><b>▶ Prefere vídeo?</b><span>Videoaulas grátis ↗</span></a>
-     <a class="lk" href="#simulados"><b>Simulados grátis</b><span>Treine com provas</span></a></div>
-    <div class="panel"><h3>Aulas de ${esc(a.s)}</h3>${ls.map((x,j)=>`<a class="alist${x.id===id?' cur':''}${aulaDone(x.id)?' ok':''}" href="#aula-${x.id}"><span>${aulaDone(x.id)?'✓':j+1}</span>${esc(x.t)}</a>`).join('')}</div>
+     ${of&&c?`<a class="lk" href="#c-${c.id}"><b>Página do curso</b><span>Módulos e certificado ↗</span></a>`:a.g==='enem'?`<a class="lk" href="#enem"><b>Página do ENEM</b><span>Provas e plano</span></a>`:`<a class="lk" href="#simulados"><b>Simulados grátis</b><span>Treine com provas</span></a>`}
+     <a class="lk" href="#montar"><b>Montar meu plano</b><span>Encaixar no seu tempo</span></a></div>
+    <div class="panel"><h3>${of?'Módulos de ':'Aulas de '}${esc(a.s)}</h3>${ls.map((x,j)=>`<a class="alist${x.id===id?' cur':''}${aulaDone(x.id)?' ok':''}" href="#aula-${x.id}"><span>${aulaDone(x.id)?'✓':j+1}</span>${esc(x.t)}</a>`).join('')}</div>
    </aside>
   </div></div>`;
   document.title=a.t+' · Aulas · Rota da Aprovação';return true}
-$('aula').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!AQ)return;const a=AULAS.find(x=>x.id===AQ.id),d=b.dataset;
-  if(d.aq){const [qi,k]=d.aq.split('|').map(Number);if(AQ.ans[qi]===undefined){AQ.ans[qi]=k;const y=scrollY;renderAula(a.id);scrollTo(0,y)}}
-  else if(d.adone){S.aulas=S.aulas||{};if(S.aulas[a.id])delete S.aulas[a.id];else S.aulas[a.id]=iso(new Date());save();const y=scrollY;renderAula(a.id);scrollTo(0,y);toast(aulaDone(a.id)?'Aula marcada como estudada':'Marcação removida')}
+addEventListener('scroll',()=>{if(curPage!=='aula')return;const b=$('rdbar');if(!b)return;const art=document.querySelector('.aula');if(!art)return;const r=art.getBoundingClientRect(),t=Math.min(1,Math.max(0,(innerHeight*0.4-r.top)/r.height));b.firstElementChild.style.width=(t*100)+'%'},{passive:true});
+$('aula').addEventListener('click',e=>{const tg=e.target.closest('a[href^="#ax-"]');if(tg){e.preventDefault();const el=document.getElementById(tg.getAttribute('href').slice(1));if(el)scrollTo({top:el.getBoundingClientRect().top+scrollY-(innerWidth>700?140:80),behavior:'smooth'});return}
+  const b=e.target.closest('button');if(!b||!AQ)return;const a=AULAS.find(x=>x.id===AQ.id),d=b.dataset,keep=()=>{const y=scrollY;renderAula(a.id);scrollTo({top:y,behavior:'instant'})};
+  if(d.aq){const [qi,k]=d.aq.split('|').map(Number);if(AQ.ans[qi]===undefined){AQ.ans[qi]=k;keep()}}
+  else if(d.adone){S.aulas=S.aulas||{};if(S.aulas[a.id])delete S.aulas[a.id];else S.aulas[a.id]=iso(new Date());save();keep();toast(aulaDone(a.id)?'Aula marcada como estudada':'Marcação removida')}
+  else if(d.afs){S.afs=Math.min(3,Math.max(0,(S.afs??1)+(+d.afs)));save();keep()}
+  else if(d.afoc){S.afoc=!S.afoc;save();keep()}
+  else if(d.aside){popSide(d.aside)}
   else if(d.acards){S.cards=S.cards||[];let n=0;a.q.forEach(q=>{if(!S.cards.some(c=>c.f===q[0])){S.cards.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),cid:S.cid,m:a.s,f:q[0],b:q[1][0]+'. '+q[2],lv:-1,due:iso(new Date())});n++}});save();fcQ=null;toast(n?`${n} cartões criados no Modo ônibus`:'Os cartões desta aula já existem')}
-  else if(d.aouvir){const ss=window.speechSynthesis;if(!ss){toast('Este navegador não lê em voz alta');return}if(ss.speaking){ss.cancel();b.textContent='🔊 Ouvir esta aula';return}
-   const strip=s=>s.replace(/\*\*/g,''),parts=[a.t+'.',...a.r.map(strip),'Pontos-chave.',...a.k.map(strip),'Exemplo. '+strip(a.ex),'Pegadinha de prova. '+strip(a.pg)],v=ss.getVoices().find(x=>/pt(-|_)BR/i.test(x.lang));
-   ss.cancel();b.textContent='■ Parar leitura';parts.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';if(v)u.voice=v;if(i===parts.length-1)u.onend=()=>{b.textContent='🔊 Ouvir esta aula'};ss.speak(u)})}});
-
-$('apm').innerHTML=AULA_M.map(m=>`<span>${esc(m)} · ${AULAS.filter(a=>a.s===m).length}</span>`).join('');
-$('aulas').addEventListener('click',e=>{const b=e.target.closest('[data-af]');if(!b)return;aulaF=b.dataset.af;renderAulas()});
+  else if(d.aouvir){const ss=window.speechSynthesis;if(!ss){toast('Este navegador não lê em voz alta');return}if(ss.speaking){ss.cancel();b.textContent='🔊 Ouvir';return}
+   const strip=s=>s.replace(/\*\*/g,''),parts=[a.t+'.',...a.r.map(strip),(a.g==='office'?'Passo a passo.':'Pontos-chave.'),...a.k.map(strip),'Exemplo. '+strip(a.ex),'Atenção. '+strip(a.pg)],v=ss.getVoices().find(x=>/pt(-|_)BR/i.test(x.lang));
+   ss.cancel();b.textContent='■ Parar';parts.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';if(v)u.voice=v;if(i===parts.length-1)u.onend=()=>{b.textContent='🔊 Ouvir'};ss.speak(u)})}});
+$('apm').innerHTML=AGRP.map(([g,n])=>`<span>${n} · ${AULAS.filter(a=>a.g===g).length}</span>`).join('');
+$('aulas').addEventListener('click',e=>{const g=e.target.closest('[data-ag]');if(g){aulaG=g.dataset.ag;aulaF='';renderAulas();return}const b=e.target.closest('[data-af]');if(!b)return;aulaF=b.dataset.af;renderAulas()});
 $('aulas').addEventListener('input',e=>{if(e.target.id==='aulaQ')drawAulas()});
+
 function route(){const v=location.hash.slice(1);
   if(v==='montar'){if(!document.body.classList.contains('wiz'))openWiz(0);return}
   if(v==='colar'){if(!document.body.classList.contains('wiz'))openWiz(0,null,true);else{wEd=true;wStep=0;renderWiz()}return}
@@ -2005,6 +2860,7 @@ function route(){const v=location.hash.slice(1);
   if(v.startsWith('teste-')&&startQuiz(v.slice(6))){setPage('teste');return}
   if(v.startsWith('aula-')&&renderAula(v.slice(5))){setPage('aula');document.title=AULAS.find(x=>x.id===v.slice(5)).t+' · Aulas · Rota da Aprovação';return}
   if(v==='aulas')renderAulas();
+  if(v==='aulas-enem'||v==='aulas-office'||v==='aulas-concurso'){aulaG=v.slice(6);aulaF='';renderAulas();setPage('aulas');return}
   if(PAGES.includes(v)){setPage(v);return}
   if(INNER[v]){setPage(INNER[v],v);return}
   setPage('inicio')}
@@ -2110,7 +2966,7 @@ function renderEdital(){const c=cat(),ms=mats(),[d,t]=edPct();
   $('edL').innerHTML=ms.map((m,i)=>{const e=edOf(m.n),dn=e.l.filter(x=>e.d[x]).length,p=e.l.length?dn/e.l.length*100:0,op=edOpen===null?i===0:edOpen===m.n;
    return `<details class="ed" data-mn="${esc(m.n)}" ${op?'open':''}><summary style="--c:${COR[i%COR.length]}"><b>${esc(m.n)}</b><span class="n">${dn}/${e.l.length}</span><div class="bar"><i style="width:${p}%;background:${COR[i%COR.length]}"></i></div></summary>
    <div class="edb"><div class="edh"><span class="note">Peso ${m.peso} de 5</span><a class="vid" style="margin:0" href="${ytFor(m.n,'',c)}" target="_blank" rel="noopener">▶ Videoaulas grátis de ${esc(m.n)} ↗</a></div>
-   ${e.l.map((x,j)=>{const id='tp'+i+'_'+j;return `<div class="tp${e.d[x]?' ok':''}"><input type="checkbox" id="${id}" data-mi="${i}" data-tj="${j}" ${e.d[x]?'checked':''}><label for="${id}">${esc(x)}</label><span class="tpa">${aulaBtn(x)}<a href="${ytFor(m.n,x,c)}" target="_blank" rel="noopener" aria-label="Vídeos sobre ${esc(x)}">▶ vídeo</a></span><button data-tdel="${i}|${j}" aria-label="Tirar ${esc(x)}">✕</button></div>`}).join('')||'<p class="empty">Sem tópicos cadastrados. Copie os assuntos do conteúdo programático do seu edital.</p>'}
+   ${e.l.map((x,j)=>{const id='tp'+i+'_'+j;return `<div class="tp${e.d[x]?' ok':''}"><input type="checkbox" id="${id}" data-mi="${i}" data-tj="${j}" ${e.d[x]?'checked':''}><label for="${id}">${esc(x)}</label><span class="tpa">${aulaBtn(x,m.n)}<a href="${ytFor(m.n,x,c)}" target="_blank" rel="noopener" aria-label="Vídeos sobre ${esc(x)}">▶ vídeo</a></span><button data-tdel="${i}|${j}" aria-label="Tirar ${esc(x)}">✕</button></div>`}).join('')||'<p class="empty">Sem tópicos cadastrados. Copie os assuntos do conteúdo programático do seu edital.</p>'}
    <div class="row" style="margin-top:10px"><input type="text" placeholder="Adicionar tópico do edital" data-tadd="${i}" style="flex:1" aria-label="Novo tópico de ${esc(m.n)}"><button data-tbtn="${i}">Adicionar</button></div></div></details>`}).join('')||'<p class="empty">Monte seu plano primeiro para ver os tópicos.</p>'}
 $('edL').addEventListener('change',e=>{const x=e.target;if(x.dataset.tj===undefined)return;const m=mats()[+x.dataset.mi];const ed=edOf(m.n),tn=ed.l[+x.dataset.tj];if(x.checked)ed.d[tn]=1;else delete ed.d[tn];edOpen=m.n;save();renderEdital();renderProgStrip()});
 $('edL').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
