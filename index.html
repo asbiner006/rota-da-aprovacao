@@ -727,6 +727,59 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
 .pfext a,.pfext button{font-size:13px;height:34px;min-height:34px;display:inline-flex;align-items:center;padding:0 10px;border-radius:9px;text-decoration:none;border:1px solid var(--line);background:var(--card);font-weight:700}
 .pfgem{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}.pfgem summary{cursor:pointer;font-weight:700}.pfgem ol{padding-left:20px;margin:10px 0;line-height:1.6}
 .pf-claude,.pf-gemini{background:#d3f9d8!important;color:#14391d!important}.pf-offline{background:#e7f5ff!important;color:#0b3d66!important}
+
+/* sala de aula */
+.shead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}.shead h1{font-size:clamp(22px,3vw,32px);margin:4px 0 0}
+.phk2{display:inline-block;font-size:12.5px;font-weight:800;background:#ffe14d;color:#1a1600;border-radius:99px;padding:3px 12px}
+#salaSel{max-width:340px}
+.room{position:relative;aspect-ratio:16/8.4;border-radius:20px;overflow:hidden;background:linear-gradient(#f3e6cf 0 72%,#b9834f 72% 74%,#a06c3c 74%);box-shadow:inset 0 -30px 60px rgba(0,0,0,.12),0 20px 40px -24px rgba(0,0,0,.4)}
+.rwin{position:absolute;right:6%;top:7%;width:15%;height:30%;background:linear-gradient(#bfe3ff,#e9f6ff);border:8px solid #fff;border-radius:6px;box-shadow:0 4px 0 rgba(0,0,0,.08)}.rwin i{position:absolute;background:#fff}.rwin i:first-child{left:50%;top:0;bottom:0;width:6px;margin-left:-3px}.rwin i:last-child{top:50%;left:0;right:0;height:6px;margin-top:-3px}
+.rclock{position:absolute;left:69%;top:8%;width:46px;height:46px;border-radius:50%;background:#fff;border:5px solid #333;box-shadow:inset 0 0 0 2px #eee}.rclock:before,.rclock:after{content:'';position:absolute;left:50%;top:50%;width:3px;background:#333;transform-origin:bottom;border-radius:2px}.rclock:before{height:14px;margin:-14px 0 0 -1.5px;transform:rotate(40deg)}.rclock:after{height:10px;margin:-10px 0 0 -1.5px;transform:rotate(120deg)}
+.rboard{position:absolute;left:4%;top:6%;width:58%;height:60%;background:#22463a;border:12px solid #8d5a2b;border-radius:8px;box-shadow:inset 0 0 50px rgba(0,0,0,.35),0 8px 0 rgba(0,0,0,.12)}
+.rtray{position:absolute;left:-12px;right:-12px;bottom:-22px;height:10px;background:#7a4b22;border-radius:3px}.rtray i{position:absolute;bottom:8px;width:22px;height:6px;border-radius:3px;background:#fff}.rtray i:first-child{left:20%}.rtray i:last-child{left:26%;background:#ffe14d}
+.sbd{position:absolute;inset:0;padding:clamp(10px,2vw,24px);color:#f4f7f2;font-family:'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',Inter,system-ui,sans-serif;overflow:auto;text-shadow:0 0 1px rgba(255,255,255,.4)}
+.sbd h3{font-family:inherit;color:#ffe9a0;margin:0 0 10px;font-size:clamp(15px,1.8vw,22px);border-bottom:2px dashed rgba(255,255,255,.3);padding-bottom:6px}
+.sbd .st,.sbd li,.sbd .sq{font-size:clamp(13px,1.55vw,19px);line-height:1.55}.sbd .st.sm{font-size:clamp(12px,1.3vw,16px);opacity:.85}
+.sbd ul,.sbd ol{margin:0;padding-left:22px}.sbd li{margin-bottom:6px}.sbd li:empty{display:none}
+.sbd.pg h3{color:#ffc078}.sbd.ex h3{color:#b2f2bb}
+.stitle{display:grid;place-content:center;height:100%;text-align:center;gap:8px}.stitle small{font-size:clamp(13px,1.5vw,18px);color:#b2f2bb}.stitle h2{font-family:inherit;color:#fff;font-size:clamp(22px,3.4vw,44px);margin:0}
+.sopts{display:grid;gap:8px;margin-top:8px}.sopts button{text-align:left;height:auto;min-height:40px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.08);color:#fff;border:2px solid rgba(255,255,255,.35);font-family:inherit;font-size:clamp(12.5px,1.4vw,17px)}
+.sopts button b{color:#ffe9a0;margin-right:6px}.sopts button:hover:not(:disabled){background:rgba(255,255,255,.16)}.sopts button:disabled{opacity:1}
+.sopts .right{border-color:#69db7c;background:rgba(105,219,124,.2)}.sopts .wrong{border-color:#ff8787;background:rgba(255,135,135,.18)}
+.sexp{margin:10px 0 0;font-size:clamp(12px,1.3vw,16px);color:#d8f5dd}
+.send{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.send button,.send a{font-family:Inter,sans-serif;height:40px;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;background:#ffe14d;color:#1a1600;border:0}
+.tchw{position:absolute;right:15%;bottom:12%;height:76%;aspect-ratio:300/420}
+.tch{width:100%;height:100%;display:block}.tch .tbody{animation:breathe 3.6s ease-in-out infinite;transform-origin:50% 100%;transform-box:view-box}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+.tch .tlid rect{transform-box:fill-box;transform-origin:top;transform:scaleY(0);animation:blink 4.6s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(0)}95.5%{transform:scaleY(1)}}
+.tch .tmouth>*{display:none}.tchw[data-m="0"] .m0,.tchw[data-m="1"] .m1,.tchw[data-m="2"] .m2,.tchw[data-m="3"] .m3{display:block}
+.tchw:not(.talking)[data-p=happy] .m0{display:none}.tchw:not(.talking)[data-p=happy] .m3{display:block}
+.tch .tarmPt{display:none}.tchw[data-p=point] .tarmPt,.tchw[data-p=hand] .tarmPt{display:block}.tchw[data-p=point] .tarmIdle,.tchw[data-p=hand] .tarmIdle{display:none}
+.tchw[data-p=hand] .tarmPt{transform:rotate(38deg);transform-origin:84px 322px;transform-box:view-box}
+.tch .thead{transition:transform .3s;transform-origin:150px 270px;transform-box:view-box}.tchw.talking .thead{animation:nod 1.4s ease-in-out infinite}
+@keyframes nod{0%,100%{transform:rotate(0)}30%{transform:rotate(-2deg)}70%{transform:rotate(2deg)}}
+.tchw[data-p=point] .tpup{transform:translateX(-4px);transform-box:fill-box}
+.tchw.jump{animation:jump .6s ease}@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}}
+.tchw.sad .tbrow{transform:translateY(3px) rotate(-3deg);transform-box:view-box;transform-origin:150px 155px}
+.tchw.think .tbrow{transform:translateY(-4px);transform-box:view-box}.tchw.think .tpup{transform:translate(4px,-4px);transform-box:fill-box}
+.tname{position:absolute;left:50%;bottom:-2%;transform:translateX(-50%);background:#ffe14d;color:#1a1600;font-weight:800;font-size:12px;padding:2px 10px;border-radius:99px;white-space:nowrap;z-index:3}
+.rdesk{position:absolute;right:7%;bottom:0;width:34%;height:16%;background:linear-gradient(#a8743f,#8d5a2b);border-radius:10px 10px 0 0;box-shadow:0 -4px 0 #c08a52 inset;z-index:2}
+.rdesk .apple{position:absolute;left:14%;top:-22px;width:24px;height:24px;border-radius:50% 50% 45% 45%;background:#e03131}.rdesk .apple:after{content:'';position:absolute;left:10px;top:-7px;width:4px;height:9px;background:#5c3b1e;border-radius:2px}
+.rdesk .books{position:absolute;right:12%;top:-18px;width:60px;height:18px;background:linear-gradient(#1971c2 0 33%,#2b8a3e 33% 66%,#f08c00 66%);border-radius:3px}
+.scap{min-height:52px;margin:12px 0 0;padding:12px 16px;border-radius:12px;background:#111733;color:#fff;font-size:16px;line-height:1.5;text-align:center}
+.sctl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}.sctl button{min-height:46px;border-radius:12px}#salaPlay{min-width:200px;font-size:16px}#salaVoz.on{background:var(--ink);color:var(--bg)}
+.sdots{display:flex;gap:5px;justify-content:center;margin:12px 0 18px;flex-wrap:wrap}.sdots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.sdots i.d{background:#22a06b}.sdots i.c{background:var(--blue);transform:scale(1.3)}
+.sask h3{margin-top:0}#salaAns{margin-top:12px;display:grid;gap:8px}.sau{padding:10px 14px;border-radius:12px;background:var(--soft)}.sap{padding:10px 14px;border-radius:12px;border:1px solid var(--line);line-height:1.6}.sap p{margin:0 0 6px}
+.psala{display:block;margin-top:10px;padding:12px 16px;border-radius:14px;background:var(--card);border:1px dashed var(--line);text-decoration:none;font-weight:700;font-size:14.5px}
+@media(max-width:760px){
+ .room{aspect-ratio:auto;height:560px;background:linear-gradient(#f3e6cf 0 80%,#b9834f 80% 81.5%,#a06c3c 81.5%)}
+ .rboard{left:3%;right:3%;width:auto;top:3%;height:54%;border-width:9px}
+ .rwin{display:none}.rclock{left:6%;top:auto;bottom:24%;width:36px;height:36px;border-width:4px}
+ .tchw{right:8%;bottom:8%;height:38%}.rdesk{width:62%;height:10%;right:0}
+ .tchw[data-p=point] .tarmPt .ptr,.tch{overflow:visible}
+}
+.sbd p,.sbd li,.sbd .st,.sbd .sq{color:#f4f7f2!important;font-weight:600}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -744,7 +797,7 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
   <div class="dr-h"><a class="logo sb-logo" href="#inicio"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="4" width="22" height="24" rx="4" fill="#fff"/><rect x="7" y="10" width="14" height="4" rx="2" fill="#ffe14d"/><rect x="7" y="17" width="10" height="3" rx="1.5" fill="#2340c8" opacity=".5"/><path d="M19 22l3 3 6-8" stroke="#ffe14d" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rota da Aprovação</span></a><button class="wz-x" id="menuX" aria-label="Fechar menu">✕</button></div>
   <a href="#montar" class="cta dr-cta">+ Montar meu plano</a>
   <span class="dr-sep">Estudar</span>
-  <a href="#inicio" data-nav="inicio"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Painel</span></a><a href="#aulas" data-nav="aulas"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/></svg><span>Aulas</span></a><a href="#videos" data-nav="videos"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg><span>Vídeos</span></a><a href="#professor" data-nav="professor"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg><span>Professor virtual</span><em class="nb">novo</em></a><a href="#app" data-nav="app"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Meu plano</span></a>
+  <a href="#inicio" data-nav="inicio"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Painel</span></a><a href="#aulas" data-nav="aulas"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/></svg><span>Aulas</span></a><a href="#videos" data-nav="videos"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg><span>Vídeos</span></a><a href="#sala" data-nav="sala"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="12" rx="2"/><path d="M7 21l5-6 5 6M8 8h5"/></svg><span>Sala de aula</span><em class="nb">novo</em></a><a href="#professor" data-nav="professor"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg><span>Professor virtual</span></a><a href="#app" data-nav="app"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Meu plano</span></a>
   <span class="dr-sep">Conteúdos</span>
   <a href="#concursos" data-nav="concursos"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><span>Concursos</span></a><a href="#enem" data-nav="enem"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><span>ENEM</span></a><a href="#cursos" data-nav="cursos"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg><span>Pacote Office</span></a>
   <span class="dr-sep">Praticar</span>
@@ -1049,6 +1102,51 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
   <div class="pfin"><button id="pfMic" aria-label="Falar a pergunta" style="display:none">🎤</button><textarea id="pfIn" rows="1" placeholder="Pergunte qualquer coisa sobre o assunto…" aria-label="Sua pergunta"></textarea><button class="pri" id="pfSend">Enviar</button></div>
   <p class="note pfdisc">As respostas são geradas por inteligência artificial (Claude) e podem ter erros. Confira leis, datas e números na fonte oficial.</p>
  </div>
+</div></section>
+<section class="band" id="sala" data-page="sala"><div class="wrap" id="salaW">
+ <div class="shead"><div><span class="phk2">🎬 Sala de aula</span><h1 id="salaH"></h1><p id="salaS" class="note" style="margin:2px 0 0"></p></div>
+  <div class="row" style="gap:8px"><select id="salaSel" aria-label="Escolher aula"></select><a class="more" id="salaAl" href="#aulas">📖 Ler a aula</a></div></div>
+ <div class="room" id="room">
+  <div class="rwin" aria-hidden="true"><i></i><i></i></div><div class="rclock" aria-hidden="true"></div>
+  <div class="rboard"><div class="sbd" id="salaB" aria-live="polite"></div><div class="rtray" aria-hidden="true"><i></i><i></i></div></div>
+  <div class="tchw" id="salaT" data-m="0" data-p="idle"><svg class="tch" id="salaSvg" viewBox="0 0 300 420" overflow="visible" aria-hidden="true">
+ <g class="tbody">
+  <path d="M40 420 C40 330 80 300 150 300 C220 300 260 330 260 420Z" fill="#1f2f6e"/>
+  <path d="M118 300 L150 360 L182 300 Z" fill="#e9eefc"/>
+  <path d="M143 312 L157 312 L161 372 L150 386 L139 372 Z" fill="#ffd43b"/>
+  <path d="M118 300 L150 360 L128 392 L96 316Z" fill="#17245a"/><path d="M182 300 L150 360 L172 392 L204 316Z" fill="#17245a"/>
+  <rect x="134" y="262" width="32" height="44" rx="12" fill="#b9784c"/>
+  <g class="tarmR"><path d="M226 326 C246 352 250 388 242 420 L208 420 C212 392 206 366 196 344Z" fill="#1f2f6e"/><rect x="178" y="356" width="56" height="44" rx="5" fill="#c92a2a" transform="rotate(-8 206 378)"/><rect x="183" y="360" width="46" height="36" rx="3" fill="#fff" opacity=".9" transform="rotate(-8 206 378)"/><circle cx="214" cy="392" r="13" fill="#c98b5e"/></g>
+  <g class="tarmIdle"><path d="M76 324 C56 352 52 390 60 420 L94 420 C90 392 94 366 104 344Z" fill="#1f2f6e"/></g>
+  <g class="tarmPt"><path d="M84 322 C60 312 34 290 18 262 L36 248 C52 274 76 292 104 304Z" fill="#1f2f6e"/><circle cx="24" cy="252" r="15" fill="#c98b5e"/><path d="M20 244 L-70 150" stroke="#8d5a2b" stroke-width="6" stroke-linecap="round"/><circle cx="-70" cy="150" r="5" fill="#ffe14d"/></g>
+  <g class="thead">
+   <ellipse cx="150" cy="190" rx="78" ry="88" fill="#c98b5e"/>
+   <ellipse cx="74" cy="196" rx="12" ry="18" fill="#b9784c"/><ellipse cx="226" cy="196" rx="12" ry="18" fill="#b9784c"/>
+   <path d="M72 170 C66 108 110 86 150 86 C196 86 236 108 228 170 C220 140 196 124 178 126 C160 112 128 112 114 126 C96 124 80 140 72 170Z" fill="#2b1b12"/>
+   <path d="M86 128 C96 100 128 92 150 96 C176 92 206 102 214 128 C190 112 160 108 150 112 C136 106 108 112 86 128Z" fill="#3a251a"/>
+   <g class="tbrow"><path d="M102 156 Q120 146 138 154" stroke="#2b1b12" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M162 154 Q180 146 198 156" stroke="#2b1b12" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+   <g class="teyes"><ellipse cx="120" cy="180" rx="12" ry="13" fill="#fff"/><ellipse cx="180" cy="180" rx="12" ry="13" fill="#fff"/><circle class="tpup" cx="121" cy="182" r="6.5" fill="#2b1b12"/><circle class="tpup" cx="181" cy="182" r="6.5" fill="#2b1b12"/><circle cx="123" cy="179" r="2" fill="#fff"/><circle cx="183" cy="179" r="2" fill="#fff"/>
+    <g class="tlid"><rect x="104" y="164" width="32" height="30" rx="12" fill="#c98b5e"/><rect x="164" y="164" width="32" height="30" rx="12" fill="#c98b5e"/></g></g>
+   <g fill="none" stroke="#1b1b1b" stroke-width="4"><circle cx="120" cy="181" r="20"/><circle cx="180" cy="181" r="20"/><path d="M140 180 Q150 174 160 180"/><path d="M100 178 L80 172"/><path d="M200 178 L220 172"/></g>
+   <path d="M150 192 Q144 214 150 220 Q156 222 160 216" stroke="#a5683f" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <ellipse cx="104" cy="224" rx="12" ry="7" fill="#e07a5f" opacity=".25"/><ellipse cx="196" cy="224" rx="12" ry="7" fill="#e07a5f" opacity=".25"/>
+   <g class="tmouth">
+    <path class="m0" d="M128 240 Q150 256 172 240" stroke="#6b2d1c" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path class="m1" d="M130 238 Q150 262 170 238 Q150 246 130 238Z" fill="#6b2d1c"/>
+    <path class="m2" d="M128 234 Q150 274 172 234 Q150 242 128 234Z" fill="#6b2d1c"/><path class="m2" d="M138 252 Q150 262 162 252 Q150 256 138 252Z" fill="#e8746a"/>
+    <path class="m3" d="M124 234 Q150 276 176 234 Z" fill="#6b2d1c"/><path class="m3" d="M130 236 L170 236 L166 242 L134 242Z" fill="#fff"/>
+   </g>
+  </g>
+ </g>
+</svg>
+<span class="tname">Prof. Ari</span></div>
+  <div class="rdesk" aria-hidden="true"><i class="apple"></i><i class="books"></i></div>
+ </div>
+ <div class="scap" id="salaCap"></div>
+ <div class="sctl"><button id="salaPrev" aria-label="Voltar">⏮</button><button class="pri" id="salaPlay">▶ Começar a aula</button><button id="salaNext" aria-label="Avançar">⏭</button><button id="salaRate">Velocidade 1x</button><button id="salaVoz">🔊 Voz ligada</button></div>
+ <div class="sdots" id="salaDots"></div>
+ <div class="panel sask"><h3>✋ Levante a mão: pergunte ao professor</h3><div class="row" style="gap:8px"><input type="text" id="salaAsk" placeholder="Pergunte qualquer coisa ao professor" style="flex:1;min-width:0" aria-label="Sua pergunta"><button class="pri" id="salaSend">Perguntar</button></div><div id="salaAns"></div></div>
+ <p class="note">O Prof. Ari é um personagem do Rota da Aprovação. A voz usa o recurso de fala do seu aparelho; se estiver sem som, use “Só legenda”.</p>
 </div></section>
 </main>
 <section class="band endcta" data-page="sobre"><div class="wrap">
@@ -1577,7 +1675,7 @@ const PAGES=['inicio','sobre','videos','professor','concursos','enem','cursos','
 const PT={inicio:'Painel · Rota da Aprovação',sobre:'Rota da Aprovação – estude grátis para concurso, ENEM e Office',concursos:'Concursos · Rota da Aprovação',mapa:'Mapa de estudo · Rota da Aprovação',simulados:'Simulados grátis · Rota da Aprovação',app:'Meu plano · Rota da Aprovação',rapido:'Modo ônibus · Rota da Aprovação',enem:'ENEM grátis · Rota da Aprovação',cursos:'Cursos grátis de Pacote Office · Rota da Aprovação',teste:'Teste · Rota da Aprovação',videos:'Vídeos grátis · Rota da Aprovação',professor:'Professor virtual · Rota da Aprovação',aulas:'Aulas grátis · Rota da Aprovação',grupo:'Grupo de estudo · Rota da Aprovação'};
 let curPage='inicio';
 function setPage(p,anchor){curPage=p;document.body.dataset.pg=p;if(p==='inicio')renderPainel();document.querySelectorAll('[data-page]').forEach(s=>s.classList.toggle('pg-on',s.dataset.page===p));
-  const np=({aula:'aulas',teste:'cursos',detalhe:(location.hash.startsWith('#c-')&&CAT.find(x=>x.id===location.hash.slice(3))?.tipo==='curso')?'cursos':(location.hash==='#c-enem'?'enem':'concursos')})[p]||p;
+  const np=({sala:'sala',aula:'aulas',teste:'cursos',detalhe:(location.hash.startsWith('#c-')&&CAT.find(x=>x.id===location.hash.slice(3))?.tipo==='curso')?'cursos':(location.hash==='#c-enem'?'enem':'concursos')})[p]||p;
   document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('cur',a.dataset.nav===np));
   if(PT[p]&&!T)document.title=PT[p];closeMenu();
   const el=anchor&&document.getElementById(anchor);if(el)el.scrollIntoView();else{const t0=()=>scrollTo({top:0,left:0,behavior:'instant'});t0();requestAnimationFrame(t0);setTimeout(t0,80)}}
@@ -3026,7 +3124,7 @@ function renderAula(id){const a=AULAS.find(x=>x.id===id);if(!a)return false;if(S
    </article>
    <aside class="aside" style="display:grid;gap:24px;align-content:start">
     <div class="panel"><h3>Mais recursos</h3>
-     <a class="abtn pfgo" href="#professor-${a.id}">🎓 Perguntar ao professor</a><button data-acards="1" style="width:100%;margin-bottom:8px">🃏 Virar cartões de revisão</button>
+     <a class="abtn pfgo" href="#sala-${a.id}">🎬 Assistir com o professor</a><a class="more" href="#professor-${a.id}" style="width:100%;margin-bottom:8px">🎓 Perguntar ao professor</a><button data-acards="1" style="width:100%;margin-bottom:8px">🃏 Virar cartões de revisão</button>
      ${of&&c?`<a class="lk" href="#c-${c.id}"><b>Página do curso</b><span>Módulos e certificado ↗</span></a>`:a.g==='enem'?`<a class="lk" href="#enem"><b>Página do ENEM</b><span>Provas e plano</span></a>`:`<a class="lk" href="#simulados"><b>Simulados grátis</b><span>Treine com provas</span></a>`}
      <a class="lk" href="#montar"><b>Montar meu plano</b><span>Encaixar no seu tempo</span></a></div>
     <div class="panel"><h3>${of?'Módulos de ':'Aulas de '}${esc(a.s)}</h3>${ls.map((x,j)=>`<a class="alist${x.id===id?' cur':''}${aulaDone(x.id)?' ok':''}" href="#aula-${x.id}"><span>${aulaDone(x.id)?'✓':j+1}</span>${esc(x.t)}</a>`).join('')}</div>
@@ -3076,7 +3174,7 @@ function renderPainel(){const el=$('painel');if(!el)return;
     <p class="note" style="margin:12px 0 0">Já sabe o que quer? <a href="#montar"><b>Monte seu plano em 2 minutos</b></a> · <a href="#sobre">Conheça o site</a></p></div>`:''}
   <div class="pgrid">
    <div class="pcol">
-    ${cont?`<a class="pcont" href="#aula-${cont.id}" style="--c:${tg[cont.g][1]}"><span class="pk">${last?'Continuar de onde parou':'Comece por aqui'}</span><h2>${esc(cont.t)}</h2><p>${esc(cont.s)} · aula ${sub.indexOf(cont)+1} de ${sub.length} · ${aulaMin(cont)} min</p><div class="bar"><i style="width:${sub.length?sdn/sub.length*100:0}%"></i></div><em>${last?'Continuar':'Começar'} a aula →</em></a>`:''}
+    ${cont?`<a class="pcont" href="#aula-${cont.id}" style="--c:${tg[cont.g][1]}"><span class="pk">${last?'Continuar de onde parou':'Comece por aqui'}</span><h2>${esc(cont.t)}</h2><p>${esc(cont.s)} · aula ${sub.indexOf(cont)+1} de ${sub.length} · ${aulaMin(cont)} min</p><div class="bar"><i style="width:${sub.length?sdn/sub.length*100:0}%"></i></div><em>${last?'Continuar':'Começar'} a aula →</em></a><a class="psala" href="#sala-${cont.id}">🎬 Prefere assistir? O Prof. Ari explica esta aula em voz alta →</a>`:''}
     <div class="panel"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">Hoje no seu plano</h3>${hasPlan()?'<a class="note" href="#app">Ver a semana →</a>':''}</div>
      ${!hasPlan()?`<p class="note" style="margin:8px 0 12px">Diga quanto tempo você tem e o site monta sua semana com as matérias certas.</p><a class="abtn" href="#montar">Montar meu plano</a>`:blocks.length?`<div class="ptoday">${blocks.map(({b,id})=>{const ok=!!S.feitos[id],al=b.m>=0?(aulasDaMateria(b.nome,c).find(a=>!aulaDone(a.id))):null;return `<div class="ptb${ok?' ok':''}" style="--c:${b.m<0?'#9aa3c4':COR[b.m%COR.length]}"><span class="pdot">${ok?'✓':''}</span><div><b>${esc(b.nome)}</b><span>${esc(b.tipo)} · ${S.bloco} min</span></div><div class="ptba">${al?`<a href="#aula-${al.id}">📖 Aula</a>`:''}${ok?'':`<button data-pgo="${esc(id)}">▶ Estudar</button>`}</div></div>`}).join('')}</div>`:'<p class="note" style="margin:8px 0 0">Hoje é dia livre no seu plano. Que tal uma revisão rápida ou uma aula curta?</p>'}
     </div>
@@ -3221,7 +3319,7 @@ function pfModeUI(){const m=PF.mode,bd=$('pfOnBadge');bd.textContent=m==='claude
   $('pfImgW').style.display=(m==='claude'&&PF.canImg)||m==='gemini'?'':'none';$('pfMic').style.display=(m==='claude'&&pfD)||(m!=='claude'&&('webkitSpeechRecognition' in window||'SpeechRecognition' in window))?'':'none'}
 function renderProfessor(id){if(!$('pfAula'))return;if(id!==undefined&&AULAS.some(a=>a.id===id)&&PF.aula!==id){PF.aula=id;PF.msgs=[];PF.quiz=null}
   $('pfAula').innerHTML='<option value="">— Escolher uma aula do site —</option>'+AGRP.map(([g,n])=>`<optgroup label="${n}">${aulaMs(g).map(m=>AULAS.filter(a=>a.g===g&&a.s===m).map(a=>`<option value="${a.id}" ${a.id===PF.aula?'selected':''}>${esc(m)} · ${esc(a.t)}</option>`).join('')).join('')}</optgroup>`).join('');
-  const a=pfA();$('pfCur').innerHTML=a?`<a href="#aula-${a.id}">📖 Abrir a aula “${esc(a.t)}”</a>`:'';
+  const a=pfA();$('pfCur').innerHTML=a?`<a href="#aula-${a.id}">📖 Abrir a aula “${esc(a.t)}”</a><br><a href="#sala-${a.id}">🎬 Assistir esta aula na sala</a>`:'';
   pfRender();pfInit().then(pfModeUI)}
 let pfRec=null;
 $('professor').addEventListener('change',e=>{if(e.target.id==='pfAula'){PF.aula=e.target.value;PF.msgs=[];PF.quiz=null;if(PF.aula)$('pfTop').value='';renderProfessor()}
@@ -3244,6 +3342,82 @@ $('professor').addEventListener('click',async e=>{const b=e.target.closest('butt
 $('pfIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('pfSend').click()}});
 
 
+/* ===== sala de aula com professor animado ===== */
+let SL={a:null,segs:[],i:0,run:0,playing:false,rate:1,voice:true,quiz:null,ok:0,tot:0};
+const sClean=s=>String(s).replace(/\*\*/g,'').replace(/→/g,' leva a ').replace(/≡/g,' equivale a ').replace(/[∧]/g,' e ').replace(/[∨]/g,' ou ').replace(/~/g,'não ').replace(/×/g,' vezes ').replace(/÷/g,' dividido por ').replace(/≥/g,' maior ou igual a ').replace(/≤/g,' menor ou igual a ').replace(/[📖🎓⚠✓✅❌▶]/gu,'').replace(/\s+/g,' ').trim();
+function salaScript(a){const of=a.g==='office',S2=[];const nome=a.g==='enem'?'para o ENEM':a.g==='office'?'do curso '+a.s:'para concurso';
+  S2.push({k:'title',pose:'happy',say:`Olá! Eu sou o Professor Ari. Hoje a nossa aula é sobre ${a.t}, de ${a.s}. Bora lá?`,b:{h:a.t,sub:a.s+' · aula '+(AULAS.filter(x=>x.s===a.s).indexOf(a)+1)}});
+  a.r.forEach((p,i)=>S2.push({k:'text',pose:'point',say:p,b:{h:i?'Continuando':'Para começar',t:p}}));
+  a.k.forEach((p,i)=>S2.push({k:'point',pose:i%2?'idle':'point',say:(i?'':(of?'Agora, o passo a passo. ':'Agora, os pontos principais. '))+p,b:{h:of?'Passo a passo':'Pontos principais',list:a.k.slice(0,i+1),ol:of}}));
+  S2.push({k:'ex',pose:'point',say:(of?'Vamos praticar. ':'Veja este exemplo. ')+a.ex,b:{h:of?'Pratique':'Exemplo',t:a.ex,c:'ex'}});
+  S2.push({k:'pg',pose:'hand',say:(of?'Cuidado com este erro comum. ':'Atenção, porque essa cai muito na prova. ')+a.pg,b:{h:of?'⚠ Erro comum':'⚠ Pegadinha de prova',t:a.pg,c:'pg'}});
+  a.q.forEach((q,i)=>S2.push({k:'quiz',pose:'hand',qi:i,say:(i?'Próxima pergunta. ':'Agora é com você! ')+q[0],b:{h:`Pergunta ${i+1} de ${a.q.length}`,q}}));
+  S2.push({k:'end',pose:'happy',say:'',b:{h:'Fim da aula!'}});
+  return S2}
+/* voz */
+let slVoice=null;const slPickVoice=()=>{if(!window.speechSynthesis)return null;const vs=speechSynthesis.getVoices();return vs.find(v=>/pt-BR/i.test(v.lang)&&/google|natural|francisca|antonio|daniel|maria/i.test(v.name))||vs.find(v=>/pt[-_]BR/i.test(v.lang))||vs.find(v=>/^pt/i.test(v.lang))||null};
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{slVoice=slPickVoice()};
+let mouthT=null;function talk(on){const el=$('salaT');if(!el)return;clearInterval(mouthT);el.classList.toggle('talking',on);if(!on){el.dataset.m='0';return}
+  mouthT=setInterval(()=>{const r=Math.random();el.dataset.m=r<.18?'0':r<.55?'1':r<.88?'2':'3'},110)}
+function sayDur(t){return Math.min(14000,Math.max(1400,t.split(/\s+/).length*360/SL.rate))}
+function speak(text,tok){text=sClean(text);if(!text)return Promise.resolve();$('salaCap').textContent=text;
+  if(!SL.voice){talk(true);return new Promise(r=>setTimeout(()=>{talk(false);r()},sayDur(text)))}
+  if(pfT){talk(true);return pfT.speak(text,{language:'pt-BR',rate:SL.rate}).catch(()=>{}).finally(()=>talk(false))}
+  if(window.speechSynthesis){slVoice=slVoice||slPickVoice();const parts=text.match(/[^.!?;:]+[.!?;:]*/g)||[text];
+    return new Promise(res=>{let i=0,done=false,wd=null;const fin=()=>{if(done)return;done=true;clearTimeout(wd);talk(false);res()};const next=()=>{clearTimeout(wd);if(done)return;if(tok!==SL.run||i>=parts.length){fin();return}const p=parts[i++].trim();const u=new SpeechSynthesisUtterance(p);u.lang='pt-BR';if(slVoice)u.voice=slVoice;u.rate=SL.rate;u.onstart=()=>talk(true);u.onend=next;u.onerror=next;wd=setTimeout(()=>{speechSynthesis.cancel();next()},sayDur(p)*2+2500);speechSynthesis.speak(u)};talk(true);next()})}
+  talk(true);return new Promise(r=>setTimeout(()=>{talk(false);r()},sayDur(text)))}
+function hush(){if(pfT)try{pfT.stop()}catch(e){}if(window.speechSynthesis)speechSynthesis.cancel();talk(false)}
+/* quadro */
+let typeT=null;function typeIn(el,txt,ms){clearInterval(typeT);el.textContent='';let i=0;const step=Math.max(1,Math.ceil(txt.length/(ms/28)));typeT=setInterval(()=>{i+=step;el.textContent=txt.slice(0,i);if(i>=txt.length)clearInterval(typeT)},28)}
+function board(sg){const B=$('salaB'),b=sg.b;B.className='sbd '+(b.c||'');
+  if(sg.k==='quiz'){const ord=SL.quiz&&SL.quiz.qi===sg.qi?SL.quiz.ord:b.q[1].map((_,k)=>k).sort(()=>Math.random()-.5);SL.quiz={qi:sg.qi,ord,ans:SL.quiz&&SL.quiz.qi===sg.qi?SL.quiz.ans:undefined};
+    const an=SL.quiz.ans;B.innerHTML=`<h3>${esc(b.h)}</h3><p class="sq">${esc(b.q[0])}</p><div class="sopts">${ord.map((k,j)=>`<button data-sq="${j}" class="${an!==undefined?(k===0?'right':(an===j?'wrong':'')):''}" ${an!==undefined?'disabled':''}><b>${'ABCD'[j]}</b> ${esc(b.q[1][k])}</button>`).join('')}</div>${an!==undefined?`<p class="sexp">${esc(b.q[2])}</p>`:''}`;return}
+  if(sg.k==='end'){B.innerHTML=`<h3>Fim da aula! 🎉</h3><p class="st">Você acertou <b>${SL.ok} de ${SL.tot}</b> perguntas.</p><div class="send"><button data-sdone="1">${aulaDone(SL.a.id)?'✓ Aula estudada':'Marcar aula como estudada'}</button><button data-sre="1">↺ Assistir de novo</button>${(()=>{const ls=AULAS.filter(x=>x.s===SL.a.s),nx=ls[ls.indexOf(SL.a)+1];return nx?`<a href="#sala-${nx.id}">Próxima aula: ${esc(nx.t)} →</a>`:''})()}</div><p class="st sm">Ficou com dúvida? Pergunte aqui embaixo que eu explico.</p>`;return}
+  if(sg.k==='title'){B.innerHTML=`<div class="stitle"><small>${esc(b.sub)}</small><h2></h2></div>`;typeIn(B.querySelector('h2'),b.h,900);return}
+  if(b.list){B.innerHTML=`<h3>${esc(b.h)}</h3><${b.ol?'ol':'ul'} class="sl">${b.list.map((x,i)=>`<li>${i===b.list.length-1?'':esc(sClean(x))}</li>`).join('')}</${b.ol?'ol':'ul'}>`;const li=B.querySelectorAll('li');typeIn(li[li.length-1],sClean(b.list[b.list.length-1]),Math.min(2600,sayDur(b.list[b.list.length-1])*.6));B.scrollTop=B.scrollHeight;return}
+  B.innerHTML=`<h3>${esc(b.h)}</h3><p class="st"></p>`;typeIn(B.querySelector('.st'),sClean(b.t),Math.min(3200,sayDur(b.t)*.6))}
+function pose(p){const t=$('salaT');t.dataset.p=p;if(p==='happy'){t.classList.remove('jump');void t.offsetWidth;t.classList.add('jump')}}
+function salaDots(){$('salaDots').innerHTML=SL.segs.map((s,i)=>`<i class="${i<SL.i?'d':i===SL.i?'c':''}"></i>`).join('');$('salaPlay').textContent=SL.playing?'⏸ Pausar':(SL.i>=SL.segs.length-1?'↺ Recomeçar':SL.i?'▶ Continuar':'▶ Começar a aula')}
+async function salaRun(){const tok=++SL.run;SL.playing=true;salaDots();
+  while(tok===SL.run&&SL.i<SL.segs.length){const sg=SL.segs[SL.i];board(sg);pose(sg.pose);salaDots();
+    if(sg.k==='end'){if(!SL.endSaid){SL.endSaid=1;await speak(`Muito bem! Terminamos a aula. Você acertou ${SL.ok} de ${SL.tot} perguntas. Se ficou alguma dúvida, é só perguntar.`,tok)}SL.playing=false;salaDots();return}
+    await speak(sg.say,tok);if(tok!==SL.run)return;
+    if(sg.k==='quiz'&&SL.quiz.ans===undefined){SL.playing=false;salaDots();$('salaCap').textContent='Escolha uma alternativa no quadro.';return}
+    await new Promise(r=>setTimeout(r,450));if(tok!==SL.run)return;SL.i++}
+  SL.playing=false;salaDots()}
+function salaStop(){SL.run++;SL.playing=false;hush();clearInterval(typeT);salaDots()}
+function renderSala(id){const el=$('salaW');if(!el)return;salaStop();
+  const a=AULAS.find(x=>x.id===id)||(S.lastAula&&AULAS.find(x=>x.id===S.lastAula))||AULAS.find(x=>x.g==='enem');
+  SL.a=a;SL.segs=salaScript(a);SL.i=0;SL.ok=0;SL.tot=a.q.length;SL.quiz=null;SL.endSaid=0;
+  $('salaSel').innerHTML=AGRP.map(([g,n])=>`<optgroup label="${n}">${AULAS.filter(x=>x.g===g).map(x=>`<option value="${x.id}" ${x.id===a.id?'selected':''}>${esc(x.s)} · ${esc(x.t)}</option>`).join('')}</optgroup>`).join('');
+  $('salaH').textContent=a.t;$('salaS').textContent=a.s;$('salaAl').href='#aula-'+a.id;
+  board(SL.segs[0]);pose('idle');$('salaCap').textContent='Toque em “Começar a aula” e aumente o volume.';$('salaAns').innerHTML='';salaDots();
+  pfInit().then(()=>{$('salaAsk').placeholder=PF.mode==='offline'?'Pergunte sobre a aula (respondo com o conteúdo do site)':'Pergunte qualquer coisa ao professor'})}
+async function salaAsk(q){q=q.trim();if(!q)return;salaStop();const a=SL.a;PF.aula=a.id;const keep=PF.img;PF.img=null;const mode=await pfInit();
+  $('salaAns').innerHTML=`<div class="sau"><b>Você:</b> ${esc(q)}</div><div class="sap">🎓 <span class="pfdots"><i></i><i></i><i></i></span></div>`;pose('idle');$('salaT').classList.add('think');
+  let txt='';try{if(mode==='claude'){const r=await pfS([{role:'user',content:pfCtx()+'\n\n---\nO aluno está assistindo a aula em vídeo com você e fez esta pergunta. Responda em até 110 palavras, em frases curtas para serem faladas em voz alta, sem listas e sem negrito.\nPergunta: '+q}],{cache:false,modelTier:'default'});txt=r.text}
+    else if(mode==='gemini'){txt=await gemAsk([{role:'user',content:'O aluno está assistindo a aula e perguntou (responda em até 110 palavras, frases curtas para falar em voz alta, sem listas): '+q}],()=>{})}
+    else{const r=offReply('free',q);txt=r.content.replace(/\n- /g,'\n').replace(/\n+/g,' ');SL.ext=q}}
+  catch(e){txt='Não consegui responder agora. Tente de novo daqui a pouco.'}
+  PF.img=keep;$('salaT').classList.remove('think');
+  $('salaAns').innerHTML=`<div class="sau"><b>Você:</b> ${esc(q)}</div><div class="sap">🎓 ${pfMd(txt)}${mode==='offline'?extBtns(q):''}</div>`;
+  const tok=++SL.run;pose('point');await speak(txt,tok);if(tok===SL.run)pose('idle')}
+$('sala').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(b.id==='salaPlay'){if(SL.playing){salaStop();return}if(SL.i>=SL.segs.length-1){SL.i=0;SL.ok=0;SL.quiz=null;SL.endSaid=0}salaRun()}
+  else if(b.id==='salaNext'){salaStop();if(SL.segs[SL.i].k==='quiz'&&SL.quiz&&SL.quiz.ans===undefined){}else SL.i=Math.min(SL.segs.length-1,SL.i+1);salaRun()}
+  else if(b.id==='salaPrev'){salaStop();SL.i=Math.max(0,SL.i-1);if(SL.segs[SL.i].k==='quiz')SL.quiz=null;salaRun()}
+  else if(b.id==='salaVoz'){SL.voice=!SL.voice;b.textContent=SL.voice?'🔊 Voz ligada':'🔇 Só legenda';b.classList.toggle('on',!SL.voice);if(SL.playing){salaStop();salaRun()}}
+  else if(b.id==='salaRate'){const rs=[1,1.2,0.85];SL.rate=rs[(rs.indexOf(SL.rate)+1)%rs.length];b.textContent='Velocidade '+String(SL.rate).replace('.',',')+'x'}
+  else if(d.sq!==undefined&&SL.quiz&&SL.quiz.ans===undefined){const j=+d.sq,sg=SL.segs[SL.i],ok=SL.quiz.ord[j]===0;SL.quiz.ans=j;if(ok)SL.ok++;board(sg);pose(ok?'happy':'idle');$('salaT').classList.toggle('sad',!ok);
+    const tok=++SL.run;speak((ok?'Isso mesmo, acertou! ':'Quase! A resposta certa é: '+sg.b.q[1][0]+'. ')+sg.b.q[2],tok).then(()=>{$('salaT').classList.remove('sad');if(tok!==SL.run)return;SL.i++;SL.quiz=null;salaRun()})}
+  else if(d.sdone){S.aulas=S.aulas||{};S.aulas[SL.a.id]=iso(new Date());save();board(SL.segs[SL.i]);toast('Aula marcada como estudada')}
+  else if(d.sre){salaStop();SL.i=0;SL.ok=0;SL.quiz=null;SL.endSaid=0;salaRun()}
+  else if(b.id==='salaSend'){const v=$('salaAsk').value;$('salaAsk').value='';salaAsk(v)}
+  else if(d.pfcp!==undefined){navigator.clipboard&&navigator.clipboard.writeText(extPrompt(d.pfcp)).then(()=>toast('Pergunta copiada'))}});
+$('sala').addEventListener('change',e=>{if(e.target.id==='salaSel')location.hash='#sala-'+e.target.value});
+$('salaAsk').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('salaSend').click()}});
+addEventListener('hashchange',()=>{if(!location.hash.startsWith('#sala'))salaStop()});
+
 function route(){const v=location.hash.slice(1);
   if(v==='montar'){if(!document.body.classList.contains('wiz'))openWiz(0);return}
   if(v==='colar'){if(!document.body.classList.contains('wiz'))openWiz(0,null,true);else{wEd=true;wStep=0;renderWiz()}return}
@@ -3253,6 +3427,7 @@ function route(){const v=location.hash.slice(1);
   if(v.startsWith('aula-')&&renderAula(v.slice(5))){setPage('aula');document.title=AULAS.find(x=>x.id===v.slice(5)).t+' · Aulas · Rota da Aprovação';return}
   if(v==='aulas')renderAulas();
   if(v==='videos')renderVideos();
+  if(v.startsWith('sala')){renderSala(v.slice(5)||undefined);setPage('sala');document.title='Sala de aula · Rota da Aprovação';return}
   if(v.startsWith('professor')){renderProfessor(v.slice(10)||undefined);setPage('professor');return}
   if(v==='aulas-enem'||v==='aulas-office'||v==='aulas-concurso'){aulaG=v.slice(6);aulaF='';renderAulas();setPage('aulas');return}
   if(PAGES.includes(v)){setPage(v);return}
