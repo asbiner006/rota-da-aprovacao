@@ -376,6 +376,72 @@ tr.me td{background:var(--soft)}
 .qopts button.right{border:2px solid #22a06b;background:light-dark(#e9f8f0,#123a29)}
 .qopts button.wrong{border:2px solid #c92a2a;background:light-dark(#fdecec,#3a1515)}
 #teste .crumb a{color:var(--blue)}
+
+/* ===== visual mais chamativo ===== */
+a.more{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:600;background:var(--card);padding:0 16px}
+a.more:hover{border-color:var(--blue)}
+.mk{background:linear-gradient(transparent 58%,rgba(255,225,77,.9) 58%,rgba(255,225,77,.9) 92%,transparent 92%);padding:0 .08em;color:#fff}
+.hchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.hc{font:700 13px Inter,sans-serif;padding:7px 14px;border-radius:99px;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);transition:background .15s}
+.hc:hover{background:rgba(255,255,255,.18)}.hc1{box-shadow:inset 3px 0 0 #8fa3ff}.hc2{box-shadow:inset 3px 0 0 #3bc9db}.hc3{box-shadow:inset 3px 0 0 #69db7c}
+.hero{position:relative;overflow:hidden}
+.hdeco{position:absolute;inset:0;pointer-events:none}
+.hdeco i{position:absolute;border-radius:50%;filter:blur(2px)}
+.hdeco i:nth-child(1){width:380px;height:380px;right:-120px;top:-140px;background:radial-gradient(circle,rgba(59,201,219,.35),transparent 65%)}
+.hdeco i:nth-child(2){width:300px;height:300px;left:-100px;bottom:-140px;background:radial-gradient(circle,rgba(255,225,77,.22),transparent 65%)}
+.hdeco i:nth-child(3){width:240px;height:240px;left:44%;top:20%;background:radial-gradient(circle,rgba(105,219,124,.18),transparent 65%)}
+.hero .wrap{position:relative}
+.fl{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:8px;background:#fff;color:#121a3a;border-radius:14px;padding:10px 14px;font-size:14px;box-shadow:0 14px 34px rgba(0,0,30,.35);white-space:nowrap;animation:flt 5s ease-in-out infinite}
+.fl svg{width:18px!important;height:18px!important;filter:none!important;flex:none}.fl b{font-weight:700}.fl i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#22a06b;color:#fff;font-style:normal;font-size:13px}
+.fl1{left:-7%;top:52%}.fl2{right:-5%;top:10%;animation-delay:-1.6s}.fl3{left:6%;bottom:-3%;animation-delay:-3.2s;background:#ffe14d;color:#1a1600}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media(max-width:820px){.fl1{left:0;top:56%}.fl2{right:0;top:2%}.fl3{display:none}}
+.door{position:relative;overflow:hidden;min-height:250px;padding:26px 24px 22px}
+.door .dic{position:absolute;right:-6px;top:-6px;width:118px;height:118px;opacity:.95}
+.door .dic svg{width:100%;height:100%}
+.dnum{display:inline-block;width:max-content;font:700 12.5px Inter,sans-serif;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.16);color:#fff!important;margin-bottom:6px}
+.door b{font-size:30px;position:relative}.door span:not(.dic):not(.dnum){position:relative;max-width:32ch}
+.door em{display:inline-flex;align-items:center;gap:8px;background:#ffe14d;color:#1a1600!important;padding:10px 16px;border-radius:12px;width:max-content;margin-top:auto}
+.door em i{font-style:normal;transition:transform .15s}.door:hover em i{transform:translateX(4px)}
+.door:hover{transform:translateY(-4px);box-shadow:0 22px 46px rgba(13,24,71,.25)}
+.how{background:linear-gradient(180deg,var(--bg),var(--soft))}
+.sconn{position:relative}
+@media(min-width:821px){.sconn:before{content:"";position:absolute;left:10%;right:10%;top:44px;border-top:3px dashed var(--line);z-index:0}}
+.step{position:relative;z-index:1;padding-top:26px}
+.step:before{content:"Passo " attr(data-n);position:absolute;top:-12px;left:22px;font:700 12px Inter,sans-serif;background:var(--hi);color:var(--hiInk);padding:4px 10px;border-radius:99px}
+.step:nth-child(1) svg rect{fill:#2340c8}.step:nth-child(2) svg rect{fill:#0c8599}.step:nth-child(3) svg rect{fill:#2b8a3e}
+.step svg{width:52px;height:52px}
+.feats{background:radial-gradient(900px 400px at 90% 0%,#2440b8 0,transparent 60%),linear-gradient(170deg,#0d1847,#162a86);color:#fff}
+.feats .sec-h{color:#fff}.feats .sub{color:#c4cdf5}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+@media(max-width:900px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.ft{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;padding:18px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);text-decoration:none;color:#fff;transition:background .15s,transform .15s}
+.ft:hover{background:rgba(255,255,255,.13);transform:translateY(-3px)}
+.fti{grid-row:span 2;display:grid;place-items:center;width:50px;height:50px;border-radius:14px;background:var(--fc);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.ft b{font:600 17px Sora,sans-serif}.ft span:not(.fti){color:#c4cdf5;font-size:14.5px}
+#atalhos .gocard{border-top:4px solid var(--blue)}#atalhos .gocard:nth-child(3n+2){border-top-color:#0c8599}#atalhos .gocard:nth-child(3n){border-top-color:#2b8a3e}
+#atalhos .gocard.hl{border-top-color:var(--hi)}
+.endcta{background:var(--hi);color:var(--hiInk)}
+.endcta .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.endcta h2{font-size:clamp(26px,3.6vw,38px)}.endcta p{margin:6px 0 0;font-size:17px}
+.bigcta{display:inline-flex;align-items:center;gap:10px;min-height:58px;padding:0 26px;border-radius:14px;background:#0d1847;color:#fff;font:700 18px Inter,sans-serif;text-decoration:none;box-shadow:0 12px 30px rgba(13,24,71,.3);transition:transform .15s}
+.bigcta:hover{transform:translateY(-2px)}.bigcta i{font-style:normal}
+.phead{position:relative;overflow:hidden;background:radial-gradient(700px 300px at 92% 0%,rgba(255,255,255,.16),transparent 60%),linear-gradient(160deg,var(--p1),var(--p2));color:#fff;padding:clamp(30px,5vw,58px) max(5vw,16px) clamp(34px,5vw,60px)}
+.phead:after{content:"";position:absolute;right:-40px;bottom:-60px;width:260px;height:260px;border-radius:50%;border:34px solid rgba(255,255,255,.08)}
+.phead .wrap{position:relative;z-index:1}
+.phead h1{font-size:clamp(30px,4.8vw,50px);letter-spacing:-.02em}
+.phead p{margin:12px 0 0;max-width:64ch;color:rgba(255,255,255,.86);font-size:17px}
+.phk{display:inline-block;font:700 12.5px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.16);margin-bottom:12px}
+[data-page].phead{display:none}[data-page].phead.pg-on{display:block}
+.cc{position:relative;overflow:hidden}
+.cc:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#2340c8,#3bc9db)}
+#cursosL .cc:before{background:linear-gradient(90deg,#2b8a3e,#69db7c)}
+.cc.sel:before{background:var(--hi)}
+.res a,.gocard,.panel{transition:transform .15s,box-shadow .15s,border-color .15s}
+.res a:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(16,24,64,.1)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.fl{animation:none}}
 button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 footer{background:#0b1240;color:#c7cdf0}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
@@ -474,14 +540,15 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
   <p class="note" style="padding:0 18px">Criado por Abner Campos · <a href="https://www.linkedin.com/in/abner-campos-1310b02a5" target="_blank" rel="noopener">LinkedIn</a></p>
 </nav>
 
-<section class="hero pg-on" id="inicio" data-page="inicio"><div class="wrap">
+<section class="hero pg-on" id="inicio" data-page="inicio"><div class="hdeco" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap">
   <div>
-    <h1>Estude grátis para concurso, ENEM ou cursos de Office, no seu tempo livre</h1>
+    <div class="hchips"><a href="#concursos" class="hc hc1">Concursos</a><a href="#enem" class="hc hc2">ENEM</a><a href="#cursos" class="hc hc3">Pacote Office</a></div>
+    <h1>Estude <span class="mk">grátis</span> para concurso, ENEM ou cursos de Office, no seu tempo livre</h1>
     <p class="lead">Escolha o que quer estudar, diga quantas horas você tem em cada dia e receba a semana pronta, com videoaulas, exercícios, testes e simulados. Só conteúdo gratuito, sem cadastro.</p>
     <div class="row"><a class="cta" href="#montar">Montar meu plano</a><a class="ghost" href="#concursos">Ver concursos</a></div>
     <div class="stats" id="stats"></div>
   </div>
-  <div class="art"><svg viewBox="0 0 480 400" role="img" aria-label="Agenda de estudos com blocos marcados">
+  <div class="art"><span class="fl fl1"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z" fill="#ff7a1a"/></svg><b>7 dias seguidos</b></span><span class="fl fl2"><i>✓</i><b>Teste de Excel: 90%</b></span><span class="fl fl3"><b>+6 questões</b> em Informática</span><svg viewBox="0 0 480 400" role="img" aria-label="Agenda de estudos com blocos marcados">
 <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef1ff"/></linearGradient></defs>
 <rect x="70" y="40" width="340" height="330" rx="22" fill="#1a2fa0" transform="rotate(-4 240 205)"/>
 <rect x="60" y="28" width="340" height="330" rx="22" fill="url(#pg)"/>
@@ -504,18 +571,22 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
 <section class="band pg-on" id="caminhos" data-page="inicio" style="padding-bottom:0"><div class="wrap">
   <h2 class="sec-h">O que você quer estudar?</h2><p class="sub">Três caminhos, todos com conteúdo 100% grátis da internet.</p>
   <div class="doors">
-    <a href="#concursos" class="door"><b>Concursos</b><span>Nacionais e do seu estado, ou cole o edital de qualquer concurso.</span><em>Ver concursos →</em></a>
-    <a href="#enem" class="door"><b>ENEM</b><span>As 4 áreas e a redação, com provas oficiais do Inep e videoaulas.</span><em>Estudar para o ENEM →</em></a>
-    <a href="#cursos" class="door"><b>Cursos grátis</b><span>Excel, Word e PowerPoint com exercícios, testes e certificado grátis.</span><em>Ver cursos →</em></a>
-  </div>
+    <a href="#concursos" class="door rv"><span class="dic"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="8" width="44" height="50" rx="7" fill="rgba(255,255,255,.16)"/><rect x="18" y="4" width="28" height="10" rx="4" fill="#ffe14d"/><path d="M20 28h24M20 37h24M20 46h14" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg></span><span class="dnum">14 concursos · 27 estados</span><b>Concursos</b><span>Nacionais e do seu estado, ou cole o edital de qualquer concurso.</span><em>Ver concursos <i>→</i></em></a>
+    <a href="#enem" class="door rv"><span class="dic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10 4 22l28 12 28-12z" fill="#ffe14d"/><path d="M14 27v13c0 5 8 10 18 10s18-5 18-10V27l-18 8z" fill="rgba(255,255,255,.2)"/><path d="M58 22v16" stroke="#ffe14d" stroke-width="3.5" stroke-linecap="round"/></svg></span><span class="dnum">4 áreas + redação</span><b>ENEM</b><span>Provas oficiais do Inep, videoaulas por matéria e dicas de TRI.</span><em>Estudar para o ENEM <i>→</i></em></a>
+    <a href="#cursos" class="door rv"><span class="dic"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="52" height="40" rx="6" fill="rgba(255,255,255,.16)"/><path d="M6 22h52M24 22v28M41 22v28M6 36h52" stroke="#fff" stroke-width="2.5" opacity=".8"/><rect x="24" y="22" width="17" height="14" fill="#ffe14d"/><path d="M22 58h20" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg></span><span class="dnum">4 cursos · 7 exercícios</span><b>Cursos grátis</b><span>Excel, Word e PowerPoint com exercícios, testes e certificado grátis.</span><em>Ver cursos <i>→</i></em></a>
+</div>
 </div></section>
 <section class="band how pg-on" id="como-funciona" data-page="inicio"><div class="wrap">
   <h2>Como funciona</h2><p class="sub">Três passos e sua semana está organizada.</p>
-  <div class="steps">
-    <div class="step"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#2340c8"/><circle cx="20" cy="20" r="9" stroke="#fff" stroke-width="3" fill="none"/><path d="M27 27l7 7" stroke="#ffe14d" stroke-width="4" stroke-linecap="round"/></svg><h3>Escolha o que estudar</h3><p>Concurso, ENEM ou curso grátis: já vem com as matérias ou módulos e o peso de cada um. Dá para editar tudo.</p></div>
-    <div class="step"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#2340c8"/><circle cx="22" cy="22" r="12" stroke="#fff" stroke-width="3" fill="none"/><path d="M22 15v8l5 3" stroke="#ffe14d" stroke-width="3" stroke-linecap="round" fill="none"/></svg><h3>Diga seu tempo livre</h3><p>Coloque os minutos de cada dia e o quanto você já sabe de cada matéria. O que pesa mais e você sabe menos ganha mais tempo.</p></div>
-    <div class="step"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#2340c8"/><path d="M13 23l6 6 12-14" stroke="#ffe14d" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Estude e marque</h3><p>Cada bloco concluído agenda revisões em 1, 7 e 30 dias. Lance suas questões e veja onde precisa melhorar.</p></div>
+  <div class="steps sconn">
+    <div class="step rv" data-n="1"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#2340c8"/><circle cx="20" cy="20" r="9" stroke="#fff" stroke-width="3" fill="none"/><path d="M27 27l7 7" stroke="#ffe14d" stroke-width="4" stroke-linecap="round"/></svg><h3>Escolha o que estudar</h3><p>Concurso, ENEM ou curso grátis: já vem com as matérias ou módulos e o peso de cada um. Dá para editar tudo.</p></div>
+    <div class="step rv" data-n="2"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#2340c8"/><circle cx="22" cy="22" r="12" stroke="#fff" stroke-width="3" fill="none"/><path d="M22 15v8l5 3" stroke="#ffe14d" stroke-width="3" stroke-linecap="round" fill="none"/></svg><h3>Diga seu tempo livre</h3><p>Coloque os minutos de cada dia e o quanto você já sabe de cada matéria. O que pesa mais e você sabe menos ganha mais tempo.</p></div>
+    <div class="step rv" data-n="3"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#2340c8"/><path d="M13 23l6 6 12-14" stroke="#ffe14d" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Estude e marque</h3><p>Cada bloco concluído agenda revisões em 1, 7 e 30 dias. Lance suas questões e veja onde precisa melhorar.</p></div>
   </div>
+</div></section>
+<section class="band feats pg-on" id="recursos" data-page="inicio"><div class="wrap">
+  <h2 class="sec-h">Tudo o que você ganha, de graça</h2><p class="sub">Ferramentas que os cursinhos cobram, aqui sem pagar nada e sem criar conta.</p>
+  <div class="fgrid"><a href="#app" class="ft rv" style="--fc:#2340c8"><span class="fti"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><b>Cronômetro de estudo</b><span>Pomodoro em cada bloco, com aviso no fim e conclusão automática.</span></a><a href="#app" class="ft rv" style="--fc:#0c8599"><span class="fti"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span><b>Revisões 1, 7 e 30</b><span>O site agenda as revisões sozinho para a matéria não sumir da cabeça.</span></a><a href="#rapido" class="ft rv" style="--fc:#e8590c"><span class="fti"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 17h6"/></svg></span><b>Modo ônibus</b><span>Cartões e áudio dos tópicos para estudar em 5 minutos.</span></a><a href="#app" class="ft rv" style="--fc:#2b8a3e"><span class="fti"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><b>Plano que perdoa</b><span>Atrasou? Um toque reorganiza a semana sem acumular.</span></a><a href="#app" class="ft rv" style="--fc:#c2255c"><span class="fti"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg></span><b>Onde ganhar pontos</b><span>Mostra qual matéria vale mais a pena melhorar.</span></a><a href="#grupo" class="ft rv" style="--fc:#7048e8"><span class="fti"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2 1.5-4 4-4"/></svg></span><b>Grupo de estudo</b><span>Ranking da semana com os amigos, sem cadastro.</span></a></div>
 </div></section>
 <section class="band alt pg-on" id="atalhos" data-page="inicio"><div class="wrap">
   <h2 class="sec-h">Por onde começar</h2><p class="sub">Cada parte do site tem a sua página. Use os atalhos ou o menu ☰ no canto.</p>
@@ -532,8 +603,9 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
 </div></section>
 <main>
 <section id="detalhe" data-page="detalhe"></section>
+<div class="phead" data-page="concursos" style="--p1:#162a86;--p2:#0d1847"><div class="wrap"><span class="phk">Concursos públicos</span><h1>Concursos para mirar</h1><p>Matérias com base no último edital de cada um. Quando sair o edital novo, ajuste em “Meu tempo e matérias”.</p></div></div>
 <section class="band alt" id="concursos" data-page="concursos"><div class="wrap">
-  <div class="top"><div><h2 class="sec-h">Concursos para mirar</h2><p class="sub">Matérias com base no último edital de cada um. Quando sair o edital novo, ajuste em “Meu tempo e matérias”.</p></div></div>
+  
   <a class="pick-ed" href="#colar" style="text-decoration:none"><b>Seu concurso não está na lista? Cole o edital</b><span>Funciona com qualquer concurso: prefeitura, câmara, conselho, universidade. O site separa as matérias e os tópicos sozinho.</span></a>
   <div class="fil" id="fil"></div>
   <div class="cards" id="cards"></div>
@@ -543,9 +615,10 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
     <a href="https://folha.qconcursos.com/n/concursos-2027">Folha Dirigida</a> ·
     <a href="https://www.gov.br/servidor/pt-br/assuntos/concursos">Portal de concursos do governo federal</a></p>
 </div></section>
+<div class="phead" data-page="mapa" style="--p1:#6741d9;--p2:#3b1f8f"><div class="wrap"><span class="phk">Rotinas</span><h1>Mapa de estudo para qualquer rotina</h1><p>Escolha a rotina mais parecida com a sua. O mapa mostra como fica a semana e o caminho até a prova; se gostar, aplique no seu plano com um clique.</p></div></div>
 <section class="band" id="mapa" data-page="mapa"><div class="wrap">
-  <h2 class="sec-h">Mapa de estudo para qualquer rotina</h2>
-  <p class="sub">Escolha a rotina mais parecida com a sua. O mapa mostra como fica a semana e o caminho até a prova; se gostar, aplique no seu plano com um clique.</p>
+  
+  
   <div class="rot" id="rot"></div>
   <div class="rmain">
     <div class="panel"><h3 id="rT"></h3><p class="sub" id="rP" style="margin:0 0 10px"></p><div class="big" id="rBig"></div><div class="wk" id="rWk"></div><p class="note" id="rD" style="margin-top:10px"></p><button class="pri" id="rGo" style="margin-top:8px;width:100%">Aplicar esta rotina ao meu plano</button></div>
@@ -559,9 +632,10 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
     <div><b>Ajuste a cada duas semanas</b>Lance seus acertos e baixe o nível das matérias que estão abaixo de 70%.</div>
   </div>
 </div></section>
+<div class="phead" data-page="simulados" style="--p1:#e8590c;--p2:#a63d06"><div class="wrap"><span class="phk">Treino</span><h1>Simulados grátis</h1><p>Digite o concurso e a gente abre as buscas certas. Os resultados abrem em outra aba, direto nos sites que oferecem simulado gratuito.</p></div></div>
 <section class="band" id="simulados" data-page="simulados"><div class="wrap">
-  <h2 class="sec-h">Simulados grátis</h2>
-  <p class="sub" style="margin-bottom:20px">Digite o concurso e a gente abre as buscas certas. Os resultados abrem em outra aba, direto nos sites que oferecem simulado gratuito.</p>
+  
+  
   <form class="sbox" id="sForm">
     <label>Concurso<input type="text" id="sC" placeholder="Ex.: INSS, Polícia Civil CE, Prefeitura de Caucaia"></label>
     <label>Cargo (opcional)<input type="text" id="sG" placeholder="Ex.: Técnico"></label>
@@ -573,9 +647,10 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
   <div class="res" id="sFix"></div>
   <p class="note" style="margin-top:14px">Dica: faça o simulado no mesmo horário e com o mesmo tempo da prova real, sem consulta. Depois lance a nota em “Meu plano → Revisões e questões” para acompanhar sua evolução.</p>
 </div></section>
+<div class="phead" data-page="enem" style="--p1:#0c8599;--p2:#0b4f63"><div class="wrap"><span class="phk">Exame Nacional do Ensino Médio</span><h1>ENEM grátis</h1><p>180 questões em dois domingos: 45 de cada área e uma redação. Monte um plano no seu tempo livre e use só materiais gratuitos, começando pelos oficiais.</p></div></div>
 <section class="band" id="enem" data-page="enem"><div class="wrap">
-  <h2 class="sec-h">ENEM grátis</h2>
-  <p class="sub">180 questões em dois domingos: 45 de cada área e uma redação. Monte um plano no seu tempo livre e use só materiais gratuitos, começando pelos oficiais.</p>
+  
+  
   <div class="row" style="margin:16px 0 6px"><button class="pri" data-enemgo="1">Montar meu plano para o ENEM</button><a class="more" href="#c-enem" style="padding:0 16px">O que estudar em cada matéria</a></div>
   <p class="note" id="enemS"></p>
   <h3 class="sec-h" style="font-size:22px;margin-top:26px">As quatro áreas</h3>
@@ -587,9 +662,10 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
     <div class="panel"><h3>Redação nota alta</h3><p class="sub">Treine uma redação por semana. O texto é dissertativo-argumentativo e é avaliado em 5 competências. Sempre feche com uma proposta de intervenção completa: quem faz, o que faz, como faz, para quê e um detalhe.</p></div>
   </div>
 </div></section>
+<div class="phead" data-page="cursos" style="--p1:#2b8a3e;--p2:#155724"><div class="wrap"><span class="phk">Pacote Office</span><h1>Cursos grátis de Pacote Office</h1><p>Aprenda Excel, Word e PowerPoint do zero, no seu ritmo. Cada curso tem módulos com videoaulas grátis, arquivos para praticar, teste com correção e plano de estudo. Tudo gratuito.</p></div></div>
 <section class="band" id="cursos" data-page="cursos"><div class="wrap">
-  <h2 class="sec-h">Cursos grátis de Pacote Office</h2>
-  <p class="sub">Aprenda Excel, Word e PowerPoint do zero, no seu ritmo. Cada curso tem módulos com videoaulas grátis, arquivos para praticar, teste com correção e plano de estudo. Tudo gratuito.</p>
+  
+  
   <div class="cards" id="cursosL" style="margin-top:20px"></div>
   <h3 class="sec-h" style="font-size:22px;margin-top:30px">Arquivos para praticar</h3>
   <p class="note">Baixe e abra no Excel, Word ou PowerPoint, no LibreOffice ou no Microsoft 365 grátis no navegador. Cada arquivo de Excel tem as abas Instruções, Exercício e Gabarito.</p>
@@ -599,9 +675,10 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
   <div class="res" id="cursosF"></div>
 </div></section>
 <section class="band" id="teste" data-page="teste"></section>
+<div class="phead" data-page="rapido" style="--p1:#f08c00;--p2:#b35f00"><div class="wrap"><span class="phk">Estudo rápido</span><h1>Modo ônibus: estude em 5 minutos</h1><p>Para o trajeto, a fila ou a pausa do trabalho. Revise cartões, ouça os tópicos do dia ou faça as revisões rápidas.</p></div></div>
 <section class="band" id="rapido" data-page="rapido"><div class="wrap">
-  <h2 class="sec-h">Modo ônibus: estude em 5 minutos</h2>
-  <p class="sub">Para o trajeto, a fila ou a pausa do trabalho. Revise cartões, ouça os tópicos do dia ou faça as revisões rápidas.</p>
+  
+  
   <div class="go-grid" id="rpQ" style="margin:18px 0 22px"></div>
   <div class="grid2">
     <div class="panel" id="fcard"></div>
@@ -610,16 +687,18 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
     <div class="panel" id="rpRev"></div>
   </div>
 </div></section>
+<div class="phead" data-page="grupo" style="--p1:#c2255c;--p2:#7d1239"><div class="wrap"><span class="phk">Juntos</span><h1>Grupo de estudo</h1><p>Estudar com alguém cobrando ajuda a não desistir. Mande o seu link para os amigos e peça o deles: o site monta o ranking da semana. Ninguém precisa criar conta.</p></div></div>
 <section class="band" id="grupo" data-page="grupo"><div class="wrap">
-  <h2 class="sec-h">Grupo de estudo</h2>
-  <p class="sub">Estudar com alguém cobrando ajuda a não desistir. Mande o seu link para os amigos e peça o deles: o site monta o ranking da semana. Ninguém precisa criar conta.</p>
+  
+  
   <div class="grid2" style="margin-top:18px">
     <div class="panel" id="gMe"></div>
     <div class="panel" id="gRank" style="grid-column:1/-1"></div>
   </div>
 </div></section>
+<div class="phead" data-page="app" style="--p1:#2340c8;--p2:#0d1847"><div class="wrap"><span class="phk">Seu espaço</span><h1>Meu plano</h1><p>Tudo fica salvo neste navegador.</p></div></div>
 <section class="band" id="app" data-page="app"><div class="wrap">
-<h2 class="sec-h">Meu plano</h2><p class="sub" style="margin-bottom:20px">Tudo fica salvo neste navegador.</p>
+
 <div class="appbox">
 <div class="tabs" role="tablist"><button data-t="plano" class="on">Minha semana</button><button data-t="edital">Edital em tópicos</button><button data-t="progresso">Revisões e simulados</button><button data-t="ajustes">Meu tempo e matérias</button></div>
 <div class="pane on" data-v="plano"><div class="wrap">
@@ -707,8 +786,12 @@ footer a{color:#c7cdf0;text-decoration:none}footer a:hover{color:#fff;text-decor
 </div>
 </div></section>
 </main>
+<section class="band endcta pg-on" data-page="inicio"><div class="wrap">
+  <div><h2>Seu plano grátis em 2 minutos</h2><p>Escolha o que estudar, diga seu tempo livre e comece hoje, com 25 minutos.</p></div>
+  <a class="bigcta" href="#montar">Montar meu plano agora <i>→</i></a>
+</div></section>
 <footer class="band"><div class="wrap">
-  <div><a class="logo" href="#inicio" style="font-size:17px;margin-bottom:8px">Rota da Aprovação</a><p>Plano de estudos gratuito para concurso e ENEM, para quem precisa organizar o pouco tempo que tem.</p><p style="margin-top:14px">Criado por <b style="color:#fff">Abner Campos</b></p><a class="li" href="https://www.linkedin.com/in/abner-campos-1310b02a5" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 14.5c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Fale comigo no LinkedIn</a><p style="margin-top:12px"><a href="https://github.com/asbiner006/rota-da-aprovacao/issues/new" target="_blank" rel="noopener">Mandar uma sugestão ou avisar de um erro</a></p><p><a href="https://github.com/asbiner006/rota-da-aprovacao" target="_blank" rel="noopener">Código aberto no GitHub</a></p></div>
+  <div><a class="logo" href="#inicio" style="font-size:17px;margin-bottom:8px">Rota da Aprovação</a><p>Estudo gratuito para concurso, ENEM e cursos de Office, para quem precisa organizar o pouco tempo que tem.</p><p style="margin-top:14px">Criado por <b style="color:#fff">Abner Campos</b></p><a class="li" href="https://www.linkedin.com/in/abner-campos-1310b02a5" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 14.5c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Fale comigo no LinkedIn</a><p style="margin-top:12px"><a href="https://github.com/asbiner006/rota-da-aprovacao/issues/new" target="_blank" rel="noopener">Mandar uma sugestão ou avisar de um erro</a></p><p><a href="https://github.com/asbiner006/rota-da-aprovacao" target="_blank" rel="noopener">Código aberto no GitHub</a></p></div>
   <div><h4>No site</h4><p><a href="#enem">ENEM</a></p><p><a href="#cursos">Cursos grátis</a></p><p><a href="#como-funciona">Como funciona</a></p><p><a href="#concursos">Concursos</a></p><p><a href="#colar">Cole seu edital</a></p><p><a href="#mapa">Mapa de estudo</a></p><p><a href="#simulados">Simulados grátis</a></p><p><a href="#rapido">Modo ônibus</a></p><p><a href="#grupo">Grupo de estudo</a></p><p><a href="#app">Meu plano</a></p></div>
   <div><h4>Acompanhe os concursos</h4><p><a href="https://blog.grancursosonline.com.br/concursos-2027/">Gran: concursos 2027</a></p><p><a href="https://www.estrategiaconcursos.com.br/blog/concursos-2027/">Estratégia: concursos 2027</a></p><p><a href="https://www.gov.br/servidor/pt-br/assuntos/concursos">Portal de concursos do governo</a></p></div>
 </div>
@@ -1227,7 +1310,7 @@ let curPage='inicio';
 function setPage(p,anchor){curPage=p;document.querySelectorAll('[data-page]').forEach(s=>s.classList.toggle('pg-on',s.dataset.page===p));
   document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('cur',a.dataset.nav===p));
   if(PT[p]&&!T)document.title=PT[p];closeMenu();
-  const el=anchor&&document.getElementById(anchor);if(el)el.scrollIntoView();else scrollTo(0,0)}
+  const el=anchor&&document.getElementById(anchor);if(el)el.scrollIntoView();else{scrollTo(0,0);requestAnimationFrame(()=>scrollTo(0,0));setTimeout(()=>scrollTo(0,0),80)}}
 
 /* ===== páginas de cursos, ENEM e teste ===== */
 const fileLink=k=>{const [n,f,d]=FILES[k];return `<a class="lk" href="${EXB+f}" target="_blank" rel="noopener"><b>${esc(n)} ↓</b><span>${esc(d)}</span></a>`};
@@ -1805,7 +1888,11 @@ $('wiz').addEventListener('click',e=>{if(e.target.id==='wiz')closeWiz(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('wiz'))closeWiz(false)});
 $('editW').onclick=()=>openWiz(3);
 
-all();route();
+/* ===== animação de entrada ===== */
+const RV=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');RV.unobserve(e.target)}},{threshold:.12});
+function revealScan(){document.querySelectorAll('.door,.step,.ft,.gocard,.cc,.res a,#enemA .panel').forEach(el=>{if(!el.classList.contains('rv')){el.classList.add('rv')}if(!el.classList.contains('in'))RV.observe(el)})}
+
+all();route();revealScan();addEventListener('load',()=>{const v=location.hash.slice(1);if(PAGES.includes(v)||v.startsWith('c-')||v.startsWith('teste-'))setTimeout(()=>scrollTo(0,0),0)});addEventListener('hashchange',()=>setTimeout(revealScan,30));
 }
 </script>
 </body>
