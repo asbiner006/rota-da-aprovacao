@@ -983,6 +983,38 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
 /* sala */
 .ssnote{display:none}
 .pcont{box-shadow:0 6px 18px rgba(20,30,80,.14)!important}
+
+/* ===== limpeza geral (2) ===== */
+@media (max-width:760px){.phead .wrap>p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}.phead{padding-top:18px!important;padding-bottom:18px!important}}
+.mcard{border-top:1px solid var(--line)!important;box-shadow:none!important;gap:6px!important;padding:14px 16px!important}
+.mcard:before{display:none!important}.mcard .mfc,.mcard .mc2,.mcard>em{display:none!important}.mcard .mc1{font-size:13px;color:var(--mut)}
+.mgrid{gap:10px!important}
+.agt button{box-shadow:none!important}
+/* matéria */
+.road li .rb{box-shadow:none!important}.road li:not(.cur) .rb>p{display:none}.road li:not(.cur) .rsub{display:none}
+.road .rtag.in{display:none}.road li{padding-bottom:12px}
+.road .rb{padding:12px 14px!important}
+.ract{gap:4px 12px;margin-top:8px}.ract a,.ract button{background:none!important;border:0!important;padding:0!important;min-height:28px;height:auto;color:var(--blue)!important;font-weight:600;font-size:13.5px}
+.road li.cur .ract a:first-child{background:var(--blue)!important;color:#fff!important;padding:0 14px!important;border-radius:9px!important;min-height:36px}
+.ract button{color:#1b5e2b!important}
+.mtabs button{min-height:42px;padding:8px 12px;font-size:14px}
+/* plano */
+.blkw{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:6px;margin-top:8px}
+.blkw .blk{margin-top:0}.blkw>.blk:only-child{grid-column:1/-1}
+.blkw .go{width:auto!important;margin:0!important;padding:6px 10px!important;font-size:13px!important;min-height:34px;height:auto!important;border-radius:9px!important}
+.blkw .go.gh{background:transparent!important;border-color:transparent!important;color:var(--blue)!important}
+#lateB,#hardB,#freeT,#editW{padding:6px 11px;font-size:13px;min-height:34px;height:auto}
+/* vídeos */
+.vt{box-shadow:none!important;padding:14px 16px!important}.vch{gap:4px 14px!important}
+.vchb{background:none!important;border:0!important;padding:4px 0!important;min-height:0!important;color:#c92a2a!important;font-size:14px}
+.vta{gap:4px 14px!important;margin-top:4px}.vta a,.vta button{background:none!important;border:0!important;padding:4px 0!important;min-height:0!important;height:auto!important;color:var(--mut)!important;font-weight:600;font-size:13px}
+/* professor */
+.pfoff{font-size:13.5px}
+
+.blkw{display:flex!important;flex-wrap:wrap;gap:2px 10px}.blkw .blk{flex:1 1 100%}
+.blkw .go{padding:4px 8px!important;min-height:30px}
+.vempty ol{display:none}.vempty p{margin:6px 0 0;font-size:14px;opacity:.85}.vempty{padding:18px!important}
+.road li:not(.cur):not(.soon) .ract a:nth-child(n+3){display:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1268,7 +1300,7 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
 <div class="phead" data-page="videos" style="--p1:#c92a2a;--p2:#7a1212"><div class="wrap"><span class="phk">Assistir</span><h1>Vídeos grátis</h1><p>Escolha a matéria, abra o vídeo num canal gratuito e cole o link aqui para assistir com suas anotações do lado.</p></div></div>
 <section class="band" id="videos" data-page="videos"><div class="wrap">
  <div class="vtop">
-  <div class="panel vpl"><div id="vidPlayer"><div class="vempty"><span>▶</span><b>Assista aqui, sem sair do site</b><ol><li>Escolha a matéria e o tópico lá embaixo.</li><li>Toque num canal: o YouTube abre com a busca do tema.</li><li>Copie o link do vídeo e cole aqui. Ele toca nesta tela e fica salvo na sua lista.</li></ol></div></div>
+  <div class="panel vpl"><div id="vidPlayer"><div class="vempty"><span>▶</span><b>Assista aqui, sem sair do site</b><p>Abra um canal na lista abaixo, copie o link do vídeo e cole aqui.</p></div></div>
    <div class="row vurl"><input type="url" id="vidU" placeholder="Cole aqui o link de um vídeo do YouTube" aria-label="Link do vídeo"><button class="pri" id="vidGo">Assistir aqui</button></div></div>
   <div class="vside"><div class="panel" id="vidNoteBox" style="display:none"><h3>Minhas anotações</h3><textarea id="vidNote" rows="6" placeholder="Anote o que aprendeu neste vídeo…"></textarea><p class="note" style="margin:6px 0 0">Salvo automaticamente neste aparelho.</p></div>
    <div class="panel"><h3>Minha lista</h3><div id="vidSaved"></div></div></div>
@@ -1305,7 +1337,7 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
  </aside>
  <div class="panel pfmain"><div class="pfhead"><b>🎓 Conversa</b><button id="pfNew">Nova conversa</button></div>
   <div id="pfChat" class="pfchat" aria-live="polite"></div>
-  <div id="pfOff" class="pfoff" style="display:none"><b>Modo professor das aulas: grátis e sem IA.</b><p>Respondo na hora com o conteúdo das 259 aulas do site e faço perguntas para você treinar. Em “🧪 Mostre na prática” eu mostro o assunto numa planilha de verdade, numa conta passo a passo ou numa linha do tempo. Para dúvidas fora das aulas, cada resposta tem botões para perguntar no ChatGPT ou no Claude com a pergunta já pronta, usando a sua conta grátis. Você também pode ligar uma IA grátis com a sua chave do Gemini, no fim do painel ao lado.</p></div>
+  <div id="pfOff" class="pfoff" style="display:none"><b>Modo professor das aulas: grátis e sem IA.</b><p>Respondo com o conteúdo das 259 aulas, faço perguntas e mostro exemplos em “🧪 Mostre na prática”. Para dúvidas fora das aulas, cada resposta tem botões para perguntar no ChatGPT ou no Claude com a pergunta já pronta, usando a sua conta grátis. Você também pode ligar uma IA grátis com a sua chave do Gemini, no fim do painel ao lado.</p></div>
   <div class="pfin"><button id="pfMic" aria-label="Falar a pergunta" style="display:none">🎤</button><textarea id="pfIn" rows="1" placeholder="Pergunte qualquer coisa sobre o assunto…" aria-label="Sua pergunta"></textarea><button class="pri" id="pfSend">Enviar</button></div>
   <p class="note pfdisc">As respostas são geradas por inteligência artificial (Claude) e podem ter erros. Confira leis, datas e números na fonte oficial.</p>
  </div>
@@ -1616,7 +1648,7 @@ function renderPlano(){
     return `<div class="day"><h3>${hoje?'<mark>':''}${DN[dia.d]} ${dt.getDate()}${hoje?'</mark>':''}<small>${act?act*S.bloco+' min':''}</small></h3>${bl||'<p class="empty">Dia livre</p>'}</div>`}).join('');
   $('wBar').style.width=(total?feitos/total*100:0)+'%';
   renderProgStrip();
-  $('pHint').textContent=total?`${feitos} de ${total} blocos feitos. Toque em ▶ Estudar para usar o cronômetro, ou marque o bloco quando terminar. Ficou para trás? Use “Atrasei”: o site reorganiza sem acumular.`:'Você ainda não tem tempo livre cadastrado. Vá em “Meu tempo e matérias”.';
+  $('pHint').textContent=total?`${feitos} de ${total} blocos feitos. Ficou para trás? Use “Atrasei” e o site reorganiza a semana.`:'Você ainda não tem tempo livre cadastrado. Vá em “Meu tempo e matérias”.';
 }
 const prio=m=>{const x=mats()[m];return x?Math.max(1,x.peso*(6-x.nivel)):0};
 function curWeek(){const key=iso(mon(new Date()));return{key,k:wkK(key),L:weekDays(key).map(d=>d.bl.map(b=>b.m))}}
@@ -4087,9 +4119,9 @@ function renderVideos(){if(!$('vidL'))return;S.vids=S.vids||[];
   $('vidTabs').innerHTML=`<div class="agt">${AGRP.map(([g,n])=>`<button class="${vidG===g?'on':''}" data-vg="${g}">${n}<span>${aulaMs(g).length} ${g==='office'?'cursos':'matérias'}</span></button>`).join('')}</div>
    <div class="fil">${ms.map(m=>`<button class="${vidM===m?'on':''}" data-vm="${esc(m)}">${esc(m)}</button>`).join('')}</div>`;
   const ls=AULAS.filter(a=>a.g===vidG&&a.s===vidM);
-  $('vidL').innerHTML=`<div class="vtl">${ls.map((a,i)=>`<div class="vt"><div class="vth"><span class="vn">${i+1}</span><div><b>${esc(a.t)}</b><span>${esc(a.s)} · aula escrita de ${aulaMin(a)} min</span></div></div>
+  $('vidL').innerHTML=`<div class="vtl">${ls.map((a,i)=>`<div class="vt"><div class="vth"><span class="vn">${i+1}</span><div><b>${esc(a.t)}</b></div></div>
     <div class="vch">${chFor(a).map(k=>`<a href="${YT(vidQ(a,k))}" target="_blank" rel="noopener" class="vchb"><i>▶</i>${esc(CH[k][0])}</a>`).join('')}</div>
-    <div class="vta"><a href="#aula-${a.id}">📖 Ler a aula</a><a href="#professor-${a.id}">🎓 Perguntar ao professor</a><button data-vpaste="${a.id}">Colar link e assistir aqui</button></div></div>`).join('')}</div>`;
+    <div class="vta"><a href="#aula-${a.id}">Ler a aula</a><a href="#professor-${a.id}">Perguntar</a><button data-vpaste="${a.id}">Colar link</button></div></div>`).join('')}</div>`;
   drawVidList()}
 function drawVidList(){const l=S.vids||[];$('vidSaved').innerHTML=l.length?l.map((x,i)=>`<div class="vsv${vidCur&&vidCur.k===x.k?' cur':''}"><button data-vplay="${i}"><i>▶</i><span><b>${esc(x.t)}</b><small>${esc(x.s||'')}</small></span></button><button class="vdel" data-vdel="${i}" aria-label="Tirar da lista">✕</button></div>`).join(''):'<p class="note" style="margin:0">Os vídeos que você assistir aqui ficam salvos nesta lista, com suas anotações.</p>'}
 function playVid(o,t,s){const k=o.v||o.l;S.vids=S.vids||[];let x=S.vids.find(z=>z.k===k);if(!x){x={k,o,t:t||'Vídeo do YouTube',s:s||'',n:'',d:iso(new Date())};S.vids.unshift(x);S.vids=S.vids.slice(0,40)}else{if(t&&x.t==='Vídeo do YouTube')x.t=t}
@@ -4865,13 +4897,13 @@ function renderMateria(key){const [sl,cid]=key.split('~'),e=matIdx()[sl];if(!e)r
   const lw=e.g==='concurso'?lawFor('',e.n):null;
   const step=(x,i,mode)=>{const a=x.a,cur=!x.done&&M.nxi===x,ext=extFor(x.t,e.n,e.g);return `<li class="${x.done?'ok':''}${cur?' cur':''}${a?'':' soon'}"><span class="rn">${x.done?'✓':i+1}</span><div class="rb">
      <div class="rt"><b>${esc(x.t)}</b>${cur?'<span class="rnow">Próximo</span>':''}${a?'<span class="rtag in">📖 Aula no site</span>':'<span class="rtag ex">🔗 Estudo externo</span>'}${x.done&&S.aulas&&a&&S.aulas[a.id]?`<span class="rmeta">estudada em ${S.aulas[a.id].split('-').reverse().join('/')}</span>`:''}</div>
-     ${a?`<p>${esc(sum1(a))}</p><span class="rmeta">📖 ${aulaMin(a)} min de leitura · ✍️ ${a.q.length} questões${a.g==='office'?' · 🧪 prática':''}</span>`:`<p class="note">Este conteúdo ainda não tem aula escrita no site. Estude pelos links abaixo e marque quando terminar.</p>`}
+     ${a?`<p>${esc(sum1(a))}</p><span class="rmeta">${aulaMin(a)} min · ${a.q.length} questões</span>`:`<p class="note">Este conteúdo ainda não tem aula escrita no site. Estude pelos links abaixo e marque quando terminar.</p>`}
      ${x.sub?`<div class="rsub">${x.sub.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:''}
-     <div class="ract">${a?(mode==='feito'?`<a href="#aula-${a.id}">↺ Revisar a aula</a><a href="#aula-${a.id}">✍️ Refazer questões</a><a href="#sala-${a.id}">🎬 Assistir de novo</a>`:`<a href="#aula-${a.id}">📖 Ler a aula</a><a href="#sala-${a.id}">🎬 Assistir</a><a href="${YT(vidQ(a,chFor(a)[0]))}" target="_blank" rel="noopener">▶ Vídeos</a><a href="#professor-${a.id}">🎓 Tirar dúvida</a>`)
+     <div class="ract">${a?(mode==='feito'?`<a href="#aula-${a.id}">Revisar a aula</a><a href="#sala-${a.id}">Assistir de novo</a>`:`<a href="#aula-${a.id}">Ler a aula</a><a href="#sala-${a.id}">Assistir</a><a href="${YT(vidQ(a,chFor(a)[0]))}" target="_blank" rel="noopener">Vídeos</a><a href="#professor-${a.id}">Tirar dúvida</a>`)
        :ext.map(([ic,n2,,u])=>`<a href="${u}" target="_blank" rel="noopener">${ic} ${esc(n2.replace(' (texto oficial)','').replace(' no YouTube','').replace(' (Toda Matéria)',''))}</a>`).join('')+`<button data-tdone="${esc(x.t)}">${x.done?'Desmarcar':'✓ Marcar como estudado'}</button>`}</div></div></li>`};
-  const tabs=[['estudar',`📁 Para estudar <b>${pend.length}</b>`],['feito',`✅ Estudados <b>${done.length}</b>`],['videos','▶ Vídeos'],['links','🔗 Links']];
+  const tabs=[['estudar',`Estudar <b>${pend.length}</b>`],['feito',`Feitos <b>${done.length}</b>`],['videos','Vídeos'],['links','Links']];
   let body='';
-  if(matTab==='estudar')body=pend.length?`<p class="note" style="margin:0 0 16px">Siga nesta ordem: cada conteúdo prepara o próximo. ${M.ls.length<T?'Os conteúdos com 🔗 são estudados por links gratuitos de fora.':''}</p><ol class="road">${M.items.map((x,i)=>x.done?'':step(x,i,'estudar')).join('')}</ol>`:`<div class="mempty">🎉 <b>Você estudou todos os ${un} desta ${e.g==='office'?'trilha':'matéria'}!</b><p>Agora revise na aba “Já estudei” e treine com questões e simulados.</p></div>`;
+  if(matTab==='estudar')body=pend.length?`<p class="note" style="margin:0 0 14px">Siga nesta ordem.</p><ol class="road">${M.items.map((x,i)=>x.done?'':step(x,i,'estudar')).join('')}</ol>`:`<div class="mempty">🎉 <b>Você estudou todos os ${un} desta ${e.g==='office'?'trilha':'matéria'}!</b><p>Agora revise na aba “Já estudei” e treine com questões e simulados.</p></div>`;
   else if(matTab==='feito')body=done.length?`<ol class="road">${M.items.map((x,i)=>x.done?step(x,i,'feito'):'').join('')}</ol>`:`<div class="mempty">📂 <b>Esta pasta ainda está vazia.</b><p>Quando você marcar uma aula ou um conteúdo como estudado, ele aparece aqui para revisar.</p></div>`;
   else if(matTab==='videos'){const sv=(S.vids||[]).filter(v=>v.s===e.n);body=`${sv.length?`<h4 class="mh4" style="margin-top:0">Vídeos que você salvou</h4><div class="vsl">${sv.map(v=>`<a href="#videos" class="vsx"><i>▶</i>${esc(v.t)}</a>`).join('')}</div>`:''}<p class="note" style="margin:0 0 12px">Cada botão abre a busca do conteúdo no canal. Achou um vídeo bom? Cole o link na aba <a href="#videos">Vídeos</a> para assistir com anotações e ele fica salvo aqui.</p>
      <div class="vtl">${M.items.map((x,i)=>{const chs=chFor(x.a||ref);return `<div class="vt"><div class="vth"><span class="vn">${x.done?'✓':i+1}</span><div><b>${esc(x.t)}</b></div></div><div class="vch">${chs.map(k=>`<a class="vchb" href="${YT(x.a?vidQ(x.a,k):CH[k][0]+' '+x.t+' '+e.n)}" target="_blank" rel="noopener"><i>▶</i>${esc(CH[k][0])}</a>`).join('')}<a class="vchb" href="${YT(x.t+' '+e.n+' aula')}" target="_blank" rel="noopener"><i>▶</i>Todos os canais</a></div></div>`}).join('')}</div>`}
