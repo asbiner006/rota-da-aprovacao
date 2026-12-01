@@ -930,6 +930,26 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
 .lvwa{display:inline-flex;align-items:center;padding:8px 14px;border-radius:10px;text-decoration:none!important;font-size:14px}
 .lvkm{display:none;gap:6px;overflow-x:auto;padding-bottom:2px}.lvkm button{flex:none;font-size:13px;padding:6px 10px;border-radius:99px}
 @media (max-width:820px){.lvside{order:0}.lvks,.lvksh{display:none}.lvkm{display:flex}.lvside h4{margin:8px 0 4px}}
+
+.sbd .ilu{font-family:Inter,system-ui,sans-serif;text-shadow:none;margin:4px 0 0;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.sbd .ilu p,.sbd .ilu li,.sbd .ilu td,.sbd .ilu span,.sbd .ilu b{color:var(--ink)!important;font-weight:inherit;font-size:inherit}
+.sbd .ilu .ilhd b,.sbd .ilu .ilhd span{color:inherit!important}.sbd .il-planilha .ilhd b,.sbd .il-planilha .ilhd span{color:#fff!important}
+.sbd .ilu .ilcap{font-size:clamp(13px,1.4vw,16px)}.sbd .ilu .ilhint{display:none}
+.sbd .ilu .iltl b{color:var(--blue)!important}.sbd .ilu .ilfx li span{color:#fff!important}
+.ilold{animation:none!important}
+.scaso{display:grid;gap:10px}.scb{border:2px dashed rgba(255,255,255,.35);border-radius:12px;padding:8px 12px}
+.scb small{display:block;font-weight:800;font-size:clamp(12px,1.3vw,15px);letter-spacing:.02em;color:#ffe9a0}.scb.s1 small{color:#a5d8ff}.scb.s2 small{color:#b2f2bb}.scb.s2{border-color:#b2f2bb}
+.scb p{margin:2px 0 0;font-size:clamp(13px,1.5vw,18px);line-height:1.5}.scb.nw{animation:ilin .5s ease both}
+.squad{border-collapse:collapse;width:100%;font-size:clamp(12px,1.35vw,16px)}.squad th{text-align:left;color:#ffe9a0;border-bottom:2px dashed rgba(255,255,255,.4);padding:4px 8px}
+.squad td{padding:5px 8px;border-bottom:1px dashed rgba(255,255,255,.2);vertical-align:top;color:#f4f7f2;font-weight:600}.squad td:first-child{color:#ffe9a0}
+.squad tr{animation:ilin .45s ease both;animation-delay:calc(var(--d,0)*.25s)}
+@media (max-width:600px){.squad td:first-child{white-space:normal}}
+
+.sbd .ilu .ilhd,.sbd .ilu .ilctl,.sbd .ilu .ilcap,.sbd .ilu .ilhint{display:none}
+.sbd .ilu .ilg td{padding:3px 7px;height:24px;font-size:clamp(11.5px,1.25vw,14px);min-width:64px}
+.sbd .ilu .ilfb .ilbar{padding:5px 8px!important;font-size:12.5px!important}.sbd .ilu .ilnm{padding:5px 6px}
+.sbd .ilu .ilchart{padding:6px 10px 4px}.sbd .ilu .ilcols{height:110px}
+.squad td:first-child{white-space:normal;width:34%}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -4207,14 +4227,14 @@ const ILS={};let ilSeq=0;
 function ilHTML(sp,key){if(!sp)return'';let id=key||('i'+(++ilSeq));if(!ILS[id])ILS[id]={sp,S:sp.tipo==='planilha'?ilSheet(sp.celulas):null,i:0,typ:null,play:0,fx:0,sel:'',flash:{},tm:null,shown:sp.tipo==='planilha'&&sp.passos&&sp.passos.length?0:99};
   else ILS[id].sp=ILS[id].sp||sp;
   return `<div class="ilu il-${sp.tipo}" data-ilu="${id}">${ilInner(id)}</div>`}
-function ilInner(id){const st=ILS[id],sp=st.sp,h=sp.titulo?`<div class="ilhd"><b>${esc(sp.titulo)}</b><span>${sp.tipo==='planilha'?'Planilha ao vivo':{tabela:'Tabela',barras:'Gráfico',linha_tempo:'Linha do tempo',fluxo:'Passo a passo',conta:'Conta passo a passo'}[sp.tipo]}</span></div>`:'';
+function ilInner(id){const st=ILS[id],sp=st.sp,up=typeof st.upto==='number'?st.upto:999,D=i=>`style="--d:${up<999?0:i}" class="${up<999&&i<up-1?'ilold':''}"`,h=sp.titulo?`<div class="ilhd"><b>${esc(sp.titulo)}</b><span>${sp.tipo==='planilha'?'Planilha ao vivo':{tabela:'Tabela',barras:'Gráfico',linha_tempo:'Linha do tempo',fluxo:'Passo a passo',conta:'Conta passo a passo'}[sp.tipo]}</span></div>`:'';
   if(sp.tipo==='planilha')return h+ilSheetParts(id);
   const play=`<div class="ilctl"><button data-ilact="replay">▶ Mostrar de novo</button></div>`;
-  if(sp.tipo==='tabela')return h+`<div class="iltw"><table class="iltab">${sp.colunas.length?`<tr>${sp.colunas.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>`:''}${sp.linhas.map((r,i)=>`<tr style="--d:${i}">${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>${sp.nota?`<p class="ilnote">${esc(sp.nota)}</p>`:''}`;
-  if(sp.tipo==='barras'){const mx=Math.max(...sp.itens.map(x=>Math.abs(x[1])),1);return h+`<div class="ilbars">${sp.itens.map(([l,v],i)=>`<div class="ilbr" style="--d:${i}"><span>${esc(l)}</span><i style="--w:${Math.max(2,Math.abs(v)/mx*100)}%"></i><b>${esc(v.toLocaleString('pt-BR',{maximumFractionDigits:2}))}${sp.unidade?' '+esc(sp.unidade):''}</b></div>`).join('')}</div>${sp.nota?`<p class="ilnote">${esc(sp.nota)}</p>`:''}${play}`}
-  if(sp.tipo==='linha_tempo')return h+`<ol class="iltl">${sp.itens.map(([d,t],i)=>`<li style="--d:${i}"><b>${esc(d)}</b><span>${esc(t)}</span></li>`).join('')}</ol>${play}`;
-  if(sp.tipo==='fluxo')return h+`<ol class="ilfx">${sp.itens.map((t,i)=>`<li style="--d:${i}"><span>${i+1}</span><p>${esc(t)}</p></li>`).join('')}</ol>${play}`;
-  if(sp.tipo==='conta')return h+`<div class="ilct">${sp.linhas.map((t,i)=>`<div style="--d:${i}" class="${i===sp.linhas.length-1?'fim':''}">${esc(t)}</div>`).join('')}</div>${sp.nota?`<p class="ilnote">${esc(sp.nota)}</p>`:''}${play}`;
+  if(sp.tipo==='tabela')return h+`<div class="iltw"><table class="iltab">${sp.colunas.length?`<tr>${sp.colunas.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>`:''}${sp.linhas.slice(0,up).map((r,i)=>`<tr ${D(i)}>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>${sp.nota?`<p class="ilnote">${esc(sp.nota)}</p>`:''}`;
+  if(sp.tipo==='barras'){const mx=Math.max(...sp.itens.map(x=>Math.abs(x[1])),1);return h+`<div class="ilbars">${sp.itens.slice(0,up).map(([l,v],i)=>`<div class="ilbr" style="--d:${up<999?0:i}"><span>${esc(l)}</span><i style="--w:${Math.max(2,Math.abs(v)/mx*100)}%"></i><b>${esc(v.toLocaleString('pt-BR',{maximumFractionDigits:2}))}${sp.unidade?' '+esc(sp.unidade):''}</b></div>`).join('')}</div>${sp.nota?`<p class="ilnote">${esc(sp.nota)}</p>`:''}${play}`}
+  if(sp.tipo==='linha_tempo')return h+`<ol class="iltl">${sp.itens.slice(0,up).map(([d,t],i)=>`<li ${D(i)}><b>${esc(d)}</b><span>${esc(t)}</span></li>`).join('')}</ol>${play}`;
+  if(sp.tipo==='fluxo')return h+`<ol class="ilfx">${sp.itens.slice(0,up).map((t,i)=>`<li ${D(i)}><span>${i+1}</span><p>${esc(t)}</p></li>`).join('')}</ol>${play}`;
+  if(sp.tipo==='conta')return h+`<div class="ilct">${sp.linhas.slice(0,up).map((t,i)=>`<div style="--d:${up<999?0:i}" class="${i===sp.linhas.length-1?'fim':''}${up<999&&i<up-1?' ilold':''}">${esc(t)}</div>`).join('')}</div>${sp.nota?`<p class="ilnote">${esc(sp.nota)}</p>`:''}${play}`;
   return''}
 function ilSteps(st){return st.sp.passos||[]}
 function ilHidden(st,k){if(st.shown>=99)return false;const ps=ilSteps(st);const idx=ps.findIndex(p=>p.cel===k);if(idx<0)return false;if(idx<st.i-1)return false;if(idx===st.i-1)return st.typ?'typ':false;return true}
@@ -4239,9 +4259,12 @@ function ilSheetParts(id){const st=ILS[id],sp=st.sp,S=st.S,ps=ilSteps(st),cur=st
    <div class="ilctl">${n?`<button data-ilact="prev" ${st.i?'':'disabled'} aria-label="Passo anterior">◀</button><button class="pri" data-ilact="${st.play?'pause':last?'restart':'play'}">${st.play?'❚❚ Pausar':last?'↺ Ver de novo':st.i?'▶ Continuar':'▶ Passo a passo'}</button><button data-ilact="next" ${last?'disabled':''} aria-label="Próximo passo">▶|</button>`:''}<button data-ilact="fx" class="${st.fx?'on':''}">${st.fx?'Ver resultados':'Ver fórmulas'}</button><button data-ilact="reset" title="Voltar a planilha ao original">Desfazer mudanças</button></div>
    <p class="ilhint">✍️ Toque numa célula e mude o número ou a fórmula na barra <b>fx</b>: a planilha recalcula na hora.</p>`}
 function ilDraw(id){const el=document.querySelector(`.ilu[data-ilu="${id}"]`);if(!el){const st=ILS[id];if(st){clearTimeout(st.tm);st.play=0}return}
-  const a=document.activeElement,keep=a&&a.dataset&&a.dataset.ilbar&&el.contains(a);
-  if(!keep){el.innerHTML=ilInner(id);return}
-  const tmp=document.createElement('div');tmp.innerHTML=ilInner(id);for(const s of['.ilgw','.ilcap','.ilctl','.ilchart'])if(el.querySelector(s)&&tmp.querySelector(s))el.querySelector(s).replaceWith(tmp.querySelector(s));el.querySelector('.ilnm').textContent=tmp.querySelector('.ilnm').textContent}
+  const a=document.activeElement,keep=a&&a.dataset&&a.dataset.ilbar&&el.contains(a),sl=(el.querySelector('.ilgw')||{}).scrollLeft||0;
+  if(!keep){el.innerHTML=ilInner(id);ilSee(el,sl);return}
+  const tmp=document.createElement('div');tmp.innerHTML=ilInner(id);for(const s of['.ilgw','.ilcap','.ilctl','.ilchart'])if(el.querySelector(s)&&tmp.querySelector(s))el.querySelector(s).replaceWith(tmp.querySelector(s));el.querySelector('.ilnm').textContent=tmp.querySelector('.ilnm').textContent;ilSee(el,sl)}
+function ilSee(el,sl){const gw=el.querySelector('.ilgw');if(!gw)return;gw.scrollLeft=sl;const td=gw.querySelector('td.typ,td.sel');if(!td)return;
+  const l=td.offsetLeft-40,r=td.offsetLeft+td.offsetWidth+10;if(l<gw.scrollLeft)gw.scrollLeft=Math.max(0,l);else if(r>gw.scrollLeft+gw.clientWidth)gw.scrollLeft=r-gw.clientWidth;
+  const bd=el.closest('.sbd');if(bd){const tr=td.getBoundingClientRect(),br=bd.getBoundingClientRect();if(tr.bottom>br.bottom-8)bd.scrollTop+=tr.bottom-br.bottom+24;else if(tr.top<br.top+8)bd.scrollTop-=br.top-tr.top+24}}
 function ilGo(id,k){const st=ILS[id],ps=ilSteps(st);clearTimeout(st.tm);st.typ=null;st.sel='';st.i=Math.max(0,Math.min(ps.length,k));
   const cur=st.i?ps[st.i-1]:null,f=cur&&cur.cel&&st.S.raw[cur.cel];
   if(cur&&typeof f==='string'&&f[0]==='='){st.typ={n:1};const tick=()=>{if(!st.typ)return;st.typ.n++;if(st.typ.n>f.length){st.typ=null;st.flash={[cur.cel]:1};ilDraw(id);setTimeout(()=>{st.flash={};ilDraw(id)},900);ilAuto(id,cur);return}ilDraw(id);st.tm=setTimeout(tick,Math.max(28,Math.min(70,1400/f.length)))};ilDraw(id);st.tm=setTimeout(tick,350)}
@@ -4365,6 +4388,20 @@ const ILUS=[
 const iluFor=a=>{if(!a)return null;const x=ILUS.find(y=>y.t===a.t);return x?x.ilu:null};
 const iluKw=q=>{const x=ILUS.find(y=>y.kw.test(q||''));return x?x.ilu:null};
 
+const iluAuto=a=>{if(!a)return null;const rows=a.k.map(k=>k.replace(/\*\*/g,'')).map(k=>{const m=/^([^:]{2,60}):\s+([\s\S]+)$/.exec(k);return m?[m[1],m[2]]:null}).filter(Boolean);
+  if(rows.length>=3)return{tipo:'tabela',titulo:'Quadro-resumo: '+a.t,colunas:[a.g==='office'?'Item':'Conceito','O que saber'],linhas:rows.slice(0,8),nota:a.pg.replace(/\*\*/g,'')};
+  return{tipo:'fluxo',titulo:'Esquema: '+a.t,itens:a.k.slice(0,6).map(k=>k.replace(/\*\*/g,''))}};
+function casoFor(a){const ex=a.ex.replace(/\*\*/g,''),ss=ex.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ"“0-9])/).filter(Boolean),et=new Set(toks(ex));
+  let best=a.k[0],bs=-1;for(const k of a.k){const s=toks(k).filter(w=>et.has(w)).length;if(s>bs){bs=s;best=k}}
+  return{sit:ss.length>1?ss.slice(0,-1).join(' '):ex,regra:best.replace(/\*\*/g,''),concl:ss.length>1?ss[ss.length-1]:'',of:a.g==='office'}}
+const ILAI='rota-ilu-';const iluCache=id=>{try{const j=localStorage.getItem(ILAI+id);return j?ilClean(JSON.parse(j)):null}catch(e){return null}};
+async function iluGen(a){const c=iluCache(a.id);if(c)return c;const mode=await pfInit();if(mode==='offline')return null;
+  const sv=[PF.aula,$('pfTop').value,PF.img];PF.aula=a.id;$('pfTop').value='';PF.img=null;let sys;try{sys=pfCtx()}finally{PF.aula=sv[0];$('pfTop').value=sv[1];PF.img=sv[2]}
+  const ask=`Crie UMA ilustração para ensinar a aula "${a.t}" com um exemplo concreto e resolvido. Se envolver números, cálculos, porcentagem, dinheiro ou Excel, use uma planilha com fórmulas e passos. Senão, use conta, tabela comparativa, linha do tempo ou fluxo. Cada "fala" dos passos deve ser uma frase curta, para ser lida em voz alta. Responda SOMENTE com o bloco ilustra, sem texto antes ou depois.`;
+  let out='';try{if(mode==='claude'){const r=await pfS([{role:'user',content:sys+'\n\n---\n'+ask}],{cache:false,modelTier:'default'});out=r.text||''}else out=await gemAsk([{role:'user',content:ask}],()=>{},undefined,sys,null)}catch(e){return null}
+  const sp=ilSplit(out).spec||(()=>{try{return ilClean(JSON.parse(out.replace(/^[^{]*/,'').replace(/[^}]*$/,'')))}catch(e){return null}})();
+  if(sp)try{localStorage.setItem(ILAI+a.id,JSON.stringify(sp))}catch(e){}return sp}
+
 /* ===== professor virtual ===== */
 let PF={msgs:[],aula:'',img:null,busy:false,ctl:null,mode:null,quiz:null},pfS=null,pfT=null,pfD=null,pfCaps=null;
 const GKEY='rota-gem';const gemKey=()=>{try{return localStorage.getItem(GKEY)||''}catch(e){return''}};
@@ -4403,7 +4440,7 @@ const tmatch=(w,set)=>set.some(x=>x===w||(w.length>4&&x.length>4&&x.slice(0,5)==
 function findAulas(q,lim=3){const qt=toks(q);if(!qt.length)return[];return AULAS.map(a=>{const tt=toks(a.t+' '+a.s),bt=toks([...a.r,...a.k,a.ex,a.pg].join(' '));let s=0;for(const w of qt){if(tmatch(w,tt))s+=3;else if(tmatch(w,bt))s+=1}return{a,s}}).filter(x=>x.s>0).sort((x,y)=>y.s-x.s).slice(0,lim)}
 function bestUnits(a,q,n=3){const qt=toks(q),units=[...a.r.flatMap(p=>p.split(/(?<=[.!?])\s+/)),...a.k,a.ex,'Atenção: '+a.pg],ut=units.map(u=>toks(u)),df=qt.map(w=>ut.filter(t=>tmatch(w,t)).length||1);return units.map((u,i)=>({u,s:qt.reduce((s,w,j)=>s+(tmatch(w,ut[i])?1/df[j]:0),0)})).filter(x=>x.s>0).sort((x,y)=>y.s-x.s).slice(0,n).map(x=>x.u)}
 function offTopic(){let a=pfA();if(!a){const t=$('pfTop').value.trim();if(t){const f=findAulas(t,1)[0];if(f){a=f.a;PF.aula=a.id;renderProfessor()}}}return a}
-function offReply(kind,text){const r=offReply0(kind,text),a=pfA();if(!r.ilu&&r.opts===undefined){const il=(kind==='ilu'||kind==='ex'||kind==='zero')&&iluFor(AULAS.find(x=>x.id===r.aula)||a)||(kind==='free'||kind==='ilu')&&iluKw(text);if(il)r.ilu=il}
+function offReply(kind,text){const r=offReply0(kind,text),a=pfA();if(!r.ilu&&r.opts===undefined){const al=AULAS.find(x=>x.id===r.aula)||a;const il=(kind==='ilu'||kind==='ex'||kind==='zero')&&iluFor(al)||(kind==='free'||kind==='ilu')&&iluKw(text)||kind==='ilu'&&(iluCache(al&&al.id)||iluAuto(al));if(il)r.ilu=il}
   if(kind==='ilu'){if(r.ilu)r.content=`Veja **${esc(r.ilu.titulo||'o exemplo')}** na prática. ${r.ilu.tipo==='planilha'?'Toque em ▶ Passo a passo para ver a planilha sendo montada. Depois mude os números ou as fórmulas e veja tudo recalcular.':'Toque em ▶ Mostrar de novo para rever.'}`;else r.content='Ainda não tenho uma ilustração pronta para esse assunto. Uma IA grátis desenha uma para você: use os botões abaixo, ou ligue o Gemini no painel ao lado.'}
   return r}
 function offReply0(kind,text){const a=offTopic();const L=a?`\n\n📖 Aula completa: **${a.t}**`:'';
@@ -4663,12 +4700,22 @@ $('grupo').addEventListener('keydown',e=>{if(e.target.id==='lvIn'&&e.key==='Ente
 /* ===== sala de aula com professor animado ===== */
 let SL={a:null,segs:[],i:0,run:0,playing:false,rate:1,voice:true,quiz:null,ok:0,tot:0};
 const sClean=s=>String(s).replace(/\*\*/g,'').replace(/→/g,' leva a ').replace(/≡/g,' equivale a ').replace(/[∧]/g,' e ').replace(/[∨]/g,' ou ').replace(/~/g,'não ').replace(/×/g,' vezes ').replace(/÷/g,' dividido por ').replace(/≥/g,' maior ou igual a ').replace(/≤/g,' menor ou igual a ').replace(/[📖🎓⚠✓✅❌▶]/gu,'').replace(/\s+/g,' ').trim();
+
+function salaIluSeg(a,sp){const id='sl-'+a.id+'-'+(sp.titulo||sp.tipo).length,pl=sp.tipo==='planilha',ps=pl?(sp.passos||[]):[];let sub=[];
+  const intro=(sp.intro?sp.intro+' ':'')+(pl?'Veja agora na prática, numa planilha.':'Agora, veja no quadro.');
+  if(pl){sub=[{say:intro,il:0},...ps.map((p,j)=>({say:p.fala||'',il:j+1}))];sub.push({say:'Na página da aula, essa planilha fica aberta para você mudar os números e as fórmulas.',il:ps.length})}
+  else{const it=sp.tipo==='linha_tempo'?sp.itens.map(([d,t])=>d+': '+t):sp.tipo==='fluxo'?sp.itens:sp.tipo==='conta'?sp.linhas:sp.tipo==='tabela'?sp.linhas.map(r=>r.join(', ')):sp.itens.map(([l,v])=>l+': '+String(v).replace('.',',')+(sp.unidade?' '+sp.unidade:''));
+    const nar=sp.tipo==='tabela'||sp.tipo==='barras';sub=[{say:intro,up:nar?999:0}];if(nar)sub.push({say:sp.nota||'',up:999});else it.slice(0,10).forEach((t,j)=>sub.push({say:t,up:j+1}));if(!nar&&sp.nota)sub.push({say:sp.nota,up:999})}
+  return{k:'ilu',pose:'point',spec:sp,ilid:id,say:intro,sub,b:{h:pl?'📊 Na planilha':'🧪 Na prática'}}}
 function salaScript(a){const of=a.g==='office',S2=[];const nome=a.g==='enem'?'para o ENEM':a.g==='office'?'do curso '+a.s:'para concurso';
   S2.push({k:'title',pose:'happy',say:`Olá! Eu sou o Professor Ari. Hoje a nossa aula é sobre ${a.t}, de ${a.s}. Bora lá?`,b:{h:a.t,sub:a.s+' · aula '+(AULAS.filter(x=>x.s===a.s).indexOf(a)+1)}});
   a.r.forEach((p,i)=>S2.push({k:'text',pose:'point',say:p,b:{h:i?'Continuando':'Para começar',t:p}}));
   a.k.forEach((p,i)=>S2.push({k:'point',pose:i%2?'idle':'point',say:(i?'':(of?'Agora, o passo a passo. ':'Agora, os pontos principais. '))+p,b:{h:of?'Passo a passo':'Pontos principais',list:a.k.slice(0,i+1),ol:of}}));
-  S2.push({k:'ex',pose:'point',say:(of?'Vamos praticar. ':'Veja este exemplo. ')+a.ex,b:{h:of?'Pratique':'Exemplo',t:a.ex,c:'ex'}});
+  {const ca=casoFor(a);S2.push({k:'caso',pose:'point',caso:ca,b:{h:of?'Vamos praticar':'Exemplo resolvido',c:'ex'},say:ca.sit,
+    sub:[{say:(of?'Vamos praticar. ':'Agora, um exemplo. ')+ca.sit,n:1},{say:(of?'Como fazer: ':'A regra que resolve é esta: ')+ca.regra,n:2},...(ca.concl?[{say:(of?'Resultado: ':'Conclusão: ')+ca.concl,n:3}]:[])]})}
+  {const sp=iluFor(a);if(sp)S2.push(salaIluSeg(a,sp))}
   S2.push({k:'pg',pose:'hand',say:(of?'Cuidado com este erro comum. ':'Atenção, porque essa cai muito na prova. ')+a.pg,b:{h:of?'⚠ Erro comum':'⚠ Pegadinha de prova',t:a.pg,c:'pg'}});
+  {const qd=iluAuto(a);if(qd&&qd.tipo==='tabela')S2.push({k:'quadro',pose:'happy',say:'Para revisar, olhe este quadro-resumo da aula. Vale a pena copiar no caderno.',b:{h:'📋 Quadro-resumo',rows:qd.linhas,cols:qd.colunas}})}
   a.q.forEach((q,i)=>S2.push({k:'quiz',pose:'hand',qi:i,say:(i?'Próxima pergunta. ':'Agora é com você! ')+q[0],b:{h:`Pergunta ${i+1} de ${a.q.length}`,q}}));
   S2.push({k:'end',pose:'happy',say:'',b:{h:'Fim da aula!'}});
   return S2}
@@ -4691,15 +4738,24 @@ function board(sg){const B=$('salaB'),b=sg.b;B.className='sbd '+(b.c||'');
   if(sg.k==='quiz'){const ord=SL.quiz&&SL.quiz.qi===sg.qi?SL.quiz.ord:b.q[1].map((_,k)=>k).sort(()=>Math.random()-.5);SL.quiz={qi:sg.qi,ord,ans:SL.quiz&&SL.quiz.qi===sg.qi?SL.quiz.ans:undefined};
     const an=SL.quiz.ans;B.innerHTML=`<h3>${esc(b.h)}</h3><p class="sq">${esc(b.q[0])}</p><div class="sopts">${ord.map((k,j)=>`<button data-sq="${j}" class="${an!==undefined?(k===0?'right':(an===j?'wrong':'')):''}" ${an!==undefined?'disabled':''}><b>${'ABCD'[j]}</b> ${esc(b.q[1][k])}</button>`).join('')}</div>${an!==undefined?`<p class="sexp">${esc(b.q[2])}</p>`:''}`;return}
   if(sg.k==='end'){B.innerHTML=`<h3>Fim da aula! 🎉</h3><p class="st">Você acertou <b>${SL.ok} de ${SL.tot}</b> perguntas.</p><div class="send"><button data-sdone="1">${aulaDone(SL.a.id)?'✓ Aula estudada':'Marcar aula como estudada'}</button><button data-sre="1">↺ Assistir de novo</button>${(()=>{const ls=AULAS.filter(x=>x.s===SL.a.s),nx=ls[ls.indexOf(SL.a)+1];return nx?`<a href="#sala-${nx.id}">Próxima aula: ${esc(nx.t)} →</a>`:''})()}</div><p class="st sm">Ficou com dúvida? Pergunte aqui embaixo que eu explico.</p>`;return}
+  if(sg.k==='caso'){const c=sg.caso,n=sg.n||1,L=c.of?['📌 Tarefa','🛠 Como fazer','✅ Resultado']:['📌 Situação','📐 A regra','✅ Conclusão'];
+    B.innerHTML=`<h3>${esc(b.h)}</h3><div class="scaso">${[c.sit,c.regra,c.concl].map((t,i)=>t&&i<n?`<div class="scb s${i}${i===n-1?' nw':''}"><small>${L[i]}</small><p>${esc(sClean(t))}</p></div>`:'').join('')}</div>`;B.scrollTop=B.scrollHeight;return}
+  if(sg.k==='quadro'){B.innerHTML=`<h3>${esc(b.h)}</h3><table class="squad"><tr>${b.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>${b.rows.map((r,i)=>`<tr style="--d:${i}"><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>`;return}
+  if(sg.k==='ilu'){if(!B.querySelector(`.ilu[data-ilu="${sg.ilid}"]`)){delete ILS[sg.ilid];B.innerHTML=`<h3>${esc(b.h)}${sg.spec.titulo?': '+esc(sg.spec.titulo):''}</h3>${ilHTML(sg.spec,sg.ilid)}`}return}
   if(sg.k==='title'){B.innerHTML=`<div class="stitle"><small>${esc(b.sub)}</small><h2></h2></div>`;typeIn(B.querySelector('h2'),b.h,900);return}
   if(b.list){B.innerHTML=`<h3>${esc(b.h)}</h3><${b.ol?'ol':'ul'} class="sl">${b.list.map((x,i)=>`<li>${i===b.list.length-1?'':esc(sClean(x))}</li>`).join('')}</${b.ol?'ol':'ul'}>`;const li=B.querySelectorAll('li');typeIn(li[li.length-1],sClean(b.list[b.list.length-1]),Math.min(2600,sayDur(b.list[b.list.length-1])*.6));B.scrollTop=B.scrollHeight;return}
   B.innerHTML=`<h3>${esc(b.h)}</h3><p class="st"></p>`;typeIn(B.querySelector('.st'),sClean(b.t),Math.min(3200,sayDur(b.t)*.6))}
 function pose(p){const t=$('salaT');t.dataset.p=p;if(p==='happy'){t.classList.remove('jump');void t.offsetWidth;t.classList.add('jump')}}
 function salaDots(){$('salaDots').innerHTML=SL.segs.map((s,i)=>`<i class="${i<SL.i?'d':i===SL.i?'c':''}"></i>`).join('');$('salaPlay').textContent=SL.playing?'⏸ Pausar':(SL.i>=SL.segs.length-1?'↺ Recomeçar':SL.i?'▶ Continuar':'▶ Começar a aula')}
 async function salaRun(){const tok=++SL.run;SL.playing=true;salaDots();
-  while(tok===SL.run&&SL.i<SL.segs.length){const sg=SL.segs[SL.i];board(sg);pose(sg.pose);salaDots();
+  while(tok===SL.run&&SL.i<SL.segs.length){const sg=SL.segs[SL.i];if(sg.k==='caso')sg.n=1;if(sg.k==='ilu')delete ILS[sg.ilid],(document.querySelector('#salaB .ilu')||{}).remove?.();board(sg);pose(sg.pose);salaDots();
     if(sg.k==='end'){if(!SL.endSaid){SL.endSaid=1;await speak(`Muito bem! Terminamos a aula. Você acertou ${SL.ok} de ${SL.tot} perguntas. Se ficou alguma dúvida, é só perguntar.`,tok)}SL.playing=false;salaDots();return}
-    await speak(sg.say,tok);if(tok!==SL.run)return;
+    if(sg.sub){let stop=0;for(const s of sg.sub){if(tok!==SL.run){stop=1;break}
+        if(s.n){sg.n=s.n;board(sg)}
+        if(sg.k==='ilu'){const st=ILS[sg.ilid];if(st){st.play=0;if(s.il!==undefined){if(s.il===0){st.i=0;st.shown=0;st.typ=null;st.sel='';ilDraw(sg.ilid)}else if(st.i!==s.il){st.shown=0;ilGo(sg.ilid,s.il)}}if(s.up!==undefined){st.upto=s.up;ilDraw(sg.ilid);const B=$('salaB'),li=B.querySelectorAll('.ilu li,.ilu tr,.ilu .ilct>div,.ilu .ilbr');const last=li[li.length-1];if(last&&s.up<999){const r=last.getBoundingClientRect(),br=B.getBoundingClientRect();if(r.bottom>br.bottom-6)B.scrollTop+=r.bottom-br.bottom+20}}}}
+        if(s.say)await speak(s.say,tok);else await new Promise(r=>setTimeout(r,900));if(tok!==SL.run){stop=1;break}await new Promise(r=>setTimeout(r,250))}
+      if(stop||tok!==SL.run)return}
+    else{await speak(sg.say,tok);if(tok!==SL.run)return}
     if(sg.k==='quiz'&&SL.quiz.ans===undefined){SL.playing=false;salaDots();$('salaCap').textContent='Escolha uma alternativa no quadro.';return}
     await new Promise(r=>setTimeout(r,450));if(tok!==SL.run)return;SL.i++}
   SL.playing=false;salaDots()}
@@ -4710,6 +4766,8 @@ function renderSala(id){const el=$('salaW');if(!el)return;salaStop();
   $('salaSel').innerHTML=AGRP.map(([g,n])=>`<optgroup label="${n}">${AULAS.filter(x=>x.g===g).map(x=>`<option value="${x.id}" ${x.id===a.id?'selected':''}>${esc(x.s)} · ${esc(x.t)}</option>`).join('')}</optgroup>`).join('');
   $('salaH').textContent=a.t;$('salaS').textContent=a.s;$('salaAl').href='#aula-'+a.id;
   board(SL.segs[0]);pose('idle');$('salaCap').textContent='Toque em “Começar a aula” e aumente o volume.';$('salaAns').innerHTML='';salaDots();
+  if(!iluFor(a)){const put=sp=>{if(!sp||SL.a!==a||SL.segs.some(s=>s.k==='ilu'))return;const at=SL.segs.findIndex(s=>s.k==='pg');if(at<0||SL.i>=at)return;SL.segs.splice(at,0,salaIluSeg(a,sp));salaDots()};
+    const c=iluCache(a.id);if(c)put(c);else iluGen(a).then(put).catch(()=>{})}
   pfInit().then(()=>{$('salaAsk').placeholder=PF.mode==='offline'?'Pergunte sobre a aula (respondo com o conteúdo do site)':'Pergunte qualquer coisa ao professor'})}
 async function salaAsk(q){q=q.trim();if(!q)return;salaStop();const a=SL.a;PF.aula=a.id;const keep=PF.img;PF.img=null;const mode=await pfInit();
   $('salaAns').innerHTML=`<div class="sau"><b>Você:</b> ${esc(q)}</div><div class="sap">🎓 <span class="pfdots"><i></i><i></i><i></i></span></div>`;pose('idle');$('salaT').classList.add('think');
