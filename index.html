@@ -1152,6 +1152,19 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
 .ftext .fmeme{background:var(--soft)}.fnav{display:flex;justify-content:space-between;gap:10px;margin:24px 0 12px;font-weight:700}
 @media (max-width:760px){.fhero{grid-template-columns:1fr}.fhs{display:none}.froom{grid-template-columns:38% 1fr;gap:8px}.fstage{aspect-ratio:auto;height:280px;border-radius:16px}.fname{font-size:11.5px;padding:3px 9px;bottom:6px}.fboard{height:280px;min-height:0;max-height:none;padding:12px;border-width:6px;font-size:14px;border-radius:16px}.fboard .fbt>span{font-size:36px}.fbt h3{font-size:21px}.fbt p{font-size:14.5px}.fq{font-size:15px}.fopts button{min-height:38px;padding:6px 8px;font-size:13px}.fcap{font-size:15px}}
 .vzslot select{min-height:44px;border-radius:12px;max-width:230px;font-size:14px}.vzslot:empty{display:none}
+
+/* tele-resumo */
+.trp{margin-top:14px}.trhd h3{margin:0 0 4px}.trhd .note{margin:0 0 12px}
+.trgo{width:100%;min-height:48px;border-radius:12px;margin-top:8px}.trpaste summary{cursor:pointer;font-weight:700;padding:6px 0}.trhow{margin:8px 0;padding-left:20px;line-height:1.6}
+#trIn{width:100%;resize:vertical}
+.trwait{display:flex;gap:10px;align-items:center;padding:18px 4px;color:var(--mut)}
+.trbox h4{font-size:19px;margin:4px 0 8px}.trbox h5{font-size:14.5px;margin:18px 0 8px}.trres{font-size:16px;line-height:1.65;margin:0}.trauto{font-size:13px;color:var(--mut);background:var(--soft);border-radius:10px;padding:8px 10px}
+.trkw{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.trkw span,.trkw a{background:var(--soft);border-radius:99px;padding:4px 10px;font-size:13px;font-weight:600}
+.trpts,.trw{padding-left:0;list-style:none;margin:0;display:grid;gap:8px}.trpts li,.trw li{display:flex;gap:10px;align-items:flex-start;line-height:1.55}.trpts{counter-reset:tp}
+.trt{flex:none;min-height:0;height:28px;padding:0 9px;border-radius:99px;font-size:12.5px;font-weight:700;background:#c92a2a;color:#fff;border-color:#c92a2a;font-variant-numeric:tabular-nums}
+.trdl{margin:0;display:grid;gap:6px}.trdl dt{font-weight:800;color:var(--blue)}.trdl dd{margin:0 0 6px;line-height:1.55}
+.trq{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:6px}.trq summary{cursor:pointer;font-weight:600}.trq p{margin:6px 0 0;color:var(--mut)}
+.tract{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tract button{font-size:13.5px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1438,7 +1451,7 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
 <div class="phead" data-page="videos" style="--p1:#c92a2a;--p2:#7a1212"><div class="wrap"><span class="phk">Assistir</span><h1>Vídeos grátis</h1><p>Escolha a matéria, abra o vídeo num canal gratuito e cole o link aqui para assistir com suas anotações do lado.</p></div></div>
 <section class="band" id="videos" data-page="videos"><div class="wrap">
  <div class="vtop">
-  <div class="panel vpl"><div id="vidPlayer"><div class="vempty"><span>▶</span><b>Assista aqui, sem sair do site</b><p>Abra um canal na lista abaixo, copie o link do vídeo e cole aqui.</p></div></div>
+  <div class="panel vpl"><div id="vidPlayer"><div class="vempty"><span>▶</span><b>Assista aqui, sem sair do site</b><p>Abra um canal na lista abaixo, copie o link do vídeo e cole aqui. Depois, peça o ⚡ Tele-resumo.</p></div></div><div class="panel trp" id="vidTR" style="display:none"></div>
    <div class="row vurl"><input type="url" id="vidU" placeholder="Cole aqui o link de um vídeo do YouTube" aria-label="Link do vídeo"><button class="pri" id="vidGo">Assistir aqui</button></div></div>
   <div class="vside"><div class="panel" id="vidNoteBox" style="display:none"><h3>Minhas anotações</h3><textarea id="vidNote" rows="6" placeholder="Anote o que aprendeu neste vídeo…"></textarea><p class="note" style="margin:6px 0 0">Salvo automaticamente neste aparelho.</p></div>
    <div class="panel"><h3>Minha lista</h3><div id="vidSaved"></div></div></div>
@@ -4600,7 +4613,7 @@ function drawVidList(){const l=S.vids||[];$('vidSaved').innerHTML=l.length?l.map
 function playVid(o,t,s){const k=o.v||o.l;S.vids=S.vids||[];let x=S.vids.find(z=>z.k===k);if(!x){x={k,o,t:t||'Vídeo do YouTube',s:s||'',n:'',d:iso(new Date())};S.vids.unshift(x);S.vids=S.vids.slice(0,40)}else{if(t&&x.t==='Vídeo do YouTube')x.t=t}
   save();vidCur=x;$('vidPlayer').innerHTML=`<div class="vframe"><iframe src="${ytEmbed(o)}" title="${esc(x.t)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
    <div class="row" style="justify-content:space-between;margin-top:8px"><b>${esc(x.t)}</b><a class="note" href="${ytWatch(o)}" target="_blank" rel="noopener">Não carregou? Abrir no YouTube ↗</a></div>`;
-  $('vidNote').value=x.n||'';$('vidNoteBox').style.display='';drawVidList();$('vidPlayer').scrollIntoView({behavior:'smooth',block:'start'})}
+  $('vidNote').value=x.n||'';$('vidNoteBox').style.display='';drawVidList();trRender();$('vidPlayer').scrollIntoView({behavior:'smooth',block:'start'})}
 $('videos').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.vg){vidG=d.vg;vidM='';renderVideos()}else if(d.vm){vidM=d.vm;renderVideos()}
   else if(d.vpaste){const a=AULAS.find(x=>x.id===d.vpaste);$('vidU').dataset.t=a.t;$('vidU').dataset.s=a.s;$('vidU').placeholder='Cole o link do vídeo sobre “'+a.t+'”';$('vidU').focus();$('vidU').scrollIntoView({behavior:'smooth',block:'center'});toast('Abra um canal, copie o link do vídeo e cole aqui')}
@@ -4609,6 +4622,77 @@ $('videos').addEventListener('click',e=>{const b=e.target.closest('button');if(!
   else if(b.id==='vidGo'){const o=ytId($('vidU').value);if(!o){toast('Link do YouTube não reconhecido');return}playVid(o,$('vidU').dataset.t,$('vidU').dataset.s);$('vidU').value='';delete $('vidU').dataset.t;delete $('vidU').dataset.s;$('vidU').placeholder='Cole aqui o link de um vídeo do YouTube'}});
 $('vidU').addEventListener('keydown',e=>{if(e.key==='Enter')$('vidGo').click()});
 $('vidNote').addEventListener('input',()=>{if(vidCur){vidCur.n=$('vidNote').value;save()}});
+
+/* ===== Tele-resumo dos vídeos ===== */
+const TR_STOP=new Set(('falar fala falando dizer disse olá ola então entao tipo assim aqui ali lá la isso isto aquilo esse essa esses essas este esta estes estas né ne tá ta tô to vai vou vamos gente pessoal galera ok beleza ai aí agora depois antes muito muita muitos muitas mais menos bem bom boa também tambem porque pois quando onde como qual quais quem cada todo toda todos todas outro outra outros outras mesmo mesma ser sido sendo foi era são sao está esta estão estao estava ter tem têm tinha tenho fazer faz feito pode podem poder vez vezes coisa coisas aula vídeo video canal inscreva like hoje aqui vocês voces você voce eles elas ele ela nós nos nosso nossa seu sua seus suas meu minha dele dela entre sobre até ate desde então ainda já ja só so sim não nao ou um uma uns umas dos das nos nas pelo pela pelos pelas num numa sei aquela aquele exemplo olha veja vejam certo daqui dá da dar').split(' '));
+function trParse(raw){const L=String(raw||'').replace(/\r/g,'').split('\n').map(s=>s.trim()).filter(Boolean),seg=[];let t=0;const ts=s=>{const p=s.split(':').map(Number);return p.length===3?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1]};
+  for(const l of L){let m=/^((?:\d{1,2}:)?\d{1,2}:\d{2})\s*(.*)$/.exec(l);if(m){t=ts(m[1]);if(m[2])seg.push({t,x:m[2]})}else if(!/^\d+\s*(segundos?|minutos?)/i.test(l))seg.push({t,x:l})}
+  return seg}
+const trFmt=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+function trOffline(raw){const seg=trParse(raw);if(!seg.length)return null;const timed=seg.some(s=>s.t>0);
+  const ch=[];let cur=null;for(const s of seg){if(!cur||(timed?s.t-cur.t>=40:cur.x.length>350)){cur={t:s.t,x:''};ch.push(cur)}cur.x+=(cur.x?' ':'')+s.x}
+  const w=s=>slugA(s).split('-').filter(x=>x.length>3&&!TR_STOP.has(x)&&!/^\d+$/.test(x)),fr={};
+  ch.forEach(c=>{c.w=w(c.x);new Set(c.w).forEach(x=>fr[x]=(fr[x]||0)+1)});
+  const orig={};for(const m of String(raw).toLowerCase().matchAll(/[\p{L}]+/gu)){const k=slugA(m[0]);if(!orig[k])orig[k]=m[0]}
+  const top=Object.entries(fr).filter(([,n])=>n>1||ch.length<4).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([x])=>x);
+  const nice=top.map(x=>orig[x]||x);
+  ch.forEach(c=>{const u=new Set(c.w);c.s=[...u].reduce((s,x)=>s+(fr[x]||0)*(top.includes(x)?2:1),0)/Math.sqrt(c.w.length+4)});
+  const best=[...ch].sort((a,b)=>b.s-a.s).slice(0,Math.min(7,Math.max(3,Math.round(ch.length/4)))).sort((a,b)=>a.t-b.t);
+  const cut=s=>{s=s.replace(/\s+/g,' ').trim();return s.length>240?s.slice(0,240).replace(/\s+\S*$/,'')+'…':s};
+  const rel=findAulas(top.slice(0,6).join(' '),3);
+  return{auto:1,titulo:'',resumo:top.length?`Os assuntos que mais aparecem no vídeo: ${nice.slice(0,6).join(', ')}.`:'',pontos:best.map(c=>({t:timed?trFmt(c.t):'',p:cut(c.x)})),palavras:nice,aulas:rel.map(a=>a.id)}}
+const TR_PROMPT=`Você é um professor que faz "tele-resumos": um super resumo de uma videoaula para o aluno revisar sem precisar ver tudo. Responda SOMENTE com JSON válido, em português do Brasil, neste formato:
+{"titulo":"título curto do assunto","resumo":"3 a 5 frases explicando o essencial","pontos":[{"t":"mm:ss","p":"ponto importante, em 1 ou 2 frases"}],"conceitos":[{"termo":"","def":"definição curta"}],"prova":["o que mais cai em prova sobre isso"],"perguntas":[{"q":"pergunta de revisão","r":"resposta curta"}],"assistir":[{"t":"mm:ss","motivo":"por que vale ver esse trecho"}]}
+Regras: de 5 a 8 pontos, em ordem; "t" é o minuto em que o ponto aparece (deixe "" se não souber); 3 a 6 conceitos; 2 a 4 itens em "prova"; 3 perguntas; 1 a 3 trechos em "assistir". Não invente o que não está no vídeo.`;
+function trJSON(txt){const m=String(txt||'').replace(/```json|```/g,'').match(/\{[\s\S]*\}/);if(!m)return null;try{return JSON.parse(m[0])}catch(e){try{return JSON.parse(m[0].replace(/,\s*([}\]])/g,'$1'))}catch(e2){return null}}}
+function trClean(o){if(!o||typeof o!=='object')return null;const S_=x=>String(x??'').slice(0,600),A=x=>Array.isArray(x)?x:[];
+  const r={titulo:S_(o.titulo).slice(0,120),resumo:S_(o.resumo).slice(0,1200),pontos:A(o.pontos).slice(0,10).map(p=>({t:S_(p&&p.t).slice(0,8),p:S_(p&&(p.p||p.texto))})).filter(p=>p.p),
+    conceitos:A(o.conceitos).slice(0,8).map(c=>({termo:S_(c&&c.termo).slice(0,80),def:S_(c&&c.def)})).filter(c=>c.termo),prova:A(o.prova).slice(0,6).map(S_),perguntas:A(o.perguntas).slice(0,5).map(q=>({q:S_(q&&q.q),r:S_(q&&q.r)})).filter(q=>q.q),
+    assistir:A(o.assistir).slice(0,4).map(a=>({t:S_(a&&a.t).slice(0,8),motivo:S_(a&&a.motivo)})),palavras:A(o.palavras).slice(0,12).map(S_),aulas:A(o.aulas).filter(id=>AULAS.some(a=>a.id===id)),auto:!!o.auto};
+  return r.resumo||r.pontos.length?r:null}
+const trSec=t=>{const p=String(t||'').split(':').map(Number);if(p.some(isNaN)||!p.length||!t)return null;return p.length===3?p[0]*3600+p[1]*60+p[2]:p.length===2?p[0]*60+p[1]:p[0]};
+function trSeek(t){const s=trSec(t);if(s===null||!vidCur||!vidCur.o.v)return;const f=document.querySelector('#vidPlayer iframe');if(f){f.src=`https://www.youtube-nocookie.com/embed/${vidCur.o.v}?rel=0&modestbranding=1&autoplay=1&start=${s}`;$('vidPlayer').scrollIntoView({behavior:'smooth',block:'start'})}}
+function trText(r){return[r.titulo&&'TELE-RESUMO: '+r.titulo,r.resumo,r.pontos.length&&'\nPONTOS IMPORTANTES:\n'+r.pontos.map(p=>`- ${p.t?'['+p.t+'] ':''}${p.p}`).join('\n'),r.conceitos.length&&'\nCONCEITOS:\n'+r.conceitos.map(c=>`- ${c.termo}: ${c.def}`).join('\n'),r.prova.length&&'\nCAI NA PROVA:\n'+r.prova.map(x=>'- '+x).join('\n'),r.perguntas.length&&'\nREVISÃO:\n'+r.perguntas.map(q=>`- ${q.q} → ${q.r}`).join('\n')].filter(Boolean).join('\n')}
+function trHTML(r){const tb=t=>t&&trSec(t)!==null?`<button class="trt" data-trt="${esc(t)}">▶ ${esc(t)}</button>`:'';
+  return`<div class="trbox">${r.titulo?`<h4>${esc(r.titulo)}</h4>`:''}${r.auto?'<p class="trauto">Resumo automático, feito sem IA: são os trechos em que o vídeo mais fala dos assuntos principais.</p>':''}
+   ${r.resumo?`<p class="trres">${esc(r.resumo)}</p>`:''}
+   ${r.palavras&&r.palavras.length?`<div class="trkw">${r.palavras.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}
+   ${r.pontos.length?`<h5>⏱ Pontos importantes</h5><ol class="trpts">${r.pontos.map(p=>`<li>${tb(p.t)}<span>${esc(p.p)}</span></li>`).join('')}</ol>`:''}
+   ${r.conceitos.length?`<h5>📌 Conceitos</h5><dl class="trdl">${r.conceitos.map(c=>`<dt>${esc(c.termo)}</dt><dd>${esc(c.def)}</dd>`).join('')}</dl>`:''}
+   ${r.prova.length?`<h5>🎯 O que cai na prova</h5><ul>${r.prova.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+   ${r.perguntas.length?`<h5>✋ Revise</h5>${r.perguntas.map(q=>`<details class="trq"><summary>${esc(q.q)}</summary><p>${esc(q.r)}</p></details>`).join('')}`:''}
+   ${r.assistir.length?`<h5>👀 Se tiver pouco tempo, veja só estes trechos</h5><ul class="trw">${r.assistir.map(a=>`<li>${tb(a.t)}<span>${esc(a.motivo)}</span></li>`).join('')}</ul>`:''}
+   ${r.aulas&&r.aulas.length?`<h5>📖 Aulas do site sobre isso</h5><div class="trkw">${r.aulas.map(id=>{const a=AULAS.find(x=>x.id===id);return`<a href="#aula-${id}">${esc(a.t)}</a>`}).join('')}</div>`:''}
+   <div class="tract"><button data-trcopy="1">📋 Copiar resumo</button><button data-trnote="1">📝 Salvar nas anotações</button><button data-trredo="1">↺ Fazer de novo</button></div></div>`}
+function trRender(){const el=$('vidTR');if(!el)return;const x=vidCur;if(!x||!x.o.v){el.innerHTML='';el.style.display='none';return}el.style.display='';
+  const hasKey=!!gemKey(),mode=PF.mode;
+  if(x.tr&&!x.trEdit){el.innerHTML=`<div class="trhd"><h3>⚡ Tele-resumo</h3></div>${trHTML(x.tr)}`;return}
+  el.innerHTML=`<div class="trhd"><h3>⚡ Tele-resumo</h3><p class="note">O essencial do vídeo em 1 minuto de leitura, com os pontos importantes e o minuto de cada um.</p></div>
+   ${hasKey?`<button class="pri trgo" data-trai="1">⚡ Resumir este vídeo com IA (Gemini)</button><p class="note" style="margin:6px 0 14px">A IA assiste o vídeo pelo link e monta o resumo. Usa a sua chave grátis do Gemini.</p>`:''}
+   <details class="trpaste" ${hasKey?'':'open'}><summary>${hasKey?'Ou cole a transcrição do vídeo':'📋 Cole a transcrição do vídeo para resumir'}</summary>
+    <ol class="note trhow"><li>Abra o vídeo no YouTube (no computador ou no app).</li><li>Na descrição, toque em <b>Mostrar transcrição</b>.</li><li>Selecione tudo, copie e cole aqui.</li></ol>
+    <textarea id="trIn" rows="5" placeholder="Cole aqui a transcrição (com os minutos, se tiver)"></textarea><button class="trgo" data-trtxt="1">⚡ Fazer o tele-resumo</button>
+    ${!hasKey&&mode!=='claude'?`<p class="note" style="margin-top:8px">Sem IA, o site escolhe os trechos mais importantes. Para um resumo completo, com conceitos e perguntas, ligue a IA grátis do Gemini no ⚙️ do <a href="#professor">Professor</a>.</p>`:''}</details>`}
+async function trMake(kind){const x=vidCur;if(!x)return;const el=$('vidTR'),txt=kind==='txt'?($('trIn')&&$('trIn').value.trim()):'';
+  if(kind==='txt'&&txt.length<80){toast('Cole a transcrição do vídeo primeiro');return}
+  (el.innerHTML=`<div class="trhd"><h3>⚡ Tele-resumo</h3></div><div class="trwait"><span class="pfdots"><i></i><i></i><i></i></span> ${kind==='ai'?'A IA está assistindo o vídeo e resumindo… (vídeos longos levam até 1 minuto)':'Resumindo…'}</div>`);
+  let r=null;const mode=await pfInit();
+  try{if(kind==='ai'){const key=gemKey(),ms=await gemPick(key);let err=null;
+      for(const m of ms){const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/${m}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
+        body:JSON.stringify({contents:[{role:'user',parts:[{file_data:{file_uri:'https://www.youtube.com/watch?v='+x.o.v}},{text:TR_PROMPT}]}],generationConfig:{temperature:.3,maxOutputTokens:4000,responseMimeType:'application/json',mediaResolution:'MEDIA_RESOLUTION_LOW'}})});
+        if(!res.ok){err=res.status;if(res.status===429||res.status>=500)continue;break}const j=await res.json();r=trClean(trJSON((j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('')));if(r)break}
+      if(!r)throw{code:err}}
+    else if(mode==='claude'){const res=await pfS([{role:'user',content:TR_PROMPT+'\n\nTranscrição do vídeo:\n'+txt.slice(0,60000)}],{cache:false,modelTier:'default'});r=trClean(trJSON(res.text))}
+    else if(mode==='gemini'){const out=await gemAsk([{role:'user',content:'Transcrição do vídeo:\n'+txt.slice(0,120000)}],()=>{},undefined,TR_PROMPT,null);r=trClean(trJSON(out))}
+    if(!r&&kind==='txt')r=trClean(trOffline(txt))}
+  catch(e){if(kind==='txt')r=trClean(trOffline(txt));else{x.trEdit=1;trRender();toast(e&&e.code===400?'A IA não conseguiu abrir esse vídeo (ele pode ser privado ou muito longo). Tente colar a transcrição.':'Não deu para resumir agora. Tente de novo ou cole a transcrição.');return}}
+  if(!r){x.trEdit=1;trRender();toast('Não consegui resumir. Confira o texto colado.');return}
+  x.tr=r;delete x.trEdit;save();trRender();$('vidTR').scrollIntoView({behavior:'smooth',block:'start'})}
+$('videos').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.closest('#vidTR'))return;const d=b.dataset;e.stopPropagation();
+  if(d.trai)trMake('ai');else if(d.trtxt)trMake('txt');else if(d.trt)trSeek(d.trt);
+  else if(d.trcopy){const t=trText(vidCur.tr);navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>toast('Resumo copiado'),()=>toast('Não deu para copiar'))}
+  else if(d.trnote){vidCur.n=(vidCur.n?vidCur.n+'\n\n':'')+trText(vidCur.tr);$('vidNote').value=vidCur.n;save();toast('Resumo salvo nas anotações')}
+  else if(d.trredo){vidCur.trEdit=1;trRender()}},true);
 
 /* ===== ilustrações ao vivo (planilha, conta, tabela, gráfico, linha do tempo, fluxo) ===== */
 class IErr{constructor(c){this.c=c}}
