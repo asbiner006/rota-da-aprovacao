@@ -113,12 +113,12 @@ cubo('friso', (0, 2.6, 4.75), (3.7, .5, .14), 'pedra')
 bpy.ops.mesh.primitive_cone_add(vertices=3, radius1=4.2, depth=.9, location=(0, 2.6, 5.35), rotation=(math.radians(90), 0, 0))
 o = obj_ativo(); o.name = 'fronton'; o.scale = (1, .35, 1); o.data.materials.append(M['pedra'])
 # lousa ao fundo
-cubo('lousa_moldura', (1.75, 3.05, 2.45), (1.25, .05, .78), 'madeira')
-cubo('lousa', (1.75, 3.0, 2.45), (1.15, .05, .68), 'quadro')
-bpy.ops.object.text_add(location=(.78, 2.93, 2.65), rotation=(math.radians(90), 0, 0))
-t = obj_ativo(); t.name = 'texto1'; t.data.body = 'Penso, logo existo'; t.data.size = .22; t.data.materials.append(M['giz'])
-bpy.ops.object.text_add(location=(.78, 2.93, 2.2), rotation=(math.radians(90), 0, 0))
-t = obj_ativo(); t.name = 'texto2'; t.data.body = 'Sapere aude!'; t.data.size = .2; t.data.materials.append(M['giz'])
+cubo('lousa_moldura', (1.55, 3.05, 2.45), (1.05, .05, .72), 'madeira')
+cubo('lousa', (1.55, 3.0, 2.45), (.97, .05, .64), 'quadro')
+bpy.ops.object.text_add(location=(.98, 2.93, 2.78), rotation=(math.radians(90), 0, 0))
+t = obj_ativo(); t.name = 'texto1'; t.data.body = 'Penso,\nlogo existo'; t.data.size = .17; t.data.materials.append(M['giz'])
+bpy.ops.object.text_add(location=(.98, 2.93, 2.05), rotation=(math.radians(90), 0, 0))
+t = obj_ativo(); t.name = 'texto2'; t.data.body = 'Sapere aude!'; t.data.size = .13; t.data.materials.append(M['giz'])
 
 # ---------- Profa. Sofia ----------
 raiz = vazio('Sofia', (0, 0, 0))
@@ -130,6 +130,8 @@ pescoco = cilindro('pescoco', (0, 0, 1.95), .13, .3, 'pele2')
 for o in (faixa, gola, pescoco):
     filho(o, corpo)
 filho(corpo, raiz)
+for x in (-.2, .2):
+    s_ = esfera('sapato', (x, -.18, .1), (.15, .24, .09), 'cabelo', 16); filho(s_, raiz)
 
 cabeca = vazio('cabeca', (0, 0, 2.05))
 filho(cabeca, raiz)
@@ -159,7 +161,7 @@ boca = {
     'fechada': cubo('boca_fechada', (0, -.44, 2.27), (.1, .02, .015), 'boca'),
     'media': esfera('boca_media', (0, -.43, 2.27), (.08, .03, .05), 'boca', 16),
     'aberta': esfera('boca_aberta', (0, -.42, 2.26), (.1, .035, .08), 'boca', 16),
-    'riso': esfera('boca_riso', (0, -.42, 2.27), (.14, .035, .07), 'boca', 16),
+    'riso': esfera('boca_riso', (0, -.42, 2.26), (.15, .04, .085), 'boca', 16),
 }
 partes += list(boca.values())
 for p in partes:
@@ -175,17 +177,17 @@ braco_e = cilindro('braco_e', (-.55, 0, 1.25), .12, .8, 'roxo'); filho(braco_e, 
 mao_e = esfera('mao_e', (-.55, 0, .82), (.11, .11, .11), 'pele2', 16); filho(mao_e, ombro_e)
 
 # ---------- camera e luz ----------
-bpy.ops.object.camera_add(location=(0, -7.2, 2.3), rotation=(math.radians(89), 0, 0))
+bpy.ops.object.camera_add(location=(0, -5.9, 2.25), rotation=(math.radians(90), 0, 0))
 cam = obj_ativo(); cam.data.lens = 50; scene.camera = cam
-bpy.ops.object.light_add(type='AREA', location=(-2.5, -4, 4.5)); l = obj_ativo(); l.data.energy = 900; l.data.size = 4; l.rotation_euler = (math.radians(50), 0, math.radians(-30))
-bpy.ops.object.light_add(type='AREA', location=(3, -3.5, 3)); l = obj_ativo(); l.data.energy = 350; l.data.size = 4; l.rotation_euler = (math.radians(60), 0, math.radians(35))
-bpy.ops.object.light_add(type='AREA', location=(0, 1.5, 4.5)); l = obj_ativo(); l.data.energy = 250; l.data.size = 3; l.rotation_euler = (math.radians(-40), 0, 0)
+bpy.ops.object.light_add(type='AREA', location=(-2.5, -4, 4.5)); l = obj_ativo(); l.data.energy = 420; l.data.size = 4; l.rotation_euler = (math.radians(50), 0, math.radians(-30))
+bpy.ops.object.light_add(type='AREA', location=(3, -3.5, 3)); l = obj_ativo(); l.data.energy = 170; l.data.size = 4; l.rotation_euler = (math.radians(60), 0, math.radians(35))
+bpy.ops.object.light_add(type='AREA', location=(0, 1.5, 4.5)); l = obj_ativo(); l.data.energy = 160; l.data.size = 3; l.rotation_euler = (math.radians(-40), 0, 0)
 if scene.world is None:
     scene.world = bpy.data.worlds.new('mundo')
 scene.world.use_nodes = True
 bg = scene.world.node_tree.nodes.get('Background')
 if bg:
-    bg.inputs[0].default_value = (*cor('#ffd8a8'), 1); bg.inputs[1].default_value = .6
+    bg.inputs[0].default_value = (*cor('#ffd8a8'), 1); bg.inputs[1].default_value = .3
 
 # ---------- animacao ----------
 prefs = bpy.context.preferences.edit
@@ -259,6 +261,7 @@ except Exception:
     pass
 try:
     scene.view_settings.view_transform = 'Standard'
+    scene.view_settings.exposure = -0.35
 except Exception:
     pass
 r.resolution_x = r.resolution_y = TAM
