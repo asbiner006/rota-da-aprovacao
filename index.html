@@ -1155,6 +1155,7 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
 
 /* tele-resumo */
 .trp{margin-top:14px}.trhd h3{margin:0 0 4px}.trhd .note{margin:0 0 12px}
+.trkey{background:light-dark(#eef2ff,#1b2558);border-radius:14px;padding:14px 16px;margin-bottom:12px}.trkey p{margin:6px 0}.trkey ol{margin:6px 0 10px;padding-left:20px;line-height:1.6}
 .trgo{width:100%;min-height:48px;border-radius:12px;margin-top:8px}.trpaste summary{cursor:pointer;font-weight:700;padding:6px 0}.trhow{margin:8px 0;padding-left:20px;line-height:1.6}
 #trIn{width:100%;resize:vertical}
 .trwait{display:flex;gap:10px;align-items:center;padding:18px 4px;color:var(--mut)}
@@ -4667,9 +4668,14 @@ function trHTML(r){const tb=t=>t&&trSec(t)!==null?`<button class="trt" data-trt=
 function trRender(){const el=$('vidTR');if(!el)return;const x=vidCur;if(!x||!x.o.v){el.innerHTML='';el.style.display='none';return}el.style.display='';
   const hasKey=!!gemKey(),mode=PF.mode;
   if(x.tr&&!x.trEdit){el.innerHTML=`<div class="trhd"><h3>⚡ Tele-resumo</h3></div>${trHTML(x.tr)}`;return}
+  if(hasKey&&!x.trEdit&&!x.trTried){x.trTried=1;trMake('ai');return}
   el.innerHTML=`<div class="trhd"><h3>⚡ Tele-resumo</h3><p class="note">O essencial do vídeo em 1 minuto de leitura, com os pontos importantes e o minuto de cada um.</p></div>
    ${hasKey?`<button class="pri trgo" data-trai="1">⚡ Resumir este vídeo com IA (Gemini)</button><p class="note" style="margin:6px 0 14px">A IA assiste o vídeo pelo link e monta o resumo. Usa a sua chave grátis do Gemini.</p>`:''}
-   <details class="trpaste" ${hasKey?'':'open'}><summary>${hasKey?'Ou cole a transcrição do vídeo':'📋 Cole a transcrição do vídeo para resumir'}</summary>
+   ${hasKey?'':`<div class="trkey"><b>⚡ Resumo automático: ligue uma vez e pronto</b><p>Com a IA grátis do Google (Gemini), todo vídeo que você abrir aqui ganha o tele-resumo sozinho, sem colar nada.</p>
+    <ol><li>Abra <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com/app/apikey ↗</a> e entre com sua conta Google.</li><li>Toque em <b>Create API key</b> (criar chave) e copie.</li><li>Cole aqui embaixo e toque em Ligar.</li></ol>
+    <div class="row" style="gap:6px"><input type="password" id="trKey" placeholder="Cole a chave aqui (começa com AIza)" autocomplete="off" style="flex:1;min-width:0"><button class="pri" data-trkey="1">Ligar</button></div>
+    <p class="note" style="margin:6px 0 0">É grátis e fica salva só neste aparelho. Vale também para o Professor virtual.</p></div>`}
+   <details class="trpaste" ${hasKey?'':''}><summary>${hasKey?'Ou cole a transcrição do vídeo':'📋 Cole a transcrição do vídeo para resumir'}</summary>
     <ol class="note trhow"><li>Abra o vídeo no YouTube (no computador ou no app).</li><li>Na descrição, toque em <b>Mostrar transcrição</b>.</li><li>Selecione tudo, copie e cole aqui.</li></ol>
     <textarea id="trIn" rows="5" placeholder="Cole aqui a transcrição (com os minutos, se tiver)"></textarea><button class="trgo" data-trtxt="1">⚡ Fazer o tele-resumo</button>
     ${!hasKey&&mode!=='claude'?`<p class="note" style="margin-top:8px">Sem IA, o site escolhe os trechos mais importantes. Para um resumo completo, com conceitos e perguntas, ligue a IA grátis do Gemini no ⚙️ do <a href="#professor">Professor</a>.</p>`:''}</details>`}
@@ -4692,7 +4698,9 @@ $('videos').addEventListener('click',e=>{const b=e.target.closest('button');if(!
   if(d.trai)trMake('ai');else if(d.trtxt)trMake('txt');else if(d.trt)trSeek(d.trt);
   else if(d.trcopy){const t=trText(vidCur.tr);navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>toast('Resumo copiado'),()=>toast('Não deu para copiar'))}
   else if(d.trnote){vidCur.n=(vidCur.n?vidCur.n+'\n\n':'')+trText(vidCur.tr);$('vidNote').value=vidCur.n;save();toast('Resumo salvo nas anotações')}
-  else if(d.trredo){vidCur.trEdit=1;trRender()}},true);
+  else if(d.trredo){vidCur.trEdit=1;trRender()}
+  else if(d.trkey){const k=($('trKey').value||'').trim();if(!/^AIza[\w-]{20,}$/.test(k)){toast('Essa chave não parece certa: ela começa com AIza');return}try{localStorage.setItem(GKEY,k)}catch(e){}gemModels=null;toast('IA ligada! Fazendo o resumo…');delete vidCur.trTried;delete vidCur.trEdit;trRender()}},true);
+$('videos').addEventListener('paste',e=>{if(e.target.id!=='trIn')return;setTimeout(()=>{if(($('trIn').value||'').trim().length>=80)trMake('txt')},50)});
 
 /* ===== ilustrações ao vivo (planilha, conta, tabela, gráfico, linha do tempo, fluxo) ===== */
 class IErr{constructor(c){this.c=c}}
