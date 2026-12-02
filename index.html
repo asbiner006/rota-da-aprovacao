@@ -1151,6 +1151,7 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
 .fbook{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}.fbook small{display:block;color:var(--mut)}.fbook p{margin:6px 0 0;line-height:1.6}
 .ftext .fmeme{background:var(--soft)}.fnav{display:flex;justify-content:space-between;gap:10px;margin:24px 0 12px;font-weight:700}
 @media (max-width:760px){.fhero{grid-template-columns:1fr}.fhs{display:none}.froom{grid-template-columns:38% 1fr;gap:8px}.fstage{aspect-ratio:auto;height:280px;border-radius:16px}.fname{font-size:11.5px;padding:3px 9px;bottom:6px}.fboard{height:280px;min-height:0;max-height:none;padding:12px;border-width:6px;font-size:14px;border-radius:16px}.fboard .fbt>span{font-size:36px}.fbt h3{font-size:21px}.fbt p{font-size:14.5px}.fq{font-size:15px}.fopts button{min-height:38px;padding:6px 8px;font-size:13px}.fcap{font-size:15px}}
+.vzslot select{min-height:44px;border-radius:12px;max-width:230px;font-size:14px}.vzslot:empty{display:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1520,7 +1521,7 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
   <div class="rdesk" aria-hidden="true"><i class="apple"></i><i class="books"></i></div>
  </div>
  <div class="scap" id="salaCap"></div>
- <div class="sctl"><button id="salaPrev" aria-label="Voltar">⏮</button><button class="pri" id="salaPlay">▶ Começar a aula</button><button id="salaNext" aria-label="Avançar">⏭</button><button id="salaRate">Velocidade 1x</button><button id="salaVoz">🔊 Voz ligada</button></div>
+ <div class="sctl"><button id="salaPrev" aria-label="Voltar">⏮</button><button class="pri" id="salaPlay">▶ Começar a aula</button><button id="salaNext" aria-label="Avançar">⏭</button><button id="salaRate">Velocidade 1x</button><button id="salaVoz">🔊 Voz ligada</button><span class="vzslot" data-vzslot="ari"></span></div>
  <div class="sdots" id="salaDots"></div>
  <div class="panel sask"><h3>✋ Levante a mão: pergunte ao professor</h3><div class="row" style="gap:8px"><input type="text" id="salaAsk" placeholder="Pergunte qualquer coisa ao professor" style="flex:1;min-width:0" aria-label="Sua pergunta"><button class="pri" id="salaSend">Perguntar</button></div><div id="salaAns"></div></div>
  <p class="note ssnote">O Prof. Ari é um personagem do Rota da Aprovação. A voz usa o recurso de fala do seu aparelho; se estiver sem som, use “Só legenda”.</p>
@@ -4469,7 +4470,7 @@ function fsay(text,tok){text=sClean(text).replace(/[😂🤔💧❓🕳️⚖️
   const dur=Math.min(16000,Math.max(1500,text.split(/\s+/).length*360/FL.rate));
   if(!FL.voice){fTalk(true);return new Promise(r=>setTimeout(()=>{fTalk(false);r()},dur))}
   if(typeof pfT!=='undefined'&&pfT){fTalk(true);return pfT.speak(text,{language:'pt-BR',rate:FL.rate}).catch(()=>{}).finally(()=>fTalk(false))}
-  if(window.speechSynthesis){const v=slPickVoice(),parts=text.match(/[^.!?;:]+[.!?;:]*/g)||[text];
+  if(window.speechSynthesis){const v=pickV('sofia'),parts=text.match(/[^.!?;:]+[.!?;:]*/g)||[text];
     return new Promise(res=>{let i=0,done=0,wd=null;const fin=()=>{if(done)return;done=1;clearTimeout(wd);fTalk(false);res()};
       const next=()=>{clearTimeout(wd);if(done)return;if(tok!==FL.run||i>=parts.length){fin();return}const p=parts[i++].trim();const u=new SpeechSynthesisUtterance(p);u.lang='pt-BR';if(v)u.voice=v;u.rate=FL.rate;u.pitch=1.1;u.onend=next;u.onerror=next;wd=setTimeout(()=>{speechSynthesis.cancel();next()},Math.max(1500,p.split(/\s+/).length*360/FL.rate)*2+2500);speechSynthesis.speak(u)};fTalk(true);next()})}
   fTalk(true);return new Promise(r=>setTimeout(()=>{fTalk(false);r()},dur))}
@@ -4507,7 +4508,7 @@ function renderFilo(id){const f=FILO.find(x=>x.id===id);if(!f)return false;FL&&f
    <div class="froom"><div class="fstage" id="fStage" data-p="idle"><div class="fsvg">${SOFIA_SVG}</div><div class="fvid" id="fVid"></div><span class="fname">Profa. Sofia</span></div>
     <div class="fboard" id="fBoard"></div></div>
    <div class="fcap" id="fCap" aria-live="polite">Toque em ▶ para começar a aula.</div><div class="fprog" id="fDots"><i></i></div>
-   <div class="fctl"><button data-fgo="-1" aria-label="Voltar">⏮</button><button class="pri" id="fPlay" data-fplay="1">▶ Começar a aula</button><button data-fgo="1" aria-label="Avançar">⏭</button><button data-fvoz="1">${FL.voice?'🔊 Voz':'🔇 Sem voz'}</button><button data-frate="1">${FL.rate}x</button></div>
+   <div class="fctl"><button data-fgo="-1" aria-label="Voltar">⏮</button><button class="pri" id="fPlay" data-fplay="1">▶ Começar a aula</button><button data-fgo="1" aria-label="Avançar">⏭</button><button data-fvoz="1">${FL.voice?'🔊 Voz':'🔇 Sem voz'}</button><button data-frate="1">${FL.rate}x</button><span class="vzslot" data-vzslot="sofia">${(typeof pfT!=='undefined'&&pfT)?'':vzSelect('sofia','vz-sofia')}</span></div>
    <article class="ftext"><h2>${f.em} ${esc(f.n)}</h2><p class="note">${esc(f.ep)}</p><p class="flead">${mdA(f.core)}</p>
     <h3>📚 Obras principais</h3>${f.livros.map(([t,a,r])=>`<div class="fbook"><b>${esc(t)}</b>${a!=='—'?`<small>${esc(a)}</small>`:''}<p>${mdA(r)}</p></div>`).join('')}
     <h3>🧠 Conceitos que caem</h3><ul>${f.ideias.map(x=>`<li>${mdA(x)}</li>`).join('')}</ul>
@@ -5252,15 +5253,24 @@ function salaScript(a){const of=a.g==='office',S2=[];const nome=a.g==='enem'?'pa
   S2.push({k:'end',pose:'happy',say:'',b:{h:'Fim da aula!'}});
   return S2}
 /* voz */
-let slVoice=null;const slPickVoice=()=>{if(!window.speechSynthesis)return null;const vs=speechSynthesis.getVoices();return vs.find(v=>/pt-BR/i.test(v.lang)&&/google|natural|francisca|antonio|daniel|maria/i.test(v.name))||vs.find(v=>/pt[-_]BR/i.test(v.lang))||vs.find(v=>/^pt/i.test(v.lang))||null};
-if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{slVoice=slPickVoice()};
+/* vozes: cada professor tem a sua (feminina para a Sofia, masculina para o Ari), e o aluno pode trocar */
+const VF=/francisca|maria|luciana|vit[oó]ria|raquel|thalita|leila|manuela|yara|giovanna|let[ií]cia|brenda|elza|camila|fernanda|helo[ií]sa|google portugu[eê]s do brasil|female|feminina/i,VM=/ant[oô]nio|daniel|felipe|f[aá]bio|donato|j[uú]lio|nicolau|val[eé]rio|humberto|ricardo|male|masculin/i;
+const vzList=()=>window.speechSynthesis?speechSynthesis.getVoices().filter(v=>/^pt/i.test(v.lang)).sort((a,b)=>(/pt[-_]BR/i.test(b.lang)-/pt[-_]BR/i.test(a.lang))||(/natural|online|neural|google|premium|enhanced/i.test(b.name)-/natural|online|neural|google|premium|enhanced/i.test(a.name))):[];
+function pickV(who){const vs=vzList();if(!vs.length)return null;const want=(S.vz||{})[who];if(want){const v=vs.find(x=>x.name===want);if(v)return v}
+  const re=who==='sofia'?VF:VM,good=v=>/natural|online|neural|premium|enhanced/i.test(v.name);return vs.find(v=>re.test(v.name)&&good(v))||vs.find(v=>re.test(v.name))||vs[0]}
+const vzLabel=v=>v.name.replace(/Microsoft |Google |\(.*?\)| - .*$|Online|Natural/g,'').trim()+(VF.test(v.name)?' (feminina)':VM.test(v.name)?' (masculina)':'')+(/natural|online|neural|premium|enhanced/i.test(v.name)?' ★':'');
+function vzSelect(who,id){const vs=vzList(),cur=pickV(who);if(!vs.length)return`<span class="note">Sem vozes no aparelho</span>`;return`<select id="${id}" data-vzwho="${who}" aria-label="Escolher a voz">${vs.map(v=>`<option value="${esc(v.name)}" ${cur&&cur.name===v.name?'selected':''}>${esc(vzLabel(v))}</option>`).join('')}</select>`}
+document.addEventListener('change',e=>{const s=e.target.closest&&e.target.closest('select[data-vzwho]');if(!s)return;S.vz=S.vz||{};S.vz[s.dataset.vzwho]=s.value;save();
+  if(window.speechSynthesis){speechSynthesis.cancel();const v=pickV(s.dataset.vzwho),u=new SpeechSynthesisUtterance(s.dataset.vzwho==='sofia'?'Olá! Eu sou a Professora Sofia.':'Olá! Eu sou o Professor Ari.');u.lang='pt-BR';if(v)u.voice=v;u.pitch=s.dataset.vzwho==='sofia'?1.1:1;speechSynthesis.speak(u)}});
+let slVoice=null;const slPickVoice=()=>pickV('ari');
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{slVoice=null;document.querySelectorAll('[data-vzslot]').forEach(el=>{el.innerHTML=vzSelect(el.dataset.vzslot,'vz-'+el.dataset.vzslot)})};
 let mouthT=null;function talk(on){const el=$('salaT');if(!el)return;clearInterval(mouthT);el.classList.toggle('talking',on);if(!on){el.dataset.m='0';return}
   mouthT=setInterval(()=>{const r=Math.random();el.dataset.m=r<.18?'0':r<.55?'1':r<.88?'2':'3'},110)}
 function sayDur(t){return Math.min(14000,Math.max(1400,t.split(/\s+/).length*360/SL.rate))}
 function speak(text,tok){text=sClean(text);if(!text)return Promise.resolve();$('salaCap').textContent=text;
   if(!SL.voice){talk(true);return new Promise(r=>setTimeout(()=>{talk(false);r()},sayDur(text)))}
   if(pfT){talk(true);return pfT.speak(text,{language:'pt-BR',rate:SL.rate}).catch(()=>{}).finally(()=>talk(false))}
-  if(window.speechSynthesis){slVoice=slVoice||slPickVoice();const parts=text.match(/[^.!?;:]+[.!?;:]*/g)||[text];
+  if(window.speechSynthesis){slVoice=pickV('ari');const parts=text.match(/[^.!?;:]+[.!?;:]*/g)||[text];
     return new Promise(res=>{let i=0,done=false,wd=null;const fin=()=>{if(done)return;done=true;clearTimeout(wd);talk(false);res()};const next=()=>{clearTimeout(wd);if(done)return;if(tok!==SL.run||i>=parts.length){fin();return}const p=parts[i++].trim();const u=new SpeechSynthesisUtterance(p);u.lang='pt-BR';if(slVoice)u.voice=slVoice;u.rate=SL.rate;u.onstart=()=>talk(true);u.onend=next;u.onerror=next;wd=setTimeout(()=>{speechSynthesis.cancel();next()},sayDur(p)*2+2500);speechSynthesis.speak(u)};talk(true);next()})}
   talk(true);return new Promise(r=>setTimeout(()=>{talk(false);r()},sayDur(text)))}
 function hush(){if(pfT)try{pfT.stop()}catch(e){}if(window.speechSynthesis)speechSynthesis.cancel();talk(false)}
@@ -5292,7 +5302,7 @@ async function salaRun(){const tok=++SL.run;SL.playing=true;salaDots();
     await new Promise(r=>setTimeout(r,450));if(tok!==SL.run)return;SL.i++}
   SL.playing=false;salaDots()}
 function salaStop(){SL.run++;SL.playing=false;hush();clearInterval(typeT);salaDots()}
-function renderSala(id){const el=$('salaW');if(!el)return;salaStop();
+function renderSala(id){const el=$('salaW');if(!el)return;salaStop();{const sl=document.querySelector('[data-vzslot="ari"]');if(sl&&!(typeof pfT!=='undefined'&&pfT))sl.innerHTML=vzSelect('ari','vz-ari')}
   const a=AULAS.find(x=>x.id===id)||(S.lastAula&&AULAS.find(x=>x.id===S.lastAula))||AULAS.find(x=>x.g==='enem');
   SL.a=a;SL.segs=salaScript(a);SL.i=0;SL.ok=0;SL.tot=a.q.length;SL.quiz=null;SL.endSaid=0;
   $('salaSel').innerHTML=AGRP.map(([g,n])=>`<optgroup label="${n}">${AULAS.filter(x=>x.g===g).map(x=>`<option value="${x.id}" ${x.id===a.id?'selected':''}>${esc(x.s)} · ${esc(x.t)}</option>`).join('')}</optgroup>`).join('');
