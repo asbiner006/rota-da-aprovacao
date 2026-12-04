@@ -1166,6 +1166,111 @@ body:not([data-pg=sobre]) footer[data-foot]{display:none}
 .trdl{margin:0;display:grid;gap:6px}.trdl dt{font-weight:800;color:var(--blue)}.trdl dd{margin:0 0 6px;line-height:1.55}
 .trq{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:6px}.trq summary{cursor:pointer;font-weight:600}.trq p{margin:6px 0 0;color:var(--mut)}
 .tract{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tract button{font-size:13.5px}
+
+/* =========================================================
+   ROTA DA APROVAÇÃO — REFINO VISUAL
+   Camada de apresentação: não altera lógica, dados ou IDs.
+   ========================================================= */
+:root{
+  --ra-radius:18px;
+  --ra-shadow:0 10px 30px rgba(23,38,105,.07);
+}
+body{letter-spacing:-.01em}
+.site{backdrop-filter:saturate(1.15) blur(12px);box-shadow:0 4px 18px rgba(10,20,70,.12)}
+.site .wrap{min-height:68px;gap:14px 20px}
+.logo{letter-spacing:-.035em}
+.gs{max-width:420px}
+.gs input{border-radius:12px;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff}
+.gs input::placeholder{color:#dce3ff}
+.burger{border-radius:12px}
+.drawer{
+  left:auto;right:0;width:min(350px,90vw);
+  padding:0 0 22px;background:var(--card);
+  border-left:1px solid var(--line);
+}
+.dr-h{position:sticky;top:0;z-index:2;background:var(--card);padding:17px 14px 14px}
+.dr-sep{
+  margin:16px 18px 5px;padding:0 0 7px;
+  border-bottom:1px solid var(--line);
+  color:var(--mut);font-size:11px;font-weight:800;
+  letter-spacing:.12em;text-transform:uppercase;
+}
+.drawer a[data-nav]{
+  margin:2px 10px;min-height:46px;padding:0 13px;
+  border:0;border-radius:11px;font-size:15px;gap:12px;
+  transition:background .15s,color .15s;
+}
+.drawer a[data-nav] .ic{opacity:.78;flex:none}
+.drawer a[data-nav]:hover,.drawer a.cur{background:var(--soft);color:var(--blue)}
+:root[data-theme=dark] .drawer a[data-nav]:hover,
+:root[data-theme=dark] .drawer a.cur{color:var(--hi)}
+.drawer a.cur{box-shadow:inset 3px 0 0 var(--blue)}
+:root[data-theme=dark] .drawer a.cur{box-shadow:inset 3px 0 0 var(--hi)}
+.dr-cta{margin:14px 18px 8px;border-radius:12px}
+.dr-foot{margin:20px 18px 0;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+.pnl{padding-top:clamp(22px,3.5vw,42px);padding-bottom:56px}
+.pnl>.wrap{max-width:1180px}
+.pgreet{align-items:center;margin-bottom:24px}
+.pgreet h1{letter-spacing:-.045em}
+.pgreet p{font-size:14px}
+.pstat{gap:8px}
+.pstat span{padding:8px 12px;border-radius:12px;background:var(--card);box-shadow:0 2px 8px rgba(20,30,90,.035)}
+.pwel{position:relative;overflow:hidden;padding:clamp(22px,3vw,32px);border-radius:22px;box-shadow:0 14px 34px rgba(28,43,130,.14)}
+.pwel:after{content:"";position:absolute;width:240px;height:240px;right:-90px;top:-125px;border:1px solid rgba(255,255,255,.14);border-radius:50%;box-shadow:0 0 0 26px rgba(255,255,255,.035),0 0 0 54px rgba(255,255,255,.025);pointer-events:none}
+.pwel h2{letter-spacing:-.035em}
+.pwg{gap:12px}
+.pwg a{border:1px solid #e8ebf7;border-top:3px solid var(--c);border-radius:14px;padding:17px;box-shadow:0 5px 16px rgba(20,30,90,.055)}
+.pwg a:hover{box-shadow:0 12px 24px rgba(20,30,90,.11);transform:translateY(-3px)}
+.pgrid{gap:22px}
+.pcol{gap:18px}
+.panel,.cc,.gocard,.step,.door,.ft{
+  border-radius:var(--ra-radius);
+}
+.panel{padding:clamp(17px,2vw,24px);box-shadow:var(--ra-shadow)}
+.panel h3{letter-spacing:-.025em}
+.gocard{padding:20px;box-shadow:var(--ra-shadow)}
+.gocard:hover{box-shadow:0 14px 28px rgba(20,30,90,.11)}
+button,input,select,textarea{border-radius:11px}
+button{transition:transform .15s,box-shadow .15s,background .15s}
+button:hover{box-shadow:0 5px 14px rgba(20,30,90,.09)}
+button:active{transform:translateY(1px)}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(35,64,200,.10);outline:0}
+.tabs{gap:6px;padding:7px 10px;background:var(--card)}
+.tabs button{border-radius:9px;padding:11px 14px;border:0}
+.tabs button.on{background:var(--soft);color:var(--blue)}
+:root[data-theme=dark] .tabs button.on{color:var(--hi)}
+.pane{padding:clamp(16px,2.5vw,30px)}
+.week{gap:12px}
+.day{border:1px solid var(--line);border-radius:14px;padding:13px}
+.blk{border-radius:11px}
+.bar{height:9px}
+.hero .wrap{padding-top:clamp(34px,5vw,70px)}
+.hero h1{letter-spacing:-.045em}
+.hero .lead{line-height:1.65}
+.band{scroll-margin-top:84px}
+@media(max-width:700px){
+  .site .wrap{min-height:60px;padding:8px 14px;gap:8px}
+  .logo{font-size:16px;gap:7px}
+  .logo svg{width:27px;height:27px}
+  .gs{display:none}
+  .pnl{padding:20px 14px 40px}
+  .pgreet{align-items:flex-start;gap:12px}
+  .pwel{border-radius:17px;padding:20px}
+  .pwg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pwg a{padding:14px}
+  .panel{padding:16px}
+  .tabs{margin-inline:-2px}
+  .tabs button{font-size:14px;padding:10px 11px}
+  .pane{padding:15px 12px}
+}
+@media(max-width:390px){
+  .pwg{grid-template-columns:minmax(0,1fr)}
+  .pstat span{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
