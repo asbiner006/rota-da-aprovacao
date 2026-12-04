@@ -1320,6 +1320,17 @@ body{background:var(--bg);font-size:15px}.site{background:rgba(20,31,75,.97);bac
 .pcont h2{font-size:clamp(19px,2.5vw,25px)!important}
 @media(max-width:680px){.pshort{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ptrk{grid-template-columns:minmax(0,1fr)!important}.ptasks{grid-template-columns:minmax(0,1fr)}}
 
+
+/* Microaprendizagem: conceitos em blocos curtos com recuperação ativa */
+.tmlearn-list{display:grid;gap:16px;margin:8px 0 20px}
+.tmlearn-card{background:var(--panel,#fff);border:1px solid var(--line,#e4e8f2);border-radius:16px;padding:clamp(16px,2.5vw,22px);box-shadow:0 5px 16px rgba(24,39,85,.045)}
+.tmlearn-card h3{margin:5px 0 12px;font-size:clamp(17px,2vw,20px);line-height:1.35}
+.tmlearn-kicker{font-size:11px;font-weight:800;letter-spacing:.09em;color:var(--blue,#5268d8)}
+.tmlearn-card .tmtxt p{margin:0;line-height:1.78}
+.tmpause{margin-top:15px;border-top:1px solid var(--line,#e4e8f2);padding-top:12px}
+.tmpause summary{cursor:pointer;font-weight:750;color:var(--blue,#5268d8);font-size:14px}
+.tmpause p{margin:10px 0 0;padding:12px 14px;border-radius:10px;background:var(--soft,#f4f6fc);line-height:1.65;font-size:14px}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -4491,8 +4502,8 @@ function tmBody(a,m){const of=a.g==='office';
   if(m.k==='intro')return`<div class="tmtxt">${a.r.map(p=>`<p>${mdA(p)}</p>`).join('')}</div>
     <div class="tmobj"><b>Objetivos</b>${temaMods(a).filter(x=>x.n).map(x=>`<div><span>Módulo ${x.n}</span>${esc(x.obj)}</div>`).join('')}</div>${tmVid(a)}`;
   let h='';
-  if(m.k==='conc')h=`<div class="tmtxt">${a.k.map((p,i)=>{const mm=/^\*{0,2}([^:*]{2,80})\*{0,2}:\s+([\s\S]+)$/.exec(p);return mm?`<h3>${of?`${i+1}. `:''}${esc(mm[1])}</h3><p>${mdA(mm[2])}</p>`:`<p>${of?`<b>${i+1}.</b> `:''}${mdA(p)}</p>`}).join('')}</div>`;
-  if(m.k==='deep')h=`<div class="tmtxt">${a.d.map(([t,x])=>`<h3>${esc(t)}</h3>${paras(x)}`).join('')}</div>`;
+  if(m.k==='conc')h=`<div class="tmlearn-list">${a.k.map((p,i)=>{const mm=/^\*{0,2}([^:*]{2,80})\*{0,2}:\s+([\s\S]+)$/.exec(p),title=mm?mm[1]:(of?'Etapa '+(i+1):'Conceito '+(i+1)),body=mm?mm[2]:p;return `<article class="tmlearn-card"><div class="tmlearn-kicker">${of?'PASSO':'PONTO-CHAVE'} ${i+1}</div><h3>${esc(title)}</h3><div class="tmtxt"><p>${mdA(body)}</p></div><details class="tmpause"><summary>⏸ Pausa para fixar</summary><p>Sem voltar ao texto, explique este ponto com suas próprias palavras. Depois, releia e confira se conseguiu incluir a ideia principal.</p></details></article>`}).join('')}</div>`;
+  if(m.k==='deep')h=`<div class="tmlearn-list">${a.d.map(([t,x],i)=>`<article class="tmlearn-card"><div class="tmlearn-kicker">APROFUNDAMENTO ${i+1}</div><h3>${esc(t)}</h3><div class="tmtxt">${paras(x)}</div><details class="tmpause"><summary>⏸ Confira se entendeu</summary><p>Resuma a explicação sem consultar o texto. Em seguida, volte à leitura e identifique o detalhe que não pode esquecer.</p></details></article>`).join('')}</div>`;
   if(m.k==='prat'){const c=casoFor(a),L=c.of?['Tarefa','Como fazer','Resultado']:['Situação','A regra','Conclusão'];
     h=`<h3 class="tmh">${of?'Mão na massa':'Exemplo resolvido'}</h3><div class="tmcaso">${[c.sit,c.regra,c.concl].map((t,j)=>t?`<div class="c${j}"><small>${L[j]}</small><p>${mdA(t)}</p></div>`:'').join('')}</div>
      ${iluFor(a)?`<h3 class="tmh">${iluFor(a).tipo==='planilha'?'Veja na planilha':'Veja no esquema'}</h3>${ilHTML(iluFor(a),'tm-'+a.id)}`:''}
