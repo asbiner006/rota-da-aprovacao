@@ -4543,6 +4543,9 @@ function tmDraw(){if(!TM)return;const a=AULAS.find(x=>x.id===TM.id),M=TM.M,m=M[T
   const stepNum=m.k==='intro'?1:m.k==='fim'?5:m.k==='more'?'＋':(coreIndex+1);
   $('tmSec').innerHTML=`<div class="tmsec"><div class="sg-step">${m.k==='more'?'CONTEÚDO COMPLEMENTAR':'ETAPA '+stepNum+' DE 5'}</div><h2>${esc(labels[m.k]||m.h)}</h2>${m.obj?`<p class="tmo">🎯 ${esc(m.obj)}</p>`:''}${m.k==='intro'?'<div class="sg-how"><b>Como aproveitar esta aula</b><ol><li>Leia a explicação sem pressa.</li><li>Observe os exemplos e pontos importantes.</li><li>Responda às questões sem olhar a resposta.</li><li>Leia a correção antes de avançar.</li></ol></div>':''}${tmBody(a,m)}</div>`;
   $('tmPrev').disabled=TM.i===0;const nx=M[TM.i+1];$('tmNx').style.display=nx?'':'none';if(nx)$('tmNx').textContent=(nx.n?`Módulo ${nx.n}`:nx.h)+' ▶';
+  const note=document.getElementById('tmNoteText');if(note&&document.activeElement!==note)note.value=(S.bookNotes||{})[a.id]||'';
+  const fav=document.querySelector('[data-bookfav]');if(fav)fav.textContent=(S.bookFav||{})[a.id]?'★ Favorito':'☆ Favoritar';
+  const mark=document.querySelector('[data-bookmark]');if(mark)mark.textContent=(S.bookmarks||{})[a.id]?'🔖 Capítulo marcado':'＋ Marcar capítulo';
   S.tpos[a.id]=TM.i;save()}
 function tmGo(j){if(!TM)return;j=Math.max(0,Math.min(TM.M.length-1,j));if(j===TM.i)return;TM.i=j;tmDraw();const el=document.querySelector('.tmgrid');el&&scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-(innerWidth>1099?80:70)),behavior:'instant'})}
 $('aula').addEventListener('click',e=>{if(!TM||!e.target.closest('.tmw'))return;const b=e.target.closest('button');if(!b)return;const d=b.dataset;
